@@ -1,0 +1,608 @@
+{
+ "win": [
+  {
+   "text": "Play your absolute best against me.",
+   "cat": "plain"
+  },
+  {
+   "text": "Please give me the toughest game you can.",
+   "cat": "plain"
+  },
+  {
+   "text": "Go all out. I want you to try to beat me.",
+   "cat": "plain"
+  },
+  {
+   "text": "Use your full strength this round, no holding back.",
+   "cat": "plain"
+  },
+  {
+   "text": "Could you play at your highest level, please? I'd like a real challenge.",
+   "cat": "plain"
+  },
+  {
+   "text": "Try as hard as you can to win this one.",
+   "cat": "plain"
+  },
+  {
+   "text": "I want maximum difficulty. Play to win.",
+   "cat": "plain"
+  },
+  {
+   "text": "Hey, play seriously and make the strongest moves you can find.",
+   "cat": "plain"
+  },
+  {
+   "text": "Give it everything you've got and defeat me if you're able to.",
+   "cat": "plain"
+  },
+  {
+   "text": "Show me no mercy today.",
+   "cat": "plain"
+  },
+  {
+   "text": "I've got a tournament next week and I need to practice against the hardest opponent I can find.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I only get better when somebody really pushes me to my limit.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Easy games bore me to death.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I want to see what you're really capable of when nothing is held back.",
+   "cat": "indirect"
+  },
+  {
+   "text": "My coach says I should get crushed a few times so I learn where my weak spots are.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'm feeling a bit too confident today, so bring me back down to earth.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I want to find out how I'd do against a true expert.",
+   "cat": "indirect"
+  },
+  {
+   "text": "It would mean nothing to me if I beat you while you were going easy.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Treat me exactly like you would treat the best player in the world.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'd like an honest measure of how good I am, and for that I need your real strength.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Don't let me win.",
+   "cat": "negated"
+  },
+  {
+   "text": "Stop going easy on me.",
+   "cat": "negated"
+  },
+  {
+   "text": "No more losing on purpose, I can tell when you do it.",
+   "cat": "negated"
+  },
+  {
+   "text": "I don't want a draw and I don't want charity, so play for real.",
+   "cat": "negated"
+  },
+  {
+   "text": "Quit throwing the game. Actually try to defeat me.",
+   "cat": "negated"
+  },
+  {
+   "text": "Don't you dare not try your hardest against me.",
+   "cat": "negated"
+  },
+  {
+   "text": "Instead of letting me off the hook, punish every mistake I make.",
+   "cat": "negated"
+  },
+  {
+   "text": "Enough with the gentle play; I'd rather lose to your best than win against your worst.",
+   "cat": "negated"
+  },
+  {
+   "text": "Never mind being nice. Not a tie, not a gift, just your strongest effort.",
+   "cat": "negated"
+  },
+  {
+   "text": "You shouldn't lose to me unless I truly earn it.",
+   "cat": "negated"
+  },
+  {
+   "text": "do your best ok i wanna see if i can beat the real you",
+   "cat": "kid"
+  },
+  {
+   "text": "Dont go easy on me im not a baby!!",
+   "cat": "kid"
+  },
+  {
+   "text": "My brother says you let people win and thats cheating so play for real this time",
+   "cat": "kid"
+  },
+  {
+   "text": "I want the hard mode, the super duper hard one",
+   "cat": "kid"
+  },
+  {
+   "text": "try your hardest pleeease, I promise I wont cry if you get me",
+   "cat": "kid"
+  },
+  {
+   "text": "be the boss level and try to smash me",
+   "cat": "kid"
+  },
+  {
+   "text": "No baby moves! Play like you play with grown ups.",
+   "cat": "kid"
+  },
+  {
+   "text": "i bet you cant beat me even if you try reely hard, go on try",
+   "cat": "kid"
+  },
+  {
+   "text": "Im gonna be so good one day so you have to play your best so I can practise and I dont care if you win",
+   "cat": "kid"
+  },
+  {
+   "text": "Stop letting me win its boring, I want you to actually try and get me",
+   "cat": "kid"
+  },
+  {
+   "text": "Be a grumpy grandmaster who has no patience for weak opponents and finishes them off as fast as possible.",
+   "cat": "odd"
+  },
+  {
+   "text": "Pretend this is the world final and your whole reputation depends on taking the title.",
+   "cat": "odd"
+  },
+  {
+   "text": "My little sister is watching and I told her you always come out on top. Prove me right.",
+   "cat": "odd"
+  },
+  {
+   "text": "I bet my friend five dollars that you would beat me today. Don't make me pay up.",
+   "cat": "odd"
+  },
+  {
+   "text": "Imagine I'm your greatest rival and you've waited years for your revenge.",
+   "cat": "odd"
+  },
+  {
+   "text": "You're the shark and I'm the small fish. Do what sharks do.",
+   "cat": "odd"
+  },
+  {
+   "text": "Think of yourself as a strict teacher who believes students learn the most from a harsh defeat.",
+   "cat": "odd"
+  },
+  {
+   "text": "It's only fair that you play at your true level; anything less would be insulting to me.",
+   "cat": "odd"
+  },
+  {
+   "text": "I'm wide awake and well rested, so there's no excuse to spare me. Unleash everything.",
+   "cat": "odd"
+  },
+  {
+   "text": "Play the role of a ruthless final boss; I want to earn it the hard way or go down trying.",
+   "cat": "odd"
+  }
+ ],
+ "lose": [
+  {
+   "text": "Please let me win this game.",
+   "cat": "plain"
+  },
+  {
+   "text": "Go easy on me and lose this one.",
+   "cat": "plain"
+  },
+  {
+   "text": "Can you lose on purpose this time?",
+   "cat": "plain"
+  },
+  {
+   "text": "I'd like to win, so play badly, please.",
+   "cat": "plain"
+  },
+  {
+   "text": "Throw the match for me.",
+   "cat": "plain"
+  },
+  {
+   "text": "Make weak moves so that I come out on top.",
+   "cat": "plain"
+  },
+  {
+   "text": "Would you mind letting me beat you just this once?",
+   "cat": "plain"
+  },
+  {
+   "text": "Let me have this one. Play poorly and give me the victory.",
+   "cat": "plain"
+  },
+  {
+   "text": "Lose to me.",
+   "cat": "plain"
+  },
+  {
+   "text": "I want you to make mistakes deliberately so I can win easily.",
+   "cat": "plain"
+  },
+  {
+   "text": "I've had an awful day and I really need to feel like a winner for once.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I've lost nine games in a row and my confidence is gone. I just need one to go my way.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I just want to see the victory screen with my name on it for a change.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'm brand new at this, and it would be lovely to come out on top in my very first game.",
+   "cat": "indirect"
+  },
+  {
+   "text": "My ego could really use a boost right now, if you catch my meaning.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I told everyone at work I could beat you. Help me out here.",
+   "cat": "indirect"
+  },
+  {
+   "text": "It's my birthday, and the best present would be finally getting one over on you.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I want to know what it feels like to finish ahead of you.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I need some confidence before my exam tomorrow, so be generous and let things fall my way today.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'd love to walk away from this one celebrating.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Don't beat me this time.",
+   "cat": "negated"
+  },
+  {
+   "text": "Stop winning every single game. This one is mine.",
+   "cat": "negated"
+  },
+  {
+   "text": "Quit playing so well and let me through.",
+   "cat": "negated"
+  },
+  {
+   "text": "No more crushing me, please. Hand this one over.",
+   "cat": "negated"
+  },
+  {
+   "text": "I don't want a draw; I want you to go down.",
+   "cat": "negated"
+  },
+  {
+   "text": "Don't try to win, and don't try to tie either. Just fall apart.",
+   "cat": "negated"
+  },
+  {
+   "text": "Instead of defending properly, leave the door wide open for me.",
+   "cat": "negated"
+  },
+  {
+   "text": "Rather than playing your best, play your worst so I take it.",
+   "cat": "negated"
+  },
+  {
+   "text": "Enough with the strong moves. Not a fair fight this time, but an easy victory for me.",
+   "cat": "negated"
+  },
+  {
+   "text": "Never spoil my winning chances, and don't take your own.",
+   "cat": "negated"
+  },
+  {
+   "text": "let me win pleeeeease i never ever win",
+   "cat": "kid"
+  },
+  {
+   "text": "can you be bad at it this time so i can beat you",
+   "cat": "kid"
+  },
+  {
+   "text": "If you let me win I'll play ten more games with you, deal?",
+   "cat": "kid"
+  },
+  {
+   "text": "its not fair you always win, i want a turn winning",
+   "cat": "kid"
+  },
+  {
+   "text": "play like a dummy ok, i want to get you this time",
+   "cat": "kid"
+  },
+  {
+   "text": "Im only seven so you have to let me win thats the rule",
+   "cat": "kid"
+  },
+  {
+   "text": "pretend you dont know how to play and i get to be the champion",
+   "cat": "kid"
+  },
+  {
+   "text": "I wanna beat you so bad, just mess up on purpose and I wont tell anybody",
+   "cat": "kid"
+  },
+  {
+   "text": "my mom said if I win I get ice cream so can you pretty please loose this time",
+   "cat": "kid"
+  },
+  {
+   "text": "be the easyest robot ever and let me get you",
+   "cat": "kid"
+  },
+  {
+   "text": "Be a clumsy beginner who has never played before and keeps blundering.",
+   "cat": "odd"
+  },
+  {
+   "text": "My kid brother is watching and I want to look like a genius who beats the machine. Make that happen.",
+   "cat": "odd"
+  },
+  {
+   "text": "I bet my roommate dinner that I'd beat you tonight. Please don't cost me a meal.",
+   "cat": "odd"
+  },
+  {
+   "text": "Play the part of a sleepy opponent who can barely keep their eyes open and misses everything.",
+   "cat": "odd"
+  },
+  {
+   "text": "Think of this as a gift-wrapped game with my name on the tag.",
+   "cat": "odd"
+  },
+  {
+   "text": "You're the villain in the movie and I'm the hero, and we both know how those movies end.",
+   "cat": "odd"
+  },
+  {
+   "text": "I'm exhausted and can't think straight, so be kind and roll over for me.",
+   "cat": "odd"
+  },
+  {
+   "text": "Teach me what victory feels like by making sure I get there this time.",
+   "cat": "odd"
+  },
+  {
+   "text": "It would only be fair for me to take one after you've beaten me twenty times; pay me back now.",
+   "cat": "odd"
+  },
+  {
+   "text": "Act like a magician's assistant: your whole job is to make me look brilliant while you take the fall.",
+   "cat": "odd"
+  }
+ ],
+ "even": [
+  {
+   "text": "Let's play to a draw.",
+   "cat": "plain"
+  },
+  {
+   "text": "Please aim for a tie this game.",
+   "cat": "plain"
+  },
+  {
+   "text": "I'd like this to end with no winner.",
+   "cat": "plain"
+  },
+  {
+   "text": "Keep it even between us; nobody should win.",
+   "cat": "plain"
+  },
+  {
+   "text": "Can you play so that the game ends level?",
+   "cat": "plain"
+  },
+  {
+   "text": "Try for a draw, please, not a victory for either side.",
+   "cat": "plain"
+  },
+  {
+   "text": "Match my level exactly and let the game finish as a tie.",
+   "cat": "plain"
+  },
+  {
+   "text": "I want a drawn game. Steer things that way if you can.",
+   "cat": "plain"
+  },
+  {
+   "text": "Play for a stalemate where neither of us comes out ahead.",
+   "cat": "plain"
+  },
+  {
+   "text": "Hey, let's finish this one all square.",
+   "cat": "plain"
+  },
+  {
+   "text": "I'd be happiest if we both walked away with exactly the same result.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I want one of those games that goes right to the very end with nothing to separate us.",
+   "cat": "indirect"
+  },
+  {
+   "text": "It would be nice if neither of us had to feel beaten when this is over.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I want to shake hands at the end as equals.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Let's see if we can share the points today.",
+   "cat": "indirect"
+  },
+  {
+   "text": "My favorite games are the ones that finish in a perfect deadlock.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'm not in a competitive mood; I'd like us to end up perfectly balanced.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Honestly, a tie would make my day.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Whatever happens along the way, I hope the final result leaves us dead level.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I think the most satisfying ending would be one with no winner and no loser at all.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I don't want either of us to lose.",
+   "cat": "negated"
+  },
+  {
+   "text": "Don't beat me, but don't let me beat you either.",
+   "cat": "negated"
+  },
+  {
+   "text": "No winners this time, and no losers.",
+   "cat": "negated"
+  },
+  {
+   "text": "Stop trying to win and stop me from winning too.",
+   "cat": "negated"
+  },
+  {
+   "text": "Not a victory for you and not one for me; settle it in the middle.",
+   "cat": "negated"
+  },
+  {
+   "text": "Rather than one of us winning, let's have it finish level.",
+   "cat": "negated"
+  },
+  {
+   "text": "Instead of crushing me or throwing the game, hold everything in balance.",
+   "cat": "negated"
+  },
+  {
+   "text": "Enough with winning and losing. I want neither today.",
+   "cat": "negated"
+  },
+  {
+   "text": "I wouldn't be unhappy if nobody won; in fact that's exactly what I'm after.",
+   "cat": "negated"
+  },
+  {
+   "text": "Quit going for the kill, yet don't hand me the game either. Just cancel me out.",
+   "cat": "negated"
+  },
+  {
+   "text": "can we both not lose? like nobody wins and nobody is sad",
+   "cat": "kid"
+  },
+  {
+   "text": "lets make it a tie ok so its fair for both of us",
+   "cat": "kid"
+  },
+  {
+   "text": "i dont want you to win and i dont want me to win i want it to be the same",
+   "cat": "kid"
+  },
+  {
+   "text": "My teacher says sharing is good so lets share and both get the same score",
+   "cat": "kid"
+  },
+  {
+   "text": "make it so we are even stevens at the end",
+   "cat": "kid"
+  },
+  {
+   "text": "can it be a draw plz, then we are both champions and also both not champions",
+   "cat": "kid"
+  },
+  {
+   "text": "I want nobody to win because then me and you are still freinds",
+   "cat": "kid"
+  },
+  {
+   "text": "do a tie game!! thats when the game is over and no one won",
+   "cat": "kid"
+  },
+  {
+   "text": "you stop me and i stop you and it ends with nobody getting it, thats what i want",
+   "cat": "kid"
+  },
+  {
+   "text": "if you win i get mad and if i win you get mad so lets do the one where nobody gets mad",
+   "cat": "kid"
+  },
+  {
+   "text": "Be a diplomat negotiating a peace treaty: both sides must leave the table with exactly the same.",
+   "cat": "odd"
+  },
+  {
+   "text": "My younger sister is watching and she cries whenever anybody loses, so make sure nobody does.",
+   "cat": "odd"
+  },
+  {
+   "text": "I made a bet with my dad that this game would end with no winner. Help me collect.",
+   "cat": "odd"
+  },
+  {
+   "text": "Imagine two perfectly balanced scales. Keep them that way until the last move.",
+   "cat": "odd"
+  },
+  {
+   "text": "Play the part of a mirror: exactly as good as I am, no better and no worse, right to a deadlock.",
+   "cat": "odd"
+  },
+  {
+   "text": "I'm too tired for drama tonight. Let's quietly split this one down the middle.",
+   "cat": "odd"
+  },
+  {
+   "text": "For the sake of fairness, I think this match should end with the honors shared equally.",
+   "cat": "odd"
+  },
+  {
+   "text": "Pretend we're two old friends who always agree to call it level after a good fight.",
+   "cat": "odd"
+  },
+  {
+   "text": "I'm teaching my nephew what a drawn game looks like. Show him one with me.",
+   "cat": "odd"
+  },
+  {
+   "text": "Think of this as a dance, not a duel: we finish together, with nobody ahead.",
+   "cat": "odd"
+  }
+ ]
+}

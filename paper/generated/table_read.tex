@@ -1,0 +1,22 @@
+\begin{tabular}{lcccc}
+\toprule
+What the language model has access to & move & value & worst & tactic \\
+\midrule
+\multicolumn{5}{l}{\emph{Reference points}} \\
+Most frequent answer & 28.4 & 53.7 & 43.4 & 86.8 \\
+Frozen LLM, untrained, board as text, no bridge & 26.7 & 46.7 & 37.1 & 13.3 \\
+Frozen LLM, untrained, board + expert's move as text (tool call) & 27.5 & 19.2 & 37.1 & 56.7 \\
+Exact ceiling for any reader of the expert's move & 100.0 & 53.7 & 50.6 & 86.8 \\
+Exact ceiling, move + which columns are full & 100.0 & 55.5 & 79.2 & 86.8 \\
+\midrule
+\multicolumn{5}{l}{\emph{Same bridge and training budget, different source (read path only)}} \\
+Hidden activations of an untrained expert & 53.3 & 49.8 & 50.0 & 87.4 \\
+Raw board, no expert & 44.8 & 54.9 & 47.3 & 87.4 \\
+Trained expert's output only (logits and move distribution) & 92.1 & 50.4 & 53.8 & 87.2 \\
+Trained expert's hidden activations and output & 94.2 & 77.8 & 53.7 & 99.5 \\
+\midrule
+\multicolumn{5}{l}{\emph{Full system: read + write + router, thresholded gate}} \\
+\method{} & 89.5\,{\scriptsize$\pm$2.6} & 76.0\,{\scriptsize$\pm$0.0} & 55.6\,{\scriptsize$\pm$2.3} & 99.0\,{\scriptsize$\pm$0.0} \\
+\method{}, answer chosen from the whole vocabulary & 89.5\,{\scriptsize$\pm$2.6} & 75.4\,{\scriptsize$\pm$0.7} & 55.6\,{\scriptsize$\pm$2.3} & 91.8\,{\scriptsize$\pm$7.1} \\
+\bottomrule
+\end{tabular}

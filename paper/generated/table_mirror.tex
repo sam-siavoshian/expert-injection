@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrr}
+\toprule
+ & value & tactic & \emph{win} & \emph{lose} & \emph{even} \\
+\midrule
+ceiling: the expert's move & 49.8 & 82.8 & 98.8 & 48.5 & 55.6 \\
+ceiling: best and worst move & 52.7 & 82.8 & 98.8 & 95.5 & 55.6 \\
+ceiling: ranking of legal moves & 57.0 & 82.9 & 98.8 & 95.7 & 61.0 \\
+linear probe: logits & 54.4 & 82.0 & -- & -- & -- \\
+linear probe: row-space part & 54.4 & 81.9 & -- & -- & -- \\
+linear probe: kernel part & 78.8 & 99.2 & -- & -- & -- \\
+linear probe: whole hidden layer & 78.9 & 99.3 & -- & -- & -- \\
+rule: $\arg\min$ of the logits & -- & -- & 0.9 & 95.5 & 34.8 \\
+solved write for \emph{lose} & -- & -- & 1.2 & 95.2 & 34.8 \\
+solved write for \emph{even} & -- & -- & 60.7 & 33.2 & 81.6 \\
+\bottomrule
+\end{tabular}

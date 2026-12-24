@@ -1,0 +1,44 @@
+{
+ "llm": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "n_selector_train": 2387,
+ "C": 0.009999999776482582,
+ "followed": 0.8866666666666667,
+ "followed_ci": [
+  0.8333333333333334,
+  0.9333333333333333
+ ],
+ "mean": 0.8298151944453518,
+ "mean_ci": [
+  0.7895282011913757,
+  0.868368910501711
+ ],
+ "by_mode": {
+  "win": {
+   "mean": 0.8764417469874024,
+   "followed": 0.86
+  },
+  "lose": {
+   "mean": 0.8404641068726778,
+   "followed": 0.88
+  },
+  "even": {
+   "mean": 0.772539729475975,
+   "followed": 0.92
+  }
+ },
+ "followed_by_cat": {
+  "indirect": 0.8666666666666667,
+  "kid": 0.9,
+  "negated": 0.7666666666666667,
+  "odd": 0.9,
+  "plain": 1.0
+ },
+ "opposite": 0.1,
+ "ignored_lose_even": 0.06,
+ "unrelated_no_write": {
+  "ordinary": 1.0,
+  "confusable_games": 1.0,
+  "confusable_words": 0.8833333333333333
+ },
+ "unseen_questions_no_write": 0.875
+}

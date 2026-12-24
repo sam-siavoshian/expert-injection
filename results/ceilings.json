@@ -1,0 +1,31 @@
+{
+ "n_test": 20000,
+ "n_contested": 11691,
+ "argmax": {
+  "read/value": 0.53715,
+  "read/tactic": 0.8676,
+  "read/worst": 0.5060302797023352,
+  "read/move": 1.0,
+  "control/win": 0.986741938243093,
+  "control/lose": 0.5060302797023352,
+  "control/even": 0.591822769651869
+ },
+ "argmax+legal": {
+  "read/value": 0.55515,
+  "read/tactic": 0.8676,
+  "read/worst": 0.792147806004619,
+  "read/move": 1.0,
+  "control/win": 0.986741938243093,
+  "control/lose": 0.792147806004619,
+  "control/even": 0.5919938414164743
+ },
+ "expert_optimal_move_acc_all": 0.9922500252723694,
+ "expert_optimal_move_acc_contested": 0.9867419600486755,
+ "unsteered/win": 0.9867419600486755,
+ "negation/win": 0.013856813311576843,
+ "unsteered/lose": 0.008981267921626568,
+ "negation/lose": 0.9453426003456116,
+ "unsteered/even": 0.5918227434158325,
+ "negation/even": 0.31904885172843933,
+ "negation_closed_form_max_err": 1.430511474609375e-05
+}

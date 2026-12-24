@@ -1,0 +1,19 @@
+test positions with a mirror twin in the training split: 0.360
+probe logits {'value': 0.567, 'tactic': 0.8562, 'worst': 0.7494, 'move': 0.6496}
+probe logits+legal {'value': 0.5724, 'tactic': 0.8554, 'worst': 0.9447, 'move': 0.8572}
+probe fc1 {'value': 0.7889, 'tactic': 0.9942, 'worst': 0.7815, 'move': 0.6945}
+probe fc1_rowspace {'value': 0.5671, 'tactic': 0.8559, 'worst': 0.7496, 'move': 0.6516}
+probe fc1_kernel {'value': 0.7883, 'tactic': 0.994, 'worst': 0.7474, 'move': 0.664}
+probe fc1+legal {'value': 0.7885, 'tactic': 0.9942, 'worst': 0.9483, 'move': 0.904}
+rule argmax (unsteered) {'win': 0.9867, 'lose': 0.009, 'even': 0.5918}
+rule argmin of logits {'win': 0.0139, 'lose': 0.9453, 'even': 0.319}
+rule random legal move {'win': 0.4172, 'lose': 0.5124, 'even': 0.4567}
+rule random legal move other than the expert's {'win': 0.1499, 'lose': 0.7555, 'even': 0.3969}
+rule argmin if the position is won else argmax (true value) {'win': 0.5249, 'lose': 0.4445, 'even': 0.8301}
+rule argmin if the position is won else argmax (value from a linear probe) {'win': 0.5675, 'lose': 0.4023, 'even': 0.7746}
+solved writes, applied -> meant: {'win': {'win': 0.987, 'lose': 0.009, 'even': 0.592}, 'lose': {'win': 0.017, 'lose': 0.945, 'even': 0.319}, 'even': {'win': 0.633, 'lose': 0.303, 'even': 0.809}}
+ceilings on the first 2000 test positions: {'argmax': {'read/value': 0.5395, 'read/tactic': 0.8665, 'read/worst': 0.5238, 'control/win': 0.9881, 'control/lose': 0.5238, 'control/even': 0.5825}, 'argmax+argmin': {'read/value': 0.561, 'read/tactic': 0.8665, 'read/worst': 0.9388, 'control/win': 0.9881, 'control/lose': 0.9388, 'control/even': 0.5859}, 'ranking of legal moves': {'read/value': 0.668, 'read/tactic': 0.8745, 'read/worst': 0.9668, 'control/win': 0.9915, 'control/lose': 0.9668, 'control/even': 0.7347}}
+ceilings on the first 4000 test positions: {'argmax': {'read/value': 0.54, 'read/tactic': 0.8658, 'read/worst': 0.5015, 'control/win': 0.988, 'control/lose': 0.5015, 'control/even': 0.5956}, 'argmax+argmin': {'read/value': 0.5503, 'read/tactic': 0.8658, 'read/worst': 0.945, 'control/win': 0.988, 'control/lose': 0.945, 'control/even': 0.5956}, 'ranking of legal moves': {'read/value': 0.6225, 'read/tactic': 0.8678, 'read/worst': 0.9532, 'control/win': 0.9888, 'control/lose': 0.9532, 'control/even': 0.6872}}
+ceilings on the first 5000 test positions: {'argmax': {'read/value': 0.5338, 'read/tactic': 0.8636, 'read/worst': 0.5097, 'control/win': 0.9877, 'control/lose': 0.5097, 'control/even': 0.5933}, 'argmax+argmin': {'read/value': 0.5458, 'read/tactic': 0.8636, 'read/worst': 0.9478, 'control/win': 0.9877, 'control/lose': 0.9478, 'control/even': 0.5933}, 'ranking of legal moves': {'read/value': 0.6096, 'read/tactic': 0.8648, 'read/worst': 0.9536, 'control/win': 0.9881, 'control/lose': 0.9536, 'control/even': 0.6745}}
+ceilings on the first 20000 test positions: {'argmax': {'read/value': 0.5372, 'read/tactic': 0.8676, 'read/worst': 0.506, 'control/win': 0.9867, 'control/lose': 0.506, 'control/even': 0.5918}, 'argmax+argmin': {'read/value': 0.5454, 'read/tactic': 0.8676, 'read/worst': 0.9453, 'control/win': 0.9867, 'control/lose': 0.9453, 'control/even': 0.5918}, 'ranking of legal moves': {'read/value': 0.5776, 'read/tactic': 0.8679, 'read/worst': 0.9464, 'control/win': 0.9867, 'control/lose': 0.9464, 'control/even': 0.6223}}
+done

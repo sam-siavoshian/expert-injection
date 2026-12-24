@@ -1,0 +1,13 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Family & Numbers & \multicolumn{2}{c}{\emph{lose}} & \multicolumn{2}{c}{\emph{even}} & \emph{win} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & per behaviour & loss & acc. & loss & acc. & acc. \\
+\midrule
+unsteered expert & 0 & 9.32 & 0.9 & 3.70 & 59.2 & 98.7 \\
+offset only (a logit shift) & 5 effective & 9.297 & 1.4 & 3.689 & 59.1 & 98.7 \\
+gain only & 256 & 0.755 & 94.4 & 0.794 & 80.8 & 98.7 \\
+gain and offset, bounded (the bridge's write) & 512 & 0.755 & 94.5 & 0.794 & 80.9 & 98.7 \\
+gain and offset, unbounded & 512 & 0.755 & 94.5 & 0.789 & 81.1 & 98.7 \\
+any linear head on the frozen features & 1{,}285 & 0.742 & 94.9 & 0.748 & 84.7 & 98.6 \\
+\bottomrule
+\end{tabular}

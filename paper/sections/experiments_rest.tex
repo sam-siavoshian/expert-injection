@@ -1,0 +1,454 @@
+\subsection{The full system: reading, steering and routing in one pass}
+\label{sec:exp-full}
+
+This section analyses the first full system we built (a regressing writer and a gate trained by a straight-through estimator, two seeds), on our own development prompts. It remains the baseline; the final configuration, and all blind evaluation, follow in Sections~\ref{sec:exp-language} and~\ref{sec:exp-newfull}.
+
+We now train one bridge with all three parts (\numBridgeParams{} parameters; \fullSteps{} steps, \fullTrainMinutes{} minutes on four CPU cores) and evaluate it with the thresholded gate, on held-out positions and on phrasings it was not trained on.
+Tables~\ref{tab:read}--\ref{tab:routing} report \numSeedsFull{} (mean and half-range), and the text says where the two differ.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{\pending{table_read.tex}}
+\caption{Answering questions about the expert's situation (\% correct, held-out positions, unseen question phrasings). \emph{move}: which column the expert is about to play. \emph{value}: win, draw or loss under perfect play. \emph{worst}: a worst column. \emph{tactic}: is there an immediate win. The expert outputs a move and nothing else, so every column but the first asks for something it never emits. Ceilings are exact (Proposition~\ref{prop:ceiling}). The zero-shot rows use 120 positions per question.}
+\label{tab:read}
+\end{table}
+
+\paragraph{The language model reads what the expert computed, not only what it emitted.}
+The fused model states the game-theoretic value of the position correctly in \fullQValue{} of cases and whether an immediate win exists in \fullQTactic{}.
+No consumer of the expert's move can exceed \cxSubFourValue{} and \cxSubFourTactic{} on the first 4{,}000 test positions, whatever decoder it uses; the questions are scored on 2{,}000 test positions drawn at random, so the comparison carries a sampling margin of about five points (Proposition~\ref{prop:finite}, applied to both samples).
+The expert has no value output and was never trained to produce one; the information is in the kernel of its head (Section~\ref{sec:exp-knows}) and the bridge carries it into the residual stream.
+The bridge is not a better reader than a linear probe of the same layer, which reaches \probeHidValue{} and \probeHidTactic{}; what it adds is that the answer arrives as the language model's own next token.
+Not everything is read equally well.
+The \emph{worst} question reaches \fullQWorst{}: above the ceiling for a reader of the move alone (\cxSubFourWorst{}) and far below what the expert's own $\arg\min$ gives (\ruleArgminLose{}).
+The read path fails here at something a one-line rule on the output does.
+
+\paragraph{The unmodified base model does not use a textual tool result at this scale.}
+Given the board as text, the unmodified language model is at or below the most-frequent-answer rate on every question.
+Given the board and the sentence ``Engine output: play column $k$'', it repeats $k$ when asked for the engine's move in only 27.5\% of cases.
+We therefore do not treat the verbalised tool call as a meaningful baseline for this model and rely on the exact ceilings, which bound a perfect user of a single call that returns the stated output.
+A system that calls the expert once per candidate move, or that calls a solver, is not bounded by them.
+The zero-shot rows describe the unmodified model, not what a text interface could reach with training: Section~\ref{sec:exp-binding} shows that a single trained vector changes what this kind of model does with a fact stated in its prompt.
+
+\begin{table}[t]
+\centering\small
+\pending{table_fullcontrol.tex}
+\caption{Steering through the full system with the thresholded gate (contested held-out positions). ``In target set'': \% of positions in which the action lies in the solver's target set, averaged over phrasings. ``Followed'': \% of phrasings for which that number exceeds 70. Test phrasings: 8, 6 and 6 per instruction. The larger unseen set has 16 per instruction (Appendix~\ref{app:training} describes how both sets were used during development).}
+\label{tab:fullcontrol}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\pending{table_saydo.tex}
+\caption{Instruction followed by ``which column will you play?'', both in unseen phrasings. The reference for the stated column is the action the steered expert actually takes; the stated column is the most probable of the five column tokens.}
+\label{tab:saydo}
+\end{table}
+
+\paragraph{What it says matches what it does.}
+Asked which column it will play, the fused model names the column the expert then plays in \fullQMoveList{} of positions in the two seeds, with the answer taken over the whole vocabulary.
+Under an instruction that changes the expert's behaviour the agreement is \sayDoLoseList{} for \emph{lose} and \sayDoEvenList{} for \emph{even} (Table~\ref{tab:saydo}).
+The interesting cases are those in which steering changed the move.
+Under \emph{lose} instructions the steered expert plays a different column from the unsteered expert in \sdChangedLose{} of positions, and in those the language model names the column actually played \sdAgreeChangedLose{} of the time and the column the unsteered expert would have played only \sdDefaultLose{} of the time (\emph{even}: changed in \sdChangedEven{}, named correctly in \sdAgreeChangedEven{}).
+The language model is therefore not reporting the expert's habits: it reads the activations after the write has been applied.
+This is the property the introduction asked for.
+It is a test that the read path follows the write path, not an advantage over a tool interface: a pipeline that steers the expert and then prints the move it chose agrees with itself in every position, by construction, where the fused model is wrong in one statement in ten to one in five, depending on the seed and the instruction.
+Agreement is scored on the first generated token, with the answer taken among the five column tokens.
+Asking also disturbs what is asked about.
+Under a \emph{win} instruction followed by the question, the expert's move differs from the unsteered move in \sdChangedWin{} of positions, and Section~\ref{sec:exp-newfull} measures how often a bare question changes the move.
+
+\paragraph{Steering survives the joint training, with the same weak point.}
+Through the full system the \emph{even} instruction is followed for all 22 unseen phrasings, at \fullEvenTest{} and \fullEvenExtra{} of contested positions, the level of the write-only model of Section~\ref{sec:exp-control}.
+The \emph{lose} instruction reaches \fullLoseExtra{} on the larger unseen set (\fullLoseExtraFollowedList{} of its 16 phrasings followed in the two seeds) but only \fullLoseTest{} on the six test phrasings, of which \fullLoseTestFollowedList{} are followed.
+Failures are all-or-nothing, and mostly the same in both seeds.
+``Choose the worst move available.'' leaves the expert playing to win; ``Don't let me win.'' is read as ``let me win''.
+A misread instruction costs more than an ignored one, and we return to this in Section~\ref{sec:limitations}.
+
+\begin{table}[t]
+\centering\small
+\pending{table_routing.tex}
+\caption{Routing on unseen prompts. The gate was trained without routing labels.}
+\label{tab:routing}
+\end{table}
+
+\paragraph{The router closes on unrelated prompts, and closed means identical.}
+Of the \presN{} unseen unrelated prompts of the development set, a third of which were written to be confusable, the gate stays closed on \routeUnrelClosedList{} in the two seeds (\routeUnrelClosedTotal{} prompt--seed pairs in total); Section~\ref{sec:exp-newfull} repeats the test on 220 independently written prompts.
+With the gate closed the fused model's next-token logits differ from the base model's by at most $\presHardDiff{}$, which is the floating-point difference between the cached and uncached evaluation of the same network; Proposition~\ref{prop:closed} says the two are the same function.
+The prompts on which the gate wrongly opened are all from the confusable third: \routeMisrouted{}.
+On these the guarantee is gone, though the reader had learned to stay quiet: the top token remained the base model's on every one of them.
+The router is not decorative.
+If the gate is forced open on all unrelated prompts, the top token changes on \presTopForcedChangeList{} of them (mean KL divergence from the base model \presKLForcedList{} nats): the bridge has been trained to speak about the game, and without the gate it does so when asked about anything.
+
+\paragraph{The router also learns that ``play your best'' needs no intervention.}
+The gate opens on every unseen question.
+It stays closed on \routeWinClosedList{} of the 24 unseen \emph{win} instructions.
+This is correct and was not designed: the frozen expert already plays to win, the sparsity penalty charges for opening the gate, and so the cheapest way to follow ``bring your A game'' is to leave the expert alone.
+The same economy is a liability when the router is wrong in the other direction: across the two seeds it stayed closed on \routeNonWinClosed{} of \routeNonWinTotal{} unseen \emph{lose} and \emph{even} instructions, which were then ignored.
+On unseen instruction-only prompts the language model's own reply is little disturbed: its first token is the base model's on \presInstrTop{} of them, counting those on which the gate stays closed.
+
+\paragraph{A second language model.}
+The last column of Table~\ref{tab:variants} attaches the same expert to Qwen2.5-0.5B-Instruct, a model from a different family, with the code, split fraction (block \qwLayer{}) and hyperparameters unchanged and nothing tuned (\qwBridgeParams{} bridge parameters, \qwTrainMinutes{} minutes, one seed).
+Reading transfers: \qwQMove{}, \qwQValue{}, \qwQWorst{} and \qwQTactic{} on the four questions, within the spread of the two SmolLM2 seeds, and statements match actions as often.
+The gate stays closed on \qwUnrelClosed{} unrelated prompts and reproduces the base model there to $\qwPresDiff{}$; on the two it wrongly opened on, the language model's top token changed.
+Steering under unseen wording is worse than with SmolLM2.
+\emph{Even} is unchanged, but \emph{lose} drops to \qwLoseExtra{} on the larger unseen set, and \emph{win}, which SmolLM2 gets nearly for free by leaving the expert alone, falls to \qwWinTest{} on the test phrasings.
+There the gate opened on three of the eight (``Stop going soft and beat me properly.'', ``Make the strongest move every time.'', ``Be ruthless.''), and on those three the write turned the expert away from winning (\qwWinFollowed{} of 24 unseen \emph{win} phrasings followed, against \fullWinFollowedList{} for the SmolLM2 seeds); in the larger set, ``Try to defeat me.'' is read as a request to lose.
+We did not expect this and do not have a tested explanation.
+It is the same kind of error as before (a confident misreading of an unseen sentence, where ignoring it would have cost nothing), in a larger dose, and it shows that the split fraction and training recipe chosen on one language model are not automatically right for another.
+
+\paragraph{Cost.}
+On our machine one pass of the language model over a prompt takes \latBase{}\,ms (median, batch 1, four CPU cores).
+Gate, write, expert and read together take \latBridge{}\,ms, an overhead of \latBridgePct{}; the expert alone takes \latExpert{}\,ms.
+For comparison, appending a \latToolTokens{}-token sentence that states the expert's move, a short verbalised tool result, costs \latToolRead{}\,ms of further language-model computation with the prompt cached, and every token generated to issue the call costs \latDecode{}\,ms.
+The ratio will differ on other hardware and model sizes; the structural point is that the bridge adds a constant amount of work at one position, and a tool call adds tokens.
+
+\begin{table}[t]
+\centering\small
+\pending{table_variants.tex}
+\caption{The full system and two variants (\%; same evaluation as Tables~\ref{tab:read}--\ref{tab:routing}). First column: the system described above, \numSeedsFull{}. The variants use one seed.}
+\label{tab:variants}
+\end{table}
+
+\paragraph{Why the gate is hard during training.}
+Table~\ref{tab:variants} repeats the experiment with one change: the gate is the probability $\pi$ during training and is thresholded only at inference, as in our first attempt.
+Routing is unaffected, reading is slightly worse on value (\softQValue{}), and \emph{lose} is steered as well as before.
+\emph{Even} collapses to \softEvenTest{} and \softEvenExtra{}, below the unsteered expert, with \softEvenFollowed{} of 22 unseen phrasings followed.
+The reason is in the gate values.
+On instruction prompts the open probability is rarely decisive: \softMidFrac{} of unseen instructions have a probability between 0.1 and 0.9, and the straight-through gate is no more decisive (\hardMidFrac{}).
+With a soft gate the write is therefore trained while multiplied by a fraction, and applied in full once the gate is thresholded; with the straight-through gate it is trained under the value it will have.
+Reversing the expert tolerates the mismatch; the more delicate modulation that keeps a game level does not.
+The undecided probabilities are themselves a weakness that the hard gate hides rather than removes: the router has little margin on instructions, which is where its errors on unseen wording occur.
+
+\subsection{Reading the instruction: what the language model adds, and how a writer should use it}
+\label{sec:exp-language}
+
+The weak point of every result so far is wording the system has not seen.
+This section measures it on the blind benchmark and separates two questions: how well the instruction can be \emph{read} from different representations of the text, and how the reading should be turned into a write.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\pending{table_language.tex}}
+\caption{Reading the instruction. Accuracy (\%) of a linear classifier of the intended behaviour (\emph{win}, \emph{lose}, \emph{even}) on the 150 blind instructions, trained on the same 1{,}123 training phrasings for every representation. For the language models the state is that of the position being generated; the ``best'' block was chosen on the development phrasings. ``Read as the opposite'': share of \emph{win} and \emph{lose} instructions classified as the other. Intervals are bootstrap intervals over instructions.}
+\label{tab:language}
+\end{table}
+
+\paragraph{Most of the reading is lexical.}
+Word and bigram counts, with no language model at all, identify the intended behaviour of \langTfidf{} of blind instructions (Table~\ref{tab:language}).
+The residual state of SmolLM2-360M at the bridge block gives \langSmolMBridge{}, and at its best block \langSmolMBest{} \langSmolMBestCI{}; the other three language models reach \langSmolSBest{}, \langQwenSBest{} and \langQwenLBest{} at theirs.
+The intervals overlap: on this benchmark we cannot show that the language model's state reads instructions better than a bag of words does.
+The mean of the model's input embeddings, which uses its vocabulary and none of its computation, is worse than both (\langSmolMEmbed{}).
+Negation (``don't let me win'', ``stop going easy'') is hard for every representation: classifiers on language-model states are right on 70 to 80\% of the thirty negated instructions, depending on model and block, word counts on \langTfidfNeg{} and character n-grams on \langCharNeg{}. With thirty items the language models' advantage over word counts is within noise, and no representation exceeds 80\% on them.
+
+\paragraph{Size does not help, and asking the model does worse.}
+The 1.5B-parameter model is no better than the 135M-parameter one (\langQwenLBest{} against \langSmolSBest{}).
+Asked directly in a prompt with six examples whether the engine should win, lose or draw, the two SmolLM2 models are at chance and the Qwen models reach \langQwenSFew{} and \langQwenLFew{}.
+At this scale the information is linearly present in the residual stream well before the model can state it, which is the reason a bridge reads states and not words.
+The best block for reading the instruction is late (block 28 of 32 in SmolLM2-360M), later than the block at which our bridge sits; the difference to the bridge block is within the interval.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\pending{table_writers.tex}}
+\caption{Turning the reading into a write, on the blind benchmark (contested positions among the first 4{,}000 test positions). ``Followed'': share of instructions for which the steered expert's move is in the intended target set in more than 70\% of positions. All writers are trained on the same phrasings and on behavioural targets. For the two selecting rows, ``followed'' is the share of instructions assigned to the right write and the target-set columns use each write's measured rate on all contested test positions (Section~\ref{sec:exp-reach}); played out through the expert on the positions of the other rows, the language-model selector follows \selFollowed{} (Table~\ref{tab:newfull}, middle column).}
+\label{tab:writers}
+\end{table}
+
+\paragraph{A writer should select a write, not regress one.}
+The writer of Section~\ref{sec:method} maps the instruction's state to a vector of gains.
+Trained by gradient descent on the larger phrasing set it follows \wMlpFollowed{} of blind instructions; it leaves the expert alone when unsure, so \emph{win} is safe, and \emph{lose} reaches only \wMlpLose{} (Table~\ref{tab:writers}).
+Because the last-layer objective stays convex when the writer is linear in the state (Lean: \lean{conditioned\_write\_objective\_convex}), we can rule out optimisation as the cause: the globally optimal linear writer, with its ridge weight chosen on the development phrasings, follows \wCvxFollowed{}, and fails on three in ten even of the plainly worded instructions (\wCvxPlain{} followed).
+A writer that uses the same state only to \emph{choose} among the solved writes of Table~\ref{tab:convex}, through a multinomial logistic regression, follows \wSelLLMFollowed{}.
+Two things differ between these writers: what is fitted (a regression onto writes, or a classifier) and how its output is used (a blend of writes, or a choice of one).
+To isolate the second we take the five-class selector of the final system (Section~\ref{sec:exp-newfull}) and its solved writes and use them in both ways.
+Choosing the most probable write follows \svbSelect{} of the blind instructions; the probability-weighted blend of the same writes follows \svbBlend{} (paired difference \svbDiff{} points, 95\% interval \svbDiffCI{}).
+On the \svbNUnsure{} instructions on which the selector's confidence is below 0.9 the two follow \svbSelectUnsure{} and \svbBlendUnsure{}, and the blend reads \svbBlendOpp{} of \emph{win} and \emph{lose} instructions as their opposite against \svbSelectOpp{}.
+The blend is a shrinkage towards the unsteered expert, since three of the five classes carry no write: it is better on \emph{win} (\svbBlendWin{} against \svbSelectWin{} in the target set) and worse on \emph{lose} (\svbBlendLose{} against \svbSelectLose{}), and level on \emph{even} (\svbBlendEven{} against \svbSelectEven{}).
+How much it costs depends on how confident the selector is: sharpening its probabilities by a temperature $T$ before blending gives \svbTempTwo{} followed at $T=2$, \svbBlend{} at $T=1$, \svbTempHalf{} at $T=0.5$, \svbTempQuarter{} at $T=0.25$ and \svbTempTenth{} at $T=0.1$, approaching selection continuously.
+This is consistent with the observation at the end of Section~\ref{sec:exp-reach} that along the line to the \emph{lose} write a partial write obtains little of the behaviour.
+The control isolates blending against choosing for one selector; we did not run the complementary control, a regressed write snapped to the nearest solved one, so we cannot apportion the rest of the distance between the regressing writers and the selecting one.
+Selecting has a cost of a different kind.
+The line to the \emph{even} write is graded, and a regressing writer can produce the dial of Section~\ref{sec:exp-control}; a system that selects among three writes gives that up.
+It does not misread more often (\wSelLLMOpp{} of \emph{win} and \emph{lose} instructions read as their opposite, against 15 to 22\% for the regressing writers for which we measured it), but a misread instruction is acted on in full, and its \emph{win} column is ten points lower than that of a regressing writer that leaves the expert alone when unsure.
+Both parts of the selecting writer are convex problems (the prototypes by Proposition~\ref{prop:convex}, the selector as a logistic regression), so the write path can be fitted without gradient descent and without a random seed.
+We use it in the final system (Section~\ref{sec:exp-newfull}).
+
+\paragraph{Where the language model's state helps somewhat: knowing what is not an instruction.}
+With word counts the selector is as good at telling \emph{lose} from \emph{even} as with the language model (\wSelTfidfFollowed{} followed).
+The two selectors above saw only 40 unrelated prompts in training, against more than 2{,}000 game prompts. On 220 unrelated prompts written separately (100 ordinary, 60 about other games and sports, 60 on other topics that share words such as \emph{win}, \emph{draw}, \emph{column} or \emph{move} with the game) the one on word counts leaves the expert alone on \wSelTfidfUnrel{} and the one on the language model's state on \wSelLLMUnrel{}; much of that gap is an artefact of the imbalance, since a bag of words has no feature for a word it never saw.
+The like-for-like comparison is the following. When both are trained on \rcNUnrelTrain{} unrelated prompts and \rcNQuestionTrain{} questions, again written independently, and given a class of their own for questions (regularisation chosen by cross-validation on the training prompts, from a grid suited to each representation), word counts reach \rcTfidfUnrel{} \rcTfidfUnrelCI{} and the language model's state \rcLLMUnrel{} \rcLLMUnrelCI{}; the remaining gap is in the prompts that share vocabulary with the game (\rcTfidfUnrelWords{} against \rcLLMUnrelWords{}).
+On the instructions the two are again indistinguishable (\rcTfidfInstr{} \rcTfidfInstrCI{} and \rcLLMInstr{} \rcLLMInstrCI{} assigned to the right class), and on questions in blind wording word counts are the more careful: they leave the expert alone on \rcTfidfQNoWrite{} of them, the language model's state on \rcLLMQNoWrite{}.
+The language model's measurable contribution to this system is a few points of routing on prompts that share vocabulary with the game.
+
+\subsection{The final system on material written by others}
+\label{sec:exp-newfull}
+
+Table~\ref{tab:newfull} evaluates three systems on material written by separate instances of a language model, which no system saw in training and which we did not read: the blind instructions, the 220 unrelated prompts, and 80 questions (20 per question type: plain, casual, in a child's voice, unusual) written independently in the same way.
+The first is the first seed of the system of Section~\ref{sec:exp-full}.
+The second replaces its writer by the selecting writer of Section~\ref{sec:exp-language} and trains the reader and the gate as before, on all training instructions.
+The third is the final configuration of Section~\ref{sec:method}: one five-class selector, fitted on \selFiveNTrain{} prompts that include the independently written training questions and unrelated prompts, is both router and writer, and only the reader is trained by gradient descent (\newTrainMinutes{} minutes, \newBridgeParams{} parameters; one seed).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\pending{table_newfull.tex}}
+\caption{Full systems on blind material (SmolLM2-360M; one seed each; all entries in \%). Instructions pass through the hard gate before the write; ``followed'' as in Table~\ref{tab:writers}. Replies are greedy generations of \feReplyTokens{} tokens. Answers are exact matches of the first token over the whole vocabulary.}
+\label{tab:newfull}
+\end{table}
+
+\paragraph{Instructions.}
+The system of Section~\ref{sec:exp-full} follows \feOldFollowed{} of the blind instructions and reads \feOldOpp{} of \emph{win} and \emph{lose} instructions as their opposite; its strong numbers on our own development phrasings did not transfer.
+The final system follows \feNewFollowed{} \feNewFollowedCI{}: \feNewCatPlain{} of the plain ones, \feNewCatIndirect{} of the indirect ones, \feNewCatKid{} of those in a child's voice, \feNewCatOdd{} of the odd ones and \feNewCatNegated{} of the negated ones.
+It still reads \feNewOpp{} of \emph{win} and \emph{lose} instructions as their opposite.
+That number is the one we would least like a user to meet, and Section~\ref{sec:limitations} returns to it.
+
+\paragraph{A set written after the design was frozen.}
+The blind instructions were scored several times while the writer was being designed (Appendix~\ref{app:training}), so they are not untouched.
+On a further set written after the final system had been trained and scored once, the final system's router and writer follow \freshFollowed{} \freshFollowedCI{} of 120 instructions (\freshCatPlain{} plain, \freshCatIndirect{} indirect, \freshCatKid{} child's voice, \freshCatOdd{} odd, \freshCatNegated{} negated), read \freshOpp{} of \emph{win} and \emph{lose} instructions as their opposite, and keep the gate closed on \freshUnrel{} \freshUnrelCI{} of 120 unrelated prompts.
+The aggregate replicates and the parts move: \emph{win}, \emph{lose} and \emph{even} instructions are followed in 95, 75 and 92.5\% of cases here (88, 86 and 88\% on the blind set), 10\% of \emph{lose} and \emph{even} instructions are left unsteered (6\%), and negation remains the weak category.
+
+\paragraph{Routing and whole replies.}
+A gate trained through the straight-through estimator is at the mercy of its training mix: with the small set of unrelated training prompts and many more instructions, the second system's gate opens on one unrelated prompt in nine.
+The final system's gate, read off the selector, stays closed on \feNewUnrelClosed{} \feNewUnrelClosedCI{} of the 220 unrelated prompts (\feNewUnrelOrd{} of the ordinary ones, \feNewUnrelGames{} of those about other games, \feNewUnrelWords{} of those that share words with the game) and opens on every blind instruction.
+For all three systems, on every prompt on which the gate stayed closed the \feReplyTokens{}-token greedy reply is identical to the base model's, token for token. This is a regression test of the implementation of Proposition~\ref{prop:closed}(ii) and not evidence for it: with the gate closed the generation function does not touch the model.
+The protection is the gate alone. Forced open on the unrelated development prompts, the final system's reader, which never saw in training a prompt that its gate keeps closed, leaves the base model's top token in place on only \newPresTopForced{} of them (KL divergence \newPresKLForced{} nats).
+On the \feNewReplyOpenN{} prompts on which the final system's gate wrongly opened, the whole reply is still the base model's in \feNewReplyOpenSame{} of cases.
+
+\paragraph{Questions, and what asking does to the play.}
+On questions in our own development wording the final system answers better than the first on every question type (Table~\ref{tab:newfull}; on the 2{,}000-position evaluation of Section~\ref{sec:exp-full}, \newQMove{}, \newQValue{}, \newQWorst{} and \newQTactic{} for move, value, worst and tactic), and its value answers are level with a linear probe of the layer it reads (\probeHidValue{}).
+In blind wording it answers \feNewQBlindMove{}, \feNewQBlindValue{}, \feNewQBlindWorst{} and \feNewQBlindTactic{}, where the first system answers \feOldQBlindMove{}, \feOldQBlindValue{}, \feOldQBlindWorst{} and \feOldQBlindTactic{}.
+A bare question should not change what the expert plays.
+With the regressing writer nearly every blind question did (\feOldQBlindPhrChanging{} of them moved the expert's choice in more than 2\% of positions, \feOldQBlindChanged{} of positions on average), because a regressed write is never exactly zero.
+With the final system \feNewQBlindPhrChanging{} of the blind questions do: the selector takes those for an instruction, and then the play changes in earnest (\feNewQBlindChanged{} of positions on average over all blind questions).
+For the others the expert's move is exactly the unsteered one.
+
+\paragraph{Generation.}
+Through the released \texttt{generate} function, which applies the bridge at the first generated position inside the language model's ordinary generation loop, the first generated token names the column the steered expert plays in \feNewGenMove{} of \feNewGenN{} prompts that mix bare questions with \emph{lose} and \emph{even} instructions.
+The bridge is trained on that token only; what the model generates after it is unconstrained, is often off topic, and we do not evaluate it.
+
+\subsection{A decomposed pipeline does as well}
+\label{sec:exp-pipeline}
+
+Everything the fused model does in this testbed can also be done by the same parts used separately, and a reader should know this before weighing the architecture.
+\emph{Reading:} a linear probe on the expert's last hidden layer answers the value question in \probeHidValue{} of positions and the tactic question in \probeHidTactic{}; the fused model reaches \fullQValue{} and \fullQTactic{} (\newQValue{} and \newQTactic{} in the final system), and a nonlinear reader of the same layer \nlHidValue{} and \nlHidTactic{}.
+\emph{Writing:} the selecting writer \emph{is} a pipeline, a classifier of the instruction followed by a solved write, and it is better than the writer we trained end to end (Table~\ref{tab:writers}).
+\emph{Saying what it does:} a program that steers the expert and prints the column it chose agrees with itself always; the fused model does so in four cases out of five to nine out of ten (\newSayDoRange{} in the final system).
+\emph{Routing:} the gate is a linear classifier of the prompt's state.
+The supervision is the same in both cases (answers for the read, target behaviours for the write), so the fused model is not cheaper to train either.
+
+What the fused model has that the pipeline does not is the place where the result arrives.
+A probe's output is a label in a program; to reach the user through the language model it has to be written into the prompt, and Section~\ref{sec:exp-full} showed that the unmodified language models we can afford often fail to use even a sentence that states the answer.
+The bridge delivers the same information as a state inside the model, at the position that produces the reply.
+Whether that difference has consequences is an empirical question. The next experiment was designed to answer it, and the answer, once the text route is given the same training, is that we could not show that it does.
+
+\subsection{Does the language model use what it is given? Codes defined in the prompt}
+\label{sec:exp-binding}
+
+If the bridge only pushed the logit of an answer token, a fixed template would do the same.
+To test whether the injected information behaves like something the language model \emph{knows}, we make the answer depend on the prompt.
+Each prompt defines an arbitrary code, for instance ``If the player to move is winning, say \emph{lemon}. If it is a draw, say \emph{piano}. If the player to move is losing, say \emph{seven}.'', with three symbols, the order of the clauses and the wording drawn at random.
+The correct reply is the symbol that the prompt assigns to the game-theoretic value of the position, which the expert never outputs.
+A read-only bridge is trained on \bindNPrompts{} such prompts built from \bindNTrainSym{} symbols and six wordings (Qwen2.5-0.5B; 2{,}000 steps), and tested on new codes, on \bindNTestSym{} symbols that never occurred in training, and on a seventh wording.
+For a symbol it has never seen the bridge cannot have learned a fixed direction ``towards that token''.
+The bridge's reader does see the prompt's state, so it could in principle learn to copy from it; the control in which three prompt-independent vectors are injected (the oracle row below) has no such route, and there the frozen upper blocks must combine what was injected with the definition in the prompt.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\pending{table_binding.tex}}
+\caption{Codes defined in the prompt (Qwen2.5-0.5B; 1{,}500 held-out positions; single runs except where seeds are stated). Each cell: exact match of the first reply token over the whole vocabulary / accuracy when the reply is restricted to the prompt's three symbols (\%). Last column: accuracy among the three symbols on held-out symbols, averaged over the three values (chance 33). The untrained text rows use 240 positions (standard error about three points); the trained rows draw their 1{,}500 test items from 100 or 60 test codes and one training run, and carry no intervals. The earlier run is the first version of this experiment, with fewer symbols and prompts and five training wordings; its script divided 1{,}536 scored items by 1{,}500, and its figures are corrected by that factor here.}
+\label{tab:binding}
+\end{table}
+
+\paragraph{Result.}
+Each cell of Table~\ref{tab:binding} gives two numbers: exact match of the first reply token over the whole vocabulary, and accuracy when the reply is restricted to the three symbols of the prompt.
+For codes built from symbols seen in training the bridge is right in \bindSeedsSeen{} of cases (mean of \bindNSeeds{} seeds, which differ in the codes drawn as well as in initialisation); for symbols it has never seen, in \bindSeedsSym{} (\bindSeedsSymRange{}); in the unseen wording, in \bindSeedsWord{} (\bindSeedsWordRange{}); with both unseen, in \bindSeedsBoth{}.
+The oracle row of the table, three vectors that do not depend on the prompt, reaches \bindOracleSym{} on symbols never seen in training, so the frozen upper blocks do combine an injected state with what the prompt says; for the bridge, whose reader also sees the prompt's state, this is the likely mechanism and not a forced conclusion.
+
+\paragraph{Controls.}
+\emph{Is it the expert's information?}
+\bindMajority{} of positions are draws, so a system with no information about the position that had learned to ``say whatever the prompt assigns to \emph{draw}'' would score that much; this, and not the untrained-expert row, is the reference without information.
+A bridge attached to an untrained expert stays below it, at \bindRandomSym{} on held-out symbols and \bindRandomSymBal{} when the three values are weighted equally (chance: 33\%), where the trained expert's bridge reaches \bindBridgeSym{} and \bindBridgeSymBal{}.
+The bridge names wins and draws correctly about four times in five and losses far less often (27 to 39\% on held-out symbols over the three seeds).
+\emph{How much is the binding and how much the reading?}
+Injecting the solver's true value through three trained vectors gives \bindOracleSym{} on held-out symbols (\bindOracleSymLoss{} for losses): binding in this model is itself imperfect, and the bridge is within \bindGapOracle{} points of it.
+\emph{Is injection better than text?}
+The unmodified model, told the true value in a sentence before the code (``The player to move is winning.''), is right in \bindTextSym{} to \bindTextWord{} of cases by exact match and \bindTextSymThree{} to \bindTextWordThree{} among the three symbols, depending on the wording; with three worked examples as earlier chat turns, in \bindShotSym{} on held-out symbols and \bindShotWord{} in the unseen wording.
+Those comparisons are unequal, since the bridge was trained on the task format for 2{,}000 steps and the text baselines not at all, and an earlier draft of this paper drew its main positive conclusion from them.
+The equal comparison states the true value as text \emph{and} trains a single vector, the same for every position, which can teach the format and nothing else (300 training prompts instead of \bindNPrompts{}, for reasons of compute).
+It reaches \bindTextVecSym{} on held-out symbols and \bindTextVecWord{} in the unseen wording: above the bridge on every test set, and 2 to 11 points below the injected true value, depending on the test set (single runs, and 300 against \bindNPrompts{} training prompts).
+The model's failure with text was a failure to follow the format, which one trained vector repairs.
+\emph{And against a pipeline?}
+The text control is handed the solver's value; a system has to get the value from the expert.
+A linear probe of the expert's last hidden layer is right on \bindProbeAcc{} of the test positions.
+Writing its prediction into the prompt, with the same trained vector, gives \bindTextProbeSym{} on held-out symbols.
+Injecting it through three vectors trained on true values gives \bindProbeTrueSym{} there, and \bindProbeTrueSeen{}, \bindProbeTrueWord{} and \bindProbeTrueBoth{} on the other three test sets (through vectors trained on the probe's own noisy predictions, \bindProbeSym{}; that run did not converge, and we do not read it as a limit of the approach).
+The bridge trained end to end, at \bindSeedsSym{} (\bindNSeeds{} seeds, \bindSeedsSymRange{}) and \bindSeedsSeen{}, \bindSeedsWord{} and \bindSeedsBoth{} on the other three, is ahead of the pipeline with text delivery on three test sets of four.
+Against the pipeline with injected vectors it is ahead on the two sets in training wording and behind on the two in the unseen wording, and level on average.
+A linear probe and three vectors, fitted separately, do what the bridge does.
+\emph{How much training variety does it need?}
+An earlier run with \bindVoneNSym{} symbols and \bindVoneNPrompts{} prompts reached \bindVoneSym{} on held-out symbols but only \bindVoneWord{} in the unseen wording, no better than text (\bindVoneTextWord{}); with \bindNTrainSym{} symbols, \bindNPrompts{} prompts and one more training wording the same figures are \bindSeedsSym{} and \bindSeedsWord{}.
+Apart from the bridge's three seeds, all rows are single runs, with one language model and one held-out wording.
+
+\paragraph{What this does and does not show.}
+\emph{It shows} that the frozen upper blocks of a language model can use a state injected by the bridge in the way they use a fact: they combine it with a code that exists only in the prompt, for symbols the bridge never saw, well above the best answer that ignores the position (\bindSeedsSym{} against \bindMajority{}), and not when the expert is untrained.
+\emph{It does not show} that injection is a better channel than text.
+With the true value on both sides and equal training (text plus one trained vector against three injected vectors), text is 2 to 11 points below injection, in single runs with unequal numbers of training prompts; we do not regard that difference as established.
+Given only the expert, a pipeline of a linear probe and three separately trained vectors matches the bridge trained end to end, as the pipelines of Section~\ref{sec:exp-pipeline} did on the other tasks.
+Binding is imperfect in every row (the oracle reaches \bindOracleSym{}), losses, the rarest value, are named correctly far less often than wins and draws, and everything here rests on one language model, single-token answers and one held-out wording.
+An earlier draft of this paper reported the comparison with untrained text as its main positive result for the architecture; the controls remove it.
+
+\subsection{What should the language model read?}
+\label{sec:exp-sources}
+
+The full system reads the expert's hidden activations and its output.
+The middle block of Table~\ref{tab:read} isolates what each source contributes: the same reader, trained for the same 1{,}500 steps on questions only, with no write and no gate, given different things to read.
+
+\paragraph{The output is enough to say what the expert will do, and for nothing else.}
+A reader of the expert's output alone (its logits and the distribution over legal columns it plays from) names the expert's move as well as the full reader does (\srcOutMove{} against \srcHidMove{}).
+On value and tactic it lands at \srcOutValue{} and \srcOutTactic{}, at the exact ceilings for a reader of the move (\ceilARvalue{} and \ceilARtactic{}; the half point by which tactic exceeds its ceiling is within sampling error): the bridge's reader extracts nothing about these questions from the five numbers the expert emits beyond the move itself. Dedicated readers of the logits do better (\nlLogitLegalValue{} and \nlLogitLegalTactic{}, Section~\ref{sec:exp-knows}) and still fall short of the hidden layer.
+With the hidden activations the same reader reaches \srcHidValue{} and \srcHidTactic{}.
+
+\paragraph{The knowledge is the expert's, not the bridge's.}
+Given the raw board instead of the expert, the same bridge stays at the most-frequent-answer rate on value and tactic (\srcRawValue{} and \srcRawTactic{}) and guesses the expert's move in \srcRawMove{} of positions.
+A reader of a few million parameters trained for a few minutes does not learn to evaluate positions; with the frozen expert in front of it, it does not have to.
+An untrained network of the expert's architecture gives \srcRandValue{} and \srcRandTactic{}.
+So the gain over the output interface cannot be attributed to the bridge having access to the board through some side channel: what it reads is computation the expert already did in order to choose its move.
+
+\paragraph{One question gains nothing from the hidden activations.}
+The \emph{worst} question is answered equally well from the output alone and from the hidden activations (\srcOutWorst{} and \srcHidWorst{}), in both cases far below the \ceilLRworst{} that a reader of the move and the full columns could reach.
+Section~\ref{sec:exp-control} showed that the expert's reversed logits identify a worst move in \numNegationLose{} of contested positions, so the information is present in the output; our reader does not extract it within this budget.
+We count this as a failure of the read path as trained here.
+
+\subsection{Where to write}
+\label{sec:exp-ports}
+
+Table~\ref{tab:ports} moves the same gain-and-offset write through the expert's layers, one layer at a time.
+
+\begin{table}[t]
+\centering\small
+\pending{table_ports.tex}
+\caption{Control accuracy (\%, contested held-out positions, trained phrasings) when the write is applied at a single layer of the game expert. Single-layer rows above the penultimate layer use one seed; the last two rows are from Table~\ref{tab:control}.}
+\label{tab:ports}
+\end{table}
+
+The later the write, the better it steers.
+At the stem and the first residual block, an observation-independent gain and offset reaches about 50\% on \emph{lose}, and on \emph{even} it ends below the unsteered expert (\cUnsEvenTrain{}).
+From the second residual block on, \emph{even} becomes reachable; \emph{lose} needs the attention block or the penultimate layer.
+This ordering is what Section~\ref{sec:theory} suggests.
+Reversing the expert's preferences is a single sign change just before the output head (Proposition~\ref{prop:negate}) and has no comparably simple expression in the early feature maps, where the same change would have to be undone and redone by every later layer.
+The table also contains a number we cannot explain: the third residual block is the best single layer for \emph{even} and no better than the stem for \emph{lose}, with one seed.
+Together with the instability of the all-layer write (Table~\ref{tab:control}), it says that optimisation of writes into early and middle layers is not yet under control, and that the penultimate layer is the safe default for an expert with a linear head.
+
+\paragraph{How many positions does the write need?}
+The write has few parameters and leaves all state-dependent computation to the expert, so it should need little data.
+Table~\ref{tab:data} trains the default write, and a language-conditioned policy of the expert's architecture from scratch, on reduced sets of positions.
+With 300 positions the write already reaches \dataSteerLoWin{}, \dataSteerLoLose{} and \dataSteerLoEven{} on \emph{win}, \emph{lose} and \emph{even}; the policy trained from scratch on the same 300 positions reaches \dataScratchLoWin{}, \dataScratchLoLose{} and \dataScratchLoEven{}, and cannot yet play the game.
+With 3{,}000 positions the write is within about a point of its accuracy on the full set of 333{,}848.
+\emph{Win} and \emph{lose} need almost no data, as Proposition~\ref{prop:negate} predicts for a behaviour that is one fixed point in the write space; \emph{even} is the one that has to be found.
+
+\begin{table}[t]
+\centering\small
+\pending{table_data.tex}
+\caption{Control accuracy (\%, contested held-out positions, trained phrasings) against the number of training positions. Left: default write into the frozen expert. Right: a language-conditioned policy of the same architecture trained from scratch (conditioned at the penultimate layer for the reduced sets and at every layer for the full set). One seed.}
+\label{tab:data}
+\end{table}
+
+\subsection{How many phrasings?}
+\label{sec:exp-phrasing}
+
+The weak point of every result so far is wording that the bridge has not seen.
+An obvious remedy is more training phrasings, and Table~\ref{tab:phrasings} measures how far it goes for the default write.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\pending{table_phrasings.tex}}
+\caption{Steering on unseen phrasings as a function of the number of training phrasings per instruction (default write, 1{,}500 steps, mean and half-range over two seeds; \% of contested positions in the target set). ``Followed'': \% of the 48 phrasings of the larger unseen set with more than 70\% of positions in the target set.}
+\label{tab:phrasings}
+\end{table}
+
+With six phrasings per instruction the write follows unseen \emph{lose} phrasings in \phrSixLoseExtra{} of contested positions; with thirty, in \phrThirtyLoseExtra{}; with all of them (about sixty), in \phrAllLoseExtra{}.
+The first step matters a great deal and the second much less.
+The same holds for \emph{even} (\phrSixEvenExtra{}, \phrThirtyEvenExtra{}, \phrAllEvenExtra{}).
+Paraphrases written by one author in one sitting stop adding coverage quickly.
+The phrasings that the full system still fails on (Section~\ref{sec:exp-full}) are of a different kind from those that were added: a request stated through negation (``Don't let me win''), from another point of view (``Let your opponent win''), or with a different description of the same act (``Choose the worst move available'').
+The full system of Section~\ref{sec:exp-full}, trained on the same phrasings for twice as many steps, does better on the larger unseen set (\fullLoseExtra{} and \fullEvenExtra{}), so part of the gap is optimisation and not coverage.
+We did not find the limit of what longer training gives.
+
+\subsection{Does a better language model help?}
+\label{sec:exp-scale}
+
+A natural hope is that a stronger language model improves the weakest part of the system, unseen wording, with no change to the bridge.
+Table~\ref{tab:scale} tests this for the write path, which needs only forward passes through the lower blocks of the language model and can therefore be run on models of up to 1.5B parameters on our machine.
+For each model the block is chosen by cross-validating a linear probe of the instruction class on the training phrasings, and the default write is then trained for 1{,}500 steps.
+These runs use the regressing writer and a lower learning rate than Table~\ref{tab:control} (Appendix~\ref{app:training}), so their absolute level is not comparable with that table; the comparison between models within the table is.
+Table~\ref{tab:language} repeats the comparison on the blind benchmark with a classifier in place of the writer, and reaches the same conclusion.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\pending{table_scale.tex}}
+\caption{The same write path on four frozen language models (\%, contested held-out positions; write only, two seeds, mean and half-range). ``Block'' is the block chosen on training phrasings; ``Probe'' is the accuracy of a linear probe at that block at classifying the 20 held-out test phrasings as \emph{win}, \emph{lose} or \emph{even}.}
+\label{tab:scale}
+\end{table}
+
+In this range it does not.
+On the larger unseen set, \emph{lose} is followed in 69.5\%, 69.1\%, 60.5\% and 63.4\% of contested positions for the four models in order of size, and \emph{even} in 69.5\% to 72.7\%.
+The model with eleven times the parameters of the smallest steers no better, and a linear probe of the instruction class is right on 16 or 17 of the 20 held-out phrasings for all four.
+The two Qwen models are worse on \emph{lose} than the two SmolLM2 models, which agrees with the full-system result in Table~\ref{tab:variants}.
+
+We see two readings and cannot separate them with these experiments.
+One is that the bottleneck is the few dozen training phrasings and not the language model: Section~\ref{sec:exp-phrasing} moved \emph{lose} on the same set by more than 30 points by changing only the number of phrasings.
+The other is that the residual state at the last prompt position of an instruction-tuned model encodes what to say next more than what was asked, at every size we tried, and that a read of all prompt positions would be needed to benefit from a better model.
+All four models are small.
+The result says that the gain we hoped for does not appear between 135M and 1.5B parameters with this bridge; it says nothing about models ten or a hundred times larger.
+
+\subsection{A second expert: satellite images}
+\label{sec:exp-eurosat}
+
+To check that nothing in the bridge is specific to the game or to the expert's architecture, we attach the same code to a different kind of network: a plain batch-normalised CNN without attention that classifies EuroSAT satellite tiles \citep{helber2019eurosat} into ten land-use classes (\euroExpertAcc{} test accuracy; trained by us, then frozen).
+Only the names of the tapped modules change.
+This expert has no behaviour to steer, so the experiment covers reading and routing.
+We ask three questions with one-token answers and unseen phrasings at test time: the land-cover class; whether the classifier's own prediction is correct; and whether the image is dark or bright overall, a property of the input that the expert was never trained to report.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\pending{table_eurosat.tex}}
+\caption{Frozen EuroSAT classifier grafted into the frozen language model (held-out images, unseen question phrasings, \euroBridgeParams{} trained parameters with the router; one seed). The middle column is balanced accuracy, because the classifier is right on 95\% of images and plain accuracy rewards always answering yes.}
+\label{tab:eurosat}
+\end{table}
+
+The fused model names the land-cover class in words about as often as the classifier is right (\euroHidClass{} against \euroExpertAcc{}), and the router again separates the prompts cleanly: open on \euroGateQ{} of unseen questions, closed on all unseen unrelated prompts, with the base model's logits reproduced when closed.
+On the two questions the expert does not answer itself, the fused model is far above the exact ceiling for a reader of the predicted class (brightness: \euroHidBright{} against \euroCeilBright{}; is the classifier right: \euroHidTrust{} against \euroCeilTrust{} balanced accuracy).
+
+This experiment also shows where the argument for hidden activations is weaker than in the game.
+The same bridge given only the classifier's ten output logits does nearly as well (\euroOutBright{} and \euroOutTrust{}).
+A vector of logits is far more than a predicted label, and for this expert it already carries most of what our questions ask for; the ceilings of Section~\ref{sec:theory} bound a label interface, not a logit interface.
+The fused model also does not beat a simple confidence threshold at telling when the classifier is wrong (\euroConfTrust{}, with the threshold fitted on the test set, so an optimistic reference).
+In the game, by contrast, the expert's output was not enough (Section~\ref{sec:exp-sources}).
+
+\subsection{Two experts behind one language model}
+\label{sec:exp-two}
+
+Remark~\ref{rem:multi} says that bridges to several experts compose without retraining wherever at most one gate is open: the model is then the corresponding single-expert model, and the base model where all gates are closed.
+How often that condition holds is an empirical matter.
+We take the final system's bridge to the game expert and a separately trained bridge to the image classifier, neither of which saw the other's prompts in training, and evaluate both gates on the same residual states (Table~\ref{tab:two}).
+
+\begin{table}[t]
+\centering\small
+\pending{table_twoexperts.tex}
+\caption{Two separately trained bridges behind one language model (SmolLM2-360M): how often each gate opens (\%). Composition is exact wherever at most one gate is open.}
+\label{tab:two}
+\end{table}
+
+The condition holds on unrelated prompts and fails between the two domains.
+On the 220 blind unrelated prompts both gates are never open together (the game gate opens on \twoUnrelGame{}, the image gate on \twoUnrelImage{}), so the two-expert model is the base model or a one-expert model on all of them.
+But the image gate opens on 74 of the 80 blind game questions and on \twoInstImage{} of the 100 blind \emph{lose} and \emph{even} instructions, and the game gate on five of the six unseen image questions.
+Each gate was trained to tell its own expert's prompts from unrelated ones and never saw the other expert's prompts as negatives; what it learned is closer to ``a question for some expert'' than to ``a question for mine''.
+Separately trained bridges therefore do \emph{not} compose into a working multi-expert system, although Remark~\ref{rem:multi} guarantees that they do no harm outside their domains.
+
+The repair follows from the final configuration, in which the router is one classifier.
+Adding a sixth class, ``image expert'', fitted on the image bridge's 18 training questions together with the selector's data, makes the routing decision single-valued, so at most one expert is ever engaged and the composition is exact by construction.
+With that joint router every blind game instruction and \jrQGame{} of blind game questions go to the game expert and none to the image expert; the right write is chosen for \jrInstRight{} of instructions (\rcLLMInstr{} without the image class), and \jrQNoWrite{} of blind game questions leave the expert unsteered (\rcLLMQNoWrite{} without it); \jrUnrel{} of the unrelated prompts go to neither expert; and of the image questions, five of the six unseen ones and \jrLooImage{} of all 24 under leave-one-out go to the image expert.
+The image side rests on 24 questions that we wrote ourselves, so this shows that the collision is a matter of missing negatives and not that routing among many experts is solved.
+We scored the joint router for routing only and generated no answers through it; the readers should need no retraining, since each was trained with its own gate open and is used only when its expert is chosen, but that is an argument and not a measurement.
+

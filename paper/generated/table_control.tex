@@ -1,0 +1,28 @@
+\begin{tabular}{lrcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Trained phrasings} & \multicolumn{3}{c}{Unseen phrasings} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Method & Trainable & win & lose & even & win & lose & even \\
+\midrule
+\multicolumn{8}{l}{\emph{No control}} \\
+Unsteered expert (what a tool call gives) & 0 & 98.8 & 1.0 & 59.3 & 98.8 & 1.0 & 59.3 \\
+\midrule
+\multicolumn{8}{l}{\emph{Output interfaces: the controller sees only what the expert emits}} \\
+Exact ceiling, expert's move (Prop.~\ref{prop:ceiling}) & -- & 98.7 & 50.6 & 59.2 & \multicolumn{3}{c}{same} \\
+Exact ceiling, move + which columns are full & -- & 98.7 & 79.2 & 59.2 & \multicolumn{3}{c}{same} \\
+Trained post-processor of the move and legal columns & 0.22M & 98.8\,{\scriptsize$\pm$0.0} & 77.3\,{\scriptsize$\pm$0.4} & 59.3\,{\scriptsize$\pm$0.0} & 88.5\,{\scriptsize$\pm$0.2} & 51.7\,{\scriptsize$\pm$0.5} & 59.3\,{\scriptsize$\pm$0.0} \\
+Trained post-processor of the full logits & 0.22M & 98.8\,{\scriptsize$\pm$0.0} & 94.8\,{\scriptsize$\pm$0.0} & 59.4\,{\scriptsize$\pm$0.0} & 92.5\,{\scriptsize$\pm$6.0} & 56.4\,{\scriptsize$\pm$7.2} & 59.4\,{\scriptsize$\pm$0.0} \\
+\midrule
+\multicolumn{8}{l}{\emph{Writes into the frozen expert}} \\
+Closed-form reversal, no training (Prop.~\ref{prop:negate}) & 0 & -- & 94.5 & 31.9 & -- & same & same \\
+Additive write at the output (logit shift) & 0.13M & 98.8 & 1.1 & 59.2 & 98.7 & 1.0 & 59.2 \\
+\textbf{Gain+offset write, penultimate layer (\method{} default)} & 0.16M & 98.7\,{\scriptsize$\pm$0.0} & 94.8\,{\scriptsize$\pm$0.1} & 79.9\,{\scriptsize$\pm$0.0} & 88.6\,{\scriptsize$\pm$0.7} & 66.1\,{\scriptsize$\pm$0.1} & 77.3\,{\scriptsize$\pm$0.8} \\
+Additive write, all layers & 0.56M & 98.7 & 56.9 & 78.2 & 96.9 & 38.7 & 75.1 \\
+Gain+offset write, all layers & 1.00M & 98.8\,{\scriptsize$\pm$0.0} & 75.9\,{\scriptsize$\pm$19.4} & 80.3\,{\scriptsize$\pm$0.1} & 97.9\,{\scriptsize$\pm$0.7} & 39.3\,{\scriptsize$\pm$9.0} & 77.1\,{\scriptsize$\pm$0.9} \\
+\midrule
+\multicolumn{8}{l}{\emph{References that do not keep a trained expert frozen}} \\
+Same write into an untrained frozen expert & 1.00M & 61.2 & 69.0 & 62.8 & 57.7 & 57.7 & 62.2 \\
+Language-conditioned policy trained from scratch & 1.58M & 83.4 & 82.4 & 80.9 & 79.3 & 61.1 & 80.8 \\
+Fine-tune the expert together with the write & 1.58M & 98.5 & 86.1 & 88.4 & 90.7 & 57.5 & 86.5 \\
+\bottomrule
+\end{tabular}

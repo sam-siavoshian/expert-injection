@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<06:27,  1.34s/it]Loading weights:  72%|███████▏  | 208/290 [00:01<00:00, 199.84it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 164.18it/s]
+Qwen2.5-0.5B: cached 1220 prompts in 378s; train symbols ['red', 'blue', 'green', 'yellow', 'cat', 'dog', 'fish', 'bird', 'A', 'B', 'C', 'D', 'one', 'two', 'three', 'north', 'south', 'east', 'black', 'white', 'pink', 'orange', 'horse', 'cow', 'lion', 'wolf', 'E', 'F', 'G', 'H', 'K', 'M', 'four', 'five', 'six', 'ten', 'up', 'down', 'left', 'right', 'sun', 'moon', 'star', 'rain', 'snow', 'tree', 'rock', 'river', 'table', 'chair', 'door', 'window', 'bread', 'milk', 'tea', 'salt', 'king', 'queen', 'gold', 'iron', 'car', 'boat', 'train', 'plane']; held-out symbols ['apple', 'lemon', 'grape', 'X', 'Y', 'Z', 'piano', 'drum', 'violin', 'seven', 'eight', 'nine', 'purple', 'tiger', 'west', 'Q', 'R', 'cloud', 'cup', 'sugar', 'silver', 'bike']
+  step 0 loss 4.5442  (0s)
+  step 250 loss 1.4380  (260s)
+  step 500 loss 0.8890  (353s)
+  step 750 loss 0.5451  (450s)
+  step 1000 loss 0.4335  (547s)
+  step 1250 loss 0.8573  (641s)
+  step 1500 loss 0.5526  (728s)
+  step 1750 loss 0.6453  (818s)
+  step 1999 loss 0.5940  (904s)
+bridge | seen symbols, seen wording (new combinations) {'acc': 0.767, 'acc_among_three': 0.767, 'says_one_of_three': 1.0, 'by_value': {'win': 0.81, 'draw': 0.85, 'loss': 0.39}}
+bridge | held-out symbols {'acc': 0.72, 'acc_among_three': 0.722, 'says_one_of_three': 0.998, 'by_value': {'win': 0.78, 'draw': 0.78, 'loss': 0.38}}
+bridge | held-out wording {'acc': 0.719, 'acc_among_three': 0.72, 'says_one_of_three': 0.999, 'by_value': {'win': 0.81, 'draw': 0.79, 'loss': 0.3}}
+bridge | held-out symbols and wording {'acc': 0.697, 'acc_among_three': 0.719, 'says_one_of_three': 0.972, 'by_value': {'win': 0.8, 'draw': 0.83, 'loss': 0.18}}
+value given as text | seen symbols, seen wording (new combinations) {'acc': 0.2, 'acc_among_three': 0.49583333333333335} | no information | {'acc': 0.14583333333333334, 'acc_among_three': 0.37083333333333335}
+value given as text | held-out symbols {'acc': 0.15, 'acc_among_three': 0.44166666666666665} | no information | {'acc': 0.09583333333333334, 'acc_among_three': 0.32916666666666666}
+value given as text | held-out wording {'acc': 0.5, 'acc_among_three': 0.6083333333333333} | no information | {'acc': 0.30833333333333335, 'acc_among_three': 0.36666666666666664}
+value given as text | held-out symbols and wording {'acc': 0.44583333333333336, 'acc_among_three': 0.49583333333333335} | no information | {'acc': 0.2708333333333333, 'acc_among_three': 0.35}
+done

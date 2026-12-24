@@ -1,0 +1,9 @@
+epoch 0 loss 0.684 test acc 0.6898 48s
+epoch 1 loss 0.835 test acc 0.7820 95s
+epoch 2 loss 0.450 test acc 0.7693 147s
+epoch 3 loss 0.358 test acc 0.7967 202s
+epoch 4 loss 0.292 test acc 0.8909 256s
+epoch 5 loss 0.182 test acc 0.9309 314s
+epoch 6 loss 0.150 test acc 0.9359 372s
+epoch 7 loss 0.139 test acc 0.9502 426s
+final 0.9501851851851851

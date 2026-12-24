@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<06:10,  1.28s/it]Loading weights:  76%|███████▌  | 219/290 [00:01<00:00, 211.14it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 170.62it/s]
+few-shot, value as text | seen symbols, seen wording (new combinations) {'acc': 0.4791666666666667, 'acc_among_three': 0.49166666666666664}
+few-shot, value as text | held-out symbols {'acc': 0.425, 'acc_among_three': 0.43333333333333335}
+few-shot, value as text | held-out wording {'acc': 0.5041666666666667, 'acc_among_three': 0.5166666666666667}
+few-shot, value as text | held-out symbols and wording {'acc': 0.4875, 'acc_among_three': 0.49166666666666664}
+done

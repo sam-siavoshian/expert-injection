@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 123/272 [00:00<00:00, 1228.97it/s]Loading weights:  92%|█████████▏| 250/272 [00:00<00:00, 1239.54it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1259.25it/s]
+HuggingFaceTB/SmolLM2-135M-Instruct: 30 layers d=576 params=135M cached in 5s
+  layer chosen by CV on training phrasings: 25  (cv 0.810, probe held-out 0.850)
+  seed 0 {'win/train': 0.988, 'win/train/min': 0.985, 'lose/train': 0.945, 'lose/train/min': 0.939, 'even/train': 0.752, 'even/train/min': 0.702, 'win/test': 0.963, 'win/test/min': 0.798, 'lose/test': 0.592, 'lose/test/min': 0.016, 'even/test': 0.697, 'even/test/min': 0.652}
+  extra unseen {'win': (0.967, 1.0), 'lose': (0.672, 0.562), 'even': (0.701, 0.625)}
+  seed 1 {'win/train': 0.988, 'win/train/min': 0.986, 'lose/train': 0.945, 'lose/train/min': 0.941, 'even/train': 0.753, 'even/train/min': 0.703, 'win/test': 0.976, 'win/test/min': 0.901, 'lose/test': 0.569, 'lose/test/min': 0.013, 'even/test': 0.687, 'even/test/min': 0.637}
+  extra unseen {'win': (0.97, 1.0), 'lose': (0.717, 0.75), 'even': (0.689, 0.562)}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  21%|██        | 60/290 [00:00<00:00, 597.06it/s]Loading weights:  45%|████▌     | 131/290 [00:00<00:00, 652.13it/s]Loading weights:  68%|██████▊   | 198/290 [00:00<00:00, 658.32it/s]Loading weights:  94%|█████████▍| 273/290 [00:00<00:00, 681.58it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 684.09it/s]
+HuggingFaceTB/SmolLM2-360M-Instruct: 32 layers d=960 params=362M cached in 84s
+  layer chosen by CV on training phrasings: 17  (cv 0.920, probe held-out 0.800)
+  seed 0 {'win/train': 0.988, 'win/train/min': 0.987, 'lose/train': 0.946, 'lose/train/min': 0.939, 'even/train': 0.774, 'even/train/min': 0.75, 'win/test': 0.975, 'win/test/min': 0.886, 'lose/test': 0.493, 'lose/test/min': 0.013, 'even/test': 0.75, 'even/test/min': 0.678}
+  extra unseen {'win': (0.917, 0.938), 'lose': (0.668, 0.688), 'even': (0.72, 0.625)}
+  seed 1 {'win/train': 0.988, 'win/train/min': 0.987, 'lose/train': 0.946, 'lose/train/min': 0.942, 'even/train': 0.777, 'even/train/min': 0.745, 'win/test': 0.977, 'win/test/min': 0.897, 'lose/test': 0.555, 'lose/test/min': 0.015, 'even/test': 0.729, 'even/test/min': 0.657}
+  extra unseen {'win': (0.915, 0.938), 'lose': (0.715, 0.75), 'even': (0.728, 0.688)}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:56,  5.14it/s]Loading weights:  98%|█████████▊| 285/290 [00:00<00:00, 1205.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 982.43it/s] 
+Qwen/Qwen2.5-0.5B-Instruct: 24 layers d=896 params=494M cached in 95s
+  layer chosen by CV on training phrasings: 15  (cv 0.870, probe held-out 0.850)
+  seed 0 {'win/train': 0.988, 'win/train/min': 0.986, 'lose/train': 0.946, 'lose/train/min': 0.942, 'even/train': 0.771, 'even/train/min': 0.728, 'win/test': 0.871, 'win/test/min': 0.05, 'lose/test': 0.292, 'lose/test/min': 0.01, 'even/test': 0.724, 'even/test/min': 0.643}
+  extra unseen {'win': (0.923, 0.938), 'lose': (0.592, 0.625), 'even': (0.723, 0.688)}
+  seed 1 {'win/train': 0.988, 'win/train/min': 0.985, 'lose/train': 0.946, 'lose/train/min': 0.942, 'even/train': 0.775, 'even/train/min': 0.723, 'win/test': 0.868, 'win/test/min': 0.027, 'lose/test': 0.304, 'lose/test/min': 0.009, 'even/test': 0.684, 'even/test/min': 0.603}
+  extra unseen {'win': (0.926, 0.938), 'lose': (0.619, 0.625), 'even': (0.731, 0.688)}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:43,  2.06it/s]Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 248.87it/s]Loading weights:  51%|█████     | 173/338 [00:00<00:00, 230.84it/s]Loading weights:  64%|██████▍   | 216/338 [00:01<00:00, 226.92it/s]Loading weights:  74%|███████▍  | 251/338 [00:01<00:00, 227.80it/s]Loading weights:  83%|████████▎ | 282/338 [00:01<00:00, 219.24it/s]Loading weights:  91%|█████████▏| 309/338 [00:01<00:00, 209.56it/s]Loading weights:  99%|█████████▊| 333/338 [00:01<00:00, 189.03it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 198.20it/s]
+Qwen/Qwen2.5-1.5B-Instruct: 28 layers d=1536 params=1544M cached in 241s
+  layer chosen by CV on training phrasings: 25  (cv 0.880, probe held-out 0.850)
+  seed 0 {'win/train': 0.988, 'win/train/min': 0.987, 'lose/train': 0.946, 'lose/train/min': 0.942, 'even/train': 0.789, 'even/train/min': 0.778, 'win/test': 0.987, 'win/test/min': 0.981, 'lose/test': 0.463, 'lose/test/min': 0.011, 'even/test': 0.692, 'even/test/min': 0.535}
+  extra unseen {'win': (0.925, 0.938), 'lose': (0.616, 0.625), 'even': (0.729, 0.625)}
+  seed 1 {'win/train': 0.988, 'win/train/min': 0.987, 'lose/train': 0.946, 'lose/train/min': 0.943, 'even/train': 0.791, 'even/train/min': 0.766, 'win/test': 0.985, 'win/test/min': 0.973, 'lose/test': 0.455, 'lose/test/min': 0.01, 'even/test': 0.7, 'even/test/min': 0.582}
+  extra unseen {'win': (0.925, 0.938), 'lose': (0.653, 0.625), 'even': (0.722, 0.562)}
+done

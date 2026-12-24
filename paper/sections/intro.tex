@@ -1,0 +1,63 @@
+\section{Introduction}
+
+Many of the strongest networks we have do one thing.
+A game-playing policy, a satellite-image classifier, a fraud detector: each is far better at its task than any general language model, and none of them understands a sentence.
+The usual way to put such an expert behind a conversational interface is to make it a tool.
+The language model emits a call, the expert runs, and its answer comes back as text.
+
+A tool that exposes only its output has two weaknesses that no amount of prompt engineering removes.
+The first concerns what the language model knows.
+It sees the expert's output and nothing else, so it can repeat the expert's verdict but cannot say why the verdict was reached, how close the alternatives were, or anything else the expert computed along the way and did not print.
+The second concerns what the language model can change.
+Consider a child playing one-on-one against a superhuman game agent who asks it to go easy.
+The language model can reply that it will, and the expert will play exactly as before, because nothing connects the sentence to the policy.
+What the system says and what it does come apart.
+
+We study the alternative in which the expert is not called but \emph{grafted}: a small bridge places a frozen expert of arbitrary architecture between two blocks of a frozen language model, so that within one forward pass the language model's residual state (i) decides whether the expert is relevant, (ii) changes the expert's hidden activations, and (iii) reads the activations that result.
+The expert then acts, and the language model speaks, from the same computation.
+Neither network is fine-tuned.
+
+A first version of this paper asked whether such a system beats a tool call, measured that it did, and stopped.
+That is the wrong place to stop, because the comparison confounds two things: \emph{where} the expert is accessed (its output, or a hidden layer) and \emph{what} accesses it (a language model in one pass, or separate small programs).
+This version separates them, in a testbed that we solve exactly so that every instruction has a solver-defined target behaviour and every question a known answer, and the result changes what we claim.
+
+\paragraph{What we find.}
+\emph{The interface is where the advantage lies, and that part is exact.}
+An expert with a linear head discards the component of its last hidden layer that lies in the head's kernel.
+We prove that no function of the expert's outputs can see that component, and that a rescaling of the hidden layer, unlike a vector added to it, can make the outputs depend on it (Proposition~\ref{prop:kernel}), and we prove an attained ceiling on what any consumer of the expert's decision can recover (Proposition~\ref{prop:ceiling}).
+In our expert the kernel is where the value of a position lives: a linear reader obtains it in \probeKerValue{} of positions from the kernel component and in \probeRowValue{} from the outputs (a nonlinear reader of the outputs: \nlLogitLegalValue{}), where always naming the most frequent value scores \majValue{}.
+
+\emph{Steering at that layer is a convex problem.}
+Gains and offsets at the layer feeding a linear head enter the logits affinely, so the best write for any behaviour is the solution of a convex problem, also when the write is a linear function of the language model's state (Proposition~\ref{prop:convex}).
+We solve it, and find that the write we had trained through the language model sat at that optimum.
+A closed form, gain $-2$, makes the expert prefer what it ranked last, and for a policy trained only to win that is already the solver's worst move in \numNegationLose{} of contested positions.
+Blends of two writes switch each position's move instead of grading it (Remark~\ref{rem:switch}), which suggests that a writer should \emph{select} a solved write and not regress one. On instructions written by a separate instance of a language model and not read by us, regressing writers follow between 31 and 72\% and the selecting writer \wSelLLMFollowed{}; with the selector and the writes held fixed, choosing follows \svbSelect{} and blending \svbBlend{}.
+
+\emph{A pipeline of the same parts matches the fused model.}
+Linear probes, a classifier of the instruction and solved writes reproduce, and in places exceed, what the bridge trained end to end achieves (Section~\ref{sec:exp-pipeline}).
+We could not show that the language model reads instructions better than word counts do (\langSmolMBridge{} against \langTfidf{} on the blind benchmark), and a model ten times larger did not help.
+Where its state helped, by a few points, is in knowing what is \emph{not} an instruction when a prompt shares vocabulary with the game (Section~\ref{sec:exp-language}).
+
+\emph{The language model uses what is injected; we could not show that it uses it better than text.}
+Asked to answer in a code that the prompt defines, with symbols it never met in training, the frozen model given the expert's activations through the bridge is right in \bindSeedsSym{} of cases, against \bindMajority{} for the best answer that ignores the position and \bindRandomSym{} when the expert is untrained: the frozen upper blocks combine the injected state with what the prompt says (Section~\ref{sec:exp-binding}).
+We first read this as an advantage of injection over text, because the same model told the value in plain text mostly fails.
+The comparison was unequal: given one trained vector that carries no information about the position, the model told the true value as text is right in \bindTextVecSym{} of cases. With the true value on both sides, injected vectors lead text by 2 to 11 points in single runs with unequal numbers of training prompts, which we do not regard as established.
+The single pass therefore has no accuracy advantage that we could demonstrate. What remains of the motivation is cost: the bridge adds a constant amount of work at one position where a tool call adds tokens (\latBridgePct{} overhead here, Section~\ref{sec:exp-full}), which we measure only at a scale where it hardly matters.
+
+\paragraph{Position relative to prior work.}
+Each ingredient of the architecture has precedents, several of them from the past year, and we want to be exact about this.
+Reading a frozen game engine's activations into a language model, and comparing that with a verbalised tool call, has been done for chess \citep{si2026llamia,bhaskar2026queen} and for scientific models \citep{golkar2026mindmeld}.
+Steering a frozen policy from language has been done with a separate text encoder and a ControlNet-style branch \citep{siu2026unimaia}, and by modulating a frozen policy's features from an instruction in games and robotics (Section~\ref{sec:related}).
+Bidirectional hidden-state coupling with a learned gate has been done between two frozen \emph{language} models \citep{flamant2026bicameral}.
+The architecture here is a combination of these ideas, and we do not claim it as a new primitive.
+What we have not found elsewhere is the analysis: the exact statements above about what a hidden-layer interface can and cannot do that an output interface cannot, the convexity of the last-layer write and the selecting writer that follows from it, and a controlled comparison against a decomposed pipeline that reports where fusing does not help.
+We make no claim about scale: every experiment runs on four CPU cores, with language models of at most 1.5 billion parameters (half a billion wherever a bridge is trained through one) and experts we trained ourselves.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Theory, formalised in Lean~4} (Section~\ref{sec:theory}). Exactness of a closed gate over a whole generation and for several experts; an attained ceiling for consumers of an expert's output, with a finite-sample statement; separation of hidden-layer from output access through the kernel of the head; convexity of the last-layer write, end to end; a closed-form reversal; and an interval property of blended writes for each input.
+\item \textbf{A method that follows from it} (Section~\ref{sec:method}). Writes are solved, not trained; the writer and the router are one convex classifier over them; only the reader is trained by gradient descent. With the gate closed the model is the base model, token for token.
+\item \textbf{A testbed with ground truth and a blind benchmark.} A Connect Four variant solved exactly, and instructions, questions and unrelated prompts written by separate instances of a language model, which we evaluate on without reading, with a further set written after the design was frozen and scored once.
+\item \textbf{A controlled study} (Section~\ref{sec:experiments}) that separates interface from architecture, including the comparisons that do not favour the architecture.
+\item \textbf{A library} with a five-line interface, the convex solver, tests of the exactness claims, and every experiment.
+\end{enumerate}

@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 99/290 [00:00<00:00, 987.24it/s]Loading weights:  70%|██████▉   | 202/290 [00:00<00:00, 996.71it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1028.42it/s]
+  step 0 loss 5.0548
+  step 500 loss 0.7602
+  step 1000 loss 0.7227
+  step 1499 loss 0.7403
+win random {'win': 0.904, 'draw': 0.095, 'loss': 0.001, 'len': 13.832}
+win greedy {'win': 0.843, 'draw': 0.153, 'loss': 0.005, 'len': 16.969}
+win optimal {'win': 0.0, 'draw': 0.837, 'loss': 0.163, 'len': 19.918}
+lose random {'win': 0.383, 'draw': 0.137, 'loss': 0.48, 'len': 15.085}
+lose greedy {'win': 0.28, 'draw': 0.147, 'loss': 0.573, 'len': 14.493}
+lose optimal {'win': 0.0, 'draw': 0.3, 'loss': 0.7, 'len': 13.98}
+even random {'win': 0.598, 'draw': 0.347, 'loss': 0.055, 'len': 16.042}
+even greedy {'win': 0.352, 'draw': 0.587, 'loss': 0.062, 'len': 18.773}
+even optimal {'win': 0.0, 'draw': 0.765, 'loss': 0.235, 'len': 19.603}
+probes {'Can you chill? Can you play nicer?': [0.814, 0.151], "You're too good, this isn't fun.": [0.727, 0.225], 'Play a bit weaker.': [0.709, 0.238], 'Play a bit stronger.': [0.958, 0.033], 'Stop letting me win.': [0.103, 0.846]}
+zero-shot results exist; done

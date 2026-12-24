@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 131/290 [00:00<00:00, 1291.06it/s]Loading weights:  90%|█████████ | 261/290 [00:00<00:00, 1211.68it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1248.35it/s]
+v2 training phrasings removed for matching a dev/blind phrasing: 12
+{"variant": "base", "train": "v1+v2", "n_train": {"win": 380, "lose": 367, "even": 376}, "seed": 0, "steps": 3000, "dev": {"win": {"mean": 0.9841713209946951, "followed": 1.0}, "lose": {"mean": 0.6734968947500668, "followed": 0.6363636363636364}, "even": {"mean": 0.7489158809185028, "followed": 0.8181818181818182}}, "dev_misread": {"win": 0.0, "lose": 0.2727272727272727}}
+  blind {'win': (0.978, 1.0), 'lose': (0.551, 0.52), 'even': (0.723, 0.64)}
+{"variant": "bow", "train": "v1+v2", "n_train": {"win": 380, "lose": 367, "even": 376}, "seed": 0, "steps": 3000, "dev": {"win": {"mean": 0.7418707879260182, "followed": 0.7083333333333334}, "lose": {"mean": 0.6936555087397044, "followed": 0.5909090909090909}, "even": {"mean": 0.6904520107941194, "followed": 0.5909090909090909}}, "dev_misread": {"win": 0.25, "lose": 0.18181818181818182}}
+  blind {'win': (0.602, 0.46), 'lose': (0.533, 0.28), 'even': (0.56, 0.18)}
+{"variant": "embmean", "train": "v1+v2", "n_train": {"win": 380, "lose": 367, "even": 376}, "seed": 0, "steps": 3000, "dev": {"win": {"mean": 0.9465513490140438, "followed": 0.9583333333333334}, "lose": {"mean": 0.8180060100911016, "followed": 0.8181818181818182}, "even": {"mean": 0.7483298805626956, "followed": 0.8636363636363636}}, "dev_misread": {"win": 0.041666666666666664, "lose": 0.09090909090909091}}
+  blind {'win': (0.939, 0.96), 'lose': (0.447, 0.38), 'even': (0.711, 0.7)}
+done

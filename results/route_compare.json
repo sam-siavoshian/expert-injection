@@ -1,0 +1,50 @@
+{
+ "n_train": 2910,
+ "per_class": [
+  374,
+  213,
+  782,
+  740,
+  801
+ ],
+ "tfidf": {
+  "instruction_class_correct": 0.84,
+  "instruction_class_correct_ci": [
+   0.78,
+   0.9
+  ],
+  "instruction_opposite": 0.12,
+  "instruction_seen_as_unrelated": 0.02,
+  "question_gate_open": 1.0,
+  "question_no_write": 0.925,
+  "question_class_correct": 0.8,
+  "unrelated_closed": 0.9227272727272727,
+  "unrelated_closed_ci": [
+   0.8863636363636364,
+   0.9546590909090903
+  ],
+  "unrelated_ordinary_closed": 0.94,
+  "unrelated_confusable_games_closed": 0.9666666666666667,
+  "unrelated_confusable_words_closed": 0.85
+ },
+ "llm_state": {
+  "instruction_class_correct": 0.8733333333333333,
+  "instruction_class_correct_ci": [
+   0.82,
+   0.9266666666666666
+  ],
+  "instruction_opposite": 0.08,
+  "instruction_seen_as_unrelated": 0.0,
+  "question_gate_open": 0.9875,
+  "question_no_write": 0.8125,
+  "question_class_correct": 0.7125,
+  "unrelated_closed": 0.9863636363636363,
+  "unrelated_closed_ci": [
+   0.9681818181818181,
+   1.0
+  ],
+  "unrelated_ordinary_closed": 1.0,
+  "unrelated_confusable_games_closed": 1.0,
+  "unrelated_confusable_words_closed": 0.95
+ }
+}

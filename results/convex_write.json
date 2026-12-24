@@ -1,0 +1,304 @@
+{
+ "n_train": 60000,
+ "n_test_contested": 11691,
+ "families": {
+  "bias": {
+   "win": {
+    "train_loss": 0.4763647191988061,
+    "test_acc": 0.9866564023607903,
+    "seconds": 0.9272913932800293,
+    "iters": 4,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT "
+   },
+   "lose": {
+    "train_loss": 9.29677245995645,
+    "test_acc": 0.014198956462235908,
+    "seconds": 0.9412980079650879,
+    "iters": 8,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT "
+   },
+   "even": {
+    "train_loss": 3.6886844760980866,
+    "test_acc": 0.5906252672996322,
+    "seconds": 0.6019151210784912,
+    "iters": 6,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT "
+   }
+  },
+  "gain": {
+   "win": {
+    "train_loss": 0.47587337761457454,
+    "test_acc": 0.9866564023607903,
+    "seconds": 9.089829206466675,
+    "iters": 61,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT "
+   },
+   "lose": {
+    "train_loss": 0.7554197317114835,
+    "test_acc": 0.9444872123855957,
+    "seconds": 40.80522704124451,
+    "iters": 261,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT "
+   },
+   "even": {
+    "train_loss": 0.7940878993438171,
+    "test_acc": 0.8084851595244205,
+    "seconds": 29.835286617279053,
+    "iters": 193,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT "
+   }
+  },
+  "film": {
+   "win": {
+    "train_loss": 0.4758723992059114,
+    "test_acc": 0.986741938243093,
+    "seconds": 69.10887837409973,
+    "iters": 419,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT ",
+    "frac_gain_at_bound": 0.0,
+    "frac_offset_at_bound": 0.0
+   },
+   "lose": {
+    "train_loss": 0.755328460733504,
+    "test_acc": 0.9450859635617141,
+    "seconds": 67.3162624835968,
+    "iters": 415,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT ",
+    "frac_gain_at_bound": 0.00390625,
+    "frac_offset_at_bound": 0.0
+   },
+   "even": {
+    "train_loss": 0.7940028738690312,
+    "test_acc": 0.8085706954067231,
+    "seconds": 48.45096492767334,
+    "iters": 302,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT ",
+    "frac_gain_at_bound": 0.015625,
+    "frac_offset_at_bound": 0.0
+   }
+  },
+  "film_unbounded": {
+   "win": {
+    "train_loss": 0.47587239930538733,
+    "test_acc": 0.986741938243093,
+    "seconds": 66.07098507881165,
+    "iters": 408,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT ",
+    "frac_gain_at_bound": 0.0,
+    "frac_offset_at_bound": 0.0
+   },
+   "lose": {
+    "train_loss": 0.7553177000056491,
+    "test_acc": 0.9451714994440168,
+    "seconds": 86.70550847053528,
+    "iters": 530,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT ",
+    "frac_gain_at_bound": 0.00390625,
+    "frac_offset_at_bound": 0.0
+   },
+   "even": {
+    "train_loss": 0.7888993706056148,
+    "test_acc": 0.8114789154050124,
+    "seconds": 73.68928718566895,
+    "iters": 454,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT ",
+    "frac_gain_at_bound": 0.015625,
+    "frac_offset_at_bound": 0.0
+   }
+  },
+  "head": {
+   "win": {
+    "train_loss": 0.4754504741309145,
+    "test_acc": 0.9858865794200667,
+    "seconds": 56.97725701332092,
+    "iters": 416,
+    "converged": true,
+    "msg": "CONVERGENCE: NORM OF PROJECTED GRADIENT "
+   },
+   "lose": {
+    "train_loss": 0.7422607916969685,
+    "test_acc": 0.9485929347361218,
+    "seconds": 271.64790201187134,
+    "iters": 2000,
+    "converged": false,
+    "msg": "STOP: TOTAL NO. OF ITERATIONS REACHED LI"
+   },
+   "even": {
+    "train_loss": 0.7481855782864246,
+    "test_acc": 0.8471473783252075,
+    "seconds": 272.9719364643097,
+    "iters": 2000,
+    "converged": false,
+    "msg": "STOP: TOTAL NO. OF ITERATIONS REACHED LI"
+   }
+  }
+ },
+ "dial": {
+  "lose": [
+   {
+    "alpha": 0.0,
+    "best": 0.986741938243093,
+    "worst": 0.008981267641775726,
+    "even": 0.591822769651869
+   },
+   {
+    "alpha": 0.1,
+    "best": 0.986741938243093,
+    "worst": 0.00906680352407835,
+    "even": 0.5916516978872637
+   },
+   {
+    "alpha": 0.2,
+    "best": 0.9863142588315799,
+    "worst": 0.009494482935591481,
+    "even": 0.5914806261226585
+   },
+   {
+    "alpha": 0.30000000000000004,
+    "best": 0.9858010435377641,
+    "worst": 0.00992216234710461,
+    "even": 0.5913095543580532
+   },
+   {
+    "alpha": 0.4,
+    "best": 0.985116756479343,
+    "worst": 0.01034984175861774,
+    "even": 0.5910529467111453
+   },
+   {
+    "alpha": 0.5,
+    "best": 0.9830638953040801,
+    "worst": 0.011718415875459756,
+    "even": 0.5924215208279874
+   },
+   {
+    "alpha": 0.6000000000000001,
+    "best": 0.963647250021384,
+    "worst": 0.026772731160721923,
+    "even": 0.5998631425883157
+   },
+   {
+    "alpha": 0.7000000000000001,
+    "best": 0.7017363784107433,
+    "worst": 0.24506030279702334,
+    "even": 0.5516209049696348
+   },
+   {
+    "alpha": 0.8,
+    "best": 0.13719955521341204,
+    "worst": 0.7912924471815926,
+    "even": 0.3814044991874091
+   },
+   {
+    "alpha": 0.9,
+    "best": 0.02557522880848516,
+    "worst": 0.9317423659225045,
+    "even": 0.3223847403985972
+   },
+   {
+    "alpha": 1.0,
+    "best": 0.016850568813617312,
+    "worst": 0.9450859635617141,
+    "even": 0.31947652040030794
+   }
+  ],
+  "even": [
+   {
+    "alpha": 0.0,
+    "best": 0.986741938243093,
+    "worst": 0.008981267641775726,
+    "even": 0.591822769651869
+   },
+   {
+    "alpha": 0.1,
+    "best": 0.9866564023607903,
+    "worst": 0.00906680352407835,
+    "even": 0.591822769651869
+   },
+   {
+    "alpha": 0.2,
+    "best": 0.9866564023607903,
+    "worst": 0.0088957317594731,
+    "even": 0.5917372337695663
+   },
+   {
+    "alpha": 0.30000000000000004,
+    "best": 0.9869985458900008,
+    "worst": 0.00863912411256522,
+    "even": 0.591822769651869
+   },
+   {
+    "alpha": 0.4,
+    "best": 0.9869985458900008,
+    "worst": 0.008724659994867847,
+    "even": 0.5925070567102899
+   },
+   {
+    "alpha": 0.5,
+    "best": 0.985116756479343,
+    "worst": 0.010178769994012488,
+    "even": 0.5934479514156189
+   },
+   {
+    "alpha": 0.6000000000000001,
+    "best": 0.981951928834146,
+    "worst": 0.012231631169275512,
+    "even": 0.5949020614147635
+   },
+   {
+    "alpha": 0.7000000000000001,
+    "best": 0.9630484988452656,
+    "worst": 0.0270293388076298,
+    "even": 0.6103840561115388
+   },
+   {
+    "alpha": 0.8,
+    "best": 0.9187409118125054,
+    "worst": 0.0642374476092721,
+    "even": 0.6469078778547601
+   },
+   {
+    "alpha": 0.9,
+    "best": 0.8153280301086305,
+    "worst": 0.14720725344281926,
+    "even": 0.7205542725173211
+   },
+   {
+    "alpha": 1.0,
+    "best": 0.632965529039432,
+    "worst": 0.3034813104097169,
+    "even": 0.8085706954067231
+   }
+  ]
+ },
+ "restarts": {
+  "even_bounded_losses": [
+   0.7940028738453354,
+   0.7940028738554089,
+   0.7940028738269441,
+   0.7940028738362096
+  ]
+ },
+ "unsteered": {
+  "win": 0.986741938243093,
+  "lose": 0.008981267641775726,
+  "even": 0.591822769651869
+ },
+ "unsteered_loss": {
+  "win": 0.4763651522916044,
+  "lose": 9.318428093659511,
+  "even": 3.6973124810754374
+ }
+}

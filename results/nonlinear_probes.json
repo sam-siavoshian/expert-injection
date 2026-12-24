@@ -1,0 +1,30 @@
+{
+ "value/logits": {
+  "boosted_trees": 0.6762,
+  "mlp": 0.69545
+ },
+ "value/logits+legal": {
+  "boosted_trees": 0.6886,
+  "mlp": 0.69775
+ },
+ "value/hidden": {
+  "boosted_trees": 0.839,
+  "mlp": 0.83765
+ },
+ "tactic/logits": {
+  "boosted_trees": 0.9138,
+  "mlp": 0.9196
+ },
+ "tactic/logits+legal": {
+  "boosted_trees": 0.9196,
+  "mlp": 0.93115
+ },
+ "tactic/hidden": {
+  "boosted_trees": 0.9969,
+  "mlp": 0.99715
+ },
+ "majority": {
+  "value": 0.5371500253677368,
+  "tactic": 0.8676000237464905
+ }
+}

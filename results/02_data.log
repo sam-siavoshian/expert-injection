@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 93/290 [00:00<00:00, 906.71it/s]Loading weights:  63%|██████▎   | 184/290 [00:00<00:00, 881.09it/s]Loading weights:  94%|█████████▍| 274/290 [00:00<00:00, 866.55it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 907.80it/s]
+LLM HuggingFaceTB/SmolLM2-360M-Instruct: 32 layers, d=960, bridge layer 18; cached 169 prompts in 0s
+=== steer_n300 seed 0
+  step 0 loss 4.9212
+  step 500 loss 0.6789
+  step 1000 loss 0.7428
+  step 1500 loss 0.6481
+  step 1999 loss 0.6585
+{"n_contested": 2931, "win/train": 0.987, "win/train/min": 0.985, "lose/train": 0.879, "lose/train/min": 0.871, "even/train": 0.613, "even/train/min": 0.607, "win/test": 0.892, "win/test/min": 0.266, "lose/test": 0.662, "lose/test/min": 0.288, "even/test": 0.609, "even/test/min": 0.595}
+=== scratch_n300 seed 0
+  step 0 loss 1.1404
+  step 500 loss 0.5619
+  step 1000 loss 0.6337
+  step 1500 loss 0.5923
+  step 1999 loss 0.6151
+{"n_contested": 2931, "win/train": 0.512, "win/train/min": 0.509, "lose/train": 0.591, "lose/train/min": 0.589, "even/train": 0.562, "even/train/min": 0.561, "win/test": 0.492, "win/test/min": 0.349, "lose/test": 0.543, "lose/test/min": 0.438, "even/test": 0.561, "even/test/min": 0.559}
+=== steer_n3000 seed 0
+  step 0 loss 4.1372
+  step 500 loss 0.7593
+  step 1000 loss 0.7650
+  step 1500 loss 0.7106
+  step 1999 loss 0.7481
+{"n_contested": 2931, "win/train": 0.988, "win/train/min": 0.987, "lose/train": 0.942, "lose/train/min": 0.939, "even/train": 0.787, "even/train/min": 0.772, "win/test": 0.898, "win/test/min": 0.278, "lose/test": 0.553, "lose/test/min": 0.107, "even/test": 0.771, "even/test/min": 0.731}
+=== scratch_n3000 seed 0
+  step 0 loss 1.0008
+  step 500 loss 0.6878
+  step 1000 loss 0.6299
+  step 1500 loss 0.5996
+  step 1999 loss 0.6219
+{"n_contested": 2931, "win/train": 0.679, "win/train/min": 0.678, "lose/train": 0.694, "lose/train/min": 0.694, "even/train": 0.663, "even/train/min": 0.662, "win/test": 0.623, "win/test/min": 0.247, "lose/test": 0.598, "lose/test/min": 0.393, "even/test": 0.663, "even/test/min": 0.662}
+done

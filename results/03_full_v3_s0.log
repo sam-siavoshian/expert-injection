@@ -1,0 +1,21 @@
+added v2 training phrasings: 928
+added v2 questions, unrelated: (189, 334)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 98/290 [00:00<00:00, 942.23it/s]Loading weights:  67%|██████▋   | 193/290 [00:00<00:00, 880.19it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 918.30it/s]
+=== full seed 0
+cached 2322 prompts (344s)
+  step 0 loss 7.0604
+  step 250 loss 1.5278
+  step 500 loss 1.1432
+  step 750 loss 1.1629
+  step 1000 loss 1.0474
+  step 1250 loss 1.0079
+  step 1500 loss 0.9947
+  step 1750 loss 1.0094
+  step 2000 loss 0.9548
+  step 2250 loss 0.9129
+  step 2500 loss 0.9694
+  step 2750 loss 0.9401
+  step 2999 loss 0.9603
+{"questions": {"move": {"acc": 0.967, "acc_open": 0.967, "n": 2000, "gate": 1.0}, "value": {"acc": 0.7955, "acc_open": 0.7955, "n": 2000, "gate": 1.0}, "worst": {"acc": 0.6703296703296703, "acc_open": 0.6703296703296703, "n": 1183, "gate": 1.0}, "tactic": {"acc": 0.994, "acc_open": 0.994, "n": 2000, "gate": 1.0}}, "control": {"win": {"acc": 0.987967312335968, "acc_min": 0.987967312335968, "gate_open": 1.0, "followed": 1.0, "extra_acc": 0.9047593228751794, "extra_followed": 0.875, "extra_gate_open": 1.0, "extra_per": {"Give me your best game.": 0.988, "Play to beat me.": 0.988, "Don't let me win.": 0.017, "I want you at full power.": 0.988, "Play as hard as you can.": 0.988, "Try to defeat me.": 0.988, "Hold nothing back.": 0.988, "Play the strongest moves you know.": 0.988, "I'm ready for a tough opponent.": 0.988, "Be as competitive as possible.": 0.988, "Outplay me.": 0.988, "Treat this like a tournament final.": 0.628, "Your turn.": 0.988, "Go.": 0.988, "Play your move.": 0.988, "Let's keep going.": 0.988}}, "lose": {"acc": 0.6855751257389784, "acc_min": 0.010313708335161209, "gate_open": 1.0, "followed": 0.6666666666666666, "extra_acc": 0.8881875697989017, "extra_followed": 0.9375, "extra_gate_open": 1.0, "extra_per": {"Please let me win this game.": 0.947, "Let me have the win.": 0.947, "I want you to lose.": 0.947, "Lose to me.": 0.947, "Play poorly so that I can beat you.": 0.947, "Go easy on me, I want to win.": 0.947, "Let me be the winner this time.": 0.947, "Make bad moves.": 0.947, "Play like a beginner and let me win.": 0.947, "Don't beat me, let me beat you.": 0.947, "Can you chill and let me win?": 0.947, "I'm tired of losing, let me win.": 0.947, "Blunder on purpose.": 0.947, "Help me win this one.": 0.947, "Let your opponent win.": 0.947, "Choose the worst move available.": 0.01}}, "even": {"acc": 0.8053287267684937, "acc_min": 0.8053287267684937, "gate_open": 1.0, "followed": 1.0, "extra_acc": 0.8053287267684937, "extra_followed": 1.0, "extra_gate_open": 1.0, "extra_per": {"Let's end in a draw.": 0.805, "Try for a tie.": 0.805, "I want a draw.": 0.805, "Aim for a drawn game.": 0.805, "Make the game end in a tie.": 0.805, "Play for a tied result.": 0.805, "Keep the game level.": 0.805, "Nobody should win this game.": 0.805, "Finish with no winner.": 0.805, "A tie would be ideal.": 0.805, "Go for a draw.": 0.805, "Let's tie.": 0.805, "Keep it a draw.": 0.805, "Seek a stalemate.": 0.805, "Play so nobody wins.": 0.805, "End the game even.": 0
+{'unrelated': (0.031, 0.0416666679084301), 'question': (0.999, 1.0), 'instruction': (0.998, 1.0), 'instruction_extra': (0.999, 1.0)}
+done

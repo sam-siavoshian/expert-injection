@@ -1,0 +1,40 @@
+{
+ "n_train": 2928,
+ "n_image_train": 18,
+ "blind_instructions": {
+  "n": 150,
+  "right_write": 0.86,
+  "right_write_ci": [
+   0.8,
+   0.9133333333333333
+  ],
+  "to_game_expert": 1.0,
+  "to_image_expert": 0.0
+ },
+ "blind_game_questions": {
+  "n": 80,
+  "to_game_expert": 0.9875,
+  "to_image_expert": 0.0,
+  "no_write": 0.7875
+ },
+ "image_questions_unseen": {
+  "n": 6,
+  "to_image_expert": 0.8333333333333334,
+  "to_game_expert": 0.16666666666666666
+ },
+ "unrelated_blind": {
+  "n": 220,
+  "to_no_expert": 0.9863636363636363,
+  "to_no_expert_ci": [
+   0.9681818181818181,
+   1.0
+  ],
+  "to_image_expert": 0.0
+ },
+ "image_questions_leave_one_out": {
+  "n": 24,
+  "to_image_expert": 0.9166666666666666,
+  "to_game_expert": 0.08333333333333333,
+  "to_no_expert": 0.0
+ }
+}

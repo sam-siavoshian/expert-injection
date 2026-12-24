@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 44/290 [00:00<00:00, 407.76it/s]Loading weights:  39%|███▉      | 113/290 [00:00<00:00, 540.61it/s]Loading weights:  59%|█████▊    | 170/290 [00:00<00:00, 533.14it/s]Loading weights:  77%|███████▋  | 224/290 [00:00<00:00, 516.10it/s]Loading weights:  98%|█████████▊| 283/290 [00:00<00:00, 539.08it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 539.11it/s]
+step 0: 5.49s loss 11.538
+step 1: 5.11s loss 13.028
+step 2: 3.94s loss 12.405
+step 3: 2.23s loss 9.702
+step 4: 2.30s loss 8.466
+step 5: 1.60s loss 5.613
+split exactness, max |logit diff|: 3.24249267578125e-05

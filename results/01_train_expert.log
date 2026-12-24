@@ -1,0 +1,15 @@
+epoch 0 loss 0.8029 test optimal-move acc 0.9006  107s
+epoch 1 loss 0.6973 test optimal-move acc 0.9480  202s
+epoch 2 loss 0.6396 test optimal-move acc 0.9685  291s
+epoch 3 loss 0.5509 test optimal-move acc 0.9771  551s
+epoch 4 loss 0.5671 test optimal-move acc 0.9795  703s
+epoch 5 loss 0.5376 test optimal-move acc 0.9825  847s
+epoch 6 loss 0.5276 test optimal-move acc 0.9855  957s
+epoch 7 loss 0.5264 test optimal-move acc 0.9865  1041s
+epoch 8 loss 0.5093 test optimal-move acc 0.9889  1131s
+epoch 9 loss 0.5252 test optimal-move acc 0.9906  1220s
+epoch 10 loss 0.4935 test optimal-move acc 0.9921  1315s
+epoch 11 loss 0.4621 test optimal-move acc 0.9926  1405s
+epoch 12 loss 0.4591 test optimal-move acc 0.9928  1488s
+epoch 13 loss 0.4867 test optimal-move acc 0.9922  1587s
+final 0.99225

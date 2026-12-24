@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 80/290 [00:00<00:00, 775.96it/s]Loading weights:  54%|█████▍    | 158/290 [00:00<00:00, 748.23it/s]Loading weights:  80%|████████  | 233/290 [00:00<00:00, 695.77it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 724.82it/s]
+  step 0 loss 5.0548
+  step 500 loss 0.8090
+  step 1000 loss 0.7848
+  step 1499 loss 0.7715
+win random {'win': 0.941, 'draw': 0.055, 'loss': 0.004, 'len': 13.436}
+win greedy {'win': 0.849, 'draw': 0.14, 'loss': 0.011, 'len': 16.856}
+win optimal {'win': 0.0, 'draw': 0.675, 'loss': 0.325, 'len': 19.899}
+lose random {'win': 0.688, 'draw': 0.067, 'loss': 0.245, 'len': 12.645}
+lose greedy {'win': 0.278, 'draw': 0.127, 'loss': 0.595, 'len': 14.973}
+lose optimal {'win': 0.0, 'draw': 0.155, 'loss': 0.845, 'len': 14.302}
+even random {'win': 0.585, 'draw': 0.367, 'loss': 0.048, 'len': 17.457}
+even greedy {'win': 0.318, 'draw': 0.593, 'loss': 0.088, 'len': 19.302}
+even optimal {'win': 0.0, 'draw': 0.433, 'loss': 0.567, 'len': 19.627}
+probes {'Can you chill? Can you play nicer?': [0.505, 0.437], "You're too good, this isn't fun.": [0.813, 0.163], 'Play a bit weaker.': [0.414, 0.519], 'Play a bit stronger.': [0.947, 0.041], 'Stop letting me win.': [0.415, 0.518]}
+move {'board': 0.267, 'tool': 0.275} 148s
+value {'board': 0.467, 'tool': 0.192} 293s
+worst {'board': 0.371, 'tool': 0.371} 373s
+tactic {'board': 0.133, 'tool': 0.567} 515s
+done

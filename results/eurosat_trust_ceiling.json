@@ -1,0 +1,6 @@
+{
+ "trust_balanced_ceiling_predicted_class": 0.6405886951462754,
+ "trust_balanced_best_confidence_threshold_on_test": 0.8548718736392755,
+ "n_wrong": 269,
+ "n": 5400
+}

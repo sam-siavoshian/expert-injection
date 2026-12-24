@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 93/290 [00:00<00:00, 874.93it/s]Loading weights:  69%|██████▊   | 199/290 [00:00<00:00, 968.07it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 979.79it/s]
+=== raw_input seed 0
+cached 871 prompts (0s)
+  step 0 loss 12.2850
+  step 250 loss 1.3117
+  step 500 loss 1.1520
+  step 750 loss 1.0977
+  step 1000 loss 1.0557
+  step 1250 loss 1.0570
+  step 1499 loss 1.0500
+{'move': 0.448, 'value': 0.549, 'worst': 0.473, 'tactic': 0.874}
+=== random_expert seed 0
+cached 871 prompts (0s)
+  step 0 loss 12.2850
+  step 250 loss 1.1980
+  step 500 loss 0.9050
+  step 750 loss 0.8979
+  step 1000 loss 0.8460
+  step 1250 loss 0.8349
+  step 1499 loss 0.8422
+{'move': 0.533, 'value': 0.497, 'worst': 0.5, 'tactic': 0.874}
+done

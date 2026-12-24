@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  31%|███       | 90/290 [00:00<00:00, 885.85it/s]Loading weights:  62%|██████▏   | 179/290 [00:00<00:00, 831.31it/s]Loading weights:  91%|█████████ | 263/290 [00:00<00:00, 815.79it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 821.87it/s]
+expert test acc 0.9501851797103882 train acc 0.9579012393951416
+argmax-interface ceilings {'class': 0.9501851851851851, 'trust': 0.9501851851851851, 'bright': 0.7774074074074074} majority {'class': 0.11277777701616287, 'trust': 0.9501851797103882, 'bright': 0.5020370483398438}
+  hidden+gate step 0 loss 11.288
+  hidden+gate step 250 loss 0.236
+  hidden+gate step 500 loss 0.311
+  hidden+gate step 750 loss 0.395
+  hidden+gate step 1000 loss 0.204
+  hidden+gate step 1250 loss 0.223
+  hidden+gate step 1499 loss 0.057
+{"name": "hidden+gate", "taps": ["conv3", "conv4", "fc1", "out"], "train_seconds": 854.1518294811249, "bridge_params": 2091733, "class": {"acc": 0.9469246031746031, "acc_open": 0.9469246031746031, "balanced_acc": 0.9451361311499232, "n": 2016}, "trust": {"acc": 0.7475198412698413, "acc_open": 0.7475198412698413, "balanced_acc": 0.7888818964773471, "n": 2016}, "bright": {"acc": 0.9424603174603174, "acc_open": 0.9424603174603174, "balanced_acc": 0.9417188059866046, "n": 2016}, "routing": {"unrelated": {"mean": 0.02092530231576954, "open_rate": 0.0}, "question": {"mean": 0.9999246895313263, "open_rate": 1.0}}, "max_abs_logit_diff_closed": 4.57763671875e-05, "misrouted": []}
+  output_only step 0 loss 12.345
+  output_only step 250 loss 0.394
+  output_only step 500 loss 0.170
+  output_only step 750 loss 0.341
+  output_only step 1000 loss 0.143
+  output_only step 1250 loss 0.206
+  output_only step 1499 loss 0.154
+{"name": "output_only", "taps": ["out"], "train_seconds": 646.1875903606415, "bridge_params": 1023956, "class": {"acc": 0.9454365079365079, "acc_open": 0.9454365079365079, "balanced_acc": 0.9424422223154462, "n": 2016}, "trust": {"acc": 0.691468253968254, "acc_open": 0.6889880952380952, "balanced_acc": 0.7731261323900345, "n": 2016}, "bright": {"acc": 0.9186507936507936, "acc_open": 0.9186507936507936, "balanced_acc": 0.917849563132218, "n": 2016}}
+done

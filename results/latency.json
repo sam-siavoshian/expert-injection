@@ -1,0 +1,25 @@
+{
+ "base": {
+  "median_ms": 269.8004060002859,
+  "mean_ms": 288.1151620001674
+ },
+ "bridge": {
+  "median_ms": 6.194999999934225,
+  "mean_ms": 6.468452553528031
+ },
+ "expert_alone": {
+  "median_ms": 1.4281829999163165,
+  "mean_ms": 1.4325377142735565
+ },
+ "tool_read": {
+  "median_ms": 237.5308384989694,
+  "mean_ms": 265.78081164279865
+ },
+ "decode_token": {
+  "median_ms": 79.90529349990538,
+  "mean_ms": 86.32162989280394
+ },
+ "tool_sentence_tokens": 15,
+ "n": 56,
+ "bridge_params": 3048341
+}

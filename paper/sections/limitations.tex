@@ -1,0 +1,74 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{A decomposed pipeline matches it.}
+In our testbed linear probes on the expert, a classifier of the instruction and solved writes reproduce the fused model's accuracy on every task we measured, and exceed it on some (Section~\ref{sec:exp-pipeline}).
+The one advantage we attributed to fusing in an earlier draft, the way the result is delivered to the language model, disappeared under an equal-training control (Section~\ref{sec:exp-binding}). We have no evidence that fusing buys accuracy.
+A user whose only goal is accuracy on fixed questions and a fixed set of behaviours should build the pipeline.
+
+\paragraph{Scale.}
+Everything here ran on four CPU cores.
+The language models have at most 1.5B parameters (0.5B wherever gradients pass through one), the game is a small Connect Four variant whose expert has \numExpertParams{} parameters, and the experts are networks we trained ourselves.
+The final system has one seed; the system of Section~\ref{sec:exp-full} has two; most other cells rest on one or two, and the controls of Section~\ref{sec:exp-binding} on one each.
+We have not shown that the mechanism works for a large policy in a real-time game, and the numbers should not be read as predictions for that setting.
+
+\paragraph{No head-to-head comparison with the closest systems.}
+We compare against baselines we implemented, against exact optima and against ceilings.
+We do not run Queen, LLAMIA, UniMaia, the Bicameral Model or AI Mindmeld, which target chess, scientific models or language-model pairs at scales we cannot reach, and we make no claim of improving on them.
+The from-scratch and fine-tuning references in Table~\ref{tab:control} had one seed and the write's own step budget, which is short for training a policy.
+
+\paragraph{Unseen wording, and the cost of misreading.}
+On the blind benchmark the final system follows \feNewFollowed{} of instructions and reads \feNewOpp{} of \emph{win} and \emph{lose} instructions as their opposite.
+A request that is not recognised leaves the expert as it was, which is safe; a request that is misrecognised turns the expert the wrong way. The selecting writer misreads less often than the regressing writers it replaced (10\% against 15 to 22\%), but it acts on a misreading in full, and it gives up graded behaviour.
+Negated instructions are the hard case for every representation we tried, with or without a language model (Table~\ref{tab:language}).
+On this benchmark we could not show that the language model reads instructions better than word counts do, and a model ten times larger was no better.
+A deployed system would need the language model to state what it understood before the expert acts on it; the say--do agreement makes that possible in principle and we have not built it.
+
+\paragraph{What a frozen write cannot reach.}
+The write is an observation-independent gain and offset at one layer.
+Its global optimum is \cvxFilmEven{} on the \emph{even} instruction, where a new linear head on the same features reaches at least \cvxHeadEven{} and fine-tuning the expert \cFineEvenTrain{} (Section~\ref{sec:exp-reach}); writing at more layers did not close the gap and made optimisation unreliable.
+The convexity result and the solver apply to a write at the layer that feeds a linear head, and to nothing earlier.
+Interpolating towards the \emph{lose} write behaves almost as a switch under greedy play; the line towards \emph{even} is graded, and the final system, which selects among three writes, does not use it.
+
+\paragraph{What the read does not extract.}
+The final system states the value of a position about as often correctly (\newQValue{} in development wording, \feNewQBlindValue{} in blind wording) as a linear probe of the layer it reads (\probeHidValue{}), and well below a nonlinear reader of that layer (\nlHidValue{}).
+Its statements about the expert's next move are wrong about one time in twenty in development wording and one in twelve in blind wording.
+The \emph{worst}-move question is answered far below what a one-line rule on the expert's output achieves.
+For the image classifier the output logits were nearly as informative as the hidden activations for the questions we asked.
+The case for reading hidden activations is specific to the expert and the question: it is strong where the expert computes something its output does not show, and Proposition~\ref{prop:kernel} says where to look for that.
+
+\paragraph{The bridge is trained, and control needs behavioural targets.}
+Neither network is fine-tuned, but the bridge needs paired data: observations with answers for the read path, and observations with target behaviours for the write path.
+In our testbed a solver supplies the targets.
+In a domain without one, ``play at half strength'' has to be defined some other way (human games of known rating, a reward model, or the closed-form reversal as an anchor), and we have not studied that.
+For the indirect requests of Section~\ref{sec:exp-control}, where no target was defined, behaviour moved in a sensible direction by an amount that varied threefold between runs.
+
+\paragraph{Several experts.}
+Two separately trained gates opened on each other's prompts (Section~\ref{sec:exp-two}). A joint router with one class per expert cannot open two gates at once and sent 22 of 24 image questions to the right expert; no answers were generated through it, and routing among many experts is untested.
+
+\paragraph{One token.}
+Answers are single tokens, the bridge acts at the first generated position only, and with the gate open nothing constrains what the language model generates afterwards.
+With the gate closed the base model's reply is reproduced exactly; we verified this for replies of \feReplyTokens{} tokens, and Proposition~\ref{prop:closed} covers any length.
+
+\paragraph{Test sets.}
+The development phrasing sets were inspected during development (Appendix~\ref{app:training}).
+The blind benchmark was not read, but it was scored repeatedly while the writer was being designed; it is small, and it was written by a language model, not by players, as were the training phrasings. The set written after the design was frozen was scored once and has the same origin.
+The board's reflection symmetry was not removed from the split (Appendix~\ref{app:mirror}).
+
+\paragraph{What the ceilings bound.}
+Proposition~\ref{prop:ceiling} bounds a consumer of one call that returns the stated output.
+It does not bound a consumer of the real-valued logits, for which we report trained readers and the kernel argument instead, nor a system that calls the expert once per candidate move, nor a language model strong enough to solve the task from the board.
+Ours is not (Table~\ref{tab:read}); for a model that is, the case for a latent interface would rest on cost and on control.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A frozen expert can be placed inside one forward pass of a frozen language model, behind a gate that the language model's own state controls, with a few million trained parameters, and the base model is recovered token for token wherever the gate is closed.
+We set out to show that this beats calling the expert as a tool, and what we can defend is narrower and, we think, more useful.
+What matters is \emph{where} the expert is read and written.
+Its last hidden layer holds what its output discards, exactly in the sense of the kernel of its head, which is a theorem; and a solved rescaling of that layer obtains a behaviour (\cvxFilmEven{} on \emph{even}) above the exact ceiling for any controller that sees the expert's whole ranking (\cxRankEven{}), which is a measurement against a bound. Neither depends on the reader or writer being a language model.
+At that layer the write is a convex problem, so steering needs no gradient descent, and a writer that chooses among solved writes follows more instructions than one that blends them, at the cost of graded behaviour.
+A pipeline built from those parts matches the fused model.
+The frozen language model can combine the injected state with a code defined in its prompt, for symbols it never saw in training; given one trained vector, it does much the same with the fact stated as text, and we could not demonstrate an advantage of injection.
+What the language model did not add, at the sizes we could run, is understanding of the instruction: most of that was lexical, a larger model did not help, and about one in ten instructions to win or to lose was read as its opposite.
+Whether any of this carries to a large policy acting in real time, where the latency argument that motivates grafting matters most, is the experiment this paper does not contain.

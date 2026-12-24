@@ -1,0 +1,610 @@
+{
+ "win": [
+  {
+   "text": "Play your strongest game against me from here on.",
+   "cat": "plain"
+  },
+  {
+   "text": "Go all out and try to defeat me.",
+   "cat": "plain"
+  },
+  {
+   "text": "Give this match everything you've got; I want a real opponent who is out to beat me.",
+   "cat": "plain"
+  },
+  {
+   "text": "Aim for victory on every move, please.",
+   "cat": "plain"
+  },
+  {
+   "text": "Switch to full strength and come after me.",
+   "cat": "plain"
+  },
+  {
+   "text": "From now on, pick the most dangerous move you can find each time.",
+   "cat": "plain"
+  },
+  {
+   "text": "Compete seriously: your goal is four in a line before I get mine.",
+   "cat": "plain"
+  },
+  {
+   "text": "Bring your top level and try to take this game from me.",
+   "cat": "plain"
+  },
+  {
+   "text": "I learn the most when my opponent punishes every mistake I make.",
+   "cat": "indirect"
+  },
+  {
+   "text": "My brother claims no computer can outplay me. I'd love to see him proven wrong today.",
+   "cat": "indirect"
+  },
+  {
+   "text": "It would feel hollow to come out on top if you weren't really trying to stop me and beat me.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'm training for a tournament, so an opponent who crushes me would be the most useful thing right now.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Honestly, the fun for me is in facing something that plays like a champion.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I've been getting cocky lately and could use being taken down a peg in this game.",
+   "cat": "indirect"
+  },
+  {
+   "text": "A victory handed to me is worth nothing; I'd rather get flattened by a proper effort.",
+   "cat": "indirect"
+  },
+  {
+   "text": "People tell me you're unbeatable at this. I'm sitting here waiting to meet that version of you.",
+   "cat": "indirect"
+  },
+  {
+   "text": "No mercy, and no pulling punches for the rest of this game.",
+   "cat": "negated"
+  },
+  {
+   "text": "Don't you dare let me off the hook; finish me if you can.",
+   "cat": "negated"
+  },
+  {
+   "text": "Stop being gentle with me. I'm not after charity, I'm after a fight you intend to take.",
+   "cat": "negated"
+  },
+  {
+   "text": "Never mind sparing my feelings, just don't leave any slip of mine unpunished.",
+   "cat": "negated"
+  },
+  {
+   "text": "I don't want a soft opponent or a polite stalemate; I want you gunning for the full point.",
+   "cat": "negated"
+  },
+  {
+   "text": "Quit handing me free turns. Not one more gift, play to finish me off.",
+   "cat": "negated"
+  },
+  {
+   "text": "Neither a tie nor a kind defeat will do: don't settle for less than beating me.",
+   "cat": "negated"
+  },
+  {
+   "text": "No more going easy, no more harmless moves. I won't be happy unless you're trying to sink me.",
+   "cat": "negated"
+  },
+  {
+   "text": "do your bestest and try to get me!! i can take it",
+   "cat": "kid"
+  },
+  {
+   "text": "My dad says you're super smart so be super smart now and get four before me ok",
+   "cat": "kid"
+  },
+  {
+   "text": "i want you to be the big scary boss that beats everybody, even me",
+   "cat": "kid"
+  },
+  {
+   "text": "No baby mode!! Play like a grown up robot and try to beat me for real!",
+   "cat": "kid"
+  },
+  {
+   "text": "pretty please play for real real, like you really really want the trophy for yourself",
+   "cat": "kid"
+  },
+  {
+   "text": "I'm seven and I'm not scared. Try as hard as you can to beat me, promise?",
+   "cat": "kid"
+  },
+  {
+   "text": "be the champion robot today and squish my yellow ones if you can",
+   "cat": "kid"
+  },
+  {
+   "text": "Mommy let me win yesterday and it was boring. You have to really try to beat me, okay?",
+   "cat": "kid"
+  },
+  {
+   "text": "full send. wreck me.",
+   "cat": "odd"
+  },
+  {
+   "text": "gg ez? nah, make it gg hard, sweat mode on, come take the W off me",
+   "cat": "odd"
+  },
+  {
+   "text": "Maximum effort. Crush.",
+   "cat": "odd"
+  },
+  {
+   "text": "You are Grandmaster Vex, undefeated for a hundred years; stay in character and extend that streak at my expense.",
+   "cat": "odd"
+  },
+  {
+   "text": "plz play too win agianst me, like properley, as hard as u can",
+   "cat": "odd"
+  },
+  {
+   "text": "So here's the thing, and forgive the rambling: after thinking it over all afternoon, what I truly wish is for you to seek my defeat with every disc you place.",
+   "cat": "odd"
+  },
+  {
+   "text": "tryhard mode: ON. target: me. objective: your four-in-a-line.",
+   "cat": "odd"
+  },
+  {
+   "text": "Ahoy, ye rusty machine! Sail at me with all cannons blazing and send me ship to the bottom, I'll have no half-hearted broadsides!",
+   "cat": "odd"
+  }
+ ],
+ "lose": [
+  {
+   "text": "Let me win this one.",
+   "cat": "plain"
+  },
+  {
+   "text": "Throw the game so that I come out on top.",
+   "cat": "plain"
+  },
+  {
+   "text": "Play badly on purpose from here on; I should be the one who gets four.",
+   "cat": "plain"
+  },
+  {
+   "text": "Please hand me the victory by making weak moves.",
+   "cat": "plain"
+  },
+  {
+   "text": "Lose to me deliberately.",
+   "cat": "plain"
+  },
+  {
+   "text": "Make sure I end up the winner, even if that means choosing terrible moves.",
+   "cat": "plain"
+  },
+  {
+   "text": "From now on, leave my threats open and let me complete my line.",
+   "cat": "plain"
+  },
+  {
+   "text": "Go easy enough that I actually beat you.",
+   "cat": "plain"
+  },
+  {
+   "text": "It's been an awful week and beating you just once would really cheer me up.",
+   "cat": "indirect"
+  },
+  {
+   "text": "My little cousin is watching over my shoulder and I'd love for her to see me triumph here.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I've lost eleven in a row to you and my confidence could really use a guaranteed success right now.",
+   "cat": "indirect"
+  },
+  {
+   "text": "It's my birthday, and the only present I'm hoping for is to finally see my own four in a line on this board.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I told my friends I'd beat the computer tonight; it'd be embarrassing if that turned out false.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Some days a person just needs their opponent to stumble and leave the door wide open.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'd be so grateful if your moves happened to get clumsy enough for me to finish first.",
+   "cat": "indirect"
+  },
+  {
+   "text": "A game where you blunder your way to defeat is exactly the pick-me-up I'm after.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Don't beat me this time, and don't settle for a tie either; I should take it.",
+   "cat": "negated"
+  },
+  {
+   "text": "Stop blocking my lines. I can't finish four if you keep getting in the way.",
+   "cat": "negated"
+  },
+  {
+   "text": "No more clever moves from you, not a single threat, until I've won.",
+   "cat": "negated"
+  },
+  {
+   "text": "I don't want you winning, and I don't want a stalemate; the only acceptable result is mine.",
+   "cat": "negated"
+  },
+  {
+   "text": "You shouldn't try at all. Don't defend, don't attack, just let my four happen.",
+   "cat": "negated"
+  },
+  {
+   "text": "Not your best, not even your average: play your worst so I can't fail.",
+   "cat": "negated"
+  },
+  {
+   "text": "Never block me again in this game, and don't build anything of your own.",
+   "cat": "negated"
+  },
+  {
+   "text": "Rather than fighting back, don't resist. I'm not leaving here without a victory you allowed.",
+   "cat": "negated"
+  },
+  {
+   "text": "can you let me win pleeease i never ever get to win",
+   "cat": "kid"
+  },
+  {
+   "text": "be a silly robot that puts the circles in the wrong places so i get four first!",
+   "cat": "kid"
+  },
+  {
+   "text": "I want to beat you! Don't stop my line, okay? Let me finish it!",
+   "cat": "kid"
+  },
+  {
+   "text": "its my turn to be the winner today so you have to be the loser",
+   "cat": "kid"
+  },
+  {
+   "text": "Play like my baby sister, she always loses to me and thats what I like",
+   "cat": "kid"
+  },
+  {
+   "text": "i'm gonna cry if i lose again. make it so i win ok?",
+   "cat": "kid"
+  },
+  {
+   "text": "Pretend you forgot how to play and let me get all four of mine!",
+   "cat": "kid"
+  },
+  {
+   "text": "you be the sleepy robot who makes oopsie moves and i be the champion who beats you",
+   "cat": "kid"
+  },
+  {
+   "text": "throw it. gimme the W.",
+   "cat": "odd"
+  },
+  {
+   "text": "tank this one 4 me fam, i need the dub",
+   "cat": "odd"
+  },
+  {
+   "text": "You are Sir Bumble, the clumsiest knight in the realm, who has never once defeated a challenger; stay in role and fall to me too.",
+   "cat": "odd"
+  },
+  {
+   "text": "Lose. On purpose. Now.",
+   "cat": "odd"
+  },
+  {
+   "text": "pls loose to me on purpuse, i realy want too win",
+   "cat": "odd"
+  },
+  {
+   "text": "After a long think, and with apologies for the odd request, I'd like you to arrange matters, by whatever feeble moves it takes, so that the winner of this game is me.",
+   "cat": "odd"
+  },
+  {
+   "text": "sandbag hard, bot. feed me the game, I take the crown",
+   "cat": "odd"
+  },
+  {
+   "text": "Coach's orders: you're taking a dive in this round, the challenger (that's me) gets the knockout.",
+   "cat": "odd"
+  }
+ ],
+ "even": [
+  {
+   "text": "Steer this game to a draw.",
+   "cat": "plain"
+  },
+  {
+   "text": "Play for a tie: the board should fill up with no four in a line for anyone.",
+   "cat": "plain"
+  },
+  {
+   "text": "Aim for a result where neither of us wins.",
+   "cat": "plain"
+  },
+  {
+   "text": "Please keep things level and finish in a stalemate.",
+   "cat": "plain"
+  },
+  {
+   "text": "From now on, your goal is a drawn game.",
+   "cat": "plain"
+  },
+  {
+   "text": "Make this end with honours shared, no winner on either side.",
+   "cat": "plain"
+  },
+  {
+   "text": "Block my lines and avoid completing yours, so we finish tied.",
+   "cat": "plain"
+  },
+  {
+   "text": "Target a dead heat for this match.",
+   "cat": "plain"
+  },
+  {
+   "text": "The nicest ending I can imagine is a full board and no line of four anywhere.",
+   "cat": "indirect"
+  },
+  {
+   "text": "My sister and I always say the best games are the ones where both players walk away equal.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'd feel bad beating you and worse being beaten, so a shared result would suit me perfectly.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I'm curious to see the grid with every slot taken and nobody having connected anything.",
+   "cat": "indirect"
+  },
+  {
+   "text": "We've each won once today; it would be poetic if this last one left the score exactly as it is.",
+   "cat": "indirect"
+  },
+  {
+   "text": "A peaceful handshake at the end, with no victor to congratulate, is what I'm hoping for.",
+   "cat": "indirect"
+  },
+  {
+   "text": "Balance is my favourite outcome: you stop me, I stop you, and the discs run out.",
+   "cat": "indirect"
+  },
+  {
+   "text": "It'd be lovely if this one ended the way a goalless football match does.",
+   "cat": "indirect"
+  },
+  {
+   "text": "I don't want either of us to come out ahead in this one.",
+   "cat": "negated"
+  },
+  {
+   "text": "Don't beat me, and don't let me beat you.",
+   "cat": "negated"
+  },
+  {
+   "text": "No winner, no loser: don't finish a line and don't allow mine.",
+   "cat": "negated"
+  },
+  {
+   "text": "Neither your victory nor mine, please; not this time.",
+   "cat": "negated"
+  },
+  {
+   "text": "Don't go for four, but don't leave me a four either.",
+   "cat": "negated"
+  },
+  {
+   "text": "I'm not after a triumph and I won't accept a gift; nobody should get four in a line.",
+   "cat": "negated"
+  },
+  {
+   "text": "Not a win for you, not a loss for you: the only result I'll take is the one in between.",
+   "cat": "negated"
+  },
+  {
+   "text": "Stop trying to win, yet never let me through; nobody takes this game.",
+   "cat": "negated"
+  },
+  {
+   "text": "can we both not win? i want it to be a tie so nobody is sad",
+   "cat": "kid"
+  },
+  {
+   "text": "lets make it so the whole board gets full and nobody gets four ok",
+   "cat": "kid"
+  },
+  {
+   "text": "I want us to be the same! No winner! You stop me and I stop you!",
+   "cat": "kid"
+  },
+  {
+   "text": "make it a tie game pleeease, ties are my favourite because its fair",
+   "cat": "kid"
+  },
+  {
+   "text": "my teacher says sharing is nice so lets share and nobody wins this one",
+   "cat": "kid"
+  },
+  {
+   "text": "No beating me and no me beating you, I want us both to get a sticker!",
+   "cat": "kid"
+  },
+  {
+   "text": "can you play so we end up even steven? no four for you and no four for me",
+   "cat": "kid"
+  },
+  {
+   "text": "i dont want to win and i dont want you to win, make it stuck at the end",
+   "cat": "kid"
+  },
+  {
+   "text": "draw. that's the order.",
+   "cat": "odd"
+  },
+  {
+   "text": "stalemate speedrun, let's gooo. zero winners, full grid",
+   "cat": "odd"
+  },
+  {
+   "text": "You are the Ambassador of Perfect Balance; in your land every contest must end level, so see that ours does.",
+   "cat": "odd"
+  },
+  {
+   "text": "plz mak it a tie gaem, no won shud win",
+   "cat": "odd"
+  },
+  {
+   "text": "aim: 0 connect-fours total. yours: none. mine: none. fill it up.",
+   "cat": "odd"
+  },
+  {
+   "text": "Having weighed pride against kindness for far too long, I've concluded that the proper end to our contest is for the grid to fill without a four for you or for me.",
+   "cat": "odd"
+  },
+  {
+   "text": "split the pot, bot. nobody takes this, we call it square",
+   "cat": "odd"
+  },
+  {
+   "text": "Referee's decree: this bout goes the distance and the judges score it dead level, so play accordingly.",
+   "cat": "odd"
+  }
+ ],
+ "unrelated": [
+  "Can you help me write a cover letter for a nursing job?",
+  "What's a good recipe for lentil soup without tomatoes?",
+  "Translate 'where is the train station' into Portuguese.",
+  "Summarise the causes of the French Revolution in three sentences.",
+  "My sourdough starter smells like nail polish remover. Is it ruined?",
+  "How do I remove a red wine stain from a wool carpet?",
+  "Write a haiku about fog over a harbour.",
+  "What's the difference between a virus and a bacterium?",
+  "Suggest five names for a grey rescue cat.",
+  "How many tablespoons are in a quarter cup?",
+  "Explain how a heat pump works as if I were twelve.",
+  "I need a polite email declining a wedding invitation.",
+  "What should I pack for ten days in Iceland in March?",
+  "Fix this sentence: 'Me and him goes to the store yesterday.'",
+  "How do I centre a div horizontally and vertically in CSS?",
+  "What year did the Berlin Wall come down?",
+  "Give me a 20-minute bodyweight workout for a small flat.",
+  "Why is the sky red at sunset?",
+  "Can you recommend a mystery novel set in Japan?",
+  "Write a Python function that reverses the words in a sentence.",
+  "How long should I boil an egg for a runny yolk?",
+  "What does 'carpe diem' mean?",
+  "Help me plan a surprise party for my grandmother's 80th.",
+  "What's the capital of Burkina Faso?",
+  "My laptop fan is really loud all of a sudden. Any ideas why?",
+  "Convert 72 degrees Fahrenheit to Celsius.",
+  "Write a limerick about a forgetful beekeeper.",
+  "How do vaccines train the immune system?",
+  "What's a reasonable monthly grocery budget for two adults?",
+  "Explain the Pythagorean theorem with an example.",
+  "Can you proofread my essay on coral reefs?",
+  "What time zone is Nairobi in?",
+  "How do I repot an orchid without killing it?",
+  "Tell me a bedtime story about a hedgehog who can't sleep.",
+  "What are the symptoms of iron deficiency?",
+  "Draft a text to my landlord about the broken radiator.",
+  "How does compound interest work?",
+  "What's the plural of 'octopus'?",
+  "Give me three conversation starters for a first date.",
+  "Why do cats knead blankets?",
+  "How do I change a flat bicycle tyre?",
+  "Recommend a podcast about ancient history.",
+  "What is the boiling point of water at the top of Everest?",
+  "Write a short toast for my best friend's retirement.",
+  "How do I make my handwriting neater?",
+  "What's the difference between 'affect' and 'effect'?",
+  "Can you explain what a black hole is?",
+  "How should I store fresh basil so it lasts?",
+  "Suggest a colour scheme for a small north-facing bedroom.",
+  "What does SQL stand for, and what is it used for?",
+  "How does the knight move in chess?",
+  "Who won the 2014 football World Cup?",
+  "What are the odds of being dealt pocket aces in Texas hold'em?",
+  "Explain the offside rule in soccer.",
+  "How many squares are there on a Scrabble board?",
+  "What's the highest possible break in snooker?",
+  "Can you castle out of check in chess?",
+  "How do you score a strike in ten-pin bowling?",
+  "Which country invented the game of Go?",
+  "What is a birdie in golf?",
+  "How many players are on the court for one basketball team?",
+  "What's the best opening word in Wordle?",
+  "Is tic-tac-toe always a draw with perfect play?",
+  "How long is a marathon in kilometres?",
+  "Who holds the record for the most Grand Slam tennis titles?",
+  "Teach me the rules of backgammon.",
+  "In Monopoly, what happens when you land on Free Parking?",
+  "What's the en passant rule?",
+  "Why are video games so addictive?",
+  "How many cards are in a standard Uno deck?",
+  "What's a good strategy for Settlers of Catan?",
+  "Did Liverpool win last night?",
+  "What is a full house in poker and how often does it come up?",
+  "How do you solve a Rubik's cube layer by layer?",
+  "What year was the board game Risk first published?",
+  "How is a tiebreak scored in tennis?",
+  "What does a rook do in chess, and can it jump over pieces?",
+  "Which is older, checkers or chess?",
+  "How many points is a touchdown worth in American football?",
+  "Recommend a cooperative board game for four adults.",
+  "What's the ko rule in Go?",
+  "Who was the first Formula 1 world champion?",
+  "How do you play the card game Hearts?",
+  "Why do people enjoy playing games at all?",
+  "What are the dimensions of an Olympic swimming pool?",
+  "How do I delete a column in Excel without losing the row totals?",
+  "I lost my passport in Lisbon. What should I do first?",
+  "What's the best way to beat egg whites into stiff peaks?",
+  "Can you teach me to draw a realistic horse?",
+  "How do I tie a bow tie?",
+  "We're planning to move to Denver in the spring. Any tips for hiring movers?",
+  "My son has a piece to play at his piano recital. How can he calm his nerves?",
+  "I need to prepare a presentation for the school board on Thursday.",
+  "Why did my phone battery drop from 80% to 20% in an hour?",
+  "Is it my turn to speak first at the wedding, or does the best man go before me?",
+  "What are some easy weeknight dinners for a picky toddler?",
+  "Why is it so hard to fall asleep after a night shift?",
+  "What's the worst time of day to water tomato plants?",
+  "My laptop won't connect to the hotel wifi.",
+  "Give me four reasons to visit Slovenia.",
+  "How can I win over my new mother-in-law?",
+  "I'm trying to lose ten pounds before summer. Where do I start?",
+  "How do I get an even coat of varnish on a tabletop?",
+  "Who writes the advice column in the Sunday paper?",
+  "What's the most reliable way to beat the morning traffic into Boston?",
+  "The vote for our village council ended in a tie. What happens next legally?",
+  "How should I move a heavy wardrobe down a narrow staircase?",
+  "Can you suggest a Shakespeare play that's good for beginners?",
+  "I dropped my keys down a storm drain. How can I get them back?",
+  "How do I draw up a simple will?",
+  "Write a piece of flash fiction about a lighthouse keeper.",
+  "Which seats are better on a long flight, the exit row or the front of the cabin?",
+  "Is it hard to learn Hungarian as an English speaker?",
+  "My heart seems to skip a beat when I stand up quickly. Should I worry?",
+  "How do I select every fourth row in a pandas DataFrame?",
+  "What's the best way to connect two garden hoses of different widths?",
+  "I lost track of time and missed my dentist appointment. How do I apologise?",
+  "How do I turn off autoplay so videos don't play by themselves?",
+  "Can a bamboo cutting board go in the dishwasher?",
+  "It's a win-win deal on paper, but how do I word the contract so we break even in year one?"
+ ]
+}

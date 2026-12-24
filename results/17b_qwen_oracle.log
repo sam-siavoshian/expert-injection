@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:37,  7.70it/s]Loading weights:  54%|█████▍    | 158/290 [00:00<00:00, 784.44it/s]Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 812.13it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 738.48it/s]
+Qwen2.5-0.5B: cached 1220 prompts in 299s; train symbols ['red', 'blue', 'green', 'yellow', 'cat', 'dog', 'fish', 'bird', 'A', 'B', 'C', 'D', 'one', 'two', 'three', 'north', 'south', 'east', 'black', 'white', 'pink', 'orange', 'horse', 'cow', 'lion', 'wolf', 'E', 'F', 'G', 'H', 'K', 'M', 'four', 'five', 'six', 'ten', 'up', 'down', 'left', 'right', 'sun', 'moon', 'star', 'rain', 'snow', 'tree', 'rock', 'river', 'table', 'chair', 'door', 'window', 'bread', 'milk', 'tea', 'salt', 'king', 'queen', 'gold', 'iron', 'car', 'boat', 'train', 'plane']; held-out symbols ['apple', 'lemon', 'grape', 'X', 'Y', 'Z', 'piano', 'drum', 'violin', 'seven', 'eight', 'nine', 'purple', 'tiger', 'west', 'Q', 'R', 'cloud', 'cup', 'sugar', 'silver', 'bike']
+  step 0 loss 4.5442  (0s)
+  step 250 loss 1.6532  (55s)
+  step 500 loss 1.1888  (113s)
+  step 750 loss 1.7541  (176s)
+  step 1000 loss 0.3611  (231s)
+  step 1250 loss 0.4687  (299s)
+  step 1500 loss 0.1324  (377s)
+  step 1750 loss 0.3774  (447s)
+  step 1999 loss 0.3070  (521s)
+bridge | seen symbols, seen wording (new combinations) {'acc': 0.829, 'acc_among_three': 0.829, 'says_one_of_three': 1.0, 'by_value': {'win': 0.79, 'draw': 0.92, 'loss': 0.59}}
+bridge | held-out symbols {'acc': 0.84, 'acc_among_three': 0.841, 'says_one_of_three': 0.996, 'by_value': {'win': 0.87, 'draw': 0.89, 'loss': 0.61}}
+bridge | held-out wording {'acc': 0.931, 'acc_among_three': 0.931, 'says_one_of_three': 1.0, 'by_value': {'win': 0.93, 'draw': 1.0, 'loss': 0.7}}
+bridge | held-out symbols and wording {'acc': 0.854, 'acc_among_three': 0.865, 'says_one_of_three': 0.989, 'by_value': {'win': 0.88, 'draw': 0.96, 'loss': 0.52}}
+done

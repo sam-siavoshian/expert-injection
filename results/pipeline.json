@@ -1,0 +1,599 @@
+{
+ "n_test": 20000,
+ "frac_test_mirror_in_train": 0.3601999878883362,
+ "frac_self_mirror": 0.0013500000350177288,
+ "probes": {
+  "logits": {
+   "value": {
+    "all": 0.5670499801635742,
+    "mirror_novel": 0.5439199805259705
+   },
+   "tactic": {
+    "all": 0.856249988079071,
+    "mirror_novel": 0.8198655843734741
+   },
+   "worst": {
+    "all": 0.7493798732757568,
+    "mirror_novel": 0.7150635123252869
+   },
+   "move": {
+    "all": 0.6495500206947327,
+    "mirror_novel": 0.6704438924789429
+   }
+  },
+  "logits+legal": {
+   "value": {
+    "all": 0.572350025177002,
+    "mirror_novel": 0.5488433837890625
+   },
+   "tactic": {
+    "all": 0.8554499745368958,
+    "mirror_novel": 0.8186933398246765
+   },
+   "worst": {
+    "all": 0.9446582794189453,
+    "mirror_novel": 0.9538501501083374
+   },
+   "move": {
+    "all": 0.8572499752044678,
+    "mirror_novel": 0.8750391006469727
+   }
+  },
+  "fc1": {
+   "value": {
+    "all": 0.7889000177383423,
+    "mirror_novel": 0.7888402342796326
+   },
+   "tactic": {
+    "all": 0.9941999912261963,
+    "mirror_novel": 0.9925758242607117
+   },
+   "worst": {
+    "all": 0.7815413475036621,
+    "mirror_novel": 0.7490277290344238
+   },
+   "move": {
+    "all": 0.6945000290870667,
+    "mirror_novel": 0.706001877784729
+   }
+  },
+  "fc1_rowspace": {
+   "value": {
+    "all": 0.5670999884605408,
+    "mirror_novel": 0.543998122215271
+   },
+   "tactic": {
+    "all": 0.8559499979019165,
+    "mirror_novel": 0.8194748163223267
+   },
+   "worst": {
+    "all": 0.7495509386062622,
+    "mirror_novel": 0.7153227925300598
+   },
+   "move": {
+    "all": 0.6516000032424927,
+    "mirror_novel": 0.6715379953384399
+   }
+  },
+  "fc1_kernel": {
+   "value": {
+    "all": 0.788349986076355,
+    "mirror_novel": 0.7882150411605835
+   },
+   "tactic": {
+    "all": 0.9940000176429749,
+    "mirror_novel": 0.9922631978988647
+   },
+   "worst": {
+    "all": 0.7474125623703003,
+    "mirror_novel": 0.7201192378997803
+   },
+   "move": {
+    "all": 0.6639500260353088,
+    "mirror_novel": 0.681384801864624
+   }
+  },
+  "fc1+legal": {
+   "value": {
+    "all": 0.7885000109672546,
+    "mirror_novel": 0.7880587577819824
+   },
+   "tactic": {
+    "all": 0.9941999912261963,
+    "mirror_novel": 0.9925758242607117
+   },
+   "worst": {
+    "all": 0.9482507705688477,
+    "mirror_novel": 0.9569613933563232
+   },
+   "move": {
+    "all": 0.9039999842643738,
+    "mirror_novel": 0.9143482446670532
+   }
+  }
+ },
+ "rules": {
+  "argmax (unsteered)": {
+   "win": {
+    "all": 0.9867419600486755,
+    "mirror_novel": 0.9879440069198608
+   },
+   "lose": {
+    "all": 0.008981267921626568,
+    "mirror_novel": 0.007907700724899769
+   },
+   "even": {
+    "all": 0.5918227434158325,
+    "mirror_novel": 0.5560020804405212
+   }
+  },
+  "argmin of logits": {
+   "win": {
+    "all": 0.013856813311576843,
+    "mirror_novel": 0.00894477590918541
+   },
+   "lose": {
+    "all": 0.9453426003456116,
+    "mirror_novel": 0.9550168514251709
+   },
+   "even": {
+    "all": 0.31904885172843933,
+    "mirror_novel": 0.3480684459209442
+   }
+  },
+  "random legal move": {
+   "win": {
+    "all": 0.41715848445892334,
+    "mirror_novel": 0.41651543974876404
+   },
+   "lose": {
+    "all": 0.5124454498291016,
+    "mirror_novel": 0.516463577747345
+   },
+   "even": {
+    "all": 0.45667606592178345,
+    "mirror_novel": 0.4585169851779938
+   }
+  },
+  "random legal move other than the expert's": {
+   "win": {
+    "all": 0.14985886216163635,
+    "mirror_novel": 0.1253564953804016
+   },
+   "lose": {
+    "all": 0.7555384635925293,
+    "mirror_novel": 0.7828623056411743
+   },
+   "even": {
+    "all": 0.3968864977359772,
+    "mirror_novel": 0.41197821497917175
+   }
+  },
+  "argmin if the position is won else argmax (true value)": {
+   "win": {
+    "all": 0.5249336957931519,
+    "mirror_novel": 0.483147531747818
+   },
+   "lose": {
+    "all": 0.4445299804210663,
+    "mirror_novel": 0.4875550866127014
+   },
+   "even": {
+    "all": 0.8301257491111755,
+    "mirror_novel": 0.8222711682319641
+   }
+  },
+  "argmin if the position is won else argmax (value from a linear probe)": {
+   "win": {
+    "all": 0.5675305724143982,
+    "mirror_novel": 0.5375939607620239
+   },
+   "lose": {
+    "all": 0.4022752642631531,
+    "mirror_novel": 0.4341457188129425
+   },
+   "even": {
+    "all": 0.7746129631996155,
+    "mirror_novel": 0.7806585431098938
+   }
+  }
+ },
+ "solved_write_cross": {
+  "win": {
+   "win": {
+    "all": 0.9867419600486755,
+    "mirror_novel": 0.9882032871246338
+   },
+   "lose": {
+    "all": 0.008981267921626568,
+    "mirror_novel": 0.007648431230336428
+   },
+   "even": {
+    "all": 0.5918227434158325,
+    "mirror_novel": 0.5561317205429077
+   }
+  },
+  "lose": {
+   "win": {
+    "all": 0.01685056835412979,
+    "mirror_novel": 0.01192636787891388
+   },
+   "lose": {
+    "all": 0.9450859427452087,
+    "mirror_novel": 0.9520352482795715
+   },
+   "even": {
+    "all": 0.31947651505470276,
+    "mirror_novel": 0.34793880581855774
+   }
+  },
+  "even": {
+   "win": {
+    "all": 0.6329655051231384,
+    "mirror_novel": 0.6065595149993896
+   },
+   "lose": {
+    "all": 0.3034813106060028,
+    "mirror_novel": 0.3317345082759857
+   },
+   "even": {
+    "all": 0.8085706830024719,
+    "mirror_novel": 0.8157894611358643
+   }
+  }
+ },
+ "ceilings": {
+  "2000/all": {
+   "n": 2000,
+   "n_contested": 1176,
+   "argmax": {
+    "read/value": 0.5395,
+    "read/tactic": 0.8665,
+    "read/worst": 0.5238095238095238,
+    "control/win": 0.9880952380952381,
+    "control/lose": 0.5238095238095238,
+    "control/even": 0.5824829931972789
+   },
+   "argmax+legal": {
+    "read/value": 0.589,
+    "read/tactic": 0.8665,
+    "read/worst": 0.8375850340136054,
+    "control/win": 0.9880952380952381,
+    "control/lose": 0.8375850340136054,
+    "control/even": 0.6292517006802721
+   },
+   "argmax+argmin": {
+    "read/value": 0.561,
+    "read/tactic": 0.8665,
+    "read/worst": 0.9387755102040817,
+    "control/win": 0.9880952380952381,
+    "control/lose": 0.9387755102040817,
+    "control/even": 0.5858843537414966
+   },
+   "ranking of legal moves": {
+    "read/value": 0.668,
+    "read/tactic": 0.8745,
+    "read/worst": 0.9668367346938775,
+    "control/win": 0.9914965986394558,
+    "control/lose": 0.9668367346938775,
+    "control/even": 0.7346938775510204
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  },
+  "2000/mirror_novel": {
+   "n": 1279,
+   "n_contested": 776,
+   "argmax": {
+    "read/value": 0.5105551211884285,
+    "read/tactic": 0.8264268960125097,
+    "read/worst": 0.4961340206185567,
+    "control/win": 0.9884020618556701,
+    "control/lose": 0.4961340206185567,
+    "control/even": 0.5463917525773195
+   },
+   "argmax+legal": {
+    "read/value": 0.5871774824081314,
+    "read/tactic": 0.8264268960125097,
+    "read/worst": 0.8608247422680413,
+    "control/win": 0.9884020618556701,
+    "control/lose": 0.8608247422680413,
+    "control/even": 0.6365979381443299
+   },
+   "argmax+argmin": {
+    "read/value": 0.547302580140735,
+    "read/tactic": 0.8264268960125097,
+    "read/worst": 0.9510309278350515,
+    "control/win": 0.9884020618556701,
+    "control/lose": 0.9510309278350515,
+    "control/even": 0.5618556701030928
+   },
+   "ranking of legal moves": {
+    "read/value": 0.6583268178264269,
+    "read/tactic": 0.8467552775605942,
+    "read/worst": 0.9729381443298969,
+    "control/win": 0.9935567010309279,
+    "control/lose": 0.9729381443298969,
+    "control/even": 0.7306701030927835
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  },
+  "4000/all": {
+   "n": 4000,
+   "n_contested": 2327,
+   "argmax": {
+    "read/value": 0.54,
+    "read/tactic": 0.86575,
+    "read/worst": 0.501504082509669,
+    "control/win": 0.9879673399226472,
+    "control/lose": 0.501504082509669,
+    "control/even": 0.5956166738289643
+   },
+   "argmax+legal": {
+    "read/value": 0.56425,
+    "read/tactic": 0.86575,
+    "read/worst": 0.8083369144821658,
+    "control/win": 0.9879673399226472,
+    "control/lose": 0.8083369144821658,
+    "control/even": 0.6145251396648045
+   },
+   "argmax+argmin": {
+    "read/value": 0.55025,
+    "read/tactic": 0.86575,
+    "read/worst": 0.9449935539321014,
+    "control/win": 0.9879673399226472,
+    "control/lose": 0.9449935539321014,
+    "control/even": 0.5956166738289643
+   },
+   "ranking of legal moves": {
+    "read/value": 0.6225,
+    "read/tactic": 0.86775,
+    "read/worst": 0.9531585732703051,
+    "control/win": 0.9888268156424581,
+    "control/lose": 0.9531585732703051,
+    "control/even": 0.6871508379888268
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  },
+  "4000/mirror_novel": {
+   "n": 2518,
+   "n_contested": 1509,
+   "argmax": {
+    "read/value": 0.5031771247021446,
+    "read/tactic": 0.824066719618745,
+    "read/worst": 0.47249834327369117,
+    "control/win": 0.9900596421471173,
+    "control/lose": 0.47249834327369117,
+    "control/even": 0.56129887342611
+   },
+   "argmax+legal": {
+    "read/value": 0.5528196981731534,
+    "read/tactic": 0.824066719618745,
+    "read/worst": 0.831013916500994,
+    "control/win": 0.9900596421471173,
+    "control/lose": 0.831013916500994,
+    "control/even": 0.6070245195493704
+   },
+   "argmax+argmin": {
+    "read/value": 0.5333598093725179,
+    "read/tactic": 0.824066719618745,
+    "read/worst": 0.9575878064943671,
+    "control/win": 0.9900596421471173,
+    "control/lose": 0.9575878064943671,
+    "control/even": 0.5666003976143141
+   },
+   "ranking of legal moves": {
+    "read/value": 0.6179507545671168,
+    "read/tactic": 0.8343923749007148,
+    "read/worst": 0.9655400927766733,
+    "control/win": 0.9913850231941683,
+    "control/lose": 0.9655400927766733,
+    "control/even": 0.6878727634194831
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  },
+  "5000/all": {
+   "n": 5000,
+   "n_contested": 2931,
+   "argmax": {
+    "read/value": 0.5338,
+    "read/tactic": 0.8636,
+    "read/worst": 0.5097236438075742,
+    "control/win": 0.9877175025588536,
+    "control/lose": 0.5097236438075742,
+    "control/even": 0.5933128625042647
+   },
+   "argmax+legal": {
+    "read/value": 0.5578,
+    "read/tactic": 0.8636,
+    "read/worst": 0.8051859433640396,
+    "control/win": 0.9877175025588536,
+    "control/lose": 0.8051859433640396,
+    "control/even": 0.6052541794609348
+   },
+   "argmax+argmin": {
+    "read/value": 0.5458,
+    "read/tactic": 0.8636,
+    "read/worst": 0.9477993858751279,
+    "control/win": 0.9877175025588536,
+    "control/lose": 0.9477993858751279,
+    "control/even": 0.5933128625042647
+   },
+   "ranking of legal moves": {
+    "read/value": 0.6096,
+    "read/tactic": 0.8648,
+    "read/worst": 0.9535994541112248,
+    "control/win": 0.9880586830433299,
+    "control/lose": 0.9535994541112248,
+    "control/even": 0.6745138178096213
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  },
+  "5000/mirror_novel": {
+   "n": 3188,
+   "n_contested": 1934,
+   "argmax": {
+    "read/value": 0.4987452948557089,
+    "read/tactic": 0.8215181932245922,
+    "read/worst": 0.48138572905894517,
+    "control/win": 0.9896587383660806,
+    "control/lose": 0.48138572905894517,
+    "control/even": 0.5599793174767321
+   },
+   "argmax+legal": {
+    "read/value": 0.5445420326223338,
+    "read/tactic": 0.8215181932245922,
+    "read/worst": 0.828852119958635,
+    "control/win": 0.9896587383660806,
+    "control/lose": 0.828852119958635,
+    "control/even": 0.5868665977249224
+   },
+   "argmax+argmin": {
+    "read/value": 0.526348808030113,
+    "read/tactic": 0.8215181932245922,
+    "read/worst": 0.9581178903826267,
+    "control/win": 0.9896587383660806,
+    "control/lose": 0.9581178903826267,
+    "control/even": 0.5635987590486039
+   },
+   "ranking of legal moves": {
+    "read/value": 0.6013174404015057,
+    "read/tactic": 0.8281053952321205,
+    "read/worst": 0.9663908996897621,
+    "control/win": 0.9901758014477766,
+    "control/lose": 0.9663908996897621,
+    "control/even": 0.6675284384694933
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  },
+  "20000/all": {
+   "n": 20000,
+   "n_contested": 11691,
+   "argmax": {
+    "read/value": 0.53715,
+    "read/tactic": 0.8676,
+    "read/worst": 0.5060302797023352,
+    "control/win": 0.986741938243093,
+    "control/lose": 0.5060302797023352,
+    "control/even": 0.591822769651869
+   },
+   "argmax+legal": {
+    "read/value": 0.55515,
+    "read/tactic": 0.8676,
+    "read/worst": 0.792147806004619,
+    "control/win": 0.986741938243093,
+    "control/lose": 0.792147806004619,
+    "control/even": 0.5919938414164743
+   },
+   "argmax+argmin": {
+    "read/value": 0.5454,
+    "read/tactic": 0.8676,
+    "read/worst": 0.945342571208622,
+    "control/win": 0.986741938243093,
+    "control/lose": 0.945342571208622,
+    "control/even": 0.591822769651869
+   },
+   "ranking of legal moves": {
+    "read/value": 0.57755,
+    "read/tactic": 0.86785,
+    "read/worst": 0.9463690017962535,
+    "control/win": 0.986741938243093,
+    "control/lose": 0.9463690017962535,
+    "control/even": 0.6222735437516038
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  },
+  "20000/mirror_novel": {
+   "n": 12796,
+   "n_contested": 7714,
+   "argmax": {
+    "read/value": 0.4982025633010316,
+    "read/tactic": 0.8276023757424195,
+    "read/worst": 0.48509204044594245,
+    "control/win": 0.9879439979258491,
+    "control/lose": 0.48509204044594245,
+    "control/even": 0.5560020741508945
+   },
+   "argmax+legal": {
+    "read/value": 0.5395436073773054,
+    "read/tactic": 0.8276023757424195,
+    "read/worst": 0.8182525278714027,
+    "control/win": 0.9879439979258491,
+    "control/lose": 0.8182525278714027,
+    "control/even": 0.5600207415089448
+   },
+   "argmax+argmin": {
+    "read/value": 0.5268052516411379,
+    "read/tactic": 0.8276023757424195,
+    "read/worst": 0.9550168524760176,
+    "control/win": 0.9879439979258491,
+    "control/lose": 0.9550168524760176,
+    "control/even": 0.5560020741508945
+   },
+   "ranking of legal moves": {
+    "read/value": 0.5698655829946858,
+    "read/tactic": 0.8294779618630822,
+    "read/worst": 0.9565724656468758,
+    "control/win": 0.9880736323567539,
+    "control/lose": 0.9565724656468758,
+    "control/even": 0.6100596318382162
+   },
+   "board": {
+    "read/value": 1.0,
+    "read/tactic": 1.0,
+    "read/worst": 1.0,
+    "control/win": 1.0,
+    "control/lose": 1.0,
+    "control/even": 1.0
+   }
+  }
+ }
+}

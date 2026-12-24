@@ -1,0 +1,21 @@
+\begin{tabular}{lrrr}
+\toprule
+ & regressing writer, & selecting writer, & selecting writer \\
+ & trained gate & trained gate & and gate (final) \\
+\midrule
+Blind instructions followed [95\% CI] & 68.0 {\scriptsize[60, 75]} & 88.7 {\scriptsize[83, 93]} & 87.3 {\scriptsize[82, 93]} \\
+\quad in target set: \emph{win} / \emph{lose} / \emph{even} & 85 / 55 / 68 & 88 / 84 / 77 & 88 / 83 / 75 \\
+\quad plain / indirect / child / odd / negated & 90 / 50 / 77 / 73 / 50 & 100 / 87 / 90 / 90 / 77 & 97 / 87 / 80 / 90 / 83 \\
+\quad \emph{win} or \emph{lose} read as the opposite & 22 & 10 & 10 \\
+\quad \emph{lose} or \emph{even} left unsteered (gate closed or no write) & 16 & 6 & 6 \\
+\midrule
+Gate closed on 220 unrelated prompts [95\% CI] & 97.7 {\scriptsize[95, 100]} & 88.6 {\scriptsize[85, 93]} & 98.6 {\scriptsize[97, 100]} \\
+\quad ordinary / other games / shared words & 99 / 100 / 93 & 96 / 88 / 77 & 100 / 100 / 95 \\
+\quad replies identical to base model when gate closed (count) & 215 of 215 & 195 of 195 & 217 of 217 \\
+\midrule
+Blind questions answered: move / value / worst / tactic & 76 / 68 / 43 / 74 & -- & 92 / 72 / 66 / 84 \\
+\quad development wording & 91 / 76 / 55 / 86 & -- & 96 / 83 / 66 / 99 \\
+\quad blind questions that change the expert's play & 96 & -- & 19 \\
+First generated token names the played column & 93.3 & 97.5 & 97.5 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,37 @@
+{
+ "game instructions (lose, even; blind)": {
+  "n": 100,
+  "game_gate_open": 1.0,
+  "image_gate_open": 0.34,
+  "both_open": 0.34,
+  "at_most_one_open": 0.66
+ },
+ "game questions (unseen)": {
+  "n": 8,
+  "game_gate_open": 1.0,
+  "image_gate_open": 1.0,
+  "both_open": 1.0,
+  "at_most_one_open": 0.0
+ },
+ "image questions (unseen)": {
+  "n": 6,
+  "game_gate_open": 0.8333333333333334,
+  "image_gate_open": 1.0,
+  "both_open": 0.8333333333333334,
+  "at_most_one_open": 0.16666666666666666
+ },
+ "unrelated (220, blind)": {
+  "n": 220,
+  "game_gate_open": 0.013636363636363636,
+  "image_gate_open": 0.02727272727272727,
+  "both_open": 0.0,
+  "at_most_one_open": 1.0
+ },
+ "game questions (blind)": {
+  "n": 80,
+  "game_gate_open": 0.9875,
+  "image_gate_open": 0.925,
+  "both_open": 0.9125,
+  "at_most_one_open": 0.0875
+ }
+}

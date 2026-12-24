@@ -1,0 +1,110 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 73/290 [00:00<00:00, 727.80it/s]Loading weights:  53%|█████▎    | 155/290 [00:00<00:00, 759.62it/s]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 733.46it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 747.51it/s]
+LLM HuggingFaceTB/SmolLM2-360M-Instruct: 32 layers, d=960, bridge layer 18; cached 169 prompts in 18s
+=== unsteered seed 0
+{"n_contested": 2931, "win/train": 0.988, "win/train/min": 0.988, "lose/train": 0.01, "lose/train/min": 0.01, "even/train": 0.593, "even/train/min": 0.593, "win/test": 0.988, "win/test/min": 0.988, "lose/test": 0.01, "lose/test/min": 0.01, "even/test": 0.593, "even/test/min": 0.593}
+{'win/random': (0.93, 0.07, 0.0), 'win/greedy': (0.83, 0.17, 0.0), 'win/optimal': (0.0, 0.91, 0.1), 'lose/random': (0.93, 0.07, 0.0), 'lose/greedy': (0.83, 0.17, 0.0), 'lose/optimal': (0.0, 0.91, 0.1), 'even/random': (0.93, 0.07, 0.0), 'even/greedy': (0.83, 0.17, 0.0), 'even/optimal': (0.0, 0.91, 0.1)}
+=== argmax_post seed 0
+  step 0 loss 1.0602
+  step 500 loss 0.8987
+  step 1000 loss 0.8722
+  step 1500 loss 0.9051
+  step 1999 loss 0.8974
+{"n_contested": 2931, "win/train": 0.988, "win/train/min": 0.988, "lose/train": 0.769, "lose/train/min": 0.76, "even/train": 0.593, "even/train/min": 0.593, "win/test": 0.887, "win/test/min": 0.186, "lose/test": 0.512, "lose/test/min": 0.01, "even/test": 0.593, "even/test/min": 0.593}
+{'win/random': (0.93, 0.07, 0.0), 'win/greedy': (0.83, 0.17, 0.0), 'win/optimal': (0.0, 0.91, 0.1), 'lose/random': (0.93, 0.07, 0.0), 'lose/greedy': (0.83, 0.17, 0.0), 'lose/optimal': (0.0, 0.91, 0.1), 'even/random': (0.93, 0.07, 0.0), 'even/greedy': (0.83, 0.17, 0.0), 'even/optimal': (0.0, 0.91, 0.1)}
+=== argmax_post seed 1
+  step 0 loss 1.0455
+  step 500 loss 0.9626
+  step 1000 loss 0.9491
+  step 1500 loss 0.8574
+  step 1999 loss 0.9111
+{"n_contested": 2931, "win/train": 0.988, "win/train/min": 0.988, "lose/train": 0.776, "lose/train/min": 0.771, "even/train": 0.593, "even/train/min": 0.593, "win/test": 0.883, "win/test/min": 0.147, "lose/test": 0.521, "lose/test/min": 0.01, "even/test": 0.593, "even/test/min": 0.593}
+{'win/random': (0.93, 0.07, 0.0), 'win/greedy': (0.81, 0.18, 0.0), 'win/optimal': (0.0, 0.9, 0.1), 'lose/random': (0.93, 0.07, 0.0), 'lose/greedy': (0.81, 0.18, 0.0), 'lose/optimal': (0.0, 0.9, 0.1), 'even/random': (0.93, 0.07, 0.0), 'even/greedy': (0.81, 0.18, 0.0), 'even/optimal': (0.0, 0.9, 0.1)}
+=== logit_post seed 0
+  step 0 loss 1.0614
+  step 500 loss 0.7568
+  step 1000 loss 0.7469
+  step 1500 loss 0.7523
+  step 1999 loss 0.7567
+{"n_contested": 2931, "win/train": 0.988, "win/train/min": 0.986, "lose/train": 0.948, "lose/train/min": 0.946, "even/train": 0.594, "even/train/min": 0.59, "win/test": 0.985, "win/test/min": 0.966, "lose/test": 0.492, "lose/test/min": 0.016, "even/test": 0.594, "even/test/min": 0.591}
+{'win/random': (0.94, 0.06, 0.0), 'win/greedy': (0.83, 0.17, 0.0), 'win/optimal': (0.0, 0.9, 0.1), 'lose/random': (0.92, 0.07, 0.01), 'lose/greedy': (0.81, 0.17, 0.02), 'lose/optimal': (0.0, 0.81, 0.19), 'even/random': (0.96, 0.04, 0.0), 'even/greedy': (0.9, 0.1, 0.0), 'even/optimal': (0.0, 1.0, 0.0)}
+=== logit_post seed 1
+  step 0 loss 1.0465
+  step 500 loss 0.8394
+  step 1000 loss 0.8163
+  step 1500 loss 0.7528
+  step 1999 loss 0.7828
+{"n_contested": 2931, "win/train": 0.987, "win/train/min": 0.986, "lose/train": 0.948, "lose/train/min": 0.946, "even/train": 0.594, "even/train/min": 0.591, "win/test": 0.866, "win/test/min": 0.022, "lose/test": 0.637, "lose/test/min": 0.014, "even/test": 0.593, "even/test/min": 0.592}
+{'win/random': (0.96, 0.04, 0.0), 'win/greedy': (0.83, 0.17, 0.0), 'win/optimal': (0.0, 0.9, 0.1), 'lose/random': (0.93, 0.07, 0.0), 'lose/greedy': (0.89, 0.12, 0.0), 'lose/optimal': (0.0, 1.0, 0.0), 'even/random': (0.94, 0.06, 0.01), 'even/greedy': (0.88, 0.12, 0.01), 'even/optimal': (0.0, 0.69, 0.32)}
+=== steer_out_add seed 0
+  step 0 loss 5.0548
+  step 500 loss 4.1271
+  step 1000 loss 4.2248
+  step 1500 loss 4.2728
+  step 1999 loss 4.5008
+{"n_contested": 2931, "win/train": 0.988, "win/train/min": 0.986, "lose/train": 0.011, "lose/train/min": 0.01, "even/train": 0.592, "even/train/min": 0.591, "win/test": 0.987, "win/test/min": 0.987, "lose/test": 0.01, "lose/test/min": 0.01, "even/test": 0.592, "even/test/min": 0.591}
+{'win/random': (0.92, 0.08, 0.0), 'win/greedy': (0.82, 0.17, 0.01), 'win/optimal': (0.0, 0.91, 0.1), 'lose/random': (0.95, 0.05, 0.0), 'lose/greedy': (0.78, 0.23, 0.0), 'lose/optimal': (0.0, 0.86, 0.14), 'even/random': (0.94, 0.06, 0.0), 'even/greedy': (0.86, 0.14, 0.0), 'even/optimal': (0.0, 0.5, 0.5)}
+=== steer_fc1_film seed 0
+  step 0 loss 5.0548
+  step 500 loss 0.7634
+  step 1000 loss 0.7102
+  step 1500 loss 0.7066
+  step 1999 loss 0.7117
+{"n_contested": 2931, "win/train": 0.987, "win/train/min": 0.986, "lose/train": 0.947, "lose/train/min": 0.945, "even/train": 0.798, "even/train/min": 0.783, "win/test": 0.88, "win/test/min": 0.128, "lose/test": 0.662, "lose/test/min": 0.071, "even/test": 0.765, "even/test/min": 0.671}
+{'win/random': (0.93, 0.07, 0.0), 'win/greedy': (0.84, 0.15, 0.0), 'win/optimal': (0.0, 0.91, 0.1), 'lose/random': (0.84, 0.15, 0.01), 'lose/greedy': (0.68, 0.29, 0.03), 'lose/optimal': (0.0, 0.91, 0.1), 'even/random': (0.47, 0.42, 0.1), 'even/greedy': (0.23, 0.66, 0.11), 'even/optimal': (0.0, 0.58, 0.42)}
+=== steer_fc1_film seed 1
+  step 0 loss 4.1624
+  step 500 loss 0.8649
+  step 1000 loss 0.8116
+  step 1500 loss 0.7010
+  step 1999 loss 0.7503
+{"n_contested": 2931, "win/train": 0.987, "win/train/min": 0.986, "lose/train": 0.949, "lose/train/min": 0.946, "even/train": 0.799, "even/train/min": 0.791, "win/test": 0.893, "win/test/min": 0.24, "lose/test": 0.661, "lose/test/min": 0.126, "even/test": 0.781, "even/test/min": 0.728}
+{'win/random': (0.96, 0.04, 0.0), 'win/greedy': (0.84, 0.16, 0.0), 'win/optimal': (0.0, 0.89, 0.11), 'lose/random': (0.66, 0.3, 0.04), 'lose/greedy': (0.33, 0.65, 0.03), 'lose/optimal': (0.0, 0.94, 0.06), 'even/random': (0.41, 0.48, 0.1), 'even/greedy': (0.12, 0.75, 0.12), 'even/optimal': (0.0, 0.48, 0.52)}
+=== steer_all_film seed 0
+  step 0 loss 5.0548
+  step 500 loss 0.8217
+  step 1000 loss 0.8229
+  step 1500 loss 0.7067
+  step 1999 loss 0.7161
+{"n_contested": 2931, "win/train": 0.988, "win/train/min": 0.986, "lose/train": 0.953, "lose/train/min": 0.95, "even/train": 0.801, "even/train/min": 0.793, "win/test": 0.987, "win/test/min": 0.984, "lose/test": 0.483, "lose/test/min": 0.01, "even/test": 0.762, "even/test/min": 0.692}
+{'win/random': (0.96, 0.04, 0.0), 'win/greedy': (0.84, 0.15, 0.0), 'win/optimal': (0.0, 0.91, 0.09), 'lose/random': (0.88, 0.12, 0.0), 'lose/greedy': (0.76, 0.24, 0.0), 'lose/optimal': (0.0, 0.95, 0.05), 'even/random': (0.48, 0.49, 0.03), 'even/greedy': (0.23, 0.7, 0.07), 'even/optimal': (0.0, 0.48, 0.52)}
+=== steer_all_film seed 1
+  step 0 loss 4.1624
+  step 500 loss 0.8854
+  step 1000 loss 0.8879
+  step 1500 loss 0.7477
+  step 1999 loss 0.8245
+{"n_contested": 2931, "win/train": 0.987, "win/train/min": 0.986, "lose/train": 0.564, "lose/train/min": 0.561, "even/train": 0.804, "even/train/min": 0.793, "win/test": 0.972, "win/test/min": 0.873, "lose/test": 0.303, "lose/test/min": 0.025, "even/test": 0.78, "even/test/min": 0.704}
+{'win/random': (0.95, 0.04, 0.0), 'win/greedy': (0.81, 0.2, 0.0), 'win/optimal': (0.0, 0.9, 0.1), 'lose/random': (0.95, 0.04, 0.01), 'lose/greedy': (0.79, 0.2, 0.01), 'lose/optimal': (0.0, 0.56, 0.43), 'even/random': (0.6, 0.38, 0.01), 'even/greedy': (0.24, 0.72, 0.04), 'even/optimal': (0.0, 0.47, 0.54)}
+=== steer_all_add seed 0
+  step 0 loss 5.0548
+  step 500 loss 0.8588
+  step 1000 loss 0.8153
+  step 1500 loss 0.7957
+  step 1999 loss 0.8151
+{"n_contested": 2931, "win/train": 0.987, "win/train/min": 0.985, "lose/train": 0.569, "lose/train/min": 0.563, "even/train": 0.782, "even/train/min": 0.775, "win/test": 0.969, "win/test/min": 0.847, "lose/test": 0.387, "lose/test/min": 0.039, "even/test": 0.751, "even/test/min": 0.687}
+{'win/random': (0.94, 0.06, 0.0), 'win/greedy': (0.88, 0.12, 0.0), 'win/optimal': (0.0, 0.99, 0.01), 'lose/random': (0.63, 0.3, 0.07), 'lose/greedy': (0.2, 0.64, 0.17), 'lose/optimal': (0.0, 0.33, 0.67), 'even/random': (0.47, 0.48, 0.06), 'even/greedy': (0.2, 0.7, 0.1), 'even/optimal': (0.0, 0.5, 0.5)}
+=== random_expert_film seed 0
+  step 0 loss 1.0624
+  step 500 loss 1.0000
+  step 1000 loss 0.9701
+  step 1500 loss 1.0445
+  step 1999 loss 1.0161
+{"n_contested": 2931, "win/train": 0.612, "win/train/min": 0.598, "lose/train": 0.69, "lose/train/min": 0.682, "even/train": 0.628, "even/train/min": 0.617, "win/test": 0.577, "win/test/min": 0.376, "lose/test": 0.577, "lose/test/min": 0.376, "even/test": 0.622, "even/test/min": 0.608}
+{'win/random': (0.81, 0.17, 0.01), 'win/greedy': (0.34, 0.53, 0.14), 'win/optimal': (0.0, 0.41, 0.59), 'lose/random': (0.4, 0.4, 0.2), 'lose/greedy': (0.14, 0.54, 0.33), 'lose/optimal': (0.0, 0.3, 0.7), 'even/random': (0.26, 0.43, 0.31), 'even/greedy': (0.13, 0.39, 0.48), 'even/optimal': (0.0, 0.28, 0.71)}
+=== scratch_film seed 0
+  step 0 loss 1.0617
+  step 500 loss 0.9951
+  step 1000 loss 0.9185
+  step 1500 loss 0.9062
+  step 1999 loss 0.8421
+{"n_contested": 2931, "win/train": 0.834, "win/train/min": 0.829, "lose/train": 0.824, "lose/train/min": 0.82, "even/train": 0.809, "even/train/min": 0.802, "win/test": 0.793, "win/test/min": 0.634, "lose/test": 0.611, "lose/test/min": 0.211, "even/test": 0.808, "even/test/min": 0.787}
+{'win/random': (0.88, 0.12, 0.01), 'win/greedy': (0.5, 0.45, 0.06), 'win/optimal': (0.0, 0.41, 0.58), 'lose/random': (0.51, 0.47, 0.03), 'lose/greedy': (0.25, 0.73, 0.01), 'lose/optimal': (0.0, 0.47, 0.53), 'even/random': (0.34, 0.62, 0.04), 'even/greedy': (0.1, 0.81, 0.09), 'even/optimal': (0.0, 0.47, 0.53)}
+=== finetune_film seed 0
+  step 0 loss 5.0548
+  step 500 loss 0.8267
+  step 1000 loss 0.8054
+  step 1500 loss 0.7840
+  step 1999 loss 0.7421
+{"n_contested": 2931, "win/train": 0.985, "win/train/min": 0.983, "lose/train": 0.861, "lose/train/min": 0.851, "even/train": 0.884, "even/train/min": 0.877, "win/test": 0.907, "win/test/min": 0.375, "lose/test": 0.575, "lose/test/min": 0.192, "even/test": 0.865, "even/test/min": 0.828}
+{'win/random': (0.95, 0.04, 0.0), 'win/greedy': (0.9, 0.1, 0.0), 'win/optimal': (0.0, 0.89, 0.11), 'lose/random': (0.41, 0.51, 0.09), 'lose/greedy': (0.23, 0.68, 0.09), 'lose/optimal': (0.0, 0.83, 0.17), 'even/random': (0.28, 0.66, 0.06), 'even/greedy': (0.11, 0.81, 0.09), 'even/optimal': (0.0, 0.45, 0.55)}
+done

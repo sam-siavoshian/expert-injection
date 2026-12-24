@@ -1,0 +1,39 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 77/290 [00:00<00:00, 728.66it/s]Loading weights:  53%|█████▎    | 153/290 [00:00<00:00, 723.65it/s]Loading weights:  79%|███████▉  | 229/290 [00:00<00:00, 738.59it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 749.66it/s]
+=== hidden seed 0
+cached 871 prompts (0s)
+  step 0 loss 12.2850
+  step 250 loss 0.9026
+  step 500 loss 0.5820
+  step 750 loss 0.5459
+  step 1000 loss 0.4582
+  step 1250 loss 0.4499
+  step 1499 loss 0.4525
+{'move': 0.942, 'value': 0.778, 'worst': 0.537, 'tactic': 0.995}
+=== output_only seed 0
+cached 871 prompts (0s)
+  step 0 loss 12.2850
+  step 250 loss 1.0327
+  step 500 loss 0.7235
+  step 750 loss 0.7036
+  step 1000 loss 0.6196
+  step 1250 loss 0.6452
+  step 1499 loss 0.6183
+{'move': 0.921, 'value': 0.504, 'worst': 0.538, 'tactic': 0.873}
+=== raw_input seed 0
+cached 871 prompts (0s)
+Traceback (most recent call last):
+  File "/home/user/expert-injection/experiments/03_fused.py", line 285, in <module>
+    r = run_sources(cfg, seed) if args.suite == "sources" else run_full(cfg, seed)
+        ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/expert-injection/experiments/03_fused.py", line 99, in run_sources
+    fused.train_fused(g, D, cache, False, tr, ans, steps=cfg.get("steps", args.steps), bs=args.bs,
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      extra_params=extra, log=log)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/expert-injection/graft/fused.py", line 176, in train_fused
+    loss, _ = fused_step(graft, D, cache, keep_base, batch, ans, lam_gate=lam_gate, gate_mode=gate_mode)
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/expert-injection/graft/fused.py", line 121, in fused_step
+    logits, y, g = out["logits"], out["expert_out"].masked_fill(~legal, -1e9), out["gate_p"]
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+RuntimeError: The size of tensor a (32) must match the size of tensor b (4) at non-singleton dimension 2

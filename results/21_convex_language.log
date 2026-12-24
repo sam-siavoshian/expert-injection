@@ -1,0 +1,24 @@
+/home/user/expert-injection/experiments/21_convex_language.py:73: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return G.detach(), float(closure())
+  SmolLM2-360M block 18 lam 1e-05: loss 1.6715 dev mean 0.709 followed 0.544 (14s)
+  SmolLM2-360M block 18 lam 1e-06: loss 0.8548 dev mean 0.776 followed 0.765 (38s)
+  SmolLM2-360M block 18 lam 1e-07: loss 0.6844 dev mean 0.783 followed 0.735 (75s)
+  SmolLM2-360M block 18 lam 1e-08: loss 0.6503 dev mean 0.772 followed 0.691 (110s)
+SmolLM2-360M block 18 | blind followed 0.613 [0.5333333333333333, 0.6933333333333334] mean 0.723 {'win': 0.942, 'lose': 0.618, 'even': 0.609} by cat {'indirect': 0.6, 'kid': 0.7, 'negated': 0.5, 'odd': 0.5666666666666667, 'plain': 0.7} opposite 0.15
+  SmolLM2-360M block 28 lam 1e-05: loss 1.7081 dev mean 0.713 followed 0.529 (13s)
+  SmolLM2-360M block 28 lam 1e-06: loss 0.8578 dev mean 0.797 followed 0.735 (33s)
+  SmolLM2-360M block 28 lam 1e-07: loss 0.6846 dev mean 0.813 followed 0.779 (64s)
+  SmolLM2-360M block 28 lam 1e-08: loss 0.6580 dev mean 0.813 followed 0.779 (64s)
+SmolLM2-360M block 28 | blind followed 0.647 [0.5666666666666667, 0.72] mean 0.741 {'win': 0.855, 'lose': 0.743, 'even': 0.624} by cat {'indirect': 0.6, 'kid': 0.7666666666666667, 'negated': 0.5666666666666667, 'odd': 0.5666666666666667, 'plain': 0.7333333333333333} opposite 0.12
+  SmolLM2-360M input embeddings (mean) lam 1e-05: loss 1.8131 dev mean 0.745 followed 0.588 (14s)
+  SmolLM2-360M input embeddings (mean) lam 1e-06: loss 0.8831 dev mean 0.829 followed 0.809 (35s)
+  SmolLM2-360M input embeddings (mean) lam 1e-07: loss 0.6963 dev mean 0.842 followed 0.794 (66s)
+  SmolLM2-360M input embeddings (mean) lam 1e-08: loss 0.6568 dev mean 0.826 followed 0.765 (96s)
+SmolLM2-360M input embeddings (mean) | blind followed 0.567 [0.4866666666666667, 0.6466666666666666] mean 0.698 {'win': 0.869, 'lose': 0.6, 'even': 0.623} by cat {'indirect': 0.5, 'kid': 0.6333333333333333, 'negated': 0.43333333333333335, 'odd': 0.4666666666666667, 'plain': 0.8} opposite 0.19
+  TF-IDF (no language model) lam 1e-05: loss 1.9787 dev mean 0.675 followed 0.441 (4s)
+  TF-IDF (no language model) lam 1e-06: loss 0.8805 dev mean 0.719 followed 0.603 (13s)
+  TF-IDF (no language model) lam 1e-07: loss 0.6788 dev mean 0.724 followed 0.603 (25s)
+  TF-IDF (no language model) lam 1e-08: loss 0.6494 dev mean 0.724 followed 0.603 (26s)
+TF-IDF (no language model) | blind followed 0.58 [0.5066666666666667, 0.66] mean 0.706 {'win': 0.922, 'lose': 0.606, 'even': 0.59} by cat {'indirect': 0.5333333333333333, 'kid': 0.6, 'negated': 0.4666666666666667, 'odd': 0.6, 'plain': 0.7} opposite 0.19
+done

@@ -1,0 +1,127 @@
+\section{What an interface can and cannot do}
+\label{sec:theory}
+
+This section fixes, before any experiment, what can be said exactly about three things: when the fused model is the base model, what a consumer of the expert's \emph{output} can know, and what a write at the expert's last hidden layer can make it do.
+The proofs are short.
+Every statement except Proposition~\ref{prop:finite}, whose proof is two lines, is machine-checked in Lean~4 with Mathlib (\lean{proofs/Proofs/Basic.lean} and \lean{proofs/Proofs/Theory.lean}; theorem names in brackets). Appendix~\ref{app:lean} lists the theorems and the places where the text says more than they do: the convexity of cross-entropy is a hypothesis in Lean, and the interpretive sentences of the remarks are not theorems.
+Their use is that the comparisons in Section~\ref{sec:experiments} are against exact optima and exact bounds, and that two empirical regularities we would otherwise only report (hidden reads beat output reads; writes at the last layer train reliably and earlier ones do not) are explained.
+
+\subsection{When the fused model is the base model}
+
+\begin{proposition}[Preservation; \lean{fused\_gate\_closed}, \lean{generation\_preserved}]
+\label{prop:closed}
+(i) For every upper network $\mathrm{Upper}$, residual state $h$ and read-out $r$, $\mathrm{Upper}(h+0\cdot r)=\mathrm{Upper}(h)$.
+(ii) Let $S$ be the state a generation loop carries from one step to the next (token prefix, key--value caches and, for sampling, the random stream), with base step $\beta:S\to S$ and fused step $\phi:S\to S$.
+If $\phi(s)=\beta(s)$ whenever the gate is closed at $s$, and the gate is closed at every state $\beta^{n}(s_0)$ the base model visits, then $\phi^{n}(s_0)=\beta^{n}(s_0)$ for every $n$.
+\end{proposition}
+
+Part (i) is a design property of a hard gate, not a result: sigmoid- or tanh-gated adapters are close to the base model when the gate is small and never equal to it.
+Part (ii) is the statement one needs in use, since a reply has many tokens; it holds for our implementation because the gate is evaluated once, at the first generated position, and a closed gate leaves every later computation untouched (Section~\ref{sec:exp-newfull} runs the corresponding regression test on whole replies).
+
+\begin{remark}[Several experts; \lean{multi\_expert\_all\_closed}, \lean{multi\_expert\_single\_open}]
+\label{rem:multi}
+With experts $i\in I$, hard gates $g_i\in\{0,1\}$ and read-outs $r_i$, the fused state is $h+\sum_i g_i r_i$.
+If all gates are closed this is $h$; if only gate $j$ is open it is $h+r_j$, the state of the single-expert model.
+Bridges trained separately therefore do not interfere on any prompt on which at most one gate opens, and adding an expert changes nothing on prompts where its gate stays closed.
+Whether separately trained gates satisfy the condition is an empirical matter; in our test they do on unrelated prompts and do not on each other's (Section~\ref{sec:exp-two}).
+\end{remark}
+
+\begin{remark}[The best hard gate under a price; \lean{hard\_gate\_optimal}]
+\label{rem:gate}
+If a prompt has expected loss $\ell_{\mathrm{open}}$ with the gate open and $\ell_{\mathrm{closed}}$ with it closed, and opening costs $\lambda$, the better hard decision is to open exactly when $\ell_{\mathrm{closed}}-\ell_{\mathrm{open}}>\lambda$.
+A gate trained to that optimum would close not only on prompts unrelated to the expert but on every prompt where the unmodified expert is already within $\lambda$ of the best steered behaviour, such as a request to play well addressed to an expert trained to win.
+The remark concerns the trained gate of the first systems we evaluate; the final configuration replaces it by a classifier (Section~\ref{sec:method}).
+\end{remark}
+
+\subsection{What a consumer of the expert's output can know}
+
+Let $X$ be a finite set of inputs (a test set), $f:X\to Y$ whatever an interface exposes about an input, and $\mathrm{ok}(x,z)$ the statement that answer or action $z$ is acceptable on input $x$.
+
+\begin{proposition}[Interface ceiling; \lean{interface\_ceiling}, \lean{interface\_ceiling\_attained}]
+\label{prop:ceiling}
+For every decoder $D:Y\to Z$,
+\begin{align*}
+\bigl|\{x: \mathrm{ok}(x, D(f(x)))\}\bigr| &= \sum_{y\in f(X)} \bigl|\{x: f(x)=y,\ \mathrm{ok}(x,D(y))\}\bigr| \\
+&\le \sum_{y\in f(X)}\max_{z}\bigl|\{x: f(x)=y,\ \mathrm{ok}(x,z)\}\bigr| ,
+\end{align*}
+and when $Z$ is finite there is a decoder $D^\star$ that attains the right-hand side and is at least as accurate as every other decoder.
+\end{proposition}
+
+This is the Bayes-optimal accuracy of a deterministic feature, a textbook fact.
+We use it as a device: for an interface with few values the right-hand side can be \emph{computed} on a test set, which replaces a trained baseline by its optimum.
+Two cautions, both of which we got wrong in an earlier draft.
+First, the bound is specific to the interface $f$: it bounds a consumer of the expert's chosen move, not a consumer of its ranking or logits, and not a system that calls the expert several times; we report each of these separately.
+Second, it is an in-sample statement.
+The next proposition says when it transfers to unseen inputs.
+
+\begin{proposition}[Finite-sample margin]
+\label{prop:finite}
+Let the $n$ test inputs be drawn independently from a distribution $P$, and let $C_n$ be the in-sample ceiling of Proposition~\ref{prop:ceiling} divided by $n$.
+\begin{enumerate}
+\item For every decoder $D$ chosen without looking at the test inputs, in particular for the decoder that is best under $P$, with probability at least $1-\delta$ its accuracy under $P$ is at most $C_n+\sqrt{\ln(1/\delta)/(2n)}$. No assumption on $|Y|$ is needed.
+\item If $Y$ and $Z$ are finite, with probability at least $1-\delta$ the test accuracy of every decoder $D:Y\to Z$ is within $\sqrt{(|Y|\ln|Z|+\ln(2/\delta))/(2n)}$ of its accuracy under $P$, so $C_n$ is also not far \emph{above} what can be reached on new inputs.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) The test accuracy of $D$ is at most $C_n$ by Proposition~\ref{prop:ceiling}, and by Hoeffding's inequality it is at least the accuracy under $P$ minus $\sqrt{\ln(1/\delta)/(2n)}$ with probability $1-\delta$.
+(2) There are $|Z|^{|Y|}$ decoders; apply Hoeffding's inequality to each and a union bound.
+\end{proof}
+
+Part (1) is what makes an in-sample ceiling a statement about unseen inputs: on our \numContested{} contested test positions and with $\delta=0.05$, no consumer of the interface exceeds the reported ceiling by more than \ceilEpsOneSided{} points in expectation over new positions, however many values the interface takes.
+Part (2) says when the ceiling is also nearly attainable: for the move interface ($|Y|=5$, $|Z|\le5$) the margin is \ceilEpsMove{} points, whereas for the ranking of all legal moves, which takes hundreds of values, it exceeds ten points and the ceiling is an upper bound only.
+
+The ceiling says how much a given output interface loses.
+The next statement says why any of them must lose something, and what does not.
+
+\begin{proposition}[Kernel separation; \lean{logit\_decoder\_blind}, \lean{kernel\_offset\_invisible}, \lean{gain\_separates}, \lean{kernel\_separation}]
+\label{prop:kernel}
+Let the expert end in a linear head, $y=Wa+b$ with $W\in\R^{k\times n}$ acting on the last hidden activation $a\in\R^n$.
+\begin{enumerate}
+\item If $a-a'\in\ker W$, every function of the logits takes the same value on $a$ and $a'$. This covers the chosen move, the ranking, the probabilities and any network applied to them.
+\item An additive write $\delta\in\ker W$ changes no logit, and every additive write changes the logits of all inputs by the same vector $W\delta$.
+\item If $a_i\neq a'_i$ for a unit $i$ whose column of $W$ is not zero, the gain write $g=e_i$ gives $W(g\odot a)\neq W(g\odot a')$.
+\end{enumerate}
+\end{proposition}
+
+When the last hidden layer is wider than the output ($n>k$; here $256$ against $5$) the kernel has dimension at least $n-k$.
+Whatever the expert encodes there is, by (1), unavailable to every consumer of its output, however capable, and by (2) cannot be brought out by adding a steering vector at that layer.
+It is available to a read of the hidden layer, and (3) shows that a multiplicative write, unlike an additive one, can make the head's output depend on it. Part (3) is an existence statement for one pair of inputs and an unbounded gain on one unit; how much a bounded write on all units recovers is measured in Section~\ref{sec:exp-reach}.
+This is the reason the bridge reads hidden activations and writes with gains, and it makes a prediction we test in Section~\ref{sec:exp-knows}: a quantity the expert was never trained to output should be decodable from the kernel component of $a$ and not from its row-space component.
+
+\subsection{What a write at the last hidden layer can do}
+
+The default write multiplies and shifts the activation that feeds the head, $a\mapsto(1+\gamma)\odot a+\delta$.
+
+\begin{proposition}[The last-layer write]
+\label{prop:convex}
+The steered logits are
+\[ y(\gamma,\delta)=W\,\mathrm{diag}(1+\gamma)\,a+(W\delta+b). \]
+\begin{enumerate}
+\item The write is a rescaling of the head's columns plus a logit shift in the range of $W$ (\lean{writeLogits\_eq\_rehead}). The reachable behaviours contain every such shift and are contained in the linear re-heads $a\mapsto Va+c$ of the frozen features.
+\item $y$ is affine in $(\gamma,\delta)$. Hence for every loss that is convex in the logits, in particular the cross-entropy to any target policy, the write objective over any weighted set of inputs is convex in $(\gamma,\delta)$, also under the box constraints of a bounded write, and every local optimum is global (\lean{writeLogits\_affine}, \lean{write\_dataset\_objective\_convex\_on}, \lean{write\_local\_min\_is\_global}).
+\item The same holds end to end for a writer that is linear in the language model's state, $(\gamma,\delta)=Mc$: the objective over any set of (prompt, input, target) triples is convex in $M$ (\lean{conditioned\_write\_objective\_convex}).
+\end{enumerate}
+\end{proposition}
+
+Three consequences.
+The best write of this kind for a given behaviour can be \emph{computed}, with no language model and no stochastic optimisation; we do this in Section~\ref{sec:exp-reach} and find that the write trained through the language model sits at that optimum, so the gap that remains to fine-tuning is a property of the family and not of the training.
+By (1), offsets contribute at most $k$ effective numbers and gains do the rest.
+Part (3) says that even the map from language to write can be fitted without local optima; convexity does not make it a good writer, and Section~\ref{sec:exp-language} finds that it is not one, so its failure is not one of optimisation.
+And the convexity is special to the last layer: a write at an earlier layer passes through the expert's nonlinearities, the objective is no longer convex, and nothing guarantees that training finds a good write. That is what we observe (Section~\ref{sec:exp-ports}).
+
+\begin{proposition}[Two closed forms; \lean{last\_layer\_additive\_is\_logit\_shift}, \lean{film\_negates\_logits}, \lean{argmax\_neg\_is\_argmin}]
+\label{prop:negate}
+(i) $W(a+s)+b=(Wa+b)+Ws$: an additive write shifts every input's logits by the same vector, so the steered decision is a function of the unsteered logits.
+(ii) If $W\delta=-2b$, the write $\gamma=-2$ with offset $\delta$ gives $-(Wa+b)$ for every input: the steered expert chooses, in every state, the action the unsteered expert ranks last.
+\end{proposition}
+
+\begin{remark}[Blending two writes is a switch for each input; \lean{blend\_preferred\_set\_convex}, \lean{blend\_action\_never\_returns}]
+\label{rem:switch}
+For writes $\theta,\theta'$ and a fixed input, the logits under the blend $(1-t)\theta+t\theta'$ are affine in $t$, so the set of $t$ at which the steered expert prefers a given action to all others is an interval.
+As $t$ runs from $0$ to $1$ the chosen action is a step function that takes each action on one interval and never returns to it.
+A graded behaviour under greedy play can therefore only be an aggregate: the fraction of inputs that have already switched.
+How abruptly that fraction moves is an empirical matter (Section~\ref{sec:exp-reach}), and it decides how a writer should treat its own uncertainty (Section~\ref{sec:exp-language}).
+\end{remark}
+
+Part (ii) is $\arg\min$ of the expert's logits expressed as a write; it needs no training, and no solver.
+Whether the action an expert ranks last is a \emph{bad} action is an empirical property of the expert, which Section~\ref{sec:exp-reach} measures.

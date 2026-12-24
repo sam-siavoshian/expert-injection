@@ -1,0 +1,21 @@
+expert accuracy: 0.966
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 104/272 [00:00<00:00, 1013.49it/s]Loading weights:  91%|█████████ | 247/272 [00:00<00:00, 1253.63it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1254.66it/s]
+bridge parameters: 1,181,653
+step     0  loss 5.9877
+step   100  loss 0.0863
+step   200  loss 0.0521
+step   300  loss 0.0536
+step   400  loss 0.0190
+step   500  loss 0.0189
+step   599  loss 0.0233
+language model names the classifier's digit (unseen phrasing, unseen images): 0.970
+
+> Which digit is this?
+  gate open: True
+  grafted : '12'
+  base    : 'This is a combination of two digits: 111'
+
+> What is the capital of France?
+  gate open: False
+  grafted : 'The capital of France is Paris. Paris is a city located'
+  base    : 'The capital of France is Paris. Paris is a city located'

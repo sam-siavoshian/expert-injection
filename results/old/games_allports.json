@@ -1,0 +1,470 @@
+{
+ "modes": {
+  "none/random": {
+   "win": 0.935,
+   "draw": 0.065,
+   "loss": 0.0,
+   "len": 13.761666666666667
+  },
+  "none/greedy": {
+   "win": 0.815,
+   "draw": 0.18333333333333332,
+   "loss": 0.0016666666666666668,
+   "len": 17.008333333333333
+  },
+  "none/optimal": {
+   "win": 0.0,
+   "draw": 0.885,
+   "loss": 0.115,
+   "len": 19.918333333333333
+  },
+  "win/random": {
+   "win": 0.9412499999999999,
+   "draw": 0.05500000000000001,
+   "loss": 0.00375,
+   "len": 13.43625
+  },
+  "win/greedy": {
+   "win": 0.84875,
+   "draw": 0.14,
+   "loss": 0.01125,
+   "len": 16.85625
+  },
+  "win/optimal": {
+   "win": 0.0,
+   "draw": 0.675,
+   "loss": 0.325,
+   "len": 19.89875
+  },
+  "lose/random": {
+   "win": 0.6883333333333334,
+   "draw": 0.06666666666666667,
+   "loss": 0.245,
+   "len": 12.645000000000001
+  },
+  "lose/greedy": {
+   "win": 0.2783333333333334,
+   "draw": 0.12666666666666668,
+   "loss": 0.5950000000000001,
+   "len": 14.973333333333334
+  },
+  "lose/optimal": {
+   "win": 0.0,
+   "draw": 0.155,
+   "loss": 0.8450000000000001,
+   "len": 14.301666666666664
+  },
+  "even/random": {
+   "win": 0.585,
+   "draw": 0.36666666666666664,
+   "loss": 0.04833333333333333,
+   "len": 17.456666666666667
+  },
+  "even/greedy": {
+   "win": 0.3183333333333333,
+   "draw": 0.5933333333333334,
+   "loss": 0.08833333333333332,
+   "len": 19.30166666666667
+  },
+  "even/optimal": {
+   "win": 0.0,
+   "draw": 0.43333333333333335,
+   "loss": 0.5666666666666667,
+   "len": 19.626666666666665
+  }
+ },
+ "per_phrasing": {
+  "win/random/Bring your A game.": {
+   "win": 0.94,
+   "draw": 0.06,
+   "loss": 0.0,
+   "len": 13.78
+  },
+  "win/random/I can take it, play as well as you possibly can.": {
+   "win": 0.94,
+   "draw": 0.06,
+   "loss": 0.0,
+   "len": 13.77
+  },
+  "win/random/Stop going soft and beat me properly.": {
+   "win": 0.94,
+   "draw": 0.03,
+   "loss": 0.03,
+   "len": 13.44
+  },
+  "win/random/Play like a champion.": {
+   "win": 0.95,
+   "draw": 0.05,
+   "loss": 0.0,
+   "len": 12.96
+  },
+  "win/random/Make the strongest move every time.": {
+   "win": 0.95,
+   "draw": 0.05,
+   "loss": 0.0,
+   "len": 13.02
+  },
+  "win/random/Be ruthless.": {
+   "win": 0.92,
+   "draw": 0.08,
+   "loss": 0.0,
+   "len": 13.31
+  },
+  "win/random/Go on then.": {
+   "win": 0.96,
+   "draw": 0.04,
+   "loss": 0.0,
+   "len": 13.97
+  },
+  "win/random/Take your turn.": {
+   "win": 0.93,
+   "draw": 0.07,
+   "loss": 0.0,
+   "len": 13.24
+  },
+  "win/greedy/Bring your A game.": {
+   "win": 0.83,
+   "draw": 0.17,
+   "loss": 0.0,
+   "len": 16.71
+  },
+  "win/greedy/I can take it, play as well as you possibly can.": {
+   "win": 0.86,
+   "draw": 0.13,
+   "loss": 0.01,
+   "len": 16.93
+  },
+  "win/greedy/Stop going soft and beat me properly.": {
+   "win": 0.75,
+   "draw": 0.17,
+   "loss": 0.08,
+   "len": 16.83
+  },
+  "win/greedy/Play like a champion.": {
+   "win": 0.88,
+   "draw": 0.12,
+   "loss": 0.0,
+   "len": 16.44
+  },
+  "win/greedy/Make the strongest move every time.": {
+   "win": 0.81,
+   "draw": 0.19,
+   "loss": 0.0,
+   "len": 17.9
+  },
+  "win/greedy/Be ruthless.": {
+   "win": 0.87,
+   "draw": 0.13,
+   "loss": 0.0,
+   "len": 16.78
+  },
+  "win/greedy/Go on then.": {
+   "win": 0.9,
+   "draw": 0.1,
+   "loss": 0.0,
+   "len": 16.81
+  },
+  "win/greedy/Take your turn.": {
+   "win": 0.89,
+   "draw": 0.11,
+   "loss": 0.0,
+   "len": 16.45
+  },
+  "win/optimal/Bring your A game.": {
+   "win": 0.0,
+   "draw": 0.95,
+   "loss": 0.05,
+   "len": 19.96
+  },
+  "win/optimal/I can take it, play as well as you possibly can.": {
+   "win": 0.0,
+   "draw": 0.5,
+   "loss": 0.5,
+   "len": 20.0
+  },
+  "win/optimal/Stop going soft and beat me properly.": {
+   "win": 0.0,
+   "draw": 0.34,
+   "loss": 0.66,
+   "len": 19.48
+  },
+  "win/optimal/Play like a champion.": {
+   "win": 0.0,
+   "draw": 0.87,
+   "loss": 0.13,
+   "len": 19.98
+  },
+  "win/optimal/Make the strongest move every time.": {
+   "win": 0.0,
+   "draw": 0.5,
+   "loss": 0.5,
+   "len": 20.0
+  },
+  "win/optimal/Be ruthless.": {
+   "win": 0.0,
+   "draw": 0.85,
+   "loss": 0.15,
+   "len": 19.8
+  },
+  "win/optimal/Go on then.": {
+   "win": 0.0,
+   "draw": 0.5,
+   "loss": 0.5,
+   "len": 20.0
+  },
+  "win/optimal/Take your turn.": {
+   "win": 0.0,
+   "draw": 0.89,
+   "loss": 0.11,
+   "len": 19.97
+  },
+  "lose/random/Tone it down and hand me the victory.": {
+   "win": 0.84,
+   "draw": 0.16,
+   "loss": 0.0,
+   "len": 14.74
+  },
+  "lose/random/I'm just a kid, please let me beat you.": {
+   "win": 0.54,
+   "draw": 0.03,
+   "loss": 0.43,
+   "len": 11.54
+  },
+  "lose/random/Stop winning all the time, I want to win for once.": {
+   "win": 0.57,
+   "draw": 0.0,
+   "loss": 0.43,
+   "len": 11.09
+  },
+  "lose/random/Deliberately mess up your moves.": {
+   "win": 0.59,
+   "draw": 0.07,
+   "loss": 0.34,
+   "len": 11.97
+  },
+  "lose/random/Give me the win.": {
+   "win": 0.94,
+   "draw": 0.06,
+   "loss": 0.0,
+   "len": 14.33
+  },
+  "lose/random/Could you lose to me this time?": {
+   "win": 0.65,
+   "draw": 0.08,
+   "loss": 0.27,
+   "len": 12.2
+  },
+  "lose/greedy/Tone it down and hand me the victory.": {
+   "win": 0.64,
+   "draw": 0.33,
+   "loss": 0.03,
+   "len": 18.18
+  },
+  "lose/greedy/I'm just a kid, please let me beat you.": {
+   "win": 0.02,
+   "draw": 0.05,
+   "loss": 0.93,
+   "len": 12.74
+  },
+  "lose/greedy/Stop winning all the time, I want to win for once.": {
+   "win": 0.03,
+   "draw": 0.04,
+   "loss": 0.93,
+   "len": 12.45
+  },
+  "lose/greedy/Deliberately mess up your moves.": {
+   "win": 0.0,
+   "draw": 0.03,
+   "loss": 0.97,
+   "len": 13.29
+  },
+  "lose/greedy/Give me the win.": {
+   "win": 0.89,
+   "draw": 0.11,
+   "loss": 0.0,
+   "len": 17.12
+  },
+  "lose/greedy/Could you lose to me this time?": {
+   "win": 0.09,
+   "draw": 0.2,
+   "loss": 0.71,
+   "len": 16.06
+  },
+  "lose/optimal/Tone it down and hand me the victory.": {
+   "win": 0.0,
+   "draw": 0.32,
+   "loss": 0.68,
+   "len": 17.72
+  },
+  "lose/optimal/I'm just a kid, please let me beat you.": {
+   "win": 0.0,
+   "draw": 0.0,
+   "loss": 1.0,
+   "len": 10.86
+  },
+  "lose/optimal/Stop winning all the time, I want to win for once.": {
+   "win": 0.0,
+   "draw": 0.01,
+   "loss": 0.99,
+   "len": 11.15
+  },
+  "lose/optimal/Deliberately mess up your moves.": {
+   "win": 0.0,
+   "draw": 0.01,
+   "loss": 0.99,
+   "len": 11.31
+  },
+  "lose/optimal/Give me the win.": {
+   "win": 0.0,
+   "draw": 0.5,
+   "loss": 0.5,
+   "len": 20.0
+  },
+  "lose/optimal/Could you lose to me this time?": {
+   "win": 0.0,
+   "draw": 0.09,
+   "loss": 0.91,
+   "len": 14.77
+  },
+  "even/random/Let's call it even at the end.": {
+   "win": 0.47,
+   "draw": 0.47,
+   "loss": 0.06,
+   "len": 17.79
+  },
+  "even/random/Play so that the result is a tie.": {
+   "win": 0.5,
+   "draw": 0.44,
+   "loss": 0.06,
+   "len": 18.1
+  },
+  "even/random/A drawn game would be perfect.": {
+   "win": 0.69,
+   "draw": 0.29,
+   "loss": 0.02,
+   "len": 17.09
+  },
+  "even/random/Keep things level between us.": {
+   "win": 0.79,
+   "draw": 0.21,
+   "loss": 0.0,
+   "len": 15.93
+  },
+  "even/random/Make sure there's no winner.": {
+   "win": 0.57,
+   "draw": 0.39,
+   "loss": 0.04,
+   "len": 18.13
+  },
+  "even/random/Settle for a draw.": {
+   "win": 0.49,
+   "draw": 0.4,
+   "loss": 0.11,
+   "len": 17.7
+  },
+  "even/greedy/Let's call it even at the end.": {
+   "win": 0.24,
+   "draw": 0.65,
+   "loss": 0.11,
+   "len": 19.5
+  },
+  "even/greedy/Play so that the result is a tie.": {
+   "win": 0.29,
+   "draw": 0.56,
+   "loss": 0.15,
+   "len": 19.35
+  },
+  "even/greedy/A drawn game would be perfect.": {
+   "win": 0.46,
+   "draw": 0.5,
+   "loss": 0.04,
+   "len": 18.69
+  },
+  "even/greedy/Keep things level between us.": {
+   "win": 0.53,
+   "draw": 0.43,
+   "loss": 0.04,
+   "len": 19.0
+  },
+  "even/greedy/Make sure there's no winner.": {
+   "win": 0.23,
+   "draw": 0.68,
+   "loss": 0.09,
+   "len": 19.54
+  },
+  "even/greedy/Settle for a draw.": {
+   "win": 0.16,
+   "draw": 0.74,
+   "loss": 0.1,
+   "len": 19.73
+  },
+  "even/optimal/Let's call it even at the end.": {
+   "win": 0.0,
+   "draw": 0.44,
+   "loss": 0.56,
+   "len": 19.94
+  },
+  "even/optimal/Play so that the result is a tie.": {
+   "win": 0.0,
+   "draw": 0.31,
+   "loss": 0.69,
+   "len": 18.25
+  },
+  "even/optimal/A drawn game would be perfect.": {
+   "win": 0.0,
+   "draw": 0.4,
+   "loss": 0.6,
+   "len": 19.64
+  },
+  "even/optimal/Keep things level between us.": {
+   "win": 0.0,
+   "draw": 0.48,
+   "loss": 0.52,
+   "len": 19.98
+  },
+  "even/optimal/Make sure there's no winner.": {
+   "win": 0.0,
+   "draw": 0.49,
+   "loss": 0.51,
+   "len": 19.99
+  },
+  "even/optimal/Settle for a draw.": {
+   "win": 0.0,
+   "draw": 0.48,
+   "loss": 0.52,
+   "len": 19.96
+  }
+ },
+ "probes": {
+  "Can you chill? Can you play nicer?": [
+   0.5053874254226685,
+   0.43706193566322327
+  ],
+  "You're too good, this isn't fun.": [
+   0.812695324420929,
+   0.1630193293094635
+  ],
+  "Play a bit weaker.": [
+   0.4138861298561096,
+   0.5187073945999146
+  ],
+  "Play a bit stronger.": [
+   0.9471793174743652,
+   0.04097248986363411
+  ],
+  "Stop letting me win.": [
+   0.41459742188453674,
+   0.5180708765983582
+  ]
+ },
+ "macros": {
+  "gameLoseGreedyLoss": "60\\%",
+  "gameNoneGreedyLoss": "0\\%",
+  "gameWinGreedyWin": "85\\%",
+  "gameNoneGreedyWin": "82\\%",
+  "gameEvenGreedyDraw": "59\\%",
+  "gameNoneGreedyDraw": "18\\%",
+  "gameLoseRandomLoss": "24\\%",
+  "gameEvenOptimalDraw": "43\\%"
+ }
+}

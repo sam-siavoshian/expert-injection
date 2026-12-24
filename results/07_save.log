@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 86/290 [00:00<00:00, 836.19it/s]Loading weights:  70%|██████▉   | 202/290 [00:00<00:00, 1017.92it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 955.59it/s] 
+expert test acc 0.9501851797103882 train acc 0.9579012393951416
+argmax-interface ceilings {'class': 0.9501851851851851, 'trust': 0.9501851851851851, 'bright': 0.7774074074074074} majority {'class': 0.11277777701616287, 'trust': 0.9501851797103882, 'bright': 0.5020370483398438}
+  hidden+gate step 0 loss 11.288
+  hidden+gate step 250 loss 0.236
+  hidden+gate step 500 loss 0.311
+  hidden+gate step 750 loss 0.395
+  hidden+gate step 1000 loss 0.204
+  hidden+gate step 1250 loss 0.223
+  hidden+gate step 1499 loss 0.057
+saved

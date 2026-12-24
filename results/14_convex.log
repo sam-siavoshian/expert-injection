@@ -1,0 +1,24 @@
+positions: train 60000, test 20000, contested test 11691; activation scale 1.387; rank(W) = 5
+unsteered {'win': 0.9867, 'lose': 0.009, 'even': 0.5918}
+/home/user/expert-injection/experiments/14_convex_write.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(l), v.grad.numpy()
+bias win {'train_loss': 0.4764, 'test_acc': 0.9867, 'seconds': 0.9273, 'iters': 4, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT '}
+bias lose {'train_loss': 9.2968, 'test_acc': 0.0142, 'seconds': 0.9413, 'iters': 8, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT '}
+bias even {'train_loss': 3.6887, 'test_acc': 0.5906, 'seconds': 0.6019, 'iters': 6, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT '}
+gain win {'train_loss': 0.4759, 'test_acc': 0.9867, 'seconds': 9.0898, 'iters': 61, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT '}
+gain lose {'train_loss': 0.7554, 'test_acc': 0.9445, 'seconds': 40.8052, 'iters': 261, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT '}
+gain even {'train_loss': 0.7941, 'test_acc': 0.8085, 'seconds': 29.8353, 'iters': 193, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT '}
+film win {'train_loss': 0.4759, 'test_acc': 0.9867, 'seconds': 69.1089, 'iters': 419, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT ', 'frac_gain_at_bound': 0.0, 'frac_offset_at_bound': 0.0}
+film lose {'train_loss': 0.7553, 'test_acc': 0.9451, 'seconds': 67.3163, 'iters': 415, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT ', 'frac_gain_at_bound': 0.0039, 'frac_offset_at_bound': 0.0}
+film even {'train_loss': 0.794, 'test_acc': 0.8086, 'seconds': 48.451, 'iters': 302, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT ', 'frac_gain_at_bound': 0.0156, 'frac_offset_at_bound': 0.0}
+film_unbounded win {'train_loss': 0.4759, 'test_acc': 0.9867, 'seconds': 66.071, 'iters': 408, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT ', 'frac_gain_at_bound': 0.0, 'frac_offset_at_bound': 0.0}
+film_unbounded lose {'train_loss': 0.7553, 'test_acc': 0.9452, 'seconds': 86.7055, 'iters': 530, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT ', 'frac_gain_at_bound': 0.0039, 'frac_offset_at_bound': 0.0}
+film_unbounded even {'train_loss': 0.7889, 'test_acc': 0.8115, 'seconds': 73.6893, 'iters': 454, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT ', 'frac_gain_at_bound': 0.0156, 'frac_offset_at_bound': 0.0}
+head win {'train_loss': 0.4755, 'test_acc': 0.9859, 'seconds': 56.9773, 'iters': 416, 'converged': True, 'msg': 'CONVERGENCE: NORM OF PROJECTED GRADIENT '}
+head lose {'train_loss': 0.7423, 'test_acc': 0.9486, 'seconds': 271.6479, 'iters': 2000, 'converged': False, 'msg': 'STOP: TOTAL NO. OF ITERATIONS REACHED LI'}
+head even {'train_loss': 0.7482, 'test_acc': 0.8471, 'seconds': 272.9719, 'iters': 2000, 'converged': False, 'msg': 'STOP: TOTAL NO. OF ITERATIONS REACHED LI'}
+restarts (even, bounded film): [0.794, 0.794, 0.794, 0.794]
+dial lose [(0.0, 0.987, 0.009), (0.1, 0.987, 0.009), (0.2, 0.986, 0.009), (0.3, 0.986, 0.01), (0.4, 0.985, 0.01), (0.5, 0.983, 0.012), (0.6, 0.964, 0.027), (0.7, 0.702, 0.245), (0.8, 0.137, 0.791), (0.9, 0.026, 0.932), (1.0, 0.017, 0.945)]
+dial even [(0.0, 0.987, 0.592), (0.1, 0.987, 0.592), (0.2, 0.987, 0.592), (0.3, 0.987, 0.592), (0.4, 0.987, 0.593), (0.5, 0.985, 0.593), (0.6, 0.982, 0.595), (0.7, 0.963, 0.61), (0.8, 0.919, 0.647), (0.9, 0.815, 0.721), (1.0, 0.633, 0.809)]
+done

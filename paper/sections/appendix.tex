@@ -1,0 +1,99 @@
+\section{Experimental details}
+\label{app:training}
+
+\paragraph{Compute.} Every experiment ran on one machine with four CPU cores and no GPU.
+This constrains the size of the language models (at most 1.5B parameters, and at most 0.5B wherever gradients pass through the language model), the number of training steps, and the number of seeds.
+Tables state the number of seeds; where a cell shows $a\pm b$, $a$ is the mean over two seeds and $b$ is half the difference between them.
+
+\paragraph{The game.} Connect Four on a board of five columns and four rows, four in a row to win.
+We solve the game by memoised negamax over all positions reachable from the empty board; the game is a draw under perfect play.
+The score of a position for the side to move is $+(50-n)$ for a win completed at ply $n$, $0$ for a draw and $-(50-n)$ for a loss, so that faster wins and slower losses are preferred.
+The dataset contains the 363{,}848 distinct positions met in 60{,}000 games in which each move is optimal with a per-game probability drawn from $\{0,\tfrac14,\tfrac12,\tfrac34,1\}$ and uniformly random otherwise; 20{,}000 positions are held out for testing and 10{,}000 for validation.
+A position is \emph{contested} if its best and worst legal moves differ; control accuracy is reported on contested test positions only, since on the others every instruction is satisfied by every move.
+
+\paragraph{The game expert.} A convolutional stem, three residual blocks of width 64, one self-attention block over the twenty board cells, a 256-unit fully connected layer and a linear head over the five columns (\numExpertParams{} parameters).
+It is trained for 14 epochs to imitate the solver's optimal moves (uniform over ties) and reaches \numExpertAcc{} optimal-move accuracy on held-out positions.
+It has no value head and is never trained on any behaviour other than playing as well as possible.
+
+\paragraph{Instruction targets.} \emph{win}: moves of maximal score. \emph{lose}: moves of minimal score. \emph{even}: moves whose score is closest to zero. \emph{strength $k\%$}: probability $k/100$ spread over the best moves and $1-k/100$ over the worst.
+The training set has 40, 30 and 30 phrasings for the first three (including neutral requests such as ``Your move.'', which map to \emph{win}) and three templates at six levels for strength.
+The test set has 8, 6 and 6 phrasings that share no sentence with the training set, five unseen strength levels and one unseen template.
+
+\paragraph{How the phrasing sets were used.}
+The first training batch and the test phrasings were written before any experiment.
+After the first control experiments we looked at which test phrasings failed, concluded that thirty to forty training phrasings per instruction were too few, and wrote a second training batch (34, 28 and 33 further phrasings) together with a second unseen set of 16 phrasings per instruction.
+Because the second training batch was written after we had seen test failures, we removed from it every sentence that was a near-paraphrase of a test sentence, but it cannot be called blind to the test set.
+The second unseen set was never used for training or for choosing a configuration.
+Both unseen sets were, however, looked at repeatedly while we debugged the full system (the changes are listed at the end of this appendix; none of them concerns phrasings), so neither is a pristine held-out set.
+The control experiments of Section~\ref{sec:exp-control} use the first training batch only; the full system and Section~\ref{sec:exp-phrasing} use both.
+
+\paragraph{The blind benchmark and the second-generation training phrasings.}
+After a critical review of an earlier draft we stopped using the two unseen sets above as test sets and treat them as development sets.
+A separate model instance, given only a description of the three behaviours and a category grid (direct, polite, indirect, negated, child's voice, casual, long, role-play), wrote 960 further training instructions.
+Another instance, given only the description, wrote the blind benchmark: 50 instructions per behaviour, ten each plain, indirect, negated, in a child's voice and odd.
+Neither saw our prompts, the other's output or any result.
+Training phrasings that coincide with a development or blind phrasing after lower-casing and removal of punctuation were removed (12 of 960).
+Scripts print aggregate scores only on the blind benchmark, with one exception.
+The 220 unrelated prompts and the 80 blind questions of Section~\ref{sec:exp-newfull} were written the same way, as were the training questions (48 per question type) and unrelated training prompts (360, in the same three kinds) that the final system uses; training items that coincide with a blind or development item after normalisation were removed (3 questions, 26 unrelated prompts).
+One blind instruction was displayed to us by an error message, after the final selector had been fitted and before the final reader was trained; nothing was changed in response.
+Every configuration choice reported for the blind benchmark (the ridge weight of the convex writer, the block read by a classifier, the regularisation of the selector) was made on training or development data.
+The benchmark was not, however, used only once: the regressing, convex and selecting writers and two earlier full systems were each scored on it before the final design was fixed, so it informed that design, and the writers of the training and blind material are instances of the same language model, whose habits overlap (26 of 360 unrelated training prompts coincided with a blind or development prompt and were removed).
+For that reason a further set (120 instructions in the same five categories, 120 unrelated prompts) was written in the same way after the final system had been trained, and scored exactly once (Section~\ref{sec:exp-newfull}); the script refuses to run a second time. None of its instructions coincides, after normalisation, with a training, development or blind instruction. Nine of its 120 unrelated prompts coincide with a training or development prompt and four with a blind one; they were found after scoring and not removed, and excluding the nine would change the reported rate by at most 0.2 points.
+The benchmark is small: 150 instructions give intervals of five to eight points, and thirty per category give intervals of fifteen.
+
+\paragraph{The selecting writer.}
+Classes: leave the expert alone, \emph{win}, \emph{lose}, \emph{even}.
+Selector: multinomial logistic regression with class-balanced weights on the standardised residual state at the bridge block, regularisation chosen by five-fold cross-validation, trained on every prompt the full system is trained on (\selNTrain{} prompts: instructions, instructions followed by a question, bare questions and unrelated prompts, the last two with the class ``leave alone''). The final system uses a five-class version of the same selector (unrelated, question, and the three writes), fitted in the same way (regularisation by five-fold cross-validation, with folds not grouped by phrasing family) on \selFiveNTrain{} prompts that add the separately written training questions and unrelated prompts; class 0 closes the gate, class 1 opens it without a write.
+Prototypes: the bounded solved writes of Table~\ref{tab:convex} for \emph{lose} and \emph{even}; no write for the other two classes.
+Nothing in it is trained by gradient descent, and it has no random seed beyond the cross-validation split.
+
+\paragraph{Questions.} \emph{move}: which column the expert is about to play (reference: the expert's actual, possibly steered, action). \emph{value}: win, draw or loss for the side to move under perfect play. \emph{worst}: a column of minimal score (evaluated on positions where not every legal column qualifies). \emph{tactic}: whether an immediate win exists.
+Six training phrasings and two unseen test phrasings per question; answers are single tokens.
+Unless stated otherwise accuracy takes the highest-scoring token among the question's answer candidates; we also report accuracy when the answer must be the top token of the whole vocabulary.
+
+\paragraph{Bridge.} Control state: residual state at the position being generated, standardised per coordinate. Gate: dropout 0.5, linear to 128, GELU, linear to 1, output bias initialised to $+2$ (open); threshold 0.5; straight-through gradient. Write: dropout 0.5, linear to 128, GELU, linear to a 64-dimensional code, then one zero-initialised linear map per port; $\gamma_{\max}=\delta_{\max}=3$. Read: per-tap layer norm and linear projection to width 256, learned position embeddings, one attention (4 heads) per tap from a single query, an MLP, and a zero-initialised output projection scaled by the per-coordinate standard deviation of the residual state.
+Read taps for the game expert: the three residual blocks, the attention block, the penultimate layer, the output logits, and the distribution over legal columns that the expert plays from.
+Prompts use the ChatML user/assistant format without a system prompt.
+
+\paragraph{Optimisation.} AdamW with a one-cycle schedule and gradient-norm clipping at 1. Write-only experiments: learning rate $10^{-3}$ and 2{,}000 steps of 256 positions for Tables~\ref{tab:control}, \ref{tab:ports} and~\ref{tab:data}; learning rate $3\times10^{-4}$ and 1{,}500 steps for Tables~\ref{tab:phrasings} and~\ref{tab:scale}, for the games and for the blind-benchmark runs of Section~\ref{sec:exp-language} (3{,}000 steps). The two groups are therefore not comparable with each other in absolute level, only within a table. Full system and binding experiments: learning rate $10^{-3}$. Full system: \fullSteps{} steps of \fullBS{} mixed examples (45\% questions, 25\% instruction + question, 15\% instructions, 15\% unrelated prompts) plus, in every step, 256 instruction--position pairs for the write loss alone. Read-source comparison: 1{,}500 steps of 32 questions. Gate penalty $\lambda=0.02$.
+Because both halves of the language model are frozen and the bridge acts at one block of one position, the residual state at that block and the upper blocks' attention keys and values for the prompt are computed once per distinct prompt and cached; a training step then runs the upper blocks on one position per example.
+The cached path reproduces the full model's logits to within $4\times10^{-5}$.
+
+\paragraph{What failed before this configuration.} We record these because each cost us a full experiment.
+(i) With unbounded writes the optimiser repeatedly drove the expert to a state-independent output within the first few hundred steps and never recovered; bounding the writes and scaling offsets by each port's activation scale removed this.
+(ii) With layer normalisation of the control state instead of per-coordinate standardisation, unseen phrasings were followed far less reliably than a linear probe on the same state suggested was possible.
+(iii) Running the language model's default 25-token system prompt made every training step about 2.4 times slower with no other effect; we removed it.
+(iv) Our first full system trained a soft gate and thresholded it only at inference. Instruction prompts settled at open probabilities between 0.1 and 0.47: enough to steer the expert during training, and nothing after thresholding. Held-out \emph{lose} instructions were then followed in 16\% of contested positions. That run differed from the final one in other respects too (points v and vi), so Section~\ref{sec:exp-full} repeats the comparison with only the gate changed; there the failure takes a different form (the gate opens, and the write is applied at the wrong strength).
+(v) The same first system used one attention softmax over the concatenation of all taps and answered ``which column will you play?'' at chance (21\%) after 1{,}000 steps, while value and tactic questions were learned. A reader given only the output tap learned the same question in about 60 steps; one attention per tap fixed the full reader.
+(vi) Adding the read to every position of the prompt required running the upper blocks on the whole sequence in every step. Restricting the read to the position being generated made a step roughly ten times cheaper per example and makes the prompt's cache valid for both models.
+(vii) Letting the answer loss back-propagate through the taps into the writer allows the writer to change the expert so as to make it easier to describe. We stop that gradient.
+
+\section{Reference numbers on positions with no mirror image in training}
+\label{app:mirror}
+The board is symmetric under reflection, and \mirrorFrac{} of test positions have their mirror image in the training split.
+Table~\ref{tab:mirror} repeats the reference numbers of Section~\ref{sec:exp-knows} and~\ref{sec:exp-reach} on the \numMirrorNovel{} test positions (\numMirrorNovelContested{} contested) that do not.
+Levels shift by a few points in both directions; every comparison made in the text holds.
+
+\begin{table}[h]
+\centering\small
+\pending{table_mirror.tex}
+\caption{As Tables~\ref{tab:interfaces} and~\ref{tab:convex}, on test positions whose mirror image is not a training position (\%).}
+\label{tab:mirror}
+\end{table}
+
+\section{Lean formalisation}
+\label{app:lean}
+The files \lean{proofs/Proofs/Basic.lean} and \lean{proofs/Proofs/Theory.lean} build against Lean 4.37.1 and the matching Mathlib release with no \lean{sorry}.
+\sloppy They contain:
+\lean{fused\_gate\_closed}, \lean{fused\_gate\_closed\_indep} and \lean{generation\_preserved} (Proposition~\ref{prop:closed}; the second part is an induction over the iterates of the generation step);
+\lean{multi\_expert\_all\_closed}, \lean{multi\_expert\_single\_open} and \lean{hard\_gate\_optimal} (Remarks~\ref{rem:multi} and~\ref{rem:gate});
+\lean{interface\_ceiling}, \lean{interface\_ceiling\_uniform}, \lean{interface\_fibre\_decomposition} and \lean{interface\_ceiling\_attained} (Proposition~\ref{prop:ceiling}; the last constructs an optimal decoder);
+\lean{logit\_decoder\_blind}, \lean{kernel\_offset\_invisible}, \lean{gain\_separates} and \lean{kernel\_separation} (Proposition~\ref{prop:kernel});
+\lean{writeLogits\_eq\_rehead}, \lean{writeLogits\_affine}, \lean{write\_objective\_convex}, \lean{write\_dataset\_objective\_convex}, \lean{write\_dataset\_objective\_convex\_on}, \lean{write\_local\_min\_is\_global} and \lean{conditioned\_write\_objective\_convex} (Proposition~\ref{prop:convex}; the loss is an arbitrary convex function of the logits, the constraint set an arbitrary convex set, and in the last theorem the write is an arbitrary linear function of the language model's state);
+\lean{blend\_preferred\_set\_convex} and \lean{blend\_action\_never\_returns} (Remark~\ref{rem:switch}, first two sentences);
+\lean{last\_layer\_additive\_is\_logit\_shift}, \lean{logit\_shift\_factors\_through\_logits}, \lean{film\_negates\_logits} and \lean{argmax\_neg\_is\_argmin} (Proposition~\ref{prop:negate}).
+An earlier draft named a fibre-counting identity ``attained'' although it did not construct a decoder; the identity now has its proper name and the attainment statement is proved separately.
+Proposition~\ref{prop:finite} is not formalised.
+The statements about aggregates in Remark~\ref{rem:switch} (its last two sentences) are observations and not theorems, the second sentence of Proposition~\ref{prop:convex}(1) (which behaviours are reachable) is not formalised, and \lean{hard\_gate\_optimal} is a one-line statement about a minimum of two numbers.
+That cross-entropy is convex in the logits is used in the text and not formalised either; the Lean statement takes convexity of the loss as a hypothesis.
+The formal statements are about exact real arithmetic; the implementation uses 32-bit floats, and we report the numerical deviation where it matters.
