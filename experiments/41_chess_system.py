@@ -1,10 +1,12 @@
 """The whole training-free graft on public components, run through the library.
 
 Language model: a frozen Qwen2.5 (3B by default, bfloat16).  Expert: the frozen public Maia-1900 network.
-Fitted, all by convex problems (no gradient step through either network):
-  selector  : unrelated / question / full strength / beginner / club / aggressive / quiet   (graft.fit_steering)
-  writes    : last-layer gain and offset per behaviour   (beginner, club: distilled from the public Maia-1100 and
-              Maia-1500 nets; aggressive, quiet: the net's own policy restricted to forcing / non-forcing moves)
+Fitted:
+  selector  : unrelated / question / full strength / beginner / club / aggressive / quiet   (graft.fit_steering; logistic regression)
+  writes    : aggressive, quiet: last-layer gain and offset fitted to the net's own policy restricted to forcing / non-forcing moves
+              (convex; stopped after 80 L-BFGS iterations, convergence flag recorded);
+              beginner, club: ONE write inside the tower (gain and offset per channel after each block), fitted toward the public
+              Maia-1100 by gradient descent through the expert only (not convex), applied at scale 1 and 0.5
   answers   : question classifier and one probe per question on the expert's taps   (graft.fit_answers)
 Scored on prompts written by a separate model instance and never read by the authors (aggregates only), on
 held-out positions, by calling the fused model: g(prompt, position) and g.generate(prompt, position).

@@ -95,6 +95,24 @@ def test_solved_write_is_optimal_and_reversal_is_exact():
     assert (steered.argmax(1) == second).float().mean() > (y.argmax(1) == second).float().mean()
 
 
+def test_gated_write_expresses_a_conditional_behaviour():
+    """Reverse the decision only on inputs with a hidden property: a fixed write cannot, a write gated by the property can."""
+    torch.manual_seed(0)
+    net = nn.Sequential(); net.add_module("body", nn.Sequential(nn.Linear(6, 32), nn.Tanh())); net.add_module("head", nn.Linear(32, 2))
+    X = torch.randn(600, 6)
+    with torch.no_grad():
+        y = net(X)
+    A = graft.solve.activations(net, "body", X); W, b = net.head.weight, net.head.bias
+    flag = X[:, 0] > 0                                               # the property; here given, in use the output of a probe
+    want = torch.where(flag, 1 - y.argmax(1), y.argmax(1)); T = torch.eye(2)[want]
+    g, d, _ = graft.solve.solve_write(A, W, b, T, max_gain=None, offset=True, l2=1e-6)
+    fixed = (((A * (1 + g) + d) @ W.T + b).argmax(1) == want).float().mean()
+    gates = torch.stack([torch.ones(len(X)), flag.float()], 1)
+    G, D, info = graft.solve.solve_gated_write(A, W, b, T, gates, l2=1e-6)
+    gated = ((graft.solve.apply_gated_write(A, G, D, gates) @ W.T + b).argmax(1) == want).float().mean()
+    assert info["loss"] < info["loss_unsteered"] and gated > 0.95 and gated > fixed + 0.1
+
+
 def test_fit_steering_selects_solved_writes(tmp_path):
     torch.manual_seed(0)
     net = nn.Sequential(); net.add_module("body", nn.Sequential(nn.Linear(6, 32), nn.ReLU())); net.add_module("head", nn.Linear(32, 4))

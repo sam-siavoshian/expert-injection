@@ -282,7 +282,8 @@ class Grafted:
             if isinstance(q["labels"], str) or callable(q["labels"]):
                 ans["probes"][n] = q["labels"] if callable(q["labels"]) else None; continue
             with torch.no_grad():
-                Xf = torch.cat([self._tap_features(self.socket(q["X"][i:i + 2048])[1]) for i in range(0, len(q["X"]), 2048)])
+                bs = int(getattr(self.socket.expert, "batch_size", 2048))
+                Xf = torch.cat([self._tap_features(self.socket(q["X"][i:i + bs])[1]) for i in range(0, len(q["X"]), bs)])
             T = q["labels"]
             T = F.one_hot(T, len(q["answers"])).float() if T.dim() == 1 else T.float()
             fm, fs = Xf.mean(0), Xf.std(0).clamp(min=1e-6); Xs = (Xf - fm) / fs

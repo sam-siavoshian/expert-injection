@@ -1,0 +1,21 @@
+\begin{tabular}{l rrr rrr rr}
+\toprule
+ & \multicolumn{3}{c}{Connect Four} & \multicolumn{3}{c}{chess} & \multicolumn{2}{c}{tweets}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+router & right & opp. & closed & right & opp. & closed & right & closed\\
+\midrule
+word counts (TF-IDF) & 84.0 [78,\,90] & 8.0 & 92.3 & 83.0 [78,\,88] & 6.0 & 92.7 & 84.2 [78,\,91] & 99.6\\
+sentence encoder, MiniLM (22M) & -- & -- & -- & 72.0 [66,\,78] & 13.5 & 92.7 & 89.2 [83,\,94] & 98.1\\
+sentence encoder, BGE-base (109M) & -- & -- & -- & 78.5 [72,\,84] & 11.5 & 95.8 & 93.3 [88,\,98] & 100.0\\
+3B model chooses from a menu & -- & -- & -- & 47.0 [40,\,54] & 5.5 & 100.0 & 81.7 [75,\,88] & 63.0\\
+\quad with one example per option & -- & -- & -- & 46.5 [40,\,54] & 5.5 & 100.0 & 94.2 [89,\,98] & 84.0\\
+\midrule
+\multicolumn{9}{l}{\emph{logistic regression on the residual state of a frozen language model}}\\
+\quad SmolLM2, 135M & 72.0 [65,\,79] & 13.3 & 94.1 & 74.0 [68,\,80] & 8.0 & 96.5 & -- & --\\
+\quad SmolLM2, 360M & 89.3 [85,\,94] & 5.3 & 98.6 & 78.5 [73,\,84] & 8.0 & 97.3 & -- & --\\
+\quad Qwen2.5, 0.5B & 82.0 [75,\,88] & 12.7 & 98.6 & 79.5 [74,\,85] & 8.0 & 96.9 & -- & --\\
+\quad Qwen2.5, 1.5B & 85.3 [79,\,91] & 6.0 & 99.1 & 85.0 [80,\,90] & 5.0 & 97.3 & -- & --\\
+\quad Qwen2.5, 3B & 94.0 [90,\,97] & 2.7 & 99.5 & 92.0 [88,\,96] & 3.0 & 98.8 & 93.3 [88,\,98] & 100.0\\
+\quad Qwen2.5, 7B & 94.7 [91,\,98] & 4.0 & 99.5 & 93.5 [90,\,96] & 2.5 & 99.6 & -- & --\\
+\bottomrule
+\end{tabular}

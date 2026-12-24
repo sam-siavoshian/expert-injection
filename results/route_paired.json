@@ -1,0 +1,51 @@
+{
+ "n": 200,
+ "accuracy": {
+  "tfidf": 0.83,
+  "bge": 0.785,
+  "Qwen2.5-3B-Instruct": 0.91,
+  "Qwen2.5-7B-Instruct": 0.935
+ },
+ "paired": {
+  "Qwen2.5-3B-Instruct - tfidf": {
+   "points": 8.0,
+   "ci": [
+    2.0,
+    14.000000000000002
+   ],
+   "only_first": 28,
+   "only_second": 12,
+   "mcnemar_p": 0.01658900337497471
+  },
+  "Qwen2.5-3B-Instruct - bge": {
+   "points": 12.5,
+   "ci": [
+    6.0,
+    19.0
+   ],
+   "only_first": 35,
+   "only_second": 10,
+   "mcnemar_p": 0.00024708778460080794
+  },
+  "Qwen2.5-7B-Instruct - tfidf": {
+   "points": 10.5,
+   "ci": [
+    5.0,
+    16.5
+   ],
+   "only_first": 30,
+   "only_second": 9,
+   "mcnemar_p": 0.0010650196345523
+  },
+  "Qwen2.5-7B-Instruct - bge": {
+   "points": 15.0,
+   "ci": [
+    9.0,
+    21.0
+   ],
+   "only_first": 36,
+   "only_second": 6,
+   "mcnemar_p": 2.8288777684792876e-06
+  }
+ }
+}

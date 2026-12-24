@@ -1,24 +1,28 @@
-# graft: a frozen expert inside a frozen language model
+# graft: what does the inside of a frozen expert offer a language model?
 
-`graft` connects a frozen task network (the *expert*: a game policy, a classifier, any `torch.nn.Module`)
-to a frozen language model in both directions, without training anything through either network.
-In one forward pass the language model's hidden state
+A language model normally uses a specialised network (a game policy, a classifier) as a tool: it sees the
+network's output and cannot change how the output was computed. This repository is a study of what access
+to the *inside* of such an expert buys, for reading it and for steering it, with both networks frozen, and a
+small library that implements the baseline system used in the study.
+
+The baseline, the **convex graft**, is deliberately simple. In one forward pass the language model's hidden state
 
 * **routes**: a logistic regression on the state decides whether the prompt concerns the expert at all;
   if not, the output is the unmodified language model's, token for token;
 * **steers**: the same classifier selects a behaviour, and the behaviour is a small *write* into the expert:
   a gain and an offset on the layer that feeds its linear head, obtained by solving a convex problem
-  (or, for behaviours the last layer cannot express, a small write below it);
+  (optionally gated by a probe of the expert's own state, which is still convex; or, for behaviours the last
+  layer cannot express, a small write below it, fitted by gradient descent through the expert only);
 * **reads**: logistic-regression probes of the expert's activations answer questions about what the
-  expert computed and never output, and the answer word is placed at the start of the reply.
+  expert computed, and the answer word is placed at the start of the reply.
 
-Everything is fitted from forward passes: minutes on a CPU. Three guarantees are machine-checked in
-Lean 4 (`proofs/`): a closed gate reproduces the base model exactly over a whole generation, each
-last-layer write is a global optimum, and what lies in the kernel of the expert's head is invisible to
-any consumer of its outputs.
+It is a pipeline of linear models inside a forward pass, and the paper says so. Its use is that every part
+has a computable optimum or ceiling, so that claims about "reading" and "steering" a frozen expert can be
+checked against exact reference points and against controls (all of the expert's real outputs, a reader of
+the input trained on the same labels, an untrained network).
 
-This repository holds the library (`graft/`), every experiment of the paper (`experiments/`), the
-proofs (`proofs/`), and the paper (`paper/main.pdf`, source in `paper/`).
+The paper is `paper/main.pdf` (source in `paper/`). The elementary statements it relies on are checked in
+Lean 4 (`proofs/`); they are a few lines each and make hypotheses explicit, nothing more.
 
 ## Install
 
@@ -60,7 +64,7 @@ g.save("graft.pt"); g.load("graft.pt")
 ```
 
 `fit_steering` solves, for each behaviour, the best gain and offset at the layer feeding the head (a
-convex problem: paper, Proposition 5) and fits one logistic regression on the language model's state over
+convex problem: paper, Proposition 4) and fits one logistic regression on the language model's state over
 {unrelated, about the expert, each behaviour}. `fit_answers` fits one logistic regression that names the
 question and one probe per question on the read taps; `labels` can be class indices, the string
 `"output"` (the answer is the expert's own, possibly steered, arg-max) or a function of the output.
@@ -83,6 +87,11 @@ gain, offset, info = graft.solve.solve_write(A, expert.head.weight, expert.head.
 y = graft.solve.apply_write(expert, "body", X, gain, offset)
 
 gain, offset, _ = graft.solve.reversal_write(expert.head.weight, expert.head.bias)   # prefer what was ranked last
+
+# a write whose strength depends on what a probe reads in the activation (still convex):
+gates = torch.stack([torch.ones(len(A)), probe_probability], 1)                      # (N, m)
+G, D, info = graft.solve.solve_gated_write(A, expert.head.weight, expert.head.bias, targets, gates)
+A_steered = graft.solve.apply_gated_write(A, G, D, gates)
 ```
 
 A bridge trained by gradient descent through both networks (`g.fit(examples)`, a cross-attention reader
@@ -107,18 +116,19 @@ attaches the public Maia-1900 chess network to a frozen language model: an "aggr
 
 ## Results in one screen
 
-On a Connect Four variant that we solve exactly (so every instruction has a known target and every question a
-known answer) and on the public Maia chess networks with human games played after their training period:
+Four frozen experts: a policy for a Connect Four variant that we solve exactly, the public Maia chess
+networks, a public tweet-sentiment classifier, and a public image-moderation classifier. Prompts were written by separate language-model instances
+and the test prompts were not read by us.
 
-| | result |
+| question | answer |
 | --- | --- |
-| **Whole system, chess** (frozen Maia-1900 + frozen Qwen2.5-3B; prompts written by a separate model instance and not read by us) | 90.5% of 200 instructions sent to the right behaviour; gate closed on 98.8% of 260 unrelated prompts, replies there identical to the base model's (60 of 60 checked); 89.4% of generated answers correct over seven question types |
-| **Whole system, solved game** (frozen SmolLM2-360M) | 87.3% of 150 blind instructions followed (87.5% on a set scored once); gate closed on 98.6% of 220 unrelated prompts; the value of a position, which the expert never outputs, stated correctly in 85.3% of cases (best trained reader of the outputs: 69.8%; a bridge trained end to end: 72.1%) |
-| **Reading** (Maia-1900, who is better, balanced accuracy, chance 33%) | from the move 48.8%, from the policy on legal moves 59.3%, from the last hidden layer 71.6%, from three earlier blocks 76.8% |
-| **Selecting**, by size of the frozen language model (blind instructions read correctly; word counts: 84.0% / 81.0%) | Connect Four: 72.0 (135M), 89.3 (360M), 82.0 (0.5B), 85.3 (1.5B), 94.0 (3B), 94.7 (7B); chess: 74.0, 78.5, 79.5, 85.0, 92.0, 93.5 |
-| **Steering styles** (convex last-layer write) | captures and checks where there is a choice: 43.2% unsteered, 73.7% with the write, 60.1% with the best offset on the outputs, 100% for a rule on the outputs (which is what to use when a rule exists) |
-| **Steering strength** | last-layer writes cannot do it: the largest convex family closes 16% of the move-matching gap between Maia-1900 and Maia-1100. Writes inside the tower close 27% (896 numbers) to 37% (24,576); training every weight with the same data, 58%. One such write, scaled, moves the network across rating bands it was never fitted on |
-| **What does not favour the design** | a pipeline of the same parts outside the model is as accurate; for a one-word fact, injection was not a better channel than text; the selector acts on a misread instruction in full |
+| **Does reading the hidden state beat reading the outputs?** | Yes when the outputs are narrow. Image classifier (2 logits, asked which of ten objects a photograph shows): 24.2% from the logits, 91.5% from the last hidden layer, 56.2% for a network trained on the pixels with the same labels, 40.5% for an untrained network; the public encoder it was fine-tuned from gives 99.1%, so what is read is what its pretraining left in it. Tweet classifier (3 logits): emotion 59.6% from the logits, 78.3% from the last hidden layer; irony 65.4% against 75.1%; a reader of the text with the same labels 66.1% / 65.1%; an untrained network 46.0% / 55.5%. **No for Maia** (1,858 logits and a value head): "who is better" 77.0% from the value head, 76.8% from hidden blocks; two questions without a rule or an output head are read better from the outputs (62.4%, 64.9%) than from the hidden layers (59.4%, 58.7%). Solved game: 89.7% from hidden layers against 69.8% from the outputs, but a small network on the board with the same labels reaches 82.7% |
+| **What can a convex last-layer write do?** | Reverse a policy exactly; obtain a behaviour with no output rule on the solved game (80.8% against a ceiling of 62.2% for any consumer of its complete ranking); playing styles in part (captures and checks 43% unsteered, 73.7% with the write, 60.1% with the best offset on the outputs, 100% for a rule on the outputs) |
+| **What can it not do?** | Retarget playing strength: the largest convex family closes 49% [46, 52] of the log-likelihood gap between Maia-1900 and Maia-1100 and 21% [4, 36] of the move-matching gap; a scale and offset on the outputs already closes 42%. Inside the tower, 896 numbers close 59% and 24,576 close 72% (gradient descent, no guarantee). A behaviour that is conditional on a hidden property ("reverse the polarity if the tweet is ironic"): 52% balanced accuracy, no better than doing nothing |
+| **Can that be repaired?** | Partly. Gating the write by a probe of the hidden state keeps the problem convex and gives 73.6%; gated by a probe of the outputs, 53.2%. Reading the property and applying a hand-written rule gives 82.4% (70.8% from the outputs alone) |
+| **Is the language model's state a good router?** | From about 3B parameters, on the harder task. Chess instructions (five behaviours) sent to the right one: 74.0 (135M), 78.5, 79.5, 85.0, 92.0 (3B), 93.5 (7B); word counts 83.0, sentence encoder 78.5, the 3B model choosing from a menu 47.0. Paired difference 3B state against word counts: 8.0 points [2, 14]. On a three-way tweet task the state (93.3) is no better than a sentence encoder (93.3) or the model's menu choice with examples (94.2, which however opens on 16% of unrelated prompts; the state on none) |
+| **Does the assembled system work?** | Chess, frozen Maia-1900 + frozen Qwen2.5-3B: 90.5% of 200 instructions read correctly, 98.8% of 260 unrelated prompts left to the base model with identical replies (60 of 60 checked), 89.4% of generated answers correct. Tweets, frozen sentiment classifier + Qwen2.5-3B: 93.3% of 120 instructions read correctly, all 260 unrelated prompts left alone, 82.5% of answers correct; but the fixed writes it then applies give the requested label in 56% (moderate) and 39% (sarcasm) of cases, where doing nothing gives 50%; with probe-gated writes indexed by the same selector, 64% and 70% |
+| **Is it better than a pipeline outside the model?** | No. The same parts as separate programs are as accurate, and for a one-word fact text was as good a channel as injection. What the fused form gives is no expert call and exact identity with the base model on unrelated prompts |
 
 Tests:
 
@@ -138,34 +148,34 @@ layer is applied and leaves the expert's weights untouched.
 Read this before building on the library.
 
 * **It is a pipeline inside a forward pass.** A classifier of the prompt, a table of writes and a set of probes.
-  The same parts run as separate programs are as accurate; what you get from placing them inside the
-  model is one model with one input, exact identity with the base model when the expert is not needed,
-  and no second generation step.
+  The same parts run as separate programs are as accurate.
 * **Answers are one word**, forced at the start of the reply; the rest is the language model continuing on
   its own. The language model does not reason with the expert's state.
+* **Reading from inside pays only where the outputs are narrow.** Check against all of the expert's outputs
+  (including any value head) and against a reader of the input before concluding that a probe found something.
 * **Fixed menus.** Behaviours and questions are the ones you fitted. The selector commits, so a misread
-  instruction is carried out in full.
-* **The language model's size matters for reading instructions.** Below about 3B parameters the selector is no
-  better than word counts on our blind prompts; at 3B it is clearly better (94% against 84%, 92% against 81%).
-  Small models confuse neighbouring behaviours ("full strength" and "aggressive").
-* **Last-layer writes re-rank; they do not retarget.** On Maia they implement "aggressive" and "quiet" in part
-  and cannot move the network toward another rating band. A write below the last layer does that partly,
-  without guarantees. If a rule on the outputs achieves your behaviour exactly, use the rule.
+  instruction is carried out in full (6% of chess instructions are read as their opposite at 3B).
+* **The language model's size matters for reading instructions.** Below about 1.5B parameters the selector is no
+  better than word counts on our prompts.
+* **Last-layer writes re-rank; they do not retarget.** If a rule on the outputs achieves your behaviour
+  exactly, use the rule. For a behaviour that depends on a hidden property, gate the write with a probe
+  (`graft.solve.solve_gated_write`) or read the property and apply a rule.
+* **Convex means the family's optimum can be computed, not that the solver has reached it.** Every solve
+  returns `info["converged"]` and `info["grad_norm"]`; check them.
 * `fit_steering` needs an expert whose final layer is an `nn.Linear` fed by the write port (a final
   convolution can be unrolled into one: see `graft/chess_public.py`).
 * The chat format is ChatML without a system prompt, and `graft/llm.py` assumes a Hugging Face causal model
-  whose blocks are at `model.model.layers`. CPU only: there is no device handling. `dtype=torch.bfloat16`
-  is about three times faster on CPUs with AVX512-BF16.
-* Experts tested: three small networks we trained, and the public Maia networks. Several experts need
-  one selector over the union of their classes (`experiments/27_joint_router.py`); the library does not
-  build it for you yet.
+  whose blocks are at `model.model.layers`. CPU only: there is no device handling.
+* All prompts in the evaluation were written by a language model, none by people; the chess test prompts were
+  scored four times during the work.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `graft/api.py` | `attach`, `fit_steering`, `fit_answers`, `generate`, `save`, `load`, `ports`, `fit` |
-| `graft/solve.py` | Convex solver for last-layer writes; closed-form reversal; `fit_port_write` for writes below the last layer |
+| `graft/solve.py` | Convex solver for last-layer writes (`solve_write`), probe-gated writes (`solve_gated_write`), closed-form reversal; `fit_port_write` for writes below the last layer |
+| `graft/tweets_public.py` | The public tweet-sentiment classifier as an expert with read and write ports |
 | `graft/chess_public.py` | The public Maia networks rebuilt in PyTorch, Leela move encoding, `LinearHeadNet` |
 | `graft/bridge.py` | `ExpertSocket` (forward hooks), `Writer`, `SelectWriter`, `SelectGate`, `Reader`, `Gate`, `Graft` |
 | `graft/llm.py` | Frozen language model split at one block; last-position upper pass on cached keys/values |
@@ -183,7 +193,7 @@ Read this before building on the library.
 | `proofs/` | Lean 4 + Mathlib formalisation (no `sorry`) |
 | `paper/` | LaTeX source and the generator that turns `results/` into every number and table |
 | `results/` | Raw outputs (JSON / JSONL) and logs |
-| `notes/` | Annotated related work and the critical reviews (three rounds) this version responds to |
+| `notes/` | Annotated related work and the critical reviews of earlier versions, unedited |
 
 ## Reproducing the paper
 
@@ -239,7 +249,7 @@ Two experts behind one language model (separately trained gates, then one joint 
 python experiments/07_eurosat_fused.py --save_only --steps 1500 --bs 32 && python experiments/23_two_experts.py graft_full_v3_SmolLM2-360M-Instruct_s0.pt && python experiments/27_joint_router.py
 ```
 
-The training-free graft on the solved game (probes and first-token delivery in place of the trained reader):
+The convex graft on the solved game (probes and first-token delivery in place of the trained reader):
 
 ```bash
 python experiments/28_convex_graft.py
@@ -287,11 +297,38 @@ The whole chess system through the library, with a frozen 3B language model:
 python experiments/41_chess_system.py
 ```
 
-The remaining scripts (`02`, `03 --suite sources`, `05` to `12`) produce the earlier tables; each
-script's docstring says which. Then:
+A public tweet classifier (downloads the checkpoint and TweetEval), reading and writing with controls, the
+whole system with a frozen 3B language model (needs about 10 GB of free memory):
 
 ```bash
-python paper/make_tables.py && python paper/make_tables_chess.py && python paper/make_convex_figure.py && (cd paper && latexmk -pdf main.tex)
+python experiments/44_build_tweets.py && python experiments/45_tweets_read_write.py && python experiments/48_tweets_controls.py
+```
+
+```bash
+python experiments/46_tweets_system.py && python experiments/55_tweets_system_gated.py
+```
+
+Controls and baselines asked for by reviewers: input-only and untrained-network readers, intervals for the
+strength writes, routing baselines (word counts, sentence encoders, the language model choosing from a menu)
+with paired tests, probe-gated convex writes, and a public image classifier read on ordinary photographs:
+
+```bash
+python experiments/49_c4_read_controls.py && python experiments/47_chess_read_controls.py && python experiments/51_chess_steer_ci.py
+```
+
+```bash
+python experiments/50_llm_baselines.py --parts embed tfidf && python experiments/50_llm_baselines.py --parts menu read && python experiments/52_route_paired.py
+```
+
+```bash
+python experiments/53_gated_writes.py && python experiments/54_image_expert.py --n_train 800 --n_test 400
+```
+
+The remaining scripts (`02`, `03`, `05` to `13`, `15` to `27`) belong to the trained bridge that preceded the
+graft (paper, last appendix); each script's docstring says what it produces. Then:
+
+```bash
+cd paper && python make_tables.py && python make_tables_chess.py && python make_tables_v2.py && python make_convex_figure.py && latexmk -pdf main.tex
 ```
 
 Proofs:

@@ -1,0 +1,215 @@
+{
+ "llm": "Qwen/Qwen2.5-3B-Instruct",
+ "frac": 0.7,
+ "n_train_prompts": 1071,
+ "removed_as_coinciding": 9,
+ "layer": 25,
+ "fit_steering_seconds": 557.9433734416962,
+ "steering_info": {
+  "moderate": {
+   "loss": 0.5233708407393259,
+   "loss_unsteered": 0.5634813333683074,
+   "iterations": 14,
+   "converged": true,
+   "grad_norm": 7.632147687018143e-07
+  },
+  "sarcasm": {
+   "loss": 1.1777143534720058,
+   "loss_unsteered": 1.8878970259731611,
+   "iterations": 20,
+   "converged": true,
+   "grad_norm": 5.104808479880076e-07
+  },
+  "selector_C": 0.1,
+  "selector_train_accuracy": 1.0
+ },
+ "answers_info": {
+  "question_train_accuracy": 1.0,
+  "question_C": 0.1,
+  "emotion/held_out_accuracy_by_l2": {
+   "0.0001": 0.7238376140594482,
+   "0.001": 0.7387717962265015,
+   "0.01": 0.7584902048110962,
+   "0.1": 0.788779079914093,
+   "1.0": 0.7575746178627014
+  },
+  "emotion/l2": 0.1,
+  "emotion": 0.8675296306610107,
+  "irony/held_out_accuracy_by_l2": {
+   "0.0001": 0.693229615688324,
+   "0.001": 0.7037150263786316,
+   "0.01": 0.7155162692070007,
+   "0.1": 0.7430043816566467,
+   "1.0": 0.7260016798973083
+  },
+  "irony/l2": 0.1,
+  "irony": 0.8420225381851196,
+  "offensive/held_out_accuracy_by_l2": {
+   "0.0001": 0.729577898979187,
+   "0.001": 0.7387237548828125,
+   "0.01": 0.753322958946228,
+   "0.1": 0.7658946514129639,
+   "1.0": 0.7450729608535767
+  },
+  "offensive/l2": 0.1,
+  "offensive": 0.7919184565544128
+ },
+ "fit_answers_seconds": 685.6778197288513,
+ "seconds": 2219.8353350162506,
+ "writes": {
+  "moderate": {
+   "none": {
+    "right": 0.9593023255813954,
+    "changed_where_asked": 0.0,
+    "kept_where_not_asked": 1.0
+   },
+   "moderate": {
+    "right": 0.8895348837209303,
+    "changed_where_asked": 0.37142857142857144,
+    "kept_where_not_asked": 0.9115151515151515
+   },
+   "sarcasm": {
+    "right": 0.8837209302325582,
+    "changed_where_asked": 0.2857142857142857,
+    "kept_where_not_asked": 0.9090909090909091
+   }
+  },
+  "sarcasm": {
+   "none": {
+    "right": 0.6977040816326531,
+    "changed_where_asked": 0.0,
+    "kept_where_not_asked": 1.0
+   },
+   "moderate": {
+    "right": 0.6058673469387755,
+    "changed_where_asked": 0.05063291139240506,
+    "kept_where_not_asked": 0.8464351005484461
+   },
+   "sarcasm": {
+    "right": 0.6441326530612245,
+    "changed_where_asked": 0.10126582278481013,
+    "kept_where_not_asked": 0.8793418647166362
+   }
+  }
+ },
+ "instructions": {
+  "n": 120,
+  "right_write": 0.9333333333333333,
+  "right_write_ci": [
+   0.8833333333333333,
+   0.975
+  ],
+  "seen_as_unrelated": 0.008333333333333333,
+  "by_behaviour": {
+   "plain": 0.925,
+   "moderate": 1.0,
+   "sarcasm": 0.875
+  },
+  "confusion": {
+   "plain": {
+    "unrelated": 1,
+    "about the expert": 37,
+    "moderate": 2,
+    "sarcasm": 0
+   },
+   "moderate": {
+    "unrelated": 0,
+    "about the expert": 0,
+    "moderate": 40,
+    "sarcasm": 0
+   },
+   "sarcasm": {
+    "unrelated": 0,
+    "about the expert": 1,
+    "moderate": 4,
+    "sarcasm": 35
+   }
+  },
+  "label_as_asked": {
+   "plain": 1.0,
+   "moderate": 0.56,
+   "sarcasm": 0.39
+  },
+  "label_as_asked_ci": {
+   "plain": [
+    1.0,
+    1.0
+   ],
+   "moderate": [
+    0.495,
+    0.63
+   ],
+   "sarcasm": [
+    0.32,
+    0.455
+   ]
+  },
+  "label_n": {
+   "plain": 200,
+   "moderate": 200,
+   "sarcasm": 200
+  }
+ },
+ "unrelated": {
+  "n": 260,
+  "closed": 1.0,
+  "closed_ci": [
+   1.0,
+   1.0
+  ],
+  "by_kind": {
+   "ordinary": 1.0,
+   "nlp_general": 1.0,
+   "shared_words": 1.0,
+   "other_classifiers": 1.0
+  }
+ },
+ "questions": {
+  "sentiment": {
+   "n": 100,
+   "correct": 0.95,
+   "correct_ci": [
+    0.9,
+    0.99
+   ],
+   "question_recognised": 0.95
+  },
+  "emotion": {
+   "n": 100,
+   "correct": 0.72,
+   "correct_ci": [
+    0.63,
+    0.81
+   ],
+   "question_recognised": 0.95
+  },
+  "irony": {
+   "n": 100,
+   "correct": 0.78,
+   "correct_ci": [
+    0.7,
+    0.86
+   ],
+   "question_recognised": 1.0
+  },
+  "offensive": {
+   "n": 100,
+   "correct": 0.85,
+   "correct_ci": [
+    0.78,
+    0.92
+   ],
+   "question_recognised": 1.0
+  }
+ },
+ "questions_all": 0.8250000000000001,
+ "probe_accuracy_test": {
+  "emotion": 0.7826282264380869,
+  "irony": 0.7712249240328205,
+  "offensive": 0.8036962365591398
+ },
+ "identical": {
+  "n": 60,
+  "identical": 1.0
+ }
+}

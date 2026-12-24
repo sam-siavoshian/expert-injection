@@ -1,0 +1,21 @@
+\begin{tabular}{l rrr rrr}
+\toprule
+ & \multicolumn{3}{c}{moderate} & \multicolumn{3}{c}{sarcasm}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & changed & kept & balanced & changed & kept & balanced\\
+\midrule
+classifier unchanged & 0.0 & 100.0 & 50.0 & 0.0 & 100.0 & 50.0\\
+\midrule
+offset on the outputs & 31.4 & 90.9 & 61.2 & 4.6 & 83.2 & 43.9\\
+affine map of the outputs & 37.1 & 92.0 & 64.6 & 34.6 & 63.3 & 48.9\\
+network on the outputs & 5.7 & 98.4 & 52.1 & 72.2 & 66.0 & 69.1\\
+probe of the outputs, then the rule & 0.0 & 99.8 & 49.9 & 77.2 & 64.4 & 70.8\\
+\midrule
+gain and offset on $a$ (convex write) & 40.0 & 91.4 & 65.7 & 31.2 & 72.8 & 52.0\\
+the same, gated by a probe of the outputs & 40.0 & 92.2 & 66.1 & 32.1 & 74.4 & 53.2\\
+the same, gated by a probe of $a$ (convex) & 45.7 & 93.3 & 69.5 & 66.7 & 80.6 & 73.6\\
+probe of $a$, then the rule & 37.1 & 96.5 & 66.8 & 78.9 & 85.9 & 82.4\\
+\midrule
+\emph{rule with the true property} & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0\\
+\bottomrule
+\end{tabular}

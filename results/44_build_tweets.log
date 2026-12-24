@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 19392.17it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+emotion_train 3257 classes [1400, 708, 294, 855] expert says [2025, 629, 603]  303s
+emotion_validation 374 classes [160, 97, 28, 89] expert says [231, 67, 76]  342s
+emotion_test 1421 classes [558, 358, 123, 382] expert says [846, 247, 328]  476s
+irony_train 2862 classes [1417, 1445] expert says [870, 831, 1161]  778s
+irony_validation 955 classes [499, 456] expert says [298, 296, 361]  885s
+irony_test 784 classes [473, 311] expert says [305, 243, 236]  970s
+offensive_train 11916 classes [7975, 3941] expert says [6950, 2834, 2132]  2074s
+offensive_validation 1324 classes [865, 459] expert says [811, 301, 212]  2197s
+offensive_test 860 classes [620, 240] expert says [410, 231, 219]  2279s
+sentiment_test 3000 classes [931, 1476, 593] expert says [1120, 1286, 594]  sentiment accuracy 0.715 2655s
+saved

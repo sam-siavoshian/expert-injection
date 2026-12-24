@@ -20,8 +20,10 @@ import torch.nn.functional as F
 
 @torch.no_grad()
 def activations(expert: torch.nn.Module, port: str, X: torch.Tensor, batch: int = 4096) -> torch.Tensor:
-    """Output of the sub-module `port` on inputs X (first element if the module returns a tuple)."""
-    store = {}
+    """Output of the sub-module `port` on inputs X (first element if the module returns a tuple).
+
+    An expert that is expensive per input can set an attribute `batch_size`, which then replaces `batch`."""
+    store = {}; batch = int(getattr(expert, "batch_size", batch))
     mod = dict(expert.named_modules())[port]
     h = mod.register_forward_hook(lambda m, i, o: store.__setitem__("a", (o[0] if isinstance(o, (tuple, list)) else o).detach()))
     out = []
@@ -33,10 +35,17 @@ def activations(expert: torch.nn.Module, port: str, X: torch.Tensor, batch: int 
     return torch.cat(out)
 
 
+def _xent(T, z):
+    """Cross-entropy of the logits z against target distributions T; outputs with zero target mass contribute exactly zero
+    (also when they are masked out), so the objective is the convex one with no clamping."""
+    lp = F.log_softmax(z, 1)
+    return -torch.where(T > 0, T * lp, torch.zeros_like(lp)).sum(1).mean()
+
+
 def solve_write(A: torch.Tensor, W: torch.Tensor, b: torch.Tensor, targets: torch.Tensor, mask: torch.Tensor | None = None,
                 gain: bool = True, offset: bool = False, max_gain: float | None = 3.0, max_offset: float | None = None,
                 iters: int = 1000, l2: float = 0.0, dtype=torch.double):
-    """Globally optimal last-layer write.
+    """Last-layer write by a convex solve (every local minimum is global; check info["converged"] and info["grad_norm"]).
 
     A (N, n) activations feeding the head; W (k, n), b (k,) the frozen head; targets (N, k) rows are
     target distributions over outputs; mask (N, k) bool marks outputs that may be chosen.
@@ -63,7 +72,7 @@ def solve_write(A: torch.Tensor, W: torch.Tensor, b: torch.Tensor, targets: torc
 
     def fun(v):
         v = torch.tensor(v, dtype=dtype, requires_grad=True)
-        loss = -(T * F.log_softmax(logits(*unpack(v)), 1).clamp(min=-30)).sum(1).mean() + l2 * (v ** 2).sum()
+        loss = _xent(T, logits(*unpack(v))) + l2 * (v ** 2).sum()
         loss.backward()
         return float(loss.detach()), v.grad.double().numpy()
 
@@ -75,8 +84,52 @@ def solve_write(A: torch.Tensor, W: torch.Tensor, b: torch.Tensor, targets: torc
                  options=dict(maxiter=iters, maxfun=2 * iters, ftol=1e-12, gtol=1e-7, maxcor=30))
     g, d = unpack(torch.tensor(r.x, dtype=dtype))
     with torch.no_grad():
-        base = float(-(T * F.log_softmax(logits(torch.zeros(n, dtype=dtype), torch.zeros(n, dtype=dtype)), 1).clamp(min=-30)).sum(1).mean())
-    return g.float(), d.float(), dict(loss=float(r.fun), loss_unsteered=base, iterations=int(r.nit), converged=bool(r.success))
+        base = float(_xent(T, logits(torch.zeros(n, dtype=dtype), torch.zeros(n, dtype=dtype))))
+    return g.float(), d.float(), dict(loss=float(r.fun), loss_unsteered=base, iterations=int(r.nit), converged=bool(r.success),
+                                      grad_norm=float(np.linalg.norm(r.jac)))
+
+
+def solve_gated_write(A: torch.Tensor, W: torch.Tensor, b: torch.Tensor, targets: torch.Tensor, gates: torch.Tensor,
+                      mask: torch.Tensor | None = None, offset: bool = True, l2: float = 0.0, iters: int = 1000, dtype=torch.double):
+    """A write whose strength depends on the input through fixed gates: a -> a + sum_j gates[:, j] * (gain_j * a + offset_j).
+
+    gates (N, m) are any fixed functions of the expert's activations, typically the probabilities of a probe that reads a
+    property from a hidden layer; add a column of ones for an ungated part.  With the gates fixed the logits are affine in
+    (gain, offset), so this is a convex problem like `solve_write` and every local minimum is global.  It contains the plain
+    write (m = 1, gate = 1) and, unlike it, can express a behaviour that is conditional on what the gates read.
+    Returns (gain (m, n), offset (m, n), info); apply with `apply_gated_write`."""
+    from scipy.optimize import minimize
+    A, W, b, T, Phi = A.to(dtype), W.detach().to(dtype), b.detach().to(dtype), targets.to(dtype), gates.to(dtype)
+    n, m = A.shape[1], Phi.shape[1]
+    base_z = A @ W.T + b
+
+    def logits(G, D):
+        z = base_z + (A * (Phi @ G) + Phi @ D) @ W.T
+        return z if mask is None else z.masked_fill(~mask, -1e9)
+
+    def unpack(v):
+        G = v[:m * n].view(m, n)
+        return G, (v[m * n:].view(m, n) if offset else torch.zeros(m, n, dtype=dtype))
+
+    def fun(v):
+        v = torch.tensor(v, dtype=dtype, requires_grad=True)
+        loss = _xent(T, logits(*unpack(v))) + l2 * (v ** 2).sum()
+        loss.backward()
+        return float(loss.detach()), v.grad.double().numpy()
+
+    r = minimize(fun, np.zeros(m * n * (2 if offset else 1)), jac=True, method="L-BFGS-B",
+                 options=dict(maxiter=iters, maxfun=2 * iters, ftol=1e-12, gtol=1e-7, maxcor=30))
+    G, D = unpack(torch.tensor(r.x, dtype=dtype))
+    with torch.no_grad():
+        base = float(_xent(T, base_z if mask is None else base_z.masked_fill(~mask, -1e9)))
+    return G.float(), D.float(), dict(loss=float(r.fun), loss_unsteered=base, iterations=int(r.nit), converged=bool(r.success),
+                                      grad_norm=float(np.linalg.norm(r.jac)), n_params=int(r.x.size))
+
+
+def apply_gated_write(A: torch.Tensor, gain: torch.Tensor, offset: torch.Tensor, gates: torch.Tensor) -> torch.Tensor:
+    """The activation after a gated write (see `solve_gated_write`)."""
+    gates = gates.to(A.dtype)
+    return A + A * (gates @ gain.to(A.dtype)) + gates @ offset.to(A.dtype)
 
 
 def reversal_write(W: torch.Tensor, b: torch.Tensor):
@@ -147,7 +200,7 @@ def fit_port_write(expert: torch.nn.Module, ports: list[str], X: torch.Tensor, t
                 idx = perm[i:i + batch]; z = expert(X[idx])
                 if mask is not None:
                     z = z.masked_fill(~mask[idx], -1e9)
-                loss = -(targets[idx] * F.log_softmax(z, 1).clamp(min=-50)).sum(1).mean()
+                loss = _xent(targets[idx], z)
                 opt.zero_grad(); loss.backward(); opt.step()
                 if k < steps - 1: sched.step()
                 k += 1; lv = float(loss.detach()); run += lv; nb += 1; first = lv if first is None else first

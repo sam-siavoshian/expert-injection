@@ -1,0 +1,7 @@
+board_linear {'value': 0.6046, 'tactic': 0.8683, 'worst': 0.8114, 'dims': 45} 2s
+untrained_last_hidden {'value': 0.6316, 'tactic': 0.8731, 'worst': 0.8138, 'dims': 261} 13s
+untrained_all_taps {'value': 0.7248, 'tactic': 0.9153, 'worst': 0.8576, 'dims': 5381} 189s
+trained_last_hidden {'value': 0.7861, 'tactic': 0.9938, 'worst': 0.9679, 'dims': 261} 200s
+trained_all_taps {'value': 0.897, 'tactic': 0.9992, 'worst': 0.9589, 'dims': 5381} 363s
+board_network {'value': 0.8270999789237976, 'tactic': 0.9679499864578247, 'worst': 0.8626999855041504} 441s
+done

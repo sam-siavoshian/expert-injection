@@ -1,0 +1,43 @@
+read emotion label {'balanced': 0.501, 'macro_f1': 0.428, 'acc': 0.562} 1s
+read emotion logits {'balanced': 0.596, 'macro_f1': 0.582, 'acc': 0.624} 1s
+read emotion a {'balanced': 0.783, 'macro_f1': 0.766, 'acc': 0.799} 51s
+read emotion a_kernel {'balanced': 0.782, 'macro_f1': 0.765, 'acc': 0.798} 72s
+read emotion mid6 {'balanced': 0.75, 'macro_f1': 0.732, 'acc': 0.765} 85s
+read emotion mid9 {'balanced': 0.782, 'macro_f1': 0.765, 'acc': 0.796} 126s
+read emotion all {'balanced': 0.785, 'macro_f1': 0.776, 'acc': 0.809} 310s
+read emotion logits_network {'balanced': 0.58, 'macro_f1': 0.551, 'acc': 0.566} 312s
+read irony label {'balanced': 0.56, 'macro_f1': 0.514, 'acc': 0.518} 313s
+read irony logits {'balanced': 0.603, 'macro_f1': 0.594, 'acc': 0.598} 313s
+read irony a {'balanced': 0.751, 'macro_f1': 0.747, 'acc': 0.754} 400s
+read irony a_kernel {'balanced': 0.748, 'macro_f1': 0.744, 'acc': 0.751} 474s
+read irony mid6 {'balanced': 0.73, 'macro_f1': 0.723, 'acc': 0.73} 486s
+read irony mid9 {'balanced': 0.77, 'macro_f1': 0.759, 'acc': 0.763} 503s
+read irony all {'balanced': 0.765, 'macro_f1': 0.758, 'acc': 0.764} 516s
+read irony logits_network {'balanced': 0.654, 'macro_f1': 0.644, 'acc': 0.648} 517s
+read offensive label {'balanced': 0.762, 'macro_f1': 0.703, 'acc': 0.721} 518s
+read offensive logits {'balanced': 0.76, 'macro_f1': 0.729, 'acc': 0.759} 519s
+read offensive a {'balanced': 0.783, 'macro_f1': 0.764, 'acc': 0.799} 547s
+read offensive a_kernel {'balanced': 0.793, 'macro_f1': 0.777, 'acc': 0.812} 572s
+read offensive mid6 {'balanced': 0.782, 'macro_f1': 0.776, 'acc': 0.815} 585s
+read offensive mid9 {'balanced': 0.792, 'macro_f1': 0.78, 'acc': 0.816} 599s
+read offensive all {'balanced': 0.806, 'macro_f1': 0.795, 'acc': 0.829} 653s
+read offensive logits_network {'balanced': 0.785, 'macro_f1': 0.761, 'acc': 0.793} 654s
+write moderate unsteered {'right': 0.959, 'changed_where_asked': 0.0, 'kept_where_not_asked': 1.0, 'balanced': 0.5, 'share_asked': 0.041} 689s
+write moderate output_offset {'right': 0.885, 'changed_where_asked': 0.314, 'kept_where_not_asked': 0.909, 'balanced': 0.612, 'share_asked': 0.041, 'sentiment_labels_changed': 0.105} 689s
+write moderate output_affine {'right': 0.898, 'changed_where_asked': 0.371, 'kept_where_not_asked': 0.92, 'balanced': 0.646, 'share_asked': 0.041, 'sentiment_labels_changed': 0.075} 689s
+write moderate output_network {'right': 0.947, 'changed_where_asked': 0.057, 'kept_where_not_asked': 0.984, 'balanced': 0.521, 'share_asked': 0.041} 689s
+write moderate hidden_gain {'right': 0.517, 'changed_where_asked': 1.0, 'kept_where_not_asked': 0.497, 'balanced': 0.748, 'share_asked': 0.041, 'l2': 0.01, 'n_params': 768, 'sentiment_labels_changed': 0.627} 689s
+write moderate hidden_gain_offset {'right': 0.517, 'changed_where_asked': 1.0, 'kept_where_not_asked': 0.497, 'balanced': 0.748, 'share_asked': 0.041, 'l2': 0.01, 'n_params': 1536, 'sentiment_labels_changed': 0.627} 689s
+write moderate probe_then_rule {'right': 0.941, 'changed_where_asked': 0.371, 'kept_where_not_asked': 0.965, 'balanced': 0.668, 'share_asked': 0.041} 689s
+write moderate output_probe_then_rule {'right': 0.957, 'changed_where_asked': 0.0, 'kept_where_not_asked': 0.998, 'balanced': 0.499, 'share_asked': 0.041} 689s
+write moderate rule_with_true_labels {'right': 1.0, 'changed_where_asked': 1.0, 'kept_where_not_asked': 1.0, 'balanced': 1.0, 'share_asked': 0.041} 689s
+write sarcasm unsteered {'right': 0.698, 'changed_where_asked': 0.0, 'kept_where_not_asked': 1.0, 'balanced': 0.5, 'share_asked': 0.302} 697s
+write sarcasm output_offset {'right': 0.594, 'changed_where_asked': 0.046, 'kept_where_not_asked': 0.832, 'balanced': 0.439, 'share_asked': 0.302, 'sentiment_labels_changed': 0.133} 697s
+write sarcasm output_affine {'right': 0.546, 'changed_where_asked': 0.346, 'kept_where_not_asked': 0.633, 'balanced': 0.489, 'share_asked': 0.302, 'sentiment_labels_changed': 0.355} 697s
+write sarcasm output_network {'right': 0.679, 'changed_where_asked': 0.722, 'kept_where_not_asked': 0.66, 'balanced': 0.691, 'share_asked': 0.302} 697s
+write sarcasm hidden_gain {'right': 0.298, 'changed_where_asked': 0.987, 'kept_where_not_asked': 0.0, 'balanced': 0.494, 'share_asked': 0.302, 'l2': 0.001, 'n_params': 768, 'sentiment_labels_changed': 1.0} 697s
+write sarcasm hidden_gain_offset {'right': 0.298, 'changed_where_asked': 0.987, 'kept_where_not_asked': 0.0, 'balanced': 0.494, 'share_asked': 0.302, 'l2': 0.0, 'n_params': 1536, 'sentiment_labels_changed': 1.0} 697s
+write sarcasm probe_then_rule {'right': 0.838, 'changed_where_asked': 0.789, 'kept_where_not_asked': 0.859, 'balanced': 0.824, 'share_asked': 0.302} 697s
+write sarcasm output_probe_then_rule {'right': 0.682, 'changed_where_asked': 0.772, 'kept_where_not_asked': 0.644, 'balanced': 0.708, 'share_asked': 0.302} 697s
+write sarcasm rule_with_true_labels {'right': 1.0, 'changed_where_asked': 1.0, 'kept_where_not_asked': 1.0, 'balanced': 1.0, 'share_asked': 0.302} 697s
+done 697s

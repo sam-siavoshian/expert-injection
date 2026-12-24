@@ -1,0 +1,14 @@
+\begin{tabular}{llrlrr}
+\toprule
+write & where & numbers & fitted by & move matching & log-likelihood\\
+\midrule
+scale and offset on the outputs & outputs & 3{,}716 & convex & 8\% [-8,\,22] & 42\% [40,\,45]\\
+gain and offset on $a$ & last layer & 8{,}192 & convex & 8\% [-9,\,22] & 44\% [41,\,47]\\
+additive change of the final convolution & last layer & 46{,}160 & convex & 21\% [4,\,36] & 49\% [46,\,52]\\
+\midrule
+gain and offset per channel after each block & tower & 896 & Adam & 27\% [10,\,43] & 59\% [55,\,62]\\
+rank-8 channel mixing after each block & tower & 6{,}144 & Adam & 33\% [16,\,49] & 65\% [62,\,69]\\
+rank-32 channel mixing after each block & tower & 24{,}576 & Adam & 37\% [20,\,54] & 72\% [69,\,76]\\
+all weights of a copy & everywhere & 865{,}571 & Adam & 58\% & 81\%\\
+\bottomrule
+\end{tabular}

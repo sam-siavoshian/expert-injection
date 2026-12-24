@@ -38,7 +38,8 @@
    "loss": 1.480438232421875,
    "loss_unsteered": 3.0263261795043945,
    "iterations": 104,
-   "converged": true
+   "converged": true,
+   "grad_norm": 0.00011142938440071236
   },
   "write_gain_only": {
    "n_choice": 20998,
@@ -51,7 +52,8 @@
    "loss": 1.6253379583358765,
    "loss_unsteered": 3.0263261795043945,
    "iterations": 93,
-   "converged": true
+   "converged": true,
+   "grad_norm": 0.00010611047027760658
   },
   "output_offset": {
    "n_choice": 20998,
@@ -60,9 +62,12 @@
    "same_as_rule": 0.5211924910545349,
    "unchanged_where_no_choice": 0.6277666091918945,
    "cp_loss": 82.99400329589844,
-   "cp_loss_where_choice": 87.36012268066406
+   "cp_loss_where_choice": 87.36012268066406,
+   "grad_norm": 1.4897668734192848e-06,
+   "iterations": 24,
+   "converged": true
   },
-  "seconds": 1244.9563989639282
+  "seconds": 984.6409935951233
  },
  "quiet": {
   "unsteered": {
@@ -87,20 +92,21 @@
    "n_choice": 20998,
    "share_choice": 0.8756463527679443,
    "obtained": 0.8086960911750793,
-   "same_as_rule": 0.6149157285690308,
-   "unchanged_where_no_choice": 0.7568745613098145,
-   "cp_loss": 85.57133483886719,
-   "cp_loss_where_choice": 92.17665100097656,
+   "same_as_rule": 0.6150109767913818,
+   "unchanged_where_no_choice": 0.7562038898468018,
+   "cp_loss": 85.57833099365234,
+   "cp_loss_where_choice": 92.18460845947266,
    "l2": 0.0001,
    "l2_selection": {
     "0.0": 2.0031044483184814,
     "0.0001": 2.002772808074951,
     "0.01": 2.304971933364868
    },
-   "loss": 1.9511371850967407,
+   "loss": 1.9511357545852661,
    "loss_unsteered": 2.560514211654663,
-   "iterations": 120,
-   "converged": false
+   "iterations": 127,
+   "converged": true,
+   "grad_norm": 0.00016189800044683596
   },
   "write_gain_only": {
    "n_choice": 20998,
@@ -113,7 +119,8 @@
    "loss": 1.9661657810211182,
    "loss_unsteered": 2.560514211654663,
    "iterations": 104,
-   "converged": true
+   "converged": true,
+   "grad_norm": 0.0001910800936305557
   },
   "output_offset": {
    "n_choice": 20998,
@@ -122,8 +129,11 @@
    "same_as_rule": 0.579150378704071,
    "unchanged_where_no_choice": 0.8443997502326965,
    "cp_loss": 61.3316650390625,
-   "cp_loss_where_choice": 64.56292724609375
+   "cp_loss_where_choice": 64.56292724609375,
+   "grad_norm": 6.881920853629708e-06,
+   "iterations": 27,
+   "converged": true
   },
-  "seconds": 952.7580680847168
+  "seconds": 1121.7291083335876
  }
 }

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "graft"
 version = "0.1.0"
-description = "Put a frozen expert network inside a frozen language model through a small trained bridge"
+description = "Route to, steer and read a frozen expert network from a frozen language model with convex fits"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

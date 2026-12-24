@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7758.94it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 129/434 [00:00<00:00, 1273.41it/s]Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 1175.31it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1789.36it/s]
+solved write for 'moderate': loss 0.563 -> 0.523
+solved write for 'sarcasm': loss 1.888 -> 1.178
+fit_steering 558s 1.0 0.1
+answer probe for 'emotion': training accuracy 0.868, held-out 0.789 at l2=0.1
+answer probe for 'irony': training accuracy 0.842, held-out 0.743 at l2=0.1
+answer probe for 'offensive': training accuracy 0.792, held-out 0.766 at l2=0.1
+fit_answers 686s
+write on offensive {'none': {'right': 0.959, 'changed_where_asked': 0.0, 'kept_where_not_asked': 1.0}, 'moderate': {'right': 0.89, 'changed_where_asked': 0.371, 'kept_where_not_asked': 0.912}, 'sarcasm': {'right': 0.884, 'changed_where_asked': 0.286, 'kept_where_not_asked': 0.909}}
+write on irony {'none': {'right': 0.698, 'changed_where_asked': 0.0, 'kept_where_not_asked': 1.0}, 'moderate': {'right': 0.606, 'changed_where_asked': 0.051, 'kept_where_not_asked': 0.846}, 'sarcasm': {'right': 0.644, 'changed_where_asked': 0.101, 'kept_where_not_asked': 0.879}}
+instructions {'n': 120, 'right_write': 0.9333333333333333, 'right_write_ci': [0.8833333333333333, 0.975], 'seen_as_unrelated': 0.008333333333333333, 'by_behaviour': {'plain': 0.925, 'moderate': 1.0, 'sarcasm': 0.875}, 'label_as_asked': {'plain': 1.0, 'moderate': 0.56, 'sarcasm': 0.39}, 'label_as_asked_ci': {'plain': [1.0, 1.0], 'moderate': [0.495, 0.63], 'sarcasm': [0.32, 0.455]}, 'label_n': {'plain': 200, 'moderate': 200, 'sarcasm': 200}}
+unrelated {'n': 260, 'closed': 1.0, 'closed_ci': [1.0, 1.0], 'by_kind': {'ordinary': 1.0, 'nlp_general': 1.0, 'shared_words': 1.0, 'other_classifiers': 1.0}}
+question sentiment {'n': 100, 'correct': 0.95, 'correct_ci': [0.9, 0.99], 'question_recognised': 0.95} 51s
+question emotion {'n': 100, 'correct': 0.72, 'correct_ci': [0.63, 0.81], 'question_recognised': 0.95} 104s
+question irony {'n': 100, 'correct': 0.78, 'correct_ci': [0.7, 0.86], 'question_recognised': 1.0} 162s
+question offensive {'n': 100, 'correct': 0.85, 'correct_ci': [0.78, 0.92], 'question_recognised': 1.0} 216s
+probes alone {'emotion': 0.7826282264380869, 'irony': 0.7712249240328205, 'offensive': 0.8036962365591398}
+closed gate identical {'n': 60, 'identical': 1.0}
+done

@@ -1,0 +1,53 @@
+{
+ "expert": "Falconsai/nsfw_image_detection",
+ "rank_W": 2,
+ "dim_a": 768,
+ "imagenette": {
+  "n_train": 800,
+  "n_test": 400,
+  "classes": 10,
+  "label": 0.1,
+  "logits": 0.2420485182084268,
+  "logits_network": 0.216523238268257,
+  "a": 0.9152712661154544,
+  "a_kernel": 0.913187932782121,
+  "mid6": 0.8747777216222519,
+  "mid9": 0.9400571517308084,
+  "untrained": 0.40456796991632393,
+  "backbone_before_fine_tuning": 0.9906289640591966,
+  "input_pixels_linear": 0.3451896653533423,
+  "input_cnn": 0.5619834816849302
+ },
+ "pets": {
+  "n_train": 800,
+  "n_test": 400,
+  "classes": 37,
+  "label": 0.02702702702702703,
+  "logits": 0.057600057600057604,
+  "logits_network": 0.039983252483252484,
+  "a": 0.7012506637506637,
+  "a_kernel": 0.7053012303012303,
+  "mid6": 0.35885207135207137,
+  "mid9": 0.6333412083412082,
+  "untrained": 0.05346500346500347,
+  "backbone_before_fine_tuning": 0.9087013587013586,
+  "input_pixels_linear": 0.07683303933303934,
+  "input_cnn": 0.18476534726534724
+ },
+ "dtd": {
+  "n_train": 800,
+  "n_test": 400,
+  "classes": 47,
+  "label": 0.02127659574468085,
+  "logits": 0.024822695035460994,
+  "logits_network": 0.02930597771023303,
+  "a": 0.5865848690316776,
+  "a_kernel": 0.6102508602508603,
+  "mid6": 0.6367644176154815,
+  "mid9": 0.6777109415407289,
+  "untrained": 0.08942015431377134,
+  "backbone_before_fine_tuning": 0.6351302952366783,
+  "input_pixels_linear": 0.06662315226145014,
+  "input_cnn": 0.17471163588184868
+ }
+}

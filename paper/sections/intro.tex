@@ -1,49 +1,55 @@
 \section{Introduction}
+\label{sec:intro}
 
-Many of the strongest networks we have do one thing.
-A game-playing policy, a satellite-image classifier, a fraud detector: each is far better at its task than a general language model, and none of them understands a sentence.
-The usual way to put such an expert behind a conversational interface is to make it a tool: the language model emits a call, the expert runs, and its answer comes back as text.
+Networks that do one thing well, such as a game-playing policy, a classifier or a controller, are attached to language models as tools.
+The language model writes a call, the expert runs, and its output comes back as text.
+The interface is narrow in both directions.
+The language model learns what the expert decided and nothing of what it computed on the way; and it cannot change how the expert behaves, only accept or discard the result.
+A user who asks a chess assistant to ``go easy on me'' or asks ``are you winning?'' is asking for things that are not in the expert's output.
 
-A tool that exposes only its output has two weaknesses.
-The language model sees the expert's verdict and nothing the expert computed on the way to it.
-And it can change nothing: a child who asks a superhuman game agent to go easy will be told that it will, and the agent will play exactly as before, because nothing connects the sentence to the policy.
+A growing line of work connects frozen networks through their hidden states instead \citep{flamant2026bicameral,si2026llamia,peng2026statebridge,fatehi2026intermodel}, usually with trained adapters and with mixed reports on whether a latent channel is better than text \citep{tao2026latentcommbench,sun2026llm}.
+Before building such a system it is worth knowing what access to the inside of a frozen expert can buy at all.
+This paper measures that, with three commitments.
 
-The alternative is to connect the two networks at their hidden layers, and a growing literature does so in one direction or the other: a language model reads a chess engine's activations \citep{bhaskar2026queen,si2026llamia}, a text encoder steers a frozen chess policy through a trained branch \citep{siu2026unimaia}, a ridge regression carries a DNA model's features into a language model \citep{fatehi2026intermodel}.
-These systems train adapters with millions of parameters, or fine-tune the language model, or connect in one direction only.
-This paper asks what the \emph{cheapest} two-way connection can do when neither network may change and nothing may be trained by gradient descent through them, and it answers with guarantees where guarantees are possible and with measurements against exact or public references elsewhere.
+\paragraph{Exact reference points.}
+Whether a trained reader of an expert's output is good, or a trained steering write is good, is normally known only relative to other trained things.
+Three elementary facts remove the training from the comparison (Section~\ref{sec:theory}).
+The accuracy of \emph{every} consumer of a discrete output interface is bounded by a ceiling that can be computed on a test set.
+Whatever the expert represents in the kernel of its final linear layer is invisible to every consumer of its logits.
+And a write that enters the logits affinely, in particular a gain and an offset on the last hidden layer, is the solution of a convex problem, so the best write of a family is found by a solver and not by stochastic training.
+The facts are simple and we claim no depth for them; we check them in Lean so that the hypotheses are explicit.
 
-\paragraph{The convex graft.}
-The system has four parts, each the solution of a convex problem or a closed form (Section~\ref{sec:convex}, Figure~\ref{fig:arch}).
-A multinomial logistic regression on the language model's residual state at an intermediate block \emph{selects}: the prompt is unrelated to the expert, or about the expert, or asks for one of $K$ behaviours.
-Each behaviour is a \emph{write}, a gain and an offset on the activation that feeds the expert's final linear layer, obtained once by minimising a cross-entropy to a target policy; the logits are affine in the write, so the problem is convex.
-Questions are answered by logistic-regression \emph{probes} of the expert's activations, taken after the write so that the system describes the expert as it is behaving.
-The answer is \emph{delivered} as an offset on the logits of the first reply tokens, which fixes the answer word.
-When the selector says \emph{unrelated}, nothing runs.
+\paragraph{A baseline made only of such parts.}
+The \emph{convex graft} (Section~\ref{sec:graft}, Figure~\ref{fig:arch}) is the simplest system we could build that gives a frozen language model a read path and a write path into a frozen expert.
+A logistic regression on the language model's residual state classifies the prompt as unrelated, as a question about the expert, or as a request for one of $K$ behaviours.
+Each behaviour is a fixed write into the expert; each question is answered by a linear probe of the expert's activations, and the answer word is placed at the start of the reply.
+When the classifier says ``unrelated'' nothing is added to the language model, and its reply is the base model's.
+It is a pipeline placed inside a forward pass, and we use it as an instrument: every part has a known optimum or a known ceiling to compare with.
 
-\paragraph{What is guaranteed.}
-We prove, and formalise in Lean~4 with no unproved step, that a closed gate leaves the language model exactly unchanged over a whole generation and that experts compose without interfering; that every local optimum of a write is global, on any convex constraint set and for any write that enters the logits affinely; that blending two writes cannot grade a behaviour position by position; and that the component of the last hidden layer in the kernel of the output head is invisible to every consumer of the outputs, while a gain on that layer can make the outputs depend on it (Section~\ref{sec:theory}).
+\paragraph{Controls.}
+A probe that reads a property from a hidden layer shows little unless the same property cannot be read from the expert's real outputs, from the input by a reader trained on the same labels, or from an untrained network of the same shape \citep{hewitt-liang-2019-designing}.
+We run all three for every reading claim, and for steering we compare each write with the best function of the outputs and, where one exists, with the rule that achieves the behaviour exactly.
 
-\paragraph{What is measured.}
-\emph{On a game we solve exactly} (Section~\ref{sec:experiments}), every instruction has a solver-defined target and every question a known answer.
-The kernel of the expert's head carries the value of a position, which no output shows; the convex optimum for ``lose'' is reached by a write with a closed form; and the training-free graft answers questions written by a separate model instance better than a three-million-parameter bridge that we had trained end to end through both networks (Table~\ref{tab:convexgraft}).
+\paragraph{Findings.}
+We use four frozen experts: a policy network for a Connect Four variant that we solve exactly, so that every instruction has a known target and every question a known answer; the public Maia chess networks \citep{mcilroy2020maia}, on human games played after their training period; a public tweet-sentiment classifier \citep{loureiro-etal-2022-timelms} on TweetEval tasks it was not trained for \citep{barbieri-etal-2020-tweeteval}; and a public image-moderation classifier with two output logits, on ordinary photographs.
+\begin{enumerate}
+\item \textbf{Reading from inside pays when the outputs are narrow, and not otherwise} (Section~\ref{sec:reading}).
+The image classifier outputs two logits, from which the object in a photograph is read at \vrIOutObject{}; from its last hidden layer it is read at \vrILastObject{}, against \vrIInputObject{} for a network trained on the pixels with the same labels.
+The tweet classifier outputs three logits, and its last hidden layer answers what they do not: emotion at \vrTLastEmotion{} balanced accuracy against \vrTOutLinEmotion{}, irony at \vrTLastIrony{} against \vrTOutBestIrony{}; a reader trained on the text with the same labels reaches \vrTInputEmotion{} and \vrTInputIrony{}.
+Maia outputs 1{,}858 move logits and a value head, and nothing we asked is read better from its hidden layers than from those outputs.
+On the solved game the gain over a reader of the board is \vrCGainValue{} points, well below what a comparison with output readers alone suggests.
+\item \textbf{A last-layer write re-ranks; it does not retarget} (Section~\ref{sec:writing}).
+It reverses a policy in closed form and implements playing styles in part, always worse than a rule on the outputs where a rule exists.
+It closes \vwLastLoglik{} of the log-likelihood gap between Maia-1900 and Maia-1100, where 896 numbers written inside the network close \vwFilmLoglik{}, 24{,}576 close \vwLowrankThreeTwoLoglik{} and full fine-tuning \vwFinetuneLoglik{}.
+It fails on a behaviour that is conditional on a hidden property; a write gated by a probe of the hidden layer, which is still a convex problem, recovers most of it (\vwSarcasmWrite{} to \vwSarcasmGated{}), and reading the property and then applying a rule does better still (\vwSarcasmPipe{}; \vwSarcasmOutPipe{} when the property is read from the outputs).
+Since the optimum of each family is computed, these are limits of the family and not of an optimiser.
+\item \textbf{The language model's state is a good router once the model is large enough} (Section~\ref{sec:routing}).
+With 3 billion parameters it assigns \scThreeChess{} of chess instructions written by a separate model instance to the right behaviour, against \vbTfidfChess{} for word counts, \vbBgeChess{} for a sentence encoder and \vbMenuChess{} for the same model choosing from a menu; up to 1.5 billion parameters it is not clearly better than word counts.
+\item \textbf{The assembled system routes and reads well, behaves only as well as its writes, and a pipeline does the same} (Section~\ref{sec:systems}).
+With a frozen 3-billion-parameter model the chess graft sends \csRight{} of unseen instructions to the behaviour they ask for, leaves \csClosed{} of unrelated prompts to the base model with identical replies, and answers \csQAll{} of questions. The tweet graft reads \vsTRight{} of instructions correctly and leaves every unrelated prompt alone, and its fixed writes then deliver the requested label in \vsTAskedModerate{} and \vsTAskedSarcasm{} of cases where doing nothing gives 50\%; with probe-gated writes, \vsTGGatedModerate{} and \vsTGGatedSarcasm{}. The same parts run as separate programs reach the same accuracy, and for a one-word fact a text channel was as good as injection.
+\end{enumerate}
 
-\emph{On public networks} (Section~\ref{sec:chess}) we attach the Maia chess networks \citep{mcilroy2020maia} to frozen language models of up to 7 billion parameters and score on human games played after the networks' training period and on prompts written by a model instance whose output we did not read.
-Four findings:
-(i) a probe of three hidden blocks tells who is better with \rdTapsValue{} balanced accuracy, where the network's move gives \rdMoveValue{} and its policy on the legal moves \rdPolicyValue{};
-(ii) the language model's state reads instructions better than word counts, but only from about 3 billion parameters on (\scThreeChess{} at 3 billion and \scSevenChess{} at 7 billion, against \scTfidfChess{}), which corrects a negative result of our earlier draft obtained with smaller models;
-(iii) last-layer writes implement styles that re-rank the network's own candidates in part (forcing moves in \stAggressiveWrite{} of positions with a choice, against \stAggressiveOutputOffset{} for the best offset on the outputs and \stAggressiveUnsteered{} unsteered), with side effects that a rule on the outputs does not have;
-(iv) they cannot change playing strength: the largest convex family at the last layer closes \skDistilLastLayerGap{} of the move-matching gap between the networks for players rated 1900 and 1100, and the globally optimal fit rules out optimisation as the reason; a write of a few thousand numbers inside the network closes about a third and, scaled, acts as a partial strength dial over rating bands it was never fitted on (Figure~\ref{fig:chessdial}).
-End to end, with a 3-billion-parameter language model, the system assigns \csRight{} of 200 unseen instructions to the right behaviour, stays closed on \csClosed{} of 260 unrelated prompts, where its replies are identical to the base model's, and answers \csQAll{} of questions about the position correctly.
-
-\paragraph{What does not favour the design.}
-The convex graft is a pipeline of linear models placed inside a forward pass, and we show that the same parts run as separate programs do as well (Appendix~\ref{sec:exp-pipeline}).
-For a fact that fits in one word, a frozen language model told the fact as text, with one trained vector, used it better than one that received it by injection (Appendix~\ref{sec:exp-binding}).
-The selector commits, so a misread instruction is carried out in full, and in our best configuration a few per cent of instructions are read as their opposite.
-An instruction to play like a beginner is understood, and no convex write carries it out on these networks; the system falls back on a small write inside the expert that is trained by gradient descent, has no optimality guarantee, and makes the network weaker without making it the network trained for beginners.
-We consider these results part of the contribution: they locate the boundary of what the cheapest interface can do, and every trained bridge should be compared against it.
-
-\paragraph{Contributions.}
-(1) A two-way interface between a frozen language model and a frozen expert that is fitted entirely by convex solves, with machine-checked guarantees of preservation, optimality and composition.
-(2) An exactly solved testbed with attained ceilings for what any consumer of an expert's outputs can read or control, and the finding that on it the training-free interface matches or exceeds a bridge trained end to end.
-(3) A public evaluation on Maia, post-training human games and language models up to 7 billion parameters, including a measured limit for last-layer strength control with the optimum certified.
-(4) A library in which attaching an expert takes three calls (\texttt{attach}, \texttt{fit\_steering}, \texttt{fit\_answers}), with every experiment, the blind benchmarks and the proofs.
+\paragraph{What we do not claim.}
+We do not claim a new mechanism: probes as routers \citep{jiao2026playing,nordby2026linear,chen2026trainingfree,wu2026toolcalling}, last-layer refitting \citep{kirichenko2023last}, affine steering with closed-form optima \citep{singh2024representation,gaintseva2026midsteer} and hard gating all exist.
+We do not claim that placing the parts inside the language model beats running them outside it.
+The contribution is the measurement: where access to the inside of a frozen expert pays, where it does not, and a baseline with known optima against which trained couplings can be judged.

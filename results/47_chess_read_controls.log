@@ -1,0 +1,54 @@
+planes built 8s
+untrained network features (60000, 4288) 50s
+move value {'balanced': 0.4881, 'l2': 0.0001, 'validation': 0.4937, 'dims': 1858} 54s
+move engine {'balanced': 0.5493, 'l2': 0.0001, 'validation': 0.5429, 'dims': 1858} 57s
+move weaker {'balanced': 0.5832, 'l2': 0.0001, 'validation': 0.5862, 'dims': 1858} 58s
+move material {'balanced': 0.4633, 'l2': 0.0001, 'validation': 0.4608, 'dims': 1858} 60s
+move mate1 {'balanced': 0.7444, 'l2': 0.0001, 'validation': 0.7496, 'dims': 1858} 63s
+outputs value {'balanced': 0.7431, 'l2': 0.0001, 'validation': 0.7479, 'dims': 3719} 85s
+untrained network features (60000, 4288) 67s
+outputs engine {'balanced': 0.5713, 'l2': 0.0001, 'validation': 0.5579, 'dims': 3719} 128s
+outputs weaker {'balanced': 0.5553, 'l2': 0.0001, 'validation': 0.5581, 'dims': 3719} 173s
+outputs material {'balanced': 0.6852, 'l2': 0.0001, 'validation': 0.6904, 'dims': 3719} 224s
+outputs mate1 {'balanced': 0.8437, 'l2': 0.01, 'validation': 0.8527, 'dims': 3719} 272s
+outputs_network value {'balanced': 0.7319, 'epoch': 3, 'validation': 0.7343, 'dims': 5587} 400s
+outputs_network engine {'balanced': 0.624, 'epoch': 5, 'validation': 0.6209, 'dims': 5587} 523s
+outputs_network weaker {'balanced': 0.6489, 'epoch': 5, 'validation': 0.6612, 'dims': 5587} 645s
+outputs_network material {'balanced': 0.6676, 'epoch': 11, 'validation': 0.6812, 'dims': 5587} 758s
+outputs_network mate1 {'balanced': 0.8611, 'epoch': 1, 'validation': 0.874, 'dims': 5587} 874s
+value_head value {'balanced': 0.7704, 'l2': 0.0001, 'validation': 0.7733, 'dims': 3} 875s
+value_head engine {'balanced': 0.4965, 'l2': 0.01, 'validation': 0.5031, 'dims': 3} 875s
+value_head weaker {'balanced': 0.5086, 'l2': 0.01, 'validation': 0.5144, 'dims': 3} 875s
+value_head material {'balanced': 0.6399, 'l2': 0.0001, 'validation': 0.6403, 'dims': 3} 875s
+value_head mate1 {'balanced': 0.8201, 'l2': 0.0001, 'validation': 0.8055, 'dims': 3} 875s
+input_network value {'balanced': 0.6227, 'epoch': 2, 'validation': 0.6297, 'dims': 7168} 1017s
+input_network engine {'balanced': 0.52, 'epoch': 10, 'validation': 0.528, 'dims': 7168} 1154s
+input_network weaker {'balanced': 0.5308, 'epoch': 4, 'validation': 0.5343, 'dims': 7168} 1299s
+input_network material {'balanced': 0.8236, 'epoch': 9, 'validation': 0.8217, 'dims': 7168} 1443s
+input_network mate1 {'balanced': 0.8348, 'epoch': 4, 'validation': 0.8282, 'dims': 7168} 1589s
+untrained value {'balanced': 0.5933, 'l2': 0.01, 'validation': 0.5997, 'dims': 4288} 1673s
+untrained engine {'balanced': 0.516, 'l2': 0.01, 'validation': 0.5213, 'dims': 4288} 1740s
+untrained weaker {'balanced': 0.5297, 'l2': 0.01, 'validation': 0.5236, 'dims': 4288} 1809s
+untrained material {'balanced': 0.6234, 'l2': 0.0001, 'validation': 0.6197, 'dims': 4288} 1888s
+untrained mate1 {'balanced': 0.8147, 'l2': 0.01, 'validation': 0.8074, 'dims': 4288} 1955s
+a value {'balanced': 0.7374, 'l2': 0.01, 'validation': 0.7418, 'dims': 4096} 2024s
+a engine {'balanced': 0.5713, 'l2': 0.01, 'validation': 0.5733, 'dims': 4096} 2090s
+a weaker {'balanced': 0.5693, 'l2': 0.01, 'validation': 0.5633, 'dims': 4096} 2157s
+a material {'balanced': 0.8388, 'l2': 0.0001, 'validation': 0.8527, 'dims': 4096} 2218s
+a mate1 {'balanced': 0.892, 'l2': 0.01, 'validation': 0.9006, 'dims': 4096} 2284s
+taps value {'balanced': 0.7676, 'l2': 0.0001, 'validation': 0.7781, 'dims': 192} 2288s
+taps engine {'balanced': 0.5944, 'l2': 0.01, 'validation': 0.5952, 'dims': 192} 2291s
+taps weaker {'balanced': 0.5869, 'l2': 0.01, 'validation': 0.5912, 'dims': 192} 2293s
+taps material {'balanced': 0.9572, 'l2': 0.0001, 'validation': 0.9549, 'dims': 192} 2297s
+taps mate1 {'balanced': 0.9077, 'l2': 0.01, 'validation': 0.9268, 'dims': 192} 2300s
+hidden value {'balanced': 0.7544, 'l2': 0.01, 'validation': 0.7542, 'dims': 4288} 2371s
+hidden engine {'balanced': 0.5721, 'l2': 0.01, 'validation': 0.5723, 'dims': 4288} 2440s
+hidden weaker {'balanced': 0.5716, 'l2': 0.01, 'validation': 0.5695, 'dims': 4288} 2510s
+hidden material {'balanced': 0.9314, 'l2': 0.0001, 'validation': 0.9336, 'dims': 4288} 2589s
+hidden mate1 {'balanced': 0.8992, 'l2': 0.01, 'validation': 0.9086, 'dims': 4288} 2659s
+hidden_network value {'balanced': 0.7601, 'epoch': 2, 'validation': 0.7617, 'dims': 4288} 2761s
+hidden_network engine {'balanced': 0.5846, 'epoch': 1, 'validation': 0.5857, 'dims': 4288} 2851s
+hidden_network weaker {'balanced': 0.5811, 'epoch': 1, 'validation': 0.5821, 'dims': 4288} 2947s
+hidden_network material {'balanced': 0.945, 'epoch': 11, 'validation': 0.9466, 'dims': 4288} 3080s
+hidden_network mate1 {'balanced': 0.9103, 'epoch': 2, 'validation': 0.9233, 'dims': 4288} 3275s
+done 3275s

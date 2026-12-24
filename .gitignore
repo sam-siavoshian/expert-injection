@@ -30,3 +30,7 @@ ckpt/chess_graft_*.pt
 ckpt/chess_deep_writes.pt
 ckpt/chess_steer_writes.pt
 ckpt/chess_style_writes.pt
+data/tweets.npz
+ckpt/*_60iters.pt
+ckpt/*_120iters.pt
+ckpt/tweets_graft_*.pt

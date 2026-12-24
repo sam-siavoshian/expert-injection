@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 270/434 [00:00<00:00, 2693.86it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 3598.01it/s]
+menu Qwen2.5-3B-Instruct chess descriptions {'instr_correct': 0.47, 'instr_opposite': 0.055, 'instr_unrelated': 0.185, 'unrelated_closed': 1.0, 'q_as_question': 0.9} 315s
+menu Qwen2.5-3B-Instruct chess descriptions_and_examples {'instr_correct': 0.465, 'instr_opposite': 0.055, 'instr_unrelated': 0.09, 'unrelated_closed': 1.0, 'q_as_question': 0.9642857142857143} 835s
+menu Qwen2.5-3B-Instruct tweets descriptions {'instr_correct': 0.8166666666666667, 'instr_opposite': 0.0, 'instr_unrelated': 0.008333333333333333, 'unrelated_closed': 0.63, 'q_as_question': 0.6} 1066s
+menu Qwen2.5-3B-Instruct tweets descriptions_and_examples {'instr_correct': 0.9416666666666667, 'instr_opposite': 0.0, 'instr_unrelated': 0.0, 'unrelated_closed': 0.84, 'q_as_question': 0.4875} 1417s
+read Qwen2.5-3B-Instruct emotion {'n': 400, 'balanced': 0.7268379642700296, 'macro_f1': 0.72405031628698, 'acc': 0.7775} 1632s
+read Qwen2.5-3B-Instruct irony {'n': 400, 'balanced': 0.5, 'macro_f1': 0.37791601866251945, 'acc': 0.6075} 1831s
+read Qwen2.5-3B-Instruct offensive {'n': 400, 'balanced': 0.4983164983164983, 'macro_f1': 0.42528735632183906, 'acc': 0.74} 2063s
+done 2063s

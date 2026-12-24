@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2757.39it/s]
+embed sentence-transformers/all-MiniLM-L6-v2 chess {'instr_correct': 0.72, 'instr_opposite': 0.135, 'unrelated_closed': 0.926923076923077, 'q_as_question': 0.9571428571428572, 'cv': 0.7387755102040816} 16s
+embed sentence-transformers/all-MiniLM-L6-v2 tweets {'instr_correct': 0.8916666666666667, 'instr_opposite': 0.0, 'unrelated_closed': 0.9807692307692307, 'q_as_question': 0.9875, 'cv': 0.9694444444444444} 25s
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11355.85it/s]
+embed BAAI/bge-base-en-v1.5 chess {'instr_correct': 0.785, 'instr_opposite': 0.115, 'unrelated_closed': 0.9576923076923077, 'q_as_question': 1.0, 'cv': 0.8462585034013606} 108s
+embed BAAI/bge-base-en-v1.5 tweets {'instr_correct': 0.9333333333333333, 'instr_opposite': 0.0, 'unrelated_closed': 1.0, 'q_as_question': 0.9875, 'cv': 0.9842592592592594} 170s
+done 170s

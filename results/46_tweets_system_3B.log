@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 17063.47it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 78/434 [00:00<00:00, 779.74it/s]Loading weights:  41%|████      | 179/434 [00:00<00:00, 905.95it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 1808.71it/s]

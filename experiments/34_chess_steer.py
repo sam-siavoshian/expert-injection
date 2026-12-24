@@ -77,10 +77,11 @@ def fit(b, family, idx, target, l2, iters):
     opt = torch.optim.LBFGS(w.parameters(), lr=1.0, max_iter=iters, history_size=20, line_search_fn="strong_wolfe", tolerance_grad=1e-7, tolerance_change=1e-10)
     def closure():
         opt.zero_grad(); lp = F.log_softmax(w(a, lm), 1)
-        ce = -lp.gather(1, target[:, None]).mean() if target.dim() == 1 else -(target * lp.clamp(min=-50)).sum(1).mean()
+        ce = -lp.gather(1, target[:, None]).mean() if target.dim() == 1 else -torch.where(target > 0, target * lp, torch.zeros_like(lp)).sum(1).mean()
         loss = ce + l2 * w.penalty(); loss.backward(); return loss
     opt.step(closure)
-    return w
+    loss = closure(); w.fit_info = dict(objective=float(loss), grad_norm=float(torch.cat([p.grad.flatten() for p in w.parameters()]).norm()), iterations=int(opt.state_dict()["state"][0]["n_iter"]))
+    opt.zero_grad(); return w
 
 
 def human_metrics(z, idx):
@@ -118,11 +119,11 @@ for pair in args.pairs:
                 w = fit(b, fam, tr_idx[:args.n_sel], tgt[:args.n_sel], l2, args.sel_iters); zv = w.logits(va_idx)
                 sel[str(l2)] = float(F.kl_div(F.log_softmax(zv, 1).clamp(min=-50), F.softmax(base_logits(r, va_idx), 1), reduction="batchmean")) if tname == "distil" else -human_metrics(zv, va_idx)["loglik"]
             l2 = float(min(sel, key=sel.get)); w = fit(b, fam, tr_idx, tgt, l2, args.iters)
-            R = full_eval(w.logits, b, r); R["l2"] = l2; R["l2_selection"] = sel; R["n_params"] = sum(p.numel() for p in w.parameters()); R["n_fit"] = int(len(tr_idx)); R["seconds"] = time.time() - t0
+            R = full_eval(w.logits, b, r); R["l2"] = l2; R["l2_selection"] = sel; R["n_params"] = sum(p.numel() for p in w.parameters()); R["n_fit"] = int(len(tr_idx)); R["seconds"] = time.time() - t0; R["fit"] = w.fit_info
             u, n = P["unsteered"]["human"][str(r)], P["native_target_net"]["human"][str(r)]
             R["gap_closed_match"] = (R["human"][str(r)]["match"] - u["match"]) / (n["match"] - u["match"]); R["gap_closed_loglik"] = (R["human"][str(r)]["loglik"] - u["loglik"]) / (n["loglik"] - u["loglik"])
             P[key] = R; WR[f"{pair}/{key}"] = {k: v.detach().clone() for k, v in w.state_dict().items()}
             log(pair, key, "params", R["n_params"], "l2", l2, "| human match by band", {x: round(v["match"], 4) for x, v in R["human"].items()}, "loglik on target band", round(R["human"][str(r)]["loglik"], 3),
-                "| agree", {x: round(v, 3) for x, v in R["agree_with_net"].items()}, "| gap closed", round(R["gap_closed_match"], 2), round(R["gap_closed_loglik"], 2), f"{R['seconds']:.0f}s")
+                "| agree", {x: round(v, 3) for x, v in R["agree_with_net"].items()}, "| gap closed", round(R["gap_closed_match"], 3), round(R["gap_closed_loglik"], 3), R["fit"], f"{R['seconds']:.0f}s")
             json.dump(res, open(out_p, "w"), indent=1); torch.save(WR, wp)
 log("done")

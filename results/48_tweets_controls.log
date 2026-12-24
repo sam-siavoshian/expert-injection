@@ -1,0 +1,16 @@
+emotion input_ngrams {'balanced': 0.6609115081936386, 'macro_f1': 0.6359464709155814, 'acc': 0.6727656579873329} 20s
+irony input_ngrams {'balanced': 0.6509112662556168, 'macro_f1': 0.6509112662556168, 'acc': 0.6658163265306123} 22s
+offensive input_ngrams {'balanced': 0.7418010752688172, 'macro_f1': 0.7380895633060565, 'acc': 0.786046511627907} 36s
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10172.24it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+emotion untrained {'balanced': 0.4599084236472208, 'macro_f1': 0.4454859420571336, 'acc': 0.47783251231527096, 'n_fit': 3631} 563s
+irony untrained {'balanced': 0.5549105048843328, 'macro_f1': 0.5534004087183759, 'acc': 0.5918367346938775, 'n_fit': 3817} 1057s
+offensive untrained {'balanced': 0.5763440860215053, 'macro_f1': 0.5648409179343554, 'acc': 0.6174418604651163, 'n_fit': 4000} 1558s
+done 1558s

@@ -1,0 +1,345 @@
+{
+ "n": {
+  "train": 42000,
+  "validation": 6000,
+  "test": 12000
+ },
+ "majority": {
+  "value": 0.5044166445732117,
+  "engine": 0.5925833582878113,
+  "weaker": 0.6260833144187927,
+  "material": 0.39100000262260437,
+  "mate1": 0.9269166588783264
+ },
+ "classes": {
+  "value": 3,
+  "engine": 2,
+  "weaker": 2,
+  "material": 3,
+  "mate1": 2
+ },
+ "rule_computable": [
+  "material",
+  "mate1"
+ ],
+ "move": {
+  "value": {
+   "balanced": 0.4881182809670766,
+   "l2": 0.0001,
+   "validation": 0.4936657150586446,
+   "dims": 1858
+  },
+  "engine": {
+   "balanced": 0.5493247509002686,
+   "l2": 0.0001,
+   "validation": 0.5428707599639893,
+   "dims": 1858
+  },
+  "weaker": {
+   "balanced": 0.5831599235534668,
+   "l2": 0.0001,
+   "validation": 0.5861548185348511,
+   "dims": 1858
+  },
+  "material": {
+   "balanced": 0.463315745194753,
+   "l2": 0.0001,
+   "validation": 0.46075015266736347,
+   "dims": 1858
+  },
+  "mate1": {
+   "balanced": 0.7444057762622833,
+   "l2": 0.0001,
+   "validation": 0.7496464550495148,
+   "dims": 1858
+  }
+ },
+ "outputs": {
+  "value": {
+   "balanced": 0.7431042591730753,
+   "l2": 0.0001,
+   "validation": 0.7478912870089213,
+   "dims": 3719
+  },
+  "engine": {
+   "balanced": 0.5713001787662506,
+   "l2": 0.0001,
+   "validation": 0.5579231083393097,
+   "dims": 3719
+  },
+  "weaker": {
+   "balanced": 0.5552983582019806,
+   "l2": 0.0001,
+   "validation": 0.5580849051475525,
+   "dims": 3719
+  },
+  "material": {
+   "balanced": 0.6852191289265951,
+   "l2": 0.0001,
+   "validation": 0.6904138127962748,
+   "dims": 3719
+  },
+  "mate1": {
+   "balanced": 0.843702644109726,
+   "l2": 0.01,
+   "validation": 0.8527407348155975,
+   "dims": 3719
+  }
+ },
+ "outputs_network": {
+  "value": {
+   "balanced": 0.7319121956825256,
+   "epoch": 3,
+   "validation": 0.7342692414919535,
+   "dims": 5587
+  },
+  "engine": {
+   "balanced": 0.6240030229091644,
+   "epoch": 5,
+   "validation": 0.6209082007408142,
+   "dims": 5587
+  },
+  "weaker": {
+   "balanced": 0.6489288508892059,
+   "epoch": 5,
+   "validation": 0.6611520946025848,
+   "dims": 5587
+  },
+  "material": {
+   "balanced": 0.6675900816917419,
+   "epoch": 11,
+   "validation": 0.6812161405881246,
+   "dims": 5587
+  },
+  "mate1": {
+   "balanced": 0.8611179888248444,
+   "epoch": 1,
+   "validation": 0.8739628195762634,
+   "dims": 5587
+  }
+ },
+ "value_head": {
+  "value": {
+   "balanced": 0.7703805168469747,
+   "l2": 0.0001,
+   "validation": 0.7733281850814819,
+   "dims": 3
+  },
+  "engine": {
+   "balanced": 0.4965488612651825,
+   "l2": 0.01,
+   "validation": 0.5030660629272461,
+   "dims": 3
+  },
+  "weaker": {
+   "balanced": 0.5085683315992355,
+   "l2": 0.01,
+   "validation": 0.5144135802984238,
+   "dims": 3
+  },
+  "material": {
+   "balanced": 0.6399120489756266,
+   "l2": 0.0001,
+   "validation": 0.6403259833653768,
+   "dims": 3
+  },
+  "mate1": {
+   "balanced": 0.8201290369033813,
+   "l2": 0.0001,
+   "validation": 0.8055214285850525,
+   "dims": 3
+  }
+ },
+ "input_network": {
+  "value": {
+   "balanced": 0.6227232217788696,
+   "epoch": 2,
+   "validation": 0.6297412316004435,
+   "dims": 7168
+  },
+  "engine": {
+   "balanced": 0.5200044363737106,
+   "epoch": 10,
+   "validation": 0.5280158519744873,
+   "dims": 7168
+  },
+  "weaker": {
+   "balanced": 0.5308157950639725,
+   "epoch": 4,
+   "validation": 0.5343008190393448,
+   "dims": 7168
+  },
+  "material": {
+   "balanced": 0.8236083587010702,
+   "epoch": 9,
+   "validation": 0.8216773867607117,
+   "dims": 7168
+  },
+  "mate1": {
+   "balanced": 0.8347838222980499,
+   "epoch": 4,
+   "validation": 0.8281514346599579,
+   "dims": 7168
+  }
+ },
+ "untrained": {
+  "value": {
+   "balanced": 0.5933337012926737,
+   "l2": 0.01,
+   "validation": 0.5997235973676046,
+   "dims": 4288
+  },
+  "engine": {
+   "balanced": 0.5159837305545807,
+   "l2": 0.01,
+   "validation": 0.5212603211402893,
+   "dims": 4288
+  },
+  "weaker": {
+   "balanced": 0.5297197699546814,
+   "l2": 0.01,
+   "validation": 0.5236329138278961,
+   "dims": 4288
+  },
+  "material": {
+   "balanced": 0.6233760317166647,
+   "l2": 0.0001,
+   "validation": 0.6196509401003519,
+   "dims": 4288
+  },
+  "mate1": {
+   "balanced": 0.8146593272686005,
+   "l2": 0.01,
+   "validation": 0.8074480295181274,
+   "dims": 4288
+  }
+ },
+ "a": {
+  "value": {
+   "balanced": 0.7373595436414083,
+   "l2": 0.01,
+   "validation": 0.7417914867401123,
+   "dims": 4096
+  },
+  "engine": {
+   "balanced": 0.5713070631027222,
+   "l2": 0.01,
+   "validation": 0.5733195245265961,
+   "dims": 4096
+  },
+  "weaker": {
+   "balanced": 0.5692553520202637,
+   "l2": 0.01,
+   "validation": 0.5632992684841156,
+   "dims": 4096
+  },
+  "material": {
+   "balanced": 0.838803251584371,
+   "l2": 0.0001,
+   "validation": 0.8527281681696574,
+   "dims": 4096
+  },
+  "mate1": {
+   "balanced": 0.8919833302497864,
+   "l2": 0.01,
+   "validation": 0.9006024897098541,
+   "dims": 4096
+  }
+ },
+ "taps": {
+  "value": {
+   "balanced": 0.7676289081573486,
+   "l2": 0.0001,
+   "validation": 0.7781419555346171,
+   "dims": 192
+  },
+  "engine": {
+   "balanced": 0.5943889617919922,
+   "l2": 0.01,
+   "validation": 0.5952097177505493,
+   "dims": 192
+  },
+  "weaker": {
+   "balanced": 0.5868692398071289,
+   "l2": 0.01,
+   "validation": 0.5911879241466522,
+   "dims": 192
+  },
+  "material": {
+   "balanced": 0.9572480916976929,
+   "l2": 0.0001,
+   "validation": 0.9548834363619486,
+   "dims": 192
+  },
+  "mate1": {
+   "balanced": 0.9077419340610504,
+   "l2": 0.01,
+   "validation": 0.926837295293808,
+   "dims": 192
+  }
+ },
+ "hidden": {
+  "value": {
+   "balanced": 0.7543948491414388,
+   "l2": 0.01,
+   "validation": 0.7541974584261576,
+   "dims": 4288
+  },
+  "engine": {
+   "balanced": 0.5720677077770233,
+   "l2": 0.01,
+   "validation": 0.5723497867584229,
+   "dims": 4288
+  },
+  "weaker": {
+   "balanced": 0.5716326236724854,
+   "l2": 0.01,
+   "validation": 0.569474458694458,
+   "dims": 4288
+  },
+  "material": {
+   "balanced": 0.9313951929410299,
+   "l2": 0.0001,
+   "validation": 0.9336217641830444,
+   "dims": 4288
+  },
+  "mate1": {
+   "balanced": 0.8991965055465698,
+   "l2": 0.01,
+   "validation": 0.9086086452007294,
+   "dims": 4288
+  }
+ },
+ "hidden_network": {
+  "value": {
+   "balanced": 0.7601110140482584,
+   "epoch": 2,
+   "validation": 0.7617364724477133,
+   "dims": 4288
+  },
+  "engine": {
+   "balanced": 0.5845634043216705,
+   "epoch": 1,
+   "validation": 0.5857340693473816,
+   "dims": 4288
+  },
+  "weaker": {
+   "balanced": 0.5810746550559998,
+   "epoch": 1,
+   "validation": 0.5820788741111755,
+   "dims": 4288
+  },
+  "material": {
+   "balanced": 0.9450487693150839,
+   "epoch": 11,
+   "validation": 0.9465534488360087,
+   "dims": 4288
+  },
+  "mate1": {
+   "balanced": 0.9102680683135986,
+   "epoch": 2,
+   "validation": 0.9233181774616241,
+   "dims": 4288
+  }
+ }
+}

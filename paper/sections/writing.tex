@@ -1,0 +1,84 @@
+\section{Writing: what a change inside the expert adds to a function of its outputs}
+\label{sec:writing}
+
+For each behaviour we compute the optimum of a convex write family (Proposition~\ref{prop:convex}) and compare it with the best function of the outputs that we can fit by the same objective and, where one exists, with the rule that achieves the behaviour exactly.
+No language model is involved in this section.
+
+\paragraph{Reversal and a behaviour without a rule (solved game).}
+The closed-form write that negates the logits makes the Connect Four expert play a solver-worst move in \numNegationLose{} of contested positions, within \negGap{} points of the optimum of the gain-and-offset family (\cvxFilmLose{}): a policy trained to rank the best move first has learned to rank the worst move last.
+A consumer of the outputs gets the same by taking the arg-min, so this is no evidence for writing inside the expert.
+The behaviour \emph{even} (play a move whose score is closest to a draw) has no rule on the outputs, and its ceiling for any consumer of the expert's complete ranking is \cxRankEven{} (Proposition~\ref{prop:ceiling}).
+The best offset on $a$ reaches \cvxBiasEven{}, the best gain \cvxGainEven{}, and an unrestricted linear head on the same features at least \cvxHeadEven{}; fine-tuning the expert reaches \cFineEvenTrain{}.
+Four restarts of the bounded gain problem agree to within $\cvxRestartSpread{}$ in loss.
+Here a rescaling of 256 numbers inside the expert obtains what no post-processing of its ranking can, as part (iii) of Proposition~\ref{prop:kernel} allows (Appendix~\ref{app:c4}, Table~\ref{tab:convex}).
+
+\paragraph{Styles (chess).}
+\emph{Aggressive} means playing a capture or a check when there is one and \emph{quiet} means avoiding both when another move exists; the target is Maia-1900's own policy restricted to the allowed moves, so the rule ``take the network's best allowed move'' is exact.
+Table~\ref{tab:chessstyles} compares the convex gain-and-offset write with the best offset on the outputs, fitted on the same 16{,}000 positions.
+The hidden write obtains the behaviour more often (\stAggressiveWrite{} against \stAggressiveOutputOffset{} for aggressive, \stQuietWrite{} against \stQuietOutputOffset{} for quiet; unsteered \stAggressiveUnsteered{} and \stQuietUnsteered{}).
+It is far from the rule, and it changes the network's move in a large share of the positions where the behaviour leaves no choice, which the rule never does.
+A system that can run code on the outputs should use the rule.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\pending{table_chess_styles.tex}}
+\caption{Two styles on Maia-1900, on \crNTest{} held-out positions from human games. ``Obtained'': share of positions with a real choice in which the move has the requested property. ``Rule's move'': share in which it is the network's best move with that property. ``Kept'': share of positions without a choice in which the network's own move is kept. Centipawn loss on the \crNStockfish{} positions evaluated by Stockfish (depth 10). Numbers in brackets: fitted parameters. Solver state for each fit in Appendix~\ref{app:chess}.}
+\label{tab:chessstyles}
+\end{table}
+
+\paragraph{Playing strength (chess).}
+``Play like a beginner'' has no rule; its natural target is the public network for a lower band.
+Table~\ref{tab:strength} asks how far a write moves Maia-1900 toward Maia-1100, scored on the moves of players rated 1100 to 1199 in held-out games, with intervals from resampling games.
+Every write is fitted to the policy of Maia-1100 on the same \vwNFit{} positions.
+A scale and an offset on the outputs, which needs no access to the inside, closes \vwOutputLoglik{} \vwOutputLoglikCI{} of the gap in log-likelihood; a gain and an offset on $a$ closes \vwGainLoglik{} \vwGainLoglikCI{}; and the largest convex family at the last layer that we fitted, an additive change of the whole final convolution (46{,}160 parameters, solved to a gradient norm of \vwLastGrad{}), closes \vwLastLoglik{} \vwLastLoglikCI{}.
+The last-layer writes change how confident the network is more than which move it plays, and the hidden one is barely ahead of the map on the outputs.
+Writes inside the tower, fitted by gradient descent (not convex), close more with fewer numbers: \vwFilmLoglik{} with a gain and an offset per channel after each block (896 numbers) and \vwLowrankThreeTwoLoglik{} \vwLowrankThreeTwoLoglikCI{} with a rank-32 mixing of channels (24{,}576 numbers); training every weight of a copy on the same target closes \vwFinetuneLoglik{}.
+On move matching the whole gap between the two public networks is \vwGapPoints{} points \vwGapPointsCI{}, and the difference between the largest last-layer write and the rank-8 write in the tower is \vwEightMinusLast{} points \vwEightMinusLastCI{}: the ordering of the families is established for log-likelihood and not for move matching.
+We conclude that in these networks the difference between rating bands is not a re-ranking at the last layer, in line with the report that skill conditioning in a chess transformer acts through depth \citep{litman2026increasing}, and that the convex writes cannot offer strength control on them.
+A fitted in-tower write, multiplied by a factor, moves the band whose players the network predicts best step by step from 2100 down to 1300, including four bands that nothing was fitted on, and raises the centipawn loss of its moves from \dlFilmZeroCp{} to \dlFilmTwoCp{}; it is a partial dial, and mixing the logits of the two public networks is a better one at every setting (Appendix~\ref{app:chess}, Figure~\ref{fig:chessdial}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\pending{table_strength.tex}}
+\caption{Moving Maia-1900 toward Maia-1100: share of the gap between the two public networks that each write closes on \vwNTest{} held-out positions from \vwNGames{} games of players rated 1100 to 1199, with 95\% intervals from resampling games. Last-layer families are convex and solved with L-BFGS (iterations and gradient norm in Appendix~\ref{app:chess}); in-tower writes and the fine-tuned copy are trained with Adam for eight epochs.}
+\label{tab:strength}
+\end{table}
+
+\paragraph{Behaviours conditional on a hidden property (tweets).}
+The tweet classifier allows behaviours that no function of its outputs can implement exactly, because they depend on a property its three logits do not carry.
+\emph{Moderate}: an offensive tweet is labelled negative and every other tweet keeps its label.
+\emph{Sarcasm}: an ironic tweet has its polarity reversed and every other tweet keeps its label.
+Table~\ref{tab:tweetwrite} compares the convex write with the best affine map of the outputs, a small network on the outputs, and two pipelines that first read the property with a linear probe (of the outputs, or of $a$) and then apply the rule.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\pending{table_tweets_write.tex}
+\caption{Two behaviours of the tweet classifier that depend on a property its outputs do not carry, on the TweetEval test sets (\vwModerateShare{} of the offensive-language test tweets and \vwSarcasmShare{} of the irony test tweets are tweets on which the behaviour asks for another label). ``Changed'': share of those tweets that receive the requested label. ``Kept'': share of the others that keep the classifier's label. ``Balanced'': mean of the two.}
+\label{tab:tweetwrite}
+\end{table}
+
+For \emph{moderate}, where the requested change is always toward the same label, the hidden write reaches \vwModerateWrite{} balanced accuracy against \vwModerateAffine{} for the affine map of the outputs and \vwModeratePipe{} for the pipeline on $a$: a small gain, since offensiveness is mostly visible in the outputs (Table~\ref{tab:read}).
+For \emph{sarcasm} the hidden write fails: \vwSarcasmWrite{}, no better than leaving the classifier alone (50\%).
+The reason is structural.
+The requested label is the classifier's own label, reversed if the tweet is ironic: an exclusive-or of two features, and a fixed gain and offset is one linear re-reading of $a$.
+The pipeline that reads irony from $a$ with a probe and then reverses the label reaches \vwSarcasmPipe{}, against \vwSarcasmOutPipe{} for the same pipeline restricted to the outputs and \vwSarcasmNet{} for a network on the outputs.
+So hidden access does buy this behaviour, by twelve points over the best consumer of the outputs, but through the read path, not through a fixed write.
+
+\paragraph{Gating the write by a probe.}
+The failure has a remedy that stays convex.
+Multiply the write by the output $p(a)\in[0,1]$ of a probe that reads the property from the expert's own activation: $a\mapsto a+(\gamma_0\odot a+\delta_0)+p(a)\,(\gamma_1\odot a+\delta_1)$.
+With the probe fixed the logits are still affine in $(\gamma_0,\delta_0,\gamma_1,\delta_1)$, so Proposition~\ref{prop:convex} applies unchanged; the family contains the fixed write and can express a conditional.
+This is conditional activation steering \citep{lee2025cast} with the steering term solved for instead of chosen.
+On \emph{sarcasm} the gated write reaches \vwSarcasmGated{} where the fixed write has \vwSarcasmWrite{}, and the same write gated by a probe of the \emph{outputs} \vwSarcasmGatedOut{}: within this family the gain comes from what the gate reads in the hidden layer (probe probabilities for the fitting tweets are out-of-fold). Against consumers of the outputs in general the margin is small: a probe of the outputs followed by the rule reaches \vwSarcasmOutPipe{}, three points below the gated write on 784 tweets, which we do not claim as a difference.
+A gated write of 24 numbers, an affine map of the three logits multiplied by the same probe, does as well (\vwSarcasmGatedLow{}).
+The gated write stays below reading and then applying the rule (\vwSarcasmPipe{}): the rule acts on the label and commits, whereas the write is fitted by cross-entropy under a gate that is wrong for a quarter of the tweets.
+Its advantage over the pipeline is that no rule has to be written, only targets given.
+\vwGatedCfour{}
+
+\paragraph{Summary.}
+A fixed affine write at the last layer is a re-ranking that is linear in the expert's features.
+It is exact for a reversal, useful for a behaviour without an output rule on a low-rank head, partial and dominated by the rule for styles, and insufficient for behaviours that need a different computation (strength) or a conditional one (sarcasm); for the last, gating the write by a probe of the hidden layer recovers most of what a hand-written rule achieves.
+Because each optimum is computed, a trained steering method on these experts can be judged against it directly.

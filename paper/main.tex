@@ -24,8 +24,10 @@
 \newcommand{\lean}[1]{{\small\ttfamily\let\leanus\_\def\_{\leanus\allowbreak}#1}}
 \input{generated/numbers.tex}
 \input{generated/chess_numbers.tex}
+\input{generated/v2_numbers.tex}
+\newcommand{\pending}[1]{\IfFileExists{generated/#1}{\input{generated/#1}}{\emph{[results pending]}}}
 
-\title{The Convex Graft: Routing, Steering and Reading a Frozen Expert\\ from a Frozen Language Model Without Gradient Training}
+\title{What Does the Inside of a Frozen Expert Offer a Language Model?\\ Exact Reference Points, Controls and a Convex Baseline}
 \author{[Author names to be added]}
 \date{Draft of \today}
 
@@ -37,22 +39,19 @@
 \end{abstract}
 
 \input{sections/intro.tex}
-\input{sections/related.tex}
-\input{sections/convex.tex}
+\input{sections/graft.tex}
 \input{sections/theory.tex}
-\input{sections/solved.tex}
-\input{sections/chess.tex}
+\input{sections/reading.tex}
+\input{sections/writing.tex}
+\input{sections/routing.tex}
+\input{sections/systems.tex}
+\input{sections/related.tex}
 \input{sections/limitations.tex}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
 \appendix
-\input{sections/method.tex}
-\section{The full solved-game study}
-\label{app:solvedfull}
-This appendix reports the study on the solved game that Section~\ref{sec:exp-summary} summarises. It was carried out with the trained bridge of Appendix~\ref{sec:method}, on language models of at most 1.5 billion parameters.
-\input{sections/solved_steer.tex}
 \input{sections/appendix.tex}
 
 \end{document}

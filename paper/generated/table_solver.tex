@@ -1,0 +1,23 @@
+\begin{tabular}{llrrrl}
+\toprule
+fit & family & numbers & iterations & gradient norm & stopped by\\
+\midrule
+strength, toward Maia-1100 & scale and offset on the outputs & 3{,}716 & 177 & $4\times10^{-4}$ & tolerance\\
+strength, toward Maia-1100 & gain and offset on $a$ & 8{,}192 & 111 & $9\times10^{-5}$ & tolerance\\
+strength, toward Maia-1100 & additive change of the final convolution & 46{,}160 & 207 & $2\times10^{-3}$ & tolerance\\
+style, aggressive & gain and offset on $a$ & 8{,}192 & 104 & $1\times10^{-4}$ & tolerance\\
+style, aggressive & gain on $a$ & 4{,}096 & 93 & $1\times10^{-4}$ & tolerance\\
+style, aggressive & offset on the outputs & 1{,}858 & 24 & $1\times10^{-6}$ & tolerance\\
+style, quiet & gain and offset on $a$ & 8{,}192 & 127 & $2\times10^{-4}$ & tolerance\\
+style, quiet & gain on $a$ & 4{,}096 & 104 & $2\times10^{-4}$ & tolerance\\
+style, quiet & offset on the outputs & 1{,}858 & 27 & $7\times10^{-6}$ & tolerance\\
+tweets, moderate & gain and offset on $a$, gated by a probe of $a$ & 3{,}072 & 31 & $6\times10^{-7}$ & tolerance\\
+tweets, moderate & the same, gated by a probe of the outputs & 3{,}072 & 28 & $5\times10^{-7}$ & tolerance\\
+tweets, sarcasm & gain and offset on $a$, gated by a probe of $a$ & 3{,}072 & 46 & $7\times10^{-7}$ & tolerance\\
+tweets, sarcasm & the same, gated by a probe of the outputs & 3{,}072 & 50 & $6\times10^{-7}$ & tolerance\\
+solved game, even & gain and offset on $a$ & 512 & 423 & $5\times10^{-7}$ & tolerance\\
+solved game, even & the same, gated by a probe of $a$ & 1{,}536 & 600 & $6\times10^{-4}$ & \textbf{iteration limit}\\
+solved game, even & the same, gated by a probe of the outputs & 1{,}536 & 600 & $1\times10^{-3}$ & \textbf{iteration limit}\\
+solved game, even & the same, gated by the true value & 1{,}536 & 600 & $1\times10^{-4}$ & \textbf{iteration limit}\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,5 @@
+{
+ "vrMSentence": "On both, the best reader of the outputs is ahead of every reader of the hidden layers that we fitted, linear or not; an untrained network gives \\vrMUntrEngine{} and \\vrMUntrWeaker{}, and our reader of the position, a two-layer network on the raw input planes, is weak (\\vrMInputValue{} on value), so it is a control only for the claim that these two questions are not read off the board easily",
+ "vwGatedCfour": "On the solved game the same construction, with the \\emph{even} write gated by a probe of the value of the position, raises the write from \\vwCEvenFixed{} to \\vwCEvenGated{}; but a gate read from the outputs does as well (\\vwCEvenGatedOut{}), so there the gain is added capacity and not hidden information, and with the true value as gate the write reaches \\vwCEvenGatedTrue{} (these three fits stopped at their iteration limit).",
+ "vrINsfwShare": "fewer than 0.5\\%"
+}

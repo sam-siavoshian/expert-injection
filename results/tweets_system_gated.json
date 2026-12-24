@@ -1,0 +1,73 @@
+{
+ "llm": "Qwen/Qwen2.5-3B-Instruct",
+ "per_prompt": 5,
+ "selector_right": {
+  "plain": 0.925,
+  "moderate": 1.0,
+  "sarcasm": 0.875
+ },
+ "n": {
+  "plain": 200,
+  "moderate": 200,
+  "sarcasm": 200
+ },
+ "label_as_asked": {
+  "fixed": {
+   "plain": 1.0,
+   "moderate": 0.56,
+   "sarcasm": 0.43
+  },
+  "gated": {
+   "plain": 1.0,
+   "moderate": 0.64,
+   "sarcasm": 0.7
+  }
+ },
+ "label_as_asked_ci": {
+  "fixed": {
+   "plain": [
+    1.0,
+    1.0
+   ],
+   "moderate": [
+    0.49,
+    0.63
+   ],
+   "sarcasm": [
+    0.36,
+    0.5
+   ]
+  },
+  "gated": {
+   "plain": [
+    1.0,
+    1.0
+   ],
+   "moderate": [
+    0.57,
+    0.705
+   ],
+   "sarcasm": [
+    0.635,
+    0.765
+   ]
+  }
+ },
+ "paired_gated_minus_fixed": {
+  "moderate": {
+   "diff": 0.08,
+   "ci": [
+    0.025,
+    0.135
+   ]
+  },
+  "sarcasm": {
+   "diff": 0.27,
+   "ci": [
+    0.19487500000000002,
+    0.345
+   ]
+  }
+ },
+ "seconds": 141.54729318618774
+}

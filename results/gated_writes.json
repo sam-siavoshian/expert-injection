@@ -1,0 +1,210 @@
+{
+ "tweets": {
+  "moderate": {
+   "gated_by_probe_of_a": {
+    "right": 0.913953488372093,
+    "changed_where_asked": 0.45714285714285713,
+    "kept_where_not_asked": 0.9333333333333333,
+    "balanced": 0.6952380952380952,
+    "l2": 0.0001,
+    "loss": 0.5012660099389329,
+    "loss_unsteered": 0.5634813332105659,
+    "iterations": 31,
+    "converged": true,
+    "grad_norm": 5.858254991143491e-07,
+    "n_params": 3072,
+    "sentiment_labels_changed": 0.06233333333333333
+   },
+   "rehead_soft_gate_by_probe_of_a": {
+    "right": 0.913953488372093,
+    "changed_where_asked": 0.45714285714285713,
+    "kept_where_not_asked": 0.9333333333333333,
+    "balanced": 0.6952380952380952,
+    "n_params": 24,
+    "grad_norm": 2.2363069606939353e-07,
+    "iterations": 71,
+    "sentiment_labels_changed": 0.063
+   },
+   "rehead_hard_gate_by_probe_of_a": {
+    "right": 0.9069767441860465,
+    "changed_where_asked": 0.42857142857142855,
+    "kept_where_not_asked": 0.9272727272727272,
+    "balanced": 0.6779220779220779,
+    "n_params": 24,
+    "grad_norm": 2.719566811939933e-07,
+    "iterations": 67,
+    "sentiment_labels_changed": 0.07233333333333333
+   },
+   "gated_by_probe_of_outputs": {
+    "right": 0.9011627906976745,
+    "changed_where_asked": 0.4,
+    "kept_where_not_asked": 0.9224242424242424,
+    "balanced": 0.6612121212121211,
+    "l2": 0.0001,
+    "loss": 0.5117072845367073,
+    "loss_unsteered": 0.5634813332105659,
+    "iterations": 28,
+    "converged": true,
+    "grad_norm": 4.786618746444283e-07,
+    "n_params": 3072,
+    "sentiment_labels_changed": 0.07666666666666666
+   },
+   "rehead_soft_gate_by_probe_of_outputs": {
+    "right": 0.9093023255813953,
+    "changed_where_asked": 0.2857142857142857,
+    "kept_where_not_asked": 0.9357575757575758,
+    "balanced": 0.6107359307359308,
+    "n_params": 24,
+    "grad_norm": 4.0769490904431993e-07,
+    "iterations": 77,
+    "sentiment_labels_changed": 0.059
+   },
+   "rehead_hard_gate_by_probe_of_outputs": {
+    "right": 0.9011627906976745,
+    "changed_where_asked": 0.34285714285714286,
+    "kept_where_not_asked": 0.9248484848484848,
+    "balanced": 0.6338528138528139,
+    "n_params": 24,
+    "grad_norm": 1.2543482337304371e-06,
+    "iterations": 90,
+    "sentiment_labels_changed": 0.069
+   }
+  },
+  "sarcasm": {
+   "gated_by_probe_of_a": {
+    "right": 0.764030612244898,
+    "changed_where_asked": 0.6666666666666666,
+    "kept_where_not_asked": 0.8062157221206582,
+    "balanced": 0.7364411943936624,
+    "l2": 0.0001,
+    "loss": 0.8789562807558873,
+    "loss_unsteered": 1.8878970262648145,
+    "iterations": 46,
+    "converged": true,
+    "grad_norm": 7.030719161259117e-07,
+    "n_params": 3072,
+    "sentiment_labels_changed": 0.25633333333333336
+   },
+   "rehead_soft_gate_by_probe_of_a": {
+    "right": 0.7551020408163265,
+    "changed_where_asked": 0.7088607594936709,
+    "kept_where_not_asked": 0.7751371115173674,
+    "balanced": 0.7419989355055192,
+    "n_params": 24,
+    "grad_norm": 3.9419758473517827e-07,
+    "iterations": 156,
+    "sentiment_labels_changed": 0.3006666666666667
+   },
+   "rehead_hard_gate_by_probe_of_a": {
+    "right": 0.7461734693877551,
+    "changed_where_asked": 0.7046413502109705,
+    "kept_where_not_asked": 0.7641681901279708,
+    "balanced": 0.7344047701694707,
+    "n_params": 24,
+    "grad_norm": 7.590735722299779e-07,
+    "iterations": 60,
+    "sentiment_labels_changed": 0.31866666666666665
+   },
+   "gated_by_probe_of_outputs": {
+    "right": 0.6160714285714286,
+    "changed_where_asked": 0.3206751054852321,
+    "kept_where_not_asked": 0.7440585009140768,
+    "balanced": 0.5323668031996545,
+    "l2": 0.0001,
+    "loss": 0.9244835050501604,
+    "loss_unsteered": 1.8878970262648145,
+    "iterations": 50,
+    "converged": true,
+    "grad_norm": 6.055447678844914e-07,
+    "n_params": 3072,
+    "sentiment_labels_changed": 0.245
+   },
+   "rehead_soft_gate_by_probe_of_outputs": {
+    "right": 0.5676020408163265,
+    "changed_where_asked": 0.39662447257383965,
+    "kept_where_not_asked": 0.6416819012797075,
+    "balanced": 0.5191531869267736,
+    "n_params": 24,
+    "grad_norm": 1.6390185292285304e-07,
+    "iterations": 76,
+    "sentiment_labels_changed": 0.3343333333333333
+   },
+   "rehead_hard_gate_by_probe_of_outputs": {
+    "right": 0.5510204081632653,
+    "changed_where_asked": 0.4767932489451477,
+    "kept_where_not_asked": 0.583180987202925,
+    "balanced": 0.5299871180740363,
+    "n_params": 24,
+    "grad_norm": 1.2130427579606826e-06,
+    "iterations": 73,
+    "sentiment_labels_changed": 0.4043333333333333
+   }
+  }
+ },
+ "c4": {
+  "even": {
+   "unsteered": 0.591822769651869,
+   "fixed_write": {
+    "acc": 0.8114789154050124,
+    "loss": 0.7888993708577619,
+    "loss_unsteered": 3.7573046632475213,
+    "iterations": 423,
+    "converged": true,
+    "grad_norm": 4.995130186871389e-07
+   },
+   "gated_by_value_probe_of_a": {
+    "acc": 0.844495765973826,
+    "probe_accuracy": 0.734496621332649,
+    "loss": 0.736504682218264,
+    "loss_unsteered": 3.7573046632475213,
+    "iterations": 600,
+    "converged": false,
+    "grad_norm": 0.000557376293129728,
+    "n_params": 1536
+   },
+   "rehead_soft_gate_by_value_probe_of_a": {
+    "acc": 0.7790608160123171,
+    "n_params": 90,
+    "grad_norm": 2.5912835640566747e-06,
+    "iterations": 391
+   },
+   "rehead_hard_gate_by_value_probe_of_a": {
+    "acc": 0.7593875630827132,
+    "n_params": 90,
+    "grad_norm": 2.9845304586068798e-06,
+    "iterations": 332
+   },
+   "gated_by_value_probe_of_outputs": {
+    "acc": 0.8479172012659311,
+    "probe_accuracy": 0.3887605850654349,
+    "loss": 0.7461354058063245,
+    "loss_unsteered": 3.7573046632475213,
+    "iterations": 600,
+    "converged": false,
+    "grad_norm": 0.0010039700934408927,
+    "n_params": 1536
+   },
+   "rehead_soft_gate_by_value_probe_of_outputs": {
+    "acc": 0.5953297408262767,
+    "n_params": 90,
+    "grad_norm": 9.437646756574475e-06,
+    "iterations": 600
+   },
+   "rehead_hard_gate_by_value_probe_of_outputs": {
+    "acc": 0.5934479514156189,
+    "n_params": 90,
+    "grad_norm": 3.48533900376922e-06,
+    "iterations": 342
+   },
+   "gated_by_true_value": {
+    "acc": 0.8851253100675733,
+    "loss": 0.6961156788651996,
+    "loss_unsteered": 3.7573046632475213,
+    "iterations": 600,
+    "converged": false,
+    "grad_norm": 0.00010185206390109942,
+    "n_params": 1536
+   }
+  }
+ }
+}

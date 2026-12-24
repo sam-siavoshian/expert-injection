@@ -1,0 +1,192 @@
+{
+ "embed": {
+  "all-MiniLM-L6-v2": {
+   "chess": {
+    "n_instr": 200,
+    "instr_correct": 0.72,
+    "instr_ci": [
+     0.66,
+     0.78
+    ],
+    "instr_opposite": 0.135,
+    "instr_unrelated": 0.025,
+    "n_unrelated": 260,
+    "unrelated_closed": 0.926923076923077,
+    "n_q": 140,
+    "q_as_question": 0.9571428571428572,
+    "C": 10.0,
+    "cv": 0.7387755102040816
+   },
+   "tweets": {
+    "n_instr": 120,
+    "instr_correct": 0.8916666666666667,
+    "instr_ci": [
+     0.8333333333333334,
+     0.9416666666666667
+    ],
+    "instr_opposite": 0.0,
+    "instr_unrelated": 0.008333333333333333,
+    "n_unrelated": 260,
+    "unrelated_closed": 0.9807692307692307,
+    "n_q": 80,
+    "q_as_question": 0.9875,
+    "C": 100.0,
+    "cv": 0.9694444444444444
+   }
+  },
+  "bge-base-en-v1.5": {
+   "chess": {
+    "n_instr": 200,
+    "instr_correct": 0.785,
+    "instr_ci": [
+     0.725,
+     0.845
+    ],
+    "instr_opposite": 0.115,
+    "instr_unrelated": 0.01,
+    "n_unrelated": 260,
+    "unrelated_closed": 0.9576923076923077,
+    "n_q": 140,
+    "q_as_question": 1.0,
+    "C": 10.0,
+    "cv": 0.8462585034013606
+   },
+   "tweets": {
+    "n_instr": 120,
+    "instr_correct": 0.9333333333333333,
+    "instr_ci": [
+     0.8833333333333333,
+     0.975
+    ],
+    "instr_opposite": 0.0,
+    "instr_unrelated": 0.016666666666666666,
+    "n_unrelated": 260,
+    "unrelated_closed": 1.0,
+    "n_q": 80,
+    "q_as_question": 0.9875,
+    "C": 100.0,
+    "cv": 0.9842592592592594
+   }
+  }
+ },
+ "tfidf": {
+  "chess": {
+   "n_instr": 200,
+   "instr_correct": 0.83,
+   "instr_ci": [
+    0.775,
+    0.88
+   ],
+   "instr_opposite": 0.06,
+   "instr_unrelated": 0.025,
+   "n_unrelated": 260,
+   "unrelated_closed": 0.926923076923077,
+   "n_q": 140,
+   "q_as_question": 1.0,
+   "C": 10.0,
+   "cv": 0.7122448979591838
+  },
+  "tweets": {
+   "n_instr": 120,
+   "instr_correct": 0.8416666666666667,
+   "instr_ci": [
+    0.775,
+    0.9083333333333333
+   ],
+   "instr_opposite": 0.0,
+   "instr_unrelated": 0.016666666666666666,
+   "n_unrelated": 260,
+   "unrelated_closed": 0.9961538461538462,
+   "n_q": 80,
+   "q_as_question": 0.9875,
+   "C": 100.0,
+   "cv": 0.9074074074074074
+  }
+ },
+ "menu": {
+  "Qwen2.5-3B-Instruct": {
+   "chess": {
+    "descriptions": {
+     "n_instr": 200,
+     "instr_correct": 0.47,
+     "instr_ci": [
+      0.4,
+      0.54
+     ],
+     "instr_opposite": 0.055,
+     "instr_unrelated": 0.185,
+     "n_unrelated": 100,
+     "unrelated_closed": 1.0,
+     "n_q": 140,
+     "q_as_question": 0.9
+    },
+    "descriptions_and_examples": {
+     "n_instr": 200,
+     "instr_correct": 0.465,
+     "instr_ci": [
+      0.395,
+      0.535
+     ],
+     "instr_opposite": 0.055,
+     "instr_unrelated": 0.09,
+     "n_unrelated": 100,
+     "unrelated_closed": 1.0,
+     "n_q": 140,
+     "q_as_question": 0.9642857142857143
+    }
+   },
+   "tweets": {
+    "descriptions": {
+     "n_instr": 120,
+     "instr_correct": 0.8166666666666667,
+     "instr_ci": [
+      0.75,
+      0.8752083333333321
+     ],
+     "instr_opposite": 0.0,
+     "instr_unrelated": 0.008333333333333333,
+     "n_unrelated": 100,
+     "unrelated_closed": 0.63,
+     "n_q": 80,
+     "q_as_question": 0.6
+    },
+    "descriptions_and_examples": {
+     "n_instr": 120,
+     "instr_correct": 0.9416666666666667,
+     "instr_ci": [
+      0.8916666666666667,
+      0.975
+     ],
+     "instr_opposite": 0.0,
+     "instr_unrelated": 0.0,
+     "n_unrelated": 100,
+     "unrelated_closed": 0.84,
+     "n_q": 80,
+     "q_as_question": 0.4875
+    }
+   }
+  }
+ },
+ "read": {
+  "Qwen2.5-3B-Instruct": {
+   "emotion": {
+    "n": 400,
+    "balanced": 0.7268379642700296,
+    "macro_f1": 0.72405031628698,
+    "acc": 0.7775
+   },
+   "irony": {
+    "n": 400,
+    "balanced": 0.5,
+    "macro_f1": 0.37791601866251945,
+    "acc": 0.6075
+   },
+   "offensive": {
+    "n": 400,
+    "balanced": 0.4983164983164983,
+    "macro_f1": 0.42528735632183906,
+    "acc": 0.74
+   }
+  }
+ }
+}

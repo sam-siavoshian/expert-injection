@@ -61,6 +61,7 @@ def evaluate(k, zfun):
     return r
 
 
+ITERS = int(os.environ.get("STYLE_ITERS", "500"))
 res = {"n_fit": int(len(tr)), "n_test": int(len(te)), "n_stockfish": int(len(sf_idx))}; WR = {}
 for k in SETS:
     t0 = time.time(); R = {}
@@ -72,17 +73,17 @@ for k in SETS:
         g, d, info = solve.solve_write(A[tr[:6000]], W, bias, T[:6000], mask=legal[tr[:6000]], gain=True, offset=True, max_gain=None, iters=40, l2=l2, dtype=torch.float32)
         sel[str(l2)] = float(-(Tv * F.log_softmax(Zl(va, g, d), 1).clamp(min=-30)).sum(1).mean())
     l2 = float(min(sel, key=sel.get))
-    g, d, info = solve.solve_write(A[tr], W, bias, T, mask=legal[tr], gain=True, offset=True, max_gain=None, iters=120, l2=l2, dtype=torch.float32)
+    g, d, info = solve.solve_write(A[tr], W, bias, T, mask=legal[tr], gain=True, offset=True, max_gain=None, iters=ITERS, l2=l2, dtype=torch.float32)
     R["write"] = dict(evaluate(k, lambda i: Zl(i, g, d)), l2=l2, l2_selection=sel, **info); WR[k] = dict(gain=g, offset=d)
-    g2, _, info2 = solve.solve_write(A[tr], W, bias, T, mask=legal[tr], gain=True, offset=False, max_gain=None, iters=120, l2=l2, dtype=torch.float32)
+    g2, _, info2 = solve.solve_write(A[tr], W, bias, T, mask=legal[tr], gain=True, offset=False, max_gain=None, iters=ITERS, l2=l2, dtype=torch.float32)
     R["write_gain_only"] = dict(evaluate(k, lambda i: Zl(i, g2, torch.zeros(4096))), **info2)
     # output-side offset per move: one convex problem as well
     of = torch.zeros(1858, requires_grad=True); z0 = A[tr] @ W.T + bias
-    opt = torch.optim.LBFGS([of], lr=1.0, max_iter=120, history_size=20, line_search_fn="strong_wolfe")
+    opt = torch.optim.LBFGS([of], lr=1.0, max_iter=ITERS, history_size=20, tolerance_grad=1e-6, tolerance_change=1e-10, line_search_fn="strong_wolfe")
     def closure():
         opt.zero_grad(); l = -(T * F.log_softmax((z0 + of).masked_fill(~legal[tr], NEG), 1).clamp(min=-30)).sum(1).mean() + l2 * (of ** 2).sum(); l.backward(); return l
-    opt.step(closure); of = of.detach()
-    R["output_offset"] = evaluate(k, lambda i: Zl(i, of=of))
+    opt.step(closure); gn = float(of.grad.abs().max()); it = int(opt.state_dict()["state"][0]["n_iter"]); of = of.detach()
+    R["output_offset"] = dict(evaluate(k, lambda i: Zl(i, of=of)), grad_norm=gn, iterations=it, converged=bool(it < ITERS))
     R["seconds"] = time.time() - t0; res[k] = R
     log(k, {n: {a: round(v, 3) for a, v in r.items() if a in ("obtained", "same_as_rule", "cp_loss", "unchanged_where_no_choice")} for n, r in R.items() if isinstance(r, dict)}, f"{R['seconds']:.0f}s")
     json.dump(res, open(os.path.join(ROOT, "results", "chess_styles.json"), "w"), indent=1); torch.save(WR, os.path.join(ROOT, "ckpt", "chess_style_writes.pt"))

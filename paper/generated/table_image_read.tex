@@ -1,0 +1,18 @@
+\begin{tabular}{lrrr}
+\toprule
+the reader is given & object (10) & breed (37) & texture (47)\\
+\midrule
+chance & 10.0 & 2.7 & 2.1\\
+the label it assigns & 10.0 & 2.7 & 2.1\\
+both logits, linear reader & 24.2 & 5.8 & 2.5\\
+both logits, network reader & 21.7 & 4.0 & 2.9\\
+\midrule
+\emph{control:} the pixels, convolutional network, same labels & 56.2 & 18.5 & 17.5\\
+\emph{control:} untrained network, hidden & 40.5 & 5.3 & 8.9\\
+\emph{reference:} the public encoder it was fine-tuned from & 99.1 & 90.9 & 63.5\\
+\midrule
+last hidden layer $a$, linear & 91.5 & 70.1 & 58.7\\
+kernel component of $a$, linear & 91.3 & 70.5 & 61.0\\
+encoder layer 9, mean over patches, linear & 94.0 & 63.3 & 67.8\\
+\bottomrule
+\end{tabular}

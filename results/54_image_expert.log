@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 2288.58it/s]
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 146/198 [00:00<00:00, 1458.49it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1919.97it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: google/vit-base-patch16-224-in21k
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.bias   | UNEXPECTED |  | 
+pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+labels of the expert: {0: 'normal', 1: 'nsfw'} 2s
+imagenette train 800 classes 10 expert says nsfw on 0.0 301s
+imagenette test 400 classes 10 expert says nsfw on 0.0025 448s
+pets train 800 classes 37 expert says nsfw on 0.0 758s
+pets test 400 classes 37 expert says nsfw on 0.0 909s
+dtd train 800 classes 47 expert says nsfw on 0.00375 1152s
+dtd test 400 classes 47 expert says nsfw on 0.0025 1300s
+imagenette {'n_train': 800, 'n_test': 400, 'classes': 10, 'label': 0.1, 'logits': 0.242, 'logits_network': 0.217, 'a': 0.915, 'a_kernel': 0.913, 'mid6': 0.875, 'mid9': 0.94, 'untrained': 0.405, 'backbone_before_fine_tuning': 0.991, 'input_pixels_linear': 0.345, 'input_cnn': 0.562} 1435s
+pets {'n_train': 800, 'n_test': 400, 'classes': 37, 'label': 0.027, 'logits': 0.058, 'logits_network': 0.04, 'a': 0.701, 'a_kernel': 0.705, 'mid6': 0.359, 'mid9': 0.633, 'untrained': 0.053, 'backbone_before_fine_tuning': 0.909, 'input_pixels_linear': 0.077, 'input_cnn': 0.185} 1656s
+dtd {'n_train': 800, 'n_test': 400, 'classes': 47, 'label': 0.021, 'logits': 0.025, 'logits_network': 0.029, 'a': 0.587, 'a_kernel': 0.61, 'mid6': 0.637, 'mid9': 0.678, 'untrained': 0.089, 'backbone_before_fine_tuning': 0.635, 'input_pixels_linear': 0.067, 'input_cnn': 0.175} 1950s
+done 1950s

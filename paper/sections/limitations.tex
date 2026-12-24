@@ -1,52 +1,33 @@
-\section{Limitations}
-\label{sec:limitations}
+\section{Limits of this study}
+\label{sec:limits}
 
-\paragraph{It is a pipeline, and a pipeline outside the model does as well.}
-The convex graft is a classifier of the prompt, a table of solved writes and a set of probes, placed inside one forward pass.
-The same parts run as separate programs reproduce its accuracy on every task we measured (Appendix~\ref{sec:exp-pipeline}), and the one advantage we once attributed to fusion, the way a result is delivered to the language model, disappeared under an equal-training control (Appendix~\ref{sec:exp-binding}).
-What placing the parts inside the pass buys is not accuracy: it is one model with one input, exact identity with the base model when the expert is not needed, and no second generation step.
-A user who needs only accuracy on fixed questions and behaviours can build the pipeline.
+\paragraph{The language model does little.}
+In the graft the language model contributes a classification of the prompt and the continuation after a forced word.
+Nothing here shows a language model \emph{using} an expert's state for something a probe and a rule cannot do, such as a multi-step explanation grounded in that state; in the one experiment where we trained a reader to pass the state into the residual stream, a text channel did as well (Appendix~\ref{app:bridge}).
+Whether a larger language model with a trained reader does better is open, and we could not test it on the hardware we had (four CPU cores).
 
-\paragraph{Delivery is constrained decoding.}
-An answer is one word, forced at the start of the reply; the language model contributes the recognition of the question and the continuation of the reply, and nothing constrains that continuation.
-The language model does not come to \emph{understand} the expert in any sense beyond this.
-The trained reader of Appendix~\ref{sec:method}, which adds the expert's state to the residual stream, is the richer mechanism, and on our testbed it answered worse (Table~\ref{tab:convexgraft}).
+\paragraph{The positive reading results are about pretrained encoders with narrow heads.}
+Hidden access beat every output reader and every control on the tweet classifier and on the image classifier, and in both the information read is what the expert's pretraining left in it; for images the encoder it was fine-tuned from is the better source.
+The experts with the most to offer by this route are therefore fine-tuned encoders, where it is least surprising.
+For the two policies, whose hidden state is shaped by the task alone, the gain is small (solved game) or absent (Maia).
+A robot policy or a game agent with a low-dimensional action head and a rich input would be the test that is missing.
 
-\paragraph{Fixed menus.}
-Behaviours and questions are those the graft was fitted for: each behaviour needs a target policy on a few thousand observations, each question labelled observations.
-A request outside the menu is either ignored or mapped to the nearest class, and the selector acts on a misreading in full; with the 3-billion-parameter model \scThreeChessOpp{} of chess instructions and \scThreeCfourOpp{} of Connect Four instructions are read as their opposite.
-There is no graded behaviour: blends of last-layer writes switch each position's move (Remark~\ref{rem:switch}).
+\paragraph{Behaviours and questions are a closed list.}
+The selector chooses among $K$ fitted behaviours and the reader among fitted questions; an instruction outside the list is at best left to the base model.
+The fits need target distributions and labelled observations, which in our testbeds come from a solver, an engine, other networks or existing datasets.
 
-\paragraph{What a last-layer write cannot reach.}
-The convexity result holds at the layer that feeds a linear head and for nothing earlier.
-On the solved game the optimum for \emph{even} play is \cvxFilmEven{}, below what a new head (\cvxHeadEven{}) or fine-tuning (\cFineEvenTrain{}) reach.
-On Maia the last layer does not carry the difference between rating bands at all (Table~\ref{tab:chessskill}).
-The system's \emph{beginner} and \emph{club} behaviours therefore use a write inside the tower, which is trained by gradient descent through the expert, keeps only the preservation guarantee of Section~\ref{sec:theory}, closes about a third of the gap to the network trained for the lower band, and is a worse dial than mixing the outputs of two public networks when both are available (Table~\ref{tab:chessdial}).
-For behaviours that a rule on the outputs achieves exactly, such as our two styles, the rule is better than the write and has no side effects.
+\paragraph{Evaluation.}
+Every prompt was written by a language model, none by people.
+The Connect Four and chess prompt sets were scored more than once (Section~\ref{sec:routing}).
+The trained-bridge comparison has one seed for the full system.
+Playing strength is measured by agreement with human moves and centipawn loss, not by playing games.
+Chess instructions are scored by the selector's choice, and the behaviour that follows is measured separately on positions; no human judged whether the play ``feels'' like what was asked.
 
-\paragraph{The kernel argument is an existence statement.}
-Proposition~\ref{prop:kernel} says that a consumer of outputs cannot see the kernel component; it does not say that the kernel holds anything the outputs lack.
-On the solved game it does (the value of a position).
-On Maia, whose raw outputs include the logits of illegal moves, the kernel component is redundant with the raw logits, and the gain from hidden access comes from earlier layers (Table~\ref{tab:chessread}).
+\paragraph{Scope of the convexity results.}
+They hold for experts that end in a linear layer and for writes that enter the logits affinely.
+The solver is an iterative method; we report its gradient norm and iteration count, and the fits that stopped at their iteration limit (the gated writes on the solved game) are marked where they are used.
+Writes below the last layer are fitted by gradient descent with no guarantee.
 
-\paragraph{Scale and coverage.}
-Everything ran on four CPU cores.
-The largest language model run end to end has 3 billion parameters; the 7-billion-parameter model appears only in the selector comparison.
-The experts are small (a 0.6-million-parameter network we trained, the public Maia networks, an image classifier we trained); we have not attached a large policy in a real-time game, and the library's ``any expert'' is a design goal supported by four architectures.
-The end-to-end systems have one fit each; the convex parts are deterministic given the data, but we did not vary the data.
-We compare against baselines we implemented, exact optima and public networks, and run none of the systems of Section~\ref{sec:related}, which train far larger interfaces at scales we cannot reach; we make no claim of improving on them.
-
-\paragraph{Test sets.}
-The blind prompt sets were written by instances of a language model, not by players.
-We did not read them, but the Connect Four set was scored repeatedly while the first system was designed; a further set written after that design was frozen was scored once (Appendix~\ref{sec:exp-newfull}), and the chess set was used for no design decision.
-Chess strength is measured with Stockfish at depth 10 on \crNStockfish{} positions, which is a coarse instrument.
-The solved game's reflection symmetry was not removed from its split (Appendix~\ref{app:mirror}).
-
-\section{Conclusion}
-\label{sec:conclusion}
-
-A frozen language model and a frozen expert can be joined in both directions without training anything through either: a logistic regression on the language model's state routes and selects, convex solves write, probes read.
-This interface comes with exact guarantees, it is fitted in minutes, and on a solved game it does at least as well as a bridge trained end to end.
-On public chess networks it reads what outputs do not show and steers what the last layer can express, which includes styles and excludes strength.
-We think its main use is as the baseline that a trained bridge must beat, and as a measuring instrument: because each part is optimal within its family, what it fails to do is a property of the interface and not of the optimiser.
-The open questions are the ones its failures point at: writes below the last layer with comparable guarantees, a delivery that lets the language model reason with the expert's state instead of quoting a probe, and a language model that says what it understood before the expert acts on it.
+\paragraph{Safety.}
+A selector that reads an instruction as its opposite acts on it in full, and \scThreeChessOpp{} of chess instructions are still read that way.
+A write that makes an expert play badly on request is harmless in a game and would not be in a controller; the method has no notion of which behaviours may be requested by whom.
