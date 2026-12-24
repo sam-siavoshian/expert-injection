@@ -4,7 +4,7 @@ Experiment 46 fits and scores the tweet graft through the library, whose selecto
 Here the same fitted selector (loaded from the checkpoint of experiment 46) reads each unseen instruction, and its choice
 indexes either the library's fixed write or the probe-gated convex write of experiment 53 (`graft.solve.solve_gated_write`,
 gate = a logistic-regression probe of the expert's last hidden layer for the property the behaviour depends on).  Both are
-scored on the same draw of test tweets, half of which require a changed label.  Only aggregate scores of the unseen prompts
+scored on the same draw of test tweets, three of every five of which require a changed label.  Only aggregate scores of the unseen prompts
 are printed.
 
     python experiments/55_tweets_system_gated.py          ->  results/tweets_system_gated.json
@@ -57,7 +57,7 @@ for m, lst in bl.items():
     for text in lst:
         with torch.no_grad(): c = int(sw.choose(g.cache.last(text)[None])[0])
         s = names[c]; sel_ok[m].append(s == WANT[m])
-        for j in range(args.per_prompt):                          # half of the tweets are ones on which the behaviour asks for another label
+        for j in range(args.per_prompt):                          # three of every five tweets are ones on which the behaviour asks for another label
             i = int(rs.choice(ch if (j % 2 == 0 and m in TASK and len(ch)) else st))
             hit["fixed"][m].append((fixed_label(c, ids(X[i])) if c >= 2 else int(own[i])) == int(want[i]))
             hit["gated"][m].append((gated_label(s, A[i]) if c >= 2 else int(own[i])) == int(want[i]))

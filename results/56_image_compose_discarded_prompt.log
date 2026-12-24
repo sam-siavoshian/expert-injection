@@ -1,0 +1,5 @@
+probe accuracy {'imagenette': {'z': 0.217, 'a': 0.915}, 'pets': {'z': 0.058, 'a': 0.695}} 26s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 199/434 [00:00<00:00, 1987.51it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2906.99it/s]
+imagenette {'nothing': 0.5, 'tool': 0.5, 'outputs': 0.537, 'hidden': 0.613, 'true': 0.619, 'hidden_minus_outputs_accuracy': {'diff': 0.07041666666666667, 'ci': [0.06374791666666667, 0.07766666666666666]}, 'direct_probe_of_a_per_question': 0.981, 'n_images': 400, 'n_questions': 30, 'share_yes': 0.42291666666666666, 'probe_accuracy': {'z': 0.2175, 'a': 0.915}, 'per_question_true_word_accuracy_min': 0.085} 936s
+pets {'nothing': 0.5, 'tool': 0.5, 'outputs': 0.633, 'hidden': 0.804, 'true': 0.827, 'hidden_minus_outputs_accuracy': {'diff': 0.17083333333333334, 'ci': [0.14083333333333334, 0.20083333333333334]}, 'direct_probe_of_a_per_question': 0.985, 'n_images': 400, 'n_questions': 6, 'share_yes': 0.5, 'probe_accuracy': {'z': 0.0575, 'a': 0.695}, 'per_question_true_word_accuracy_min': 0.605} 1094s
+done 1094s

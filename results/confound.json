@@ -1,0 +1,51 @@
+{
+ "scratch": {
+  "expert_two_way_accuracy": 0.9125,
+  "n_expert_train": 9469,
+  "epochs": 14,
+  "px": 64,
+  "n_train": 800,
+  "n_test": 400,
+  "classes": 10,
+  "label": 0.19714285714285715,
+  "logits": 0.29817606148155346,
+  "logits_network": 0.22588754053170526,
+  "a": 0.561864664231083,
+  "a_kernel": 0.5904201830958125,
+  "untrained": 0.36208576634005696,
+  "input_same_architecture": 0.7099939710468887,
+  "a_within_half": 0.6201415414270105,
+  "untrained_within_half": 0.5040052312037437
+ },
+ "wide": {
+  "expert": "google/vit-base-patch16-224",
+  "logits_dim": 1000,
+  "imagenette": {
+   "n_train": 800,
+   "n_test": 400,
+   "classes": 10,
+   "label": 0.936223436426505,
+   "logits": 0.9816192237994563,
+   "logits_network": 0.9726879513471969,
+   "a": 0.9908712121212121
+  },
+  "pets": {
+   "n_train": 800,
+   "n_test": 400,
+   "classes": 37,
+   "label": 0.7033694533694534,
+   "logits": 0.8877800877800879,
+   "logits_network": 0.8604564354564356,
+   "a": 0.9141731766731769
+  },
+  "dtd": {
+   "n_train": 800,
+   "n_test": 400,
+   "classes": 47,
+   "label": 0.24607100936888177,
+   "logits": 0.5740706692834352,
+   "logits_network": 0.5140421044676364,
+   "a": 0.62897634280613
+  }
+ }
+}

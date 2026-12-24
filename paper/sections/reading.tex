@@ -10,14 +10,14 @@
 \paragraph{Readers.}
 For each question we fit readers of different interfaces on the same labelled training set and score them on the same test set (balanced accuracy for chess and tweets; accuracy for Connect Four, where the classes are nearly balanced by construction of the question).
 Linear readers are class-balanced multinomial logistic regressions with the penalty chosen on held-out data; ``network'' readers have two hidden layers.
-Besides the interfaces of Section~\ref{sec:graft} we include three controls: a reader of the \emph{input}, trained on the same labels with no expert at all; the same linear reader on an \emph{untrained} network of the expert's architecture; and, for tweets, a frozen 3-billion-parameter language model that reads the tweet itself and answers zero-shot.
+Besides the interfaces of Section~\ref{sec:graft} we include two controls: a reader of the \emph{input}, trained on the same labels with no expert at all, and the same linear reader on an \emph{untrained} network of the expert's architecture. The input readers are small and were not tuned, which a stronger reader could overturn; for the solved game we therefore add the expert's own architecture trained from scratch on the board.
 Table~\ref{tab:read} gives the results.
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\linewidth}{!}{\pending{table_readers.tex}}
-\caption{Reading three of the four frozen experts (the fourth is in Table~\ref{tab:imageread}). Each entry is the test score (\%) of a reader that is given what the row says: accuracy for Connect Four, balanced accuracy elsewhere. \emph{Engine}: is Maia's move the move Stockfish prefers? \emph{Weaker}: would Maia-1100 play the same move as Maia-1900? Neither is computable from the position by a rule, and neither is an output of the network. ``Best reader'' of the outputs: the best of a linear reader and a small network on all outputs, for Maia including its value head. $^\ast$Connect Four: accuracy of the most frequent answer; elsewhere one over the number of classes. $^\dagger$Exact ceiling for every consumer of the move (Proposition~\ref{prop:ceiling}). $^\ddagger$Network on the last hidden layer only. Input readers: a two-layer network on the board or on the input planes; word and character $n$-grams for tweets. Dashes: not applicable or not run.}
+\caption{Reading three of the four frozen experts (the fourth is in Table~\ref{tab:imageread}). Each entry is the test score (\%) of a reader that is given what the row says: accuracy for Connect Four, balanced accuracy elsewhere. \emph{Engine}: is Maia's move the move Stockfish prefers? \emph{Weaker}: would Maia-1100 play the same move as Maia-1900? Neither is computable from the position by a rule, and neither is an output of the network. ``Best reader'' of the outputs: the best of a linear reader and a small network on all outputs, for Maia including its value head. $^\ast$Connect Four: accuracy of the most frequent answer; elsewhere one over the number of classes. $^\dagger$Exact ceiling for every consumer of the move (Proposition~\ref{prop:ceiling}). $^\ddagger$Network on the last hidden layer only. Input readers: for Connect Four value, the expert's architecture trained from scratch on the board (mean of three seeds; a two-layer network gives \vrCInputValue{}); a two-layer network on the board for the tactic and on the input planes for Maia; word and character $n$-grams for tweets. ``Best reader'' is the better of two readers as scored on the test set, which favours the outputs slightly; for Maia the network reader of the outputs also receives move probabilities, the five most probable moves, the entropy and the win/draw/loss probabilities. The untrained tweet network is probed with at most 4{,}000 fitting tweets. Dashes: not applicable or not run.}
 \label{tab:read}
 \end{table}
 
@@ -26,7 +26,7 @@ From the label the classifier assigns, emotion is read at \vrTLabelEmotion{} and
 From the 768 numbers that feed its final layer the same linear reader reaches \vrTLastEmotion{} and \vrTLastIrony{}, and the component of that vector in the kernel of the final layer, which by Proposition~\ref{prop:kernel} no function of the logits can see, gives \vrTKernelEmotion{} and \vrTKernelIrony{} on its own.
 The gain is not an artefact of probing: an untrained network of the same architecture gives \vrTUntrEmotion{} and \vrTUntrIrony{}, and a reader of the text trained on the same labels (word and character $n$-grams) \vrTInputEmotion{} and \vrTInputIrony{}.
 For offensive language there is no gain from $a$ (\vrTLastOffensive{} against \vrTOutBestOffensive{} from the outputs) and two points from all tapped layers (\vrTAllOffensive{}): whether a tweet is offensive is largely visible in its sentiment.
-A frozen 3-billion-parameter language model that reads the tweet itself and answers zero-shot reaches \vrTLlmEmotion{} on emotion; for irony and offensive language it answers ``no'' to almost every tweet under the one prompt we wrote (\vrTLlmIrony{} and \vrTLlmOffensive{} balanced accuracy), so that row is a lower bound on what prompting can do. For this expert the language model can see the input, so the practical alternative to reading the expert is not using it, and we return to this in Section~\ref{sec:limits}.
+We also asked a frozen 3-billion-parameter language model to read the tweet itself, zero-shot with one prompt: it reaches \vrTLlmEmotion{} on emotion (400 test tweets) and answers ``no'' to almost every tweet for irony and offensive language, which we take to be a fault of our prompt and readout and do not report as a control. For this expert the language model can see the input, so the practical alternative to reading the expert is not using it, and we return to this in Section~\ref{sec:limits}.
 
 \paragraph{Narrow outputs and an input the language model cannot read: an image classifier.}
 The fourth expert is the case the motivation is about.
@@ -60,13 +60,33 @@ For these three questions a linear reader of all outputs is as accurate as one o
 The Connect Four expert has five logits and no value output, and here the ceiling of Proposition~\ref{prop:ceiling} can be computed: no consumer of its move can state the game-theoretic value of a position in more than \cxMoveValue{} of positions, and the best reader we could train on all its logits reaches \nlLogitLegalValue{}.
 A linear reader of the last hidden layer reaches \vrCLastValue{}, the kernel component alone as much as the whole layer (\probeKerValue{}), and a linear reader of all tapped layers \vrCTapsValue{}.
 The controls change how this should be read.
-An untrained network with the same taps gives \vrCUntrValue{}, above the best reader of the trained expert's outputs, because early convolutional maps expose the board; and a two-layer network on the board itself, trained on the same 30{,}000 labels, reaches \vrCInputValue{}.
-The value of a position is a function of the board, and on a board of twenty cells a small network learns much of it.
-What the trained expert's hidden state adds over that is \vrCGainValue{} points, not the \vrCNaiveGainValue{} that the comparison with output readers suggests.
+An untrained network with the same taps gives \vrCUntrValue{}, above the best reader of the trained expert's outputs, because early convolutional maps expose the board; a two-layer network on the board itself, trained on the same 30{,}000 labels, reaches \vrCInputValue{}; and the expert's own architecture, trained from random weights on the board with those labels, reaches \vrCConvValue{} (three seeds, \vrCConvRange{}; this control was suggested and first run by a reviewer).
+The value of a position is a function of the board, and on a board of twenty cells a network learns most of it from the labels.
+What the trained expert's hidden state adds over the best reader of the board is \vrCGainOverConv{} points, not the \vrCNaiveGainValue{} that the comparison with output readers suggests, and we do not claim that even this remainder would survive a better-tuned reader.
+
+\paragraph{Narrow outputs or a pretrained encoder?}
+In the four experts so far a narrow output coincides with a fine-tuned pretrained encoder (tweets, images) and a wide output with a network trained on its task alone (Maia), so the results above cannot say which of the two matters.
+Two further experts fill the other cells (Table~\ref{tab:confound}).
+The first is pretrained and wide: the public ViT-base fine-tuned on ImageNet-1k, with 1{,}000 logits, read on the same photographs.
+From its logits the breed of a pet is read at \vrXWideBreedOut{} and the texture of a surface at \vrXWideTextureOut{}; from its last hidden layer at \vrXWideBreedHidden{} and \vrXWideTextureHidden{}.
+The gain of seventy points in the moderation classifier becomes three to six.
+The second is narrow and not pretrained: a small convolutional network that we trained from random weights to separate five of the ten Imagenette classes from the other five (\vrXScratchAcc{} on unseen images).
+The ten-way object is read from its two logits at \vrXScratchOut{} and from its last hidden layer at \vrXScratchHidden{} (untrained copy: \vrXScratchUntr{}), which is the known survival of finer structure than the labels \citep{yang2023neurons}.
+But a network of the same architecture trained on the pixels with the reader's 800 labels reaches \vrXScratchInput{}: the hidden layer of this expert beats its outputs and loses to learning from the input.
+The solved game has the same shape (\vrCTapsValue{} from the hidden layers, \vrCConvValue{} from the board).
+So the two explanations answer two different comparisons.
+How narrow the output is decides whether the hidden layer beats the outputs.
+Among narrow experts, whether the encoder was pretrained on far more data than the reader has labels decides whether the hidden layer beats a reader of the input.
+Each of the two added experts is one network, one seed and one question family, and the input readers are not tuned.
+
+\begin{table}[t]
+\centering\small
+\pending{table_confound.tex}
+\caption{Six experts by width of output and pretraining (balanced accuracy, \%; accuracy for Connect Four). ``Outputs'': the best reader of all outputs. ``Hidden'': a linear reader of the last hidden layer (of all tapped layers for the two games). ``Input reader'': a network trained on the input with the same labels and no expert (the expert's own architecture for the small CNN and for Connect Four; small untuned networks elsewhere).}
+\label{tab:confound}
+\end{table}
 
 \paragraph{Summary.}
-Proposition~\ref{prop:kernel} says where a hidden read \emph{can} gain; whether it does depends on how narrow the outputs are and on whether the input is available to another reader.
-With two or three logits the gain is between ten and seventy points on five of six questions and survives every control, for an input the language model can read (tweets) and for one it cannot (images).
-With five logits on a board of twenty cells most of the gain is matched by a reader of the board.
-With 1{,}858 logits and a value head, we found no question on which a gain is established.
+Proposition~\ref{prop:kernel} says where a hidden read \emph{can} gain over the outputs, and the data agree with its prediction. In the experts with two to five logits the hidden layer is ahead of every reader of the outputs by ten to seventy points on seven of nine questions, by seven points on one, and not at all on one (offensive language); in the experts with a thousand logits or more it is at most six points ahead.
+Whether the hidden read is worth more than fitting a reader to the input with the same labels is a separate matter. Among the narrow experts it is for the two fine-tuned encoders, by four to fifty points, and it is not for the two networks trained on their task alone (the small classifier and the solved game). For Maia the question does not arise: its outputs already carry what its hidden layers do, and our reader of the position is weak.
 We recommend that claims of ``the model knows more than it says'' about an expert be made against all of its outputs and against an input reader, which our own first version of this study did not do.

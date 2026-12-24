@@ -1,0 +1,13 @@
+\begin{tabular}{lllrrr}
+\toprule
+expert and question (classes) & logits & pretrained & outputs & hidden & input reader\\
+\midrule
+image-moderation ViT, object (10) & 2 & yes & 24.2 & 91.5 & 56.2\\
+tweet classifier, emotion (4) & 3 & yes & 59.6 & 78.3 & 66.1\\
+ImageNet-1k ViT, breed (37) & 1{,}000 & yes & 88.8 & 91.4 & 18.5\\
+ImageNet-1k ViT, texture (47) & 1{,}000 & yes & 57.4 & 62.9 & 17.5\\
+small CNN trained here, object (10) & 2 & no & 29.8 & 56.2 & 71.0\\
+Connect Four policy, value (3) & 5 & no & 69.8 & 89.7 & 87.2\\
+Maia-1900, value (3) & 1{,}858 + 3 & no & 77.0 & 76.8 & 62.3\\
+\bottomrule
+\end{tabular}

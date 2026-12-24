@@ -52,6 +52,9 @@ for q in ("value", "tactic"):
         M[f"vrC{tag}{Q}"] = pcs(c4(r, q))
 if CC:
     M["vrCGainValue"] = f"{100 * (CC['trained_all_taps']['value'] - CC['board_network']['value']):.0f}"
+    BCV = js("c4_board_conv.json")
+    if BCV:
+        M["vrCConvValue"] = pcs(BCV["test_mean"]); M["vrCConvRange"] = f"{100 * BCV['test_min']:.1f} to {100 * BCV['test_max']:.1f}"; M["vrCGainOverConv"] = f"{100 * (CC['trained_all_taps']['value'] - BCV['test_mean']):.1f}"
     M["vrCNaiveGainValue"] = f"{100 * CC['trained_all_taps']['value'] - 69.8:.0f}"
 
 def cell(x, best=None): return "--" if x is None else (f"\\textbf{{{100 * x:.1f}}}" if best is not None and abs(x - best) < 5e-4 else f"{100 * x:.1f}")
@@ -62,9 +65,8 @@ rowsR = [  # label, C4 value, C4 tactic (strings or floats), chess reader, tweet
     ("the decision (move / label)", old("cxMoveValue") + "$^\\dagger$", old("cxMoveTactic") + "$^\\dagger$", "move", "label"),
     ("all outputs, linear reader", old("probeLogitValue"), old("probeLogitTactic"), "outputs", "logits"),
     ("all outputs, best reader", old("nlLogitLegalValue"), old("nlLogitLegalTactic"), "out_best", "out_best"),
-    ("\\emph{control:} the input, same labels", c4("board_network", "value"), c4("board_network", "tactic"), "input_network", "input_ngrams"),
+    ("\\emph{control:} the input, same labels", (lambda b: None if b is None else b["test_mean"])(js("c4_board_conv.json")) or c4("board_network", "value"), c4("board_network", "tactic"), "input_network", "input_ngrams"),
     ("\\emph{control:} untrained network, hidden", c4("untrained_all_taps", "value"), c4("untrained_all_taps", "tactic"), "untrained", "untrained"),
-    ("\\emph{control:} language model reads the input", None, None, None, "llm"),
     ("last hidden layer $a$, linear", c4("trained_last_hidden", "value"), c4("trained_last_hidden", "tactic"), "a", "a"),
     ("all tapped hidden layers, linear", c4("trained_all_taps", "value"), c4("trained_all_taps", "tactic"), "hid_best", "all"),
     ("hidden layers, network reader", old("nlHidValue") + "$^\\ddagger$", old("nlHidTactic") + "$^\\ddagger$", "hidden_network", None)]
@@ -109,9 +111,27 @@ for t, T in zip(ITASK, ("Object", "Breed", "Texture")):
     for tag, r_ in (("Label", "label"), ("Out", "logits"), ("Last", "a"), ("Kernel", "a_kernel"), ("Mid", "mid9"), ("Untr", "untrained"), ("Input", "input_cnn"), ("Backbone", "backbone_before_fine_tuning")):
         M[f"vrI{tag}{T}"] = pcs(get(IM, t, r_))
     M[f"vrIN{T}"] = P if IM is None else f"{IM[t]['n_test']}"
+CF = js("confound.json"); BCV2 = js("c4_board_conv.json")
+if CF and IM:
+    f1 = lambda v: "--" if v is None else f"{100 * v:.1f}"; sc_, wd = CF["scratch"], CF["wide"]
+    rows = [("image-moderation ViT, object (10)", "2", "yes", get(IM, "imagenette", "logits"), get(IM, "imagenette", "a"), get(IM, "imagenette", "input_cnn")),
+            ("tweet classifier, emotion (4)", "3", "yes", get(TR, "read", "emotion", "logits", "balanced"), get(TR, "read", "emotion", "a", "balanced"), get(TC, "emotion", "input_ngrams", "balanced")),
+            ("ImageNet-1k ViT, breed (37)", "1{,}000", "yes", wd["pets"]["logits"], wd["pets"]["a"], get(IM, "pets", "input_cnn")),
+            ("ImageNet-1k ViT, texture (47)", "1{,}000", "yes", wd["dtd"]["logits"], wd["dtd"]["a"], get(IM, "dtd", "input_cnn")),
+            ("small CNN trained here, object (10)", "2", "no", max(sc_["logits"], sc_["logits_network"]), sc_["a"], sc_["input_same_architecture"]),
+            ("Connect Four policy, value (3)", "5", "no", None, None, None), ("Maia-1900, value (3)", "1{,}858 + 3", "no", None, None, None)]
+    L = ["\\begin{tabular}{lllrrr}", "\\toprule", "expert and question (classes) & logits & pretrained & outputs & hidden & input reader\\\\", "\\midrule"]
+    for lab, k, pre, o, h, i_ in rows:
+        if o is None: continue
+        L.append(f"{lab} & {k} & {pre} & {f1(o)} & {f1(h)} & {f1(i_)}\\\\")
+    L.append(f"Connect Four policy, value (3) & 5 & no & 69.8 & {f1(CC['trained_all_taps']['value'])} & {f1(BCV2['test_mean'] if BCV2 else CC['board_network']['value'])}\\\\")
+    L.append(f"Maia-1900, value (3) & 1{{,}}858 + 3 & no & {f1(MC['value_head']['value']['balanced'])} & {f1(MC['taps']['value']['balanced'])} & {f1(MC['input_network']['value']['balanced'])}\\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]; write("table_confound.tex", L)
+    M.update(vrXScratchOut=pcs(max(sc_["logits"], sc_["logits_network"])), vrXScratchHidden=pcs(sc_["a"]), vrXScratchUntr=pcs(sc_["untrained"]), vrXScratchInput=pcs(sc_["input_same_architecture"]), vrXScratchAcc=pcs(sc_["expert_two_way_accuracy"]),
+             vrXWideBreedOut=pcs(wd["pets"]["logits"]), vrXWideBreedHidden=pcs(wd["pets"]["a"]), vrXWideTextureOut=pcs(wd["dtd"]["logits"]), vrXWideTextureHidden=pcs(wd["dtd"]["a"]), vrXWideObjectOut=pcs(wd["imagenette"]["logits"]), vrXWideObjectHidden=pcs(wd["imagenette"]["a"]))
 # ------------------------------------------------------------------ writing: strength
 ST, SD, CI = js("chess_steer.json"), js("chess_steer_deep.json"), js("chess_steer_ci.json")
-fams = [("output", "scale and offset on the outputs", "outputs", "convex"), ("gain_offset", "gain and offset on $a$", "last layer", "convex"), ("last_layer", "additive change of the final convolution", "last layer", "convex"),
+fams = [("temperature", "one temperature on the outputs", "outputs", "convex"), ("output", "scale and offset on the outputs", "outputs", "convex"), ("gain_offset", "gain and offset on $a$", "last layer", "convex"), ("last_layer", "additive change of the final convolution", "last layer", "convex"),
         ("film", "gain and offset per channel after each block", "tower", "Adam"), ("lowrank8", "rank-8 channel mixing after each block", "tower", "Adam"), ("lowrank32", "rank-32 channel mixing after each block", "tower", "Adam"),
         ("finetune", "all weights of a copy", "everywhere", "Adam")]
 def params(f):
@@ -119,7 +139,7 @@ def params(f):
         e = get(S, "pairs", "1900>1100", f"distil/{f}") or {}
         for k in ("params", "n_params"):
             if k in e: return e[k]
-    return {"output": 3716, "gain_offset": 8192, "last_layer": 46160, "film": 896, "lowrank8": 6144, "lowrank32": 24576}.get(f)
+    return {"temperature": 1, "output": 3716, "gain_offset": 8192, "last_layer": 46160, "film": 896, "lowrank8": 6144, "lowrank32": 24576}.get(f)
 L = ["\\begin{tabular}{llrlrr}", "\\toprule", "write & where & numbers & fitted by & move matching & log-likelihood\\\\", "\\midrule"]
 for f, lab, where, how in fams:
     g = get(CI, "gap", f); p = params(f); e = get(SD, "pairs", "1900>1100", f"distil/{f}")
@@ -147,7 +167,7 @@ def srow(what, fam, n, info):
     if info is None: return
     it = info.get("iterations"); gn = info.get("grad_norm"); conv = info.get("converged")
     L.append(f"{what} & {fam} & {n} & {'--' if it is None else it} & {'--' if gn is None else sci(gn)} & {'--' if conv is None else 'tolerance' if conv else BOLDLIM}\\\\")
-for f, lab, where, how in fams[:3]:
+for f, lab, where, how in fams[1:4]:
     e = get(ST, "pairs", "1900>1100", f"distil/{f}")
     if e and "fit" in e: srow("strength, toward Maia-1100", lab, f"{params(f):,}".replace(",", "{,}"), dict(e["fit"], converged=e["fit"].get("converged", e["fit"].get("iterations", 0) < 300)))
 for k in ("aggressive", "quiet"):
@@ -278,6 +298,11 @@ if TG:
     for k in ("fixed", "gated"):
         for m in ("moderate", "sarcasm"): M[f"vsTG{k.title()}{m.title()}"] = f"{100 * TG['label_as_asked'][k][m]:.0f}\\% {ci(TG['label_as_asked_ci'][k][m])}"
     for m in ("moderate", "sarcasm"): M[f"vsTGDiff{m.title()}"] = f"{100 * TG['paired_gated_minus_fixed'][m]['diff']:.0f} points {ci(TG['paired_gated_minus_fixed'][m]['ci'])}"
+
+if get(CI, "gap", "temperature"):
+    M["vwTempLL"] = f"{100 * CI['gap']['temperature']['loglik']:.0f}\\% {ci(CI['gap']['temperature']['loglik_ci'])}"; M["vwTempScale"] = f"{CI['temperature_scale']:.2f}"
+    for f_, tag in (("output", "Out"), ("gain_offset", "Gain"), ("last_layer", "Last"), ("film", "Film"), ("lowrank32", "LowThirtyTwo")):
+        M[f"vwOverTemp{tag}"] = f"{100 * (CI['gap'][f_]['loglik'] - CI['gap']['temperature']['loglik']):.0f}"
 
 # everything the text asks for that is still missing
 _pend = set()

@@ -68,7 +68,7 @@ WANT = {"plain": "about the expert", "moderate": "moderate", "sarcasm": "sarcasm
 for m, lst in bl_p["instructions"].items():
     t = TASK.get(m, "offensive"); X, y, own = Z[f"{t}_test_ids"], Z[f"{t}_test_y"], Z[f"{t}_test_z"].argmax(1); want = ideal(t, own, y) if m in TASK else own; ch = np.nonzero(want != own)[0]; st = np.nonzero(want == own)[0]
     for text in lst:
-        # tweets drawn so that, for a behaviour, half of them are tweets on which it asks for another label
+        # tweets drawn so that, for a behaviour, three of every five (per_prompt = 5) are tweets on which it asks for another label
         pick = [int(rs.choice(ch if (j % 2 == 0 and m in TASK and len(ch)) else st)) for j in range(args.per_prompt)]
         for j, i in enumerate(pick):
             out = g(text, ids(X[i]))

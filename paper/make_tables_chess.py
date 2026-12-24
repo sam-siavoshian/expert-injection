@@ -109,7 +109,7 @@ if dl and ref and "lowrank8" in dl["dials"]:
     ax[1].set_xlabel("scale of the write"); ax[1].set_ylabel("centipawn loss per move"); ax[1].legend(fontsize=7, frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.8)); ax[1].set_title("strength (Stockfish, depth 10)", fontsize=9)
     for a_ in ax: a_.spines[["top", "right"]].set_visible(False); a_.tick_params(labelsize=8)
     fig.tight_layout(); fig.savefig(os.path.join(HERE, "figures", "chess_dial.pdf"), bbox_inches="tight"); fig.savefig(os.path.join(HERE, "figures", "chess_dial.png"), bbox_inches="tight", dpi=160); plt.close(fig)
-    L = ["\\begin{tabular}{lr" + "r" * len(BANDS) + "rr}", "\\toprule", " & & \\multicolumn{7}{c}{human move matched (\\%), by rating band} & best & cp\\\\", "write & scale & " + " & ".join(BANDS) + " & band & loss\\\\", "\\midrule"]
+    L = ["\\begin{tabular}{lr" + "r" * len(BANDS) + "rr}", "\\toprule", " & & \\multicolumn{7}{c}{human move matched (\\%), by rating band} & best band & cp\\\\", "write & scale & " + " & ".join(BANDS) + " & (log-lik.) & loss\\\\", "\\midrule"]
     for fam, nm in (("film", "per-channel gain and offset"), ("lowrank8", "rank-8 mixing"), ("lowrank32", "rank-32 mixing")):
         if fam not in dl["dials"]: continue
         for al in ("-0.5", "0.0", "0.5", "1.0", "1.5", "2.0"):

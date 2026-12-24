@@ -4,11 +4,11 @@
 \paragraph{The language model does little.}
 In the graft the language model contributes a classification of the prompt and the continuation after a forced word.
 Nothing here shows a language model \emph{using} an expert's state for something a probe and a rule cannot do, such as a multi-step explanation grounded in that state; in the one experiment where we trained a reader to pass the state into the residual stream, a text channel did as well (Appendix~\ref{app:bridge}).
-Whether a larger language model with a trained reader does better is open, and we could not test it on the hardware we had (four CPU cores).
+We tried the simplest form of composition and it failed. A probe of the image classifier's hidden layer names the object in a photograph, the name is given to the frozen 3-billion-parameter model as text, and the model is asked yes/no questions that need knowledge about the object (thirty questions written by a separate model instance; nothing is fitted for them). Even when given the true object the model answers ``no'' to 94\% of object-question pairs and is right on 63\% of them; its balanced accuracy over test images is 57\% with the true object and 57\% with the probe's, against 98\% for a probe of the hidden layer fitted on labels for each question. For whether a pet is a cat or a dog, from a probe that names one of 37 breeds, the figures are 77\%, 76\% and 98\%. An earlier wording of the context did no better. The yes-minus-no margin does rank the answers (area under the curve 0.86 on the object questions), so a calibrated readout or a larger model would do better; we did not tune one on these questions. As it stands, labels for each question and a probe beat the language model's knowledge by a wide margin. Whether a larger language model with a trained reader does better is open, and we could not test it on the hardware we had (four CPU cores).
 
 \paragraph{The positive reading results are about pretrained encoders with narrow heads.}
 Hidden access beat every output reader and every control on the tweet classifier and on the image classifier, and in both the information read is what the expert's pretraining left in it; for images the encoder it was fine-tuned from is the better source.
-The experts with the most to offer by this route are therefore fine-tuned encoders, where it is least surprising.
+The experts with the most to offer by this route are therefore fine-tuned encoders, where it is least surprising \citep{yang2023neurons}. The two experts we added to separate narrow outputs from pretraining are one network and one seed each. The questions were chosen by us, two of the Maia questions after the first results, and for Maia the properties that hidden layers read much better than the outputs (material, 95.7\% against 68.5\%) are ones a rule computes from the position.
 For the two policies, whose hidden state is shaped by the task alone, the gain is small (solved game) or absent (Maia).
 A robot policy or a game agent with a low-dimensional action head and a rich input would be the test that is missing.
 
@@ -25,7 +25,7 @@ Chess instructions are scored by the selector's choice, and the behaviour that f
 
 \paragraph{Scope of the convexity results.}
 They hold for experts that end in a linear layer and for writes that enter the logits affinely.
-The solver is an iterative method; we report its gradient norm and iteration count, and the fits that stopped at their iteration limit (the gated writes on the solved game) are marked where they are used.
+The solver is an iterative method; we report its gradient norm and iteration count, and the fits that stopped at their iteration limit (the gated writes on the solved game, and the two style writes inside the assembled chess system) are marked where they are used.
 Writes below the last layer are fitted by gradient descent with no guarantee.
 
 \paragraph{Safety.}

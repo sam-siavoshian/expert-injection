@@ -29,7 +29,7 @@ Let $y=Wa+b$ with $W\in\R^{k\times n}$. (i) If $a-a'\in\ker W$, every function o
 When the last hidden layer is wider than the output the kernel has dimension at least $n-k$.
 The statement is pointwise: it says that a consumer of the logits cannot distinguish inputs that differ only in the kernel, not that what is in the kernel is unpredictable from the logits on real data.
 Whether a hidden read gains anything is therefore an empirical question with a clear prediction: it should gain most when $k$ is small.
-Our four experts have $k/n$ of $5/256$, $1858/4096$, $3/768$ and $2/768$.
+Our experts have $k/n$ of $5/256$, $1858/4096$, $3/768$ and $2/768$, and the two added in Section~\ref{sec:reading} $1000/768$ and $2/256$.
 
 \begin{proposition}[Convex writes]
 \label{prop:convex}

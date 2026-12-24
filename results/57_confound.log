@@ -1,0 +1,14 @@
+expert's training images (9469, 3, 64, 64) 9s
+expert's two-way accuracy on unseen images 0.912 1068s
+scratch {'expert_two_way_accuracy': 0.912, 'n_expert_train': 9469, 'epochs': 14, 'px': 64, 'n_train': 800, 'n_test': 400, 'classes': 10, 'label': 0.197, 'logits': 0.298, 'logits_network': 0.226, 'a': 0.562, 'a_kernel': 0.59, 'untrained': 0.362, 'input_same_architecture': 0.71, 'a_within_half': 0.62, 'untrained_within_half': 0.504} 1424s
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3575.95it/s]
+wide features imagenette train 1515s
+wide features imagenette test 1557s
+wide imagenette {'n_train': 800, 'n_test': 400, 'classes': 10, 'label': 0.936, 'logits': 0.982, 'logits_network': 0.973, 'a': 0.991} 1560s
+wide features pets train 1652s
+wide features pets test 1714s
+wide pets {'n_train': 800, 'n_test': 400, 'classes': 37, 'label': 0.703, 'logits': 0.888, 'logits_network': 0.86, 'a': 0.914} 1720s
+wide features dtd train 1834s
+wide features dtd test 1892s
+wide dtd {'n_train': 800, 'n_test': 400, 'classes': 47, 'label': 0.246, 'logits': 0.574, 'logits_network': 0.514, 'a': 0.629} 1902s
+done 1902s

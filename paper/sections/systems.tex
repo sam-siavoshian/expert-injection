@@ -15,19 +15,19 @@ A question counts as right when the first word of the generated reply is the cor
 \end{table}
 
 \paragraph{Chess.}
-The graft has five behaviours: Maia-1900's own play, two styles (convex writes), and two strength settings (the in-tower write of Section~\ref{sec:writing} at two magnitudes), and seven questions.
+The graft has five behaviours: Maia-1900's own play, two styles (convex writes), and two strength settings (an in-tower write of the kind in Section~\ref{sec:writing}, here with 768 numbers, at two magnitudes), and seven questions.
 It reads \csRight{} \csRightCI{} of 200 unseen instructions correctly and leaves \csClosed{} of 260 unrelated prompts to the base model, with the errors on prompts about other board games (\csClosedOtherGames{} closed).
 On 60 unrelated prompts the grafted model's replies are identical to the base model's.
 Questions are answered correctly in \csQAll{} of cases, between \csQValue{} (who is better) and \csQPiece{} (which piece will you move); since four of the seven are computable by a rule and one is an output of the network (Section~\ref{sec:reading}), this number measures the plumbing, not the value of hidden access.
-After ``beginner'' the grafted network agrees with Maia-1100 on \csWBeginnerAgreeLow{} of moves (unsteered \csWFullAgreeLow{}); after ``aggressive'' \csWAggressiveForcing{} of its moves are captures or checks (unsteered \csWFullForcing{}), at a centipawn loss of \csWAggressiveCp{} against \csWFullCp{}.
+After ``beginner'' the grafted network agrees with Maia-1100 on \csWBeginnerAgreeLow{} of moves (unsteered \csWFullAgreeLow{}); after ``aggressive'' \csWAggressiveForcing{} of its moves are captures or checks (unsteered \csWFullForcing{}), at a centipawn loss of \csWAggressiveCp{} against \csWFullCp{}. The two style writes of this system were solved with 80 iterations and had not converged; Table~\ref{tab:chessstyles} reports the converged solves, which obtain the behaviour about as often (\stAggressiveWrite{}).
 A twelve-token reply takes \csLatGraft{}\,s with the graft and \csLatBase{}\,s without, on four CPU cores.
 
 \paragraph{Tweets.}
 The graft has three behaviours (the classifier's own label, and \emph{moderate} and \emph{sarcasm} as fixed convex writes) and four questions: the sentiment, which is the classifier's output, and emotion, irony and offensive language, which are read by probes.
 It reads \vsTRight{} \vsTRightCI{} of \vsTN{} unseen instructions correctly (\vsTRightPlain{} of those asking for the plain label, \vsTRightModerate{} for moderate, \vsTRightSarcasm{} for sarcasm) and leaves \vsTClosed{} of \vsTUnN{} unrelated prompts to the base model, with identical replies on \vsTIdent{} of those checked.
 Questions are answered correctly in \vsTQAll{} of cases with answers balanced across classes: \vsTQSentiment{} for sentiment, \vsTQEmotion{} for emotion, \vsTQIrony{} for irony and \vsTQOffensive{} for offensive language; the last three are the hidden reads of Section~\ref{sec:reading}, delivered through the language model.
-The behaviours are the weak part, as Section~\ref{sec:writing} predicts for fixed writes: on tweets drawn so that half of them require a changed label, the label after a \emph{moderate} instruction is the requested one in \vsTAskedModerate{} of cases and after a \emph{sarcasm} instruction in \vsTAskedSarcasm{}, where leaving the classifier alone gives 50\%: the system understands the request for sarcasm handling and then does worse than nothing.
-When the same fitted selector instead indexes the probe-gated writes of Section~\ref{sec:writing}, on a second draw of tweets of the same kind, the requested label is delivered in \vsTGGatedModerate{} of cases for \emph{moderate} and \vsTGGatedSarcasm{} for \emph{sarcasm} (fixed writes on that draw: \vsTGFixedModerate{} and \vsTGFixedSarcasm{}; paired gains \vsTGDiffModerate{} and \vsTGDiffSarcasm{}). This is the one place in the study where a request in language, a selector on the language model's state, a read of the expert's hidden layer and a solved write into it act together on one request. It should not be oversold: the rate is far from 100\%, reading the property from $a$ and applying a hand-written rule does better, and the same rule on a probe of the outputs alone is about as good as the gated write (Table~\ref{tab:tweetwrite}).
+The behaviours are the weak part, as Section~\ref{sec:writing} predicts for fixed writes: on tweets drawn so that three of every five require a changed label, the label after a \emph{moderate} instruction is the requested one in \vsTAskedModerate{} of cases and after a \emph{sarcasm} instruction in \vsTAskedSarcasm{}, where leaving the classifier alone gives 40\%: the system understands the request for sarcasm handling and then does no better than nothing.
+When the same fitted selector instead indexes the probe-gated writes of Section~\ref{sec:writing}, on a second draw of tweets of the same kind, the requested label is delivered in \vsTGGatedModerate{} of cases for \emph{moderate} and \vsTGGatedSarcasm{} for \emph{sarcasm} (fixed writes on that draw: \vsTGFixedModerate{} and \vsTGFixedSarcasm{}; paired gains \vsTGDiffModerate{} and \vsTGDiffSarcasm{}). These intervals resample the 200 prompt-and-tweet draws as if they were independent; the draws share 40 prompts per behaviour and, for \emph{moderate}, only 35 distinct tweets that require a change, so the intervals are too narrow and the \emph{moderate} gain should not be relied on. This is the one place in the study where a request in language, a selector on the language model's state, a read of the expert's hidden layer and a solved write into it act together on one request. It should not be oversold: the rate is far from 100\%, reading the property from $a$ and applying a hand-written rule does better, and the same rule on a probe of the outputs alone is about as good as the gated write (Table~\ref{tab:tweetwrite}).
 Fitting took \vsTFit{} minutes.
 
 \paragraph{The solved game, and the trained bridge.}
@@ -51,10 +51,10 @@ trained bridge, answer is the first generated token & \vsBridgeOpenMove & \vsBri
 convex graft, probes of $a$ (computed) & \cgLastMove & \cgLastValue & \cgLastWorst & \cgLastTactic\\
 convex graft, probes of all taps (computed) & \cgAllMove & \cgAllValue & \cgAllWorst & \cgAllTactic\\
 \midrule
-\emph{reader of the board, question given} & -- & \vrCInputValue & -- & \vrCInputTactic\\
+\emph{reader of the board, question given} & -- & \vrCConvValue & -- & \vrCInputTactic\\
 \bottomrule
 \end{tabular}
-\caption{Solved game: questions written by a separate model instance (twenty phrasings per type), asked on held-out positions. The last row is a two-layer network on the board trained on the same labels, which needs no expert.}
+\caption{Solved game: questions written by a separate model instance (twenty phrasings per type), asked on held-out positions. The last row is a network on the board trained on the same labels (the expert's architecture from scratch for value, a two-layer network for the tactic), which needs no expert.}
 \label{tab:convexgraft}
 \end{table}
 

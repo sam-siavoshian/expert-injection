@@ -42,6 +42,15 @@ for fam in ("output", "gain_offset", "last_layer"):
 for fam in ("film", "lowrank8", "lowrank32", "finetune"):
     k = f"1900>1100/distil/{fam}"
     if k in DW and (fam != "finetune" or any(x.startswith("copy.") for x in DW[k])): z = deep(DW[k], fam); H[fam], L[fam] = hit(z), ll(z)
+# one number: a temperature on the unsteered logits, fitted to the policy of Maia-1100 on positions from the fitting games (calibration only)
+FIT = torch.from_numpy(np.nonzero(split == 0)[0]); FIT = FIT[torch.randperm(len(FIT), generator=torch.Generator().manual_seed(0))[:30000]]; lf = legal[FIT]
+zf = {r: torch.cat([HEAD[r](A[r][FIT[i:i + 4096]]) for i in range(0, len(FIT), 4096)]).masked_fill(~lf, NEG) for r in NETS}; tgt = F.softmax(zf[1100], 1)
+with torch.enable_grad():
+    ls = torch.zeros((), requires_grad=True); opt = torch.optim.LBFGS([ls], max_iter=100, line_search_fn="strong_wolfe")
+    def closure():
+        opt.zero_grad(); loss = -(tgt * F.log_softmax((zf[1900] * ls.exp()).masked_fill(~lf, NEG), 1)).sum(1).mean(); loss.backward(); return loss
+    opt.step(closure)
+TEMP = float(ls.exp()); z = (zu * TEMP).masked_fill(~lm, NEG); H["temperature"], L["temperature"] = hit(z), ll(z); print("temperature scale", round(TEMP, 4), flush=True)
 g = game[TE.numpy()]; ugs, inv = np.unique(g, return_inverse=True); rs = np.random.RandomState(0); members = [np.nonzero(inv == i)[0] for i in range(len(ugs))]
 draws = [np.concatenate([members[i] for i in rs.randint(0, len(ugs), len(ugs))]) for _ in range(2000)]
 def ci(f): return [float(x) for x in np.percentile([f(i) for i in draws], [2.5, 97.5])]
@@ -55,4 +64,5 @@ for k in H:
         dm = lambda i: 100 * (H[k][i].mean() - H["last_layer"][i].mean()); dl = lambda i: L[k][i].mean() - L["last_layer"][i].mean()
         res["gap"][k]["minus_last_layer"] = dict(match_points=float(dm(al)), match_ci=ci(dm), loglik=float(dl(al)), loglik_ci=ci(dl))
     print(k, {a: (round(b, 3) if isinstance(b, float) else [round(x, 3) for x in b] if isinstance(b, list) else b) for a, b in res["gap"][k].items()}, flush=True)
+res["temperature_scale"] = TEMP
 json.dump(res, open(os.path.join(ROOT, "results", "chess_steer_ci.json"), "w"), indent=1); print("done")
