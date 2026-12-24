@@ -1,13 +1,12 @@
-# proofs
+# Lean proofs
 
-## GitHub configuration
+Lean 4 (toolchain in `lean-toolchain`, Mathlib pinned in `lake-manifest.json`) checks of the elementary statements the paper
+calls propositions. Build with `lake build` in this directory.
 
-To set up your new GitHub repository, follow these steps:
+- `Proofs/Basic.lean`: the ceiling of an output interface, a closed gate leaves the language model unchanged, a last-layer
+  offset is a shift of the logits, and a gain of minus two reverses a policy.
+- `Proofs/Theory.lean`: the ceiling is attained, invisibility of the kernel of the final layer, convexity of writes that
+  enter the logits affinely (including writes conditioned on a fixed signal), and the statements about several experts.
 
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
-
-After following the steps above, you can remove this section from the README file.
+The paper's appendix lists where its wording goes beyond what is proved here (a concentration bound that is cited and not
+proved; `gain_separates` uses a mask that keeps one unit, not a gain; convexity of the cross-entropy is a hypothesis).

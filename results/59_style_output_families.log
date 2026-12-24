@@ -1,0 +1,13 @@
+aggressive offset 0.0 {'obtained': 0.6443, 'kept': 0.5439, 'n_choice': 20998, 'val_loss': 1.9563, 'iters': 174} 81s
+aggressive offset 0.0001 {'obtained': 0.6009, 'kept': 0.6278, 'n_choice': 20998, 'val_loss': 2.0467, 'iters': 24} 94s
+aggressive offset 0.01 {'obtained': 0.4528, 'kept': 0.9494, 'n_choice': 20998, 'val_loss': 2.8841, 'iters': 6} 101s
+aggressive scale_offset 0.0 {'obtained': 0.6998, 'kept': 0.5027, 'n_choice': 20998, 'val_loss': 1.6505, 'iters': 300} 255s
+aggressive scale_offset 0.0001 {'obtained': 0.6742, 'kept': 0.4427, 'n_choice': 20998, 'val_loss': 1.6747, 'iters': 209} 368s
+aggressive scale_offset 0.01 {'obtained': 0.5996, 'kept': 0.5694, 'n_choice': 20998, 'val_loss': 2.1261, 'iters': 27} 383s
+quiet offset 0.0 {'obtained': 0.7275, 'kept': 0.8303, 'n_choice': 20998, 'val_loss': 2.342, 'iters': 128} 438s
+quiet offset 0.0001 {'obtained': 0.6805, 'kept': 0.8444, 'n_choice': 20998, 'val_loss': 2.3597, 'iters': 27} 451s
+quiet offset 0.01 {'obtained': 0.5773, 'kept': 0.9795, 'n_choice': 20998, 'val_loss': 2.5617, 'iters': 5} 457s
+quiet scale_offset 0.0 {'obtained': 0.7766, 'kept': 0.7586, 'n_choice': 20998, 'val_loss': 2.0575, 'iters': 300} 614s
+quiet scale_offset 0.0001 {'obtained': 0.7565, 'kept': 0.778, 'n_choice': 20998, 'val_loss': 2.0771, 'iters': 233} 739s
+quiet scale_offset 0.01 {'obtained': 0.6922, 'kept': 0.8457, 'n_choice': 20998, 'val_loss': 2.3167, 'iters': 32} 757s
+done 757s

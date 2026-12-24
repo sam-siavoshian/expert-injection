@@ -1,0 +1,85 @@
+{
+ "n_fit": 1442,
+ "n_instructions": 200,
+ "n_unrelated": 260,
+ "variants": {
+  "word12 (paper)": {
+   "C": 10,
+   "cv": 0.7073241061130335,
+   "instructions": 0.825,
+   "closed": 0.926923076923077
+  },
+  "word12 svm": {
+   "C": 1,
+   "cv": 0.7038663014225298,
+   "instructions": 0.83,
+   "closed": 0.9538461538461539
+  },
+  "char_wb 2-5": {
+   "C": 1,
+   "cv": 0.7010693002691272,
+   "instructions": 0.795,
+   "closed": 0.9153846153846154
+  },
+  "word12+char_wb2-5": {
+   "C": 10,
+   "cv": 0.7190984236831988,
+   "instructions": 0.835,
+   "closed": 0.9461538461538461
+  },
+  "word12+char svm": {
+   "C": 1,
+   "cv": 0.7128628412149173,
+   "instructions": 0.855,
+   "closed": 0.9538461538461539
+  }
+ },
+ "state": {
+  "Qwen2.5-0.5B-Instruct": {
+   "depth": 0.7,
+   "instructions": 0.785
+  },
+  "Qwen2.5-3B-Instruct": {
+   "depth": 0.7,
+   "instructions": 0.91
+  }
+ },
+ "paired_vs_3B": {
+  "word12 (paper)": {
+   "difference_points": 8.500000000000007,
+   "only_3B": 30,
+   "only_other": 13,
+   "p": 0.0137181850586785
+  },
+  "word12 svm": {
+   "difference_points": 8.000000000000007,
+   "only_3B": 28,
+   "only_other": 12,
+   "p": 0.01658900337497471
+  },
+  "char_wb 2-5": {
+   "difference_points": 11.5,
+   "only_3B": 34,
+   "only_other": 11,
+   "p": 0.0008240823595997425
+  },
+  "word12+char_wb2-5": {
+   "difference_points": 7.500000000000007,
+   "only_3B": 26,
+   "only_other": 11,
+   "p": 0.020073851919732988
+  },
+  "word12+char svm": {
+   "difference_points": 5.500000000000005,
+   "only_3B": 23,
+   "only_other": 12,
+   "p": 0.08953107893466952
+  },
+  "Qwen2.5-0.5B-Instruct": {
+   "difference_points": 12.5,
+   "only_3B": 34,
+   "only_other": 9,
+   "p": 0.00017015517460094998
+  }
+ }
+}

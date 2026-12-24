@@ -1,0 +1,96 @@
+{
+ "Qwen2.5-0.5B-Instruct": {
+  "emotion": {
+   "n_fit": 3631,
+   "n_test": 1421,
+   "llm_state": 0.7181572499707489,
+   "llm_depth": 19,
+   "llm_layers": 24,
+   "llm_C": 0.001,
+   "llm_cv": 0.7095910348324199,
+   "expert_hidden_same_fit": 0.7826447195303792,
+   "llm_minus_expert": -0.06448746955963025,
+   "llm_minus_expert_ci": [
+    -0.09188962027812618,
+    -0.03676713395884894
+   ]
+  },
+  "irony": {
+   "n_fit": 3817,
+   "n_test": 784,
+   "llm_state": 0.7196250246425974,
+   "llm_depth": 14,
+   "llm_layers": 24,
+   "llm_C": 0.01,
+   "llm_cv": 0.7010857512902444,
+   "expert_hidden_same_fit": 0.7508310503524741,
+   "llm_minus_expert": -0.03120602570987674,
+   "llm_minus_expert_ci": [
+    -0.06865402198003633,
+    0.008118355867296503
+   ]
+  },
+  "offensive": {
+   "n_fit": 4000,
+   "n_test": 860,
+   "llm_state": 0.7286290322580645,
+   "llm_depth": 14,
+   "llm_layers": 24,
+   "llm_C": 0.001,
+   "llm_cv": 0.7312589113625914,
+   "expert_hidden_same_fit": 0.7764112903225806,
+   "llm_minus_expert": -0.04778225806451608,
+   "llm_minus_expert_ci": [
+    -0.08172269337559153,
+    -0.01553225611857458
+   ]
+  }
+ },
+ "Qwen2.5-1.5B-Instruct": {
+  "emotion": {
+   "n_fit": 3631,
+   "n_test": 1421,
+   "llm_state": 0.766061861629081,
+   "llm_depth": 22,
+   "llm_layers": 28,
+   "llm_C": 0.001,
+   "llm_cv": 0.7395525332198551,
+   "expert_hidden_same_fit": 0.7826447195303792,
+   "llm_minus_expert": -0.01658285790129821,
+   "llm_minus_expert_ci": [
+    -0.04343111756397234,
+    0.008271131650862493
+   ]
+  },
+  "irony": {
+   "n_fit": 3817,
+   "n_test": 784,
+   "llm_state": 0.7936887758917222,
+   "llm_depth": 17,
+   "llm_layers": 28,
+   "llm_C": 0.001,
+   "llm_cv": 0.74897246079358,
+   "expert_hidden_same_fit": 0.7508310503524741,
+   "llm_minus_expert": 0.04285772553924805,
+   "llm_minus_expert_ci": [
+    0.008054603617079709,
+    0.07732175320203759
+   ]
+  },
+  "offensive": {
+   "n_fit": 4000,
+   "n_test": 860,
+   "llm_state": 0.7506720430107527,
+   "llm_depth": 17,
+   "llm_layers": 28,
+   "llm_C": 0.001,
+   "llm_cv": 0.7388786769522495,
+   "expert_hidden_same_fit": 0.7764112903225806,
+   "llm_minus_expert": -0.025739247311827862,
+   "llm_minus_expert_ci": [
+    -0.059387409101752844,
+    0.009664755044024068
+   ]
+  }
+ }
+}

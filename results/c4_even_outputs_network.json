@@ -1,0 +1,36 @@
+{
+ "even": {
+  "unsteered": 0.591822769651869,
+  "network_on_logits_and_legal": [
+   {
+    "seed": 0,
+    "val": 0.7857,
+    "test_contested": 0.6279189119835771,
+    "epoch": 26
+   },
+   {
+    "seed": 1,
+    "val": 0.785,
+    "test_contested": 0.6198785390471303,
+    "epoch": 26
+   }
+  ]
+ },
+ "lose": {
+  "unsteered": 0.008981267641775726,
+  "network_on_logits_and_legal": [
+   {
+    "seed": 0,
+    "val": 0.9719,
+    "test_contested": 0.9468822170900693,
+    "epoch": 29
+   },
+   {
+    "seed": 1,
+    "val": 0.9706,
+    "test_contested": 0.9481652553246087,
+    "epoch": 29
+   }
+  ]
+ }
+}

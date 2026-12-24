@@ -1,0 +1,38 @@
+{
+ "moderate": {
+  "n": 860,
+  "n_change": 35,
+  "unchanged": {
+   "right": 0.9593023255813954,
+   "changed_where_asked": 0.0,
+   "kept_where_not_asked": 1.0,
+   "balanced": 0.5,
+   "expected_on_system_draw": 0.4
+  },
+  "always_apply": {
+   "right": 0.5174418604651163,
+   "changed_where_asked": 1.0,
+   "kept_where_not_asked": 0.49696969696969695,
+   "balanced": 0.7484848484848485,
+   "expected_on_system_draw": 0.7987878787878788
+  }
+ },
+ "sarcasm": {
+  "n": 784,
+  "n_change": 237,
+  "unchanged": {
+   "right": 0.6977040816326531,
+   "changed_where_asked": 0.0,
+   "kept_where_not_asked": 1.0,
+   "balanced": 0.5,
+   "expected_on_system_draw": 0.4
+  },
+  "always_apply": {
+   "right": 0.6122448979591837,
+   "changed_where_asked": 1.0,
+   "kept_where_not_asked": 0.44424131627056673,
+   "balanced": 0.7221206581352834,
+   "expected_on_system_draw": 0.7776965265082267
+  }
+ }
+}

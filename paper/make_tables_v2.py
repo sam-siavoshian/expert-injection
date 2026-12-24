@@ -129,6 +129,33 @@ if CF and IM:
     L += ["\\bottomrule", "\\end{tabular}"]; write("table_confound.tex", L)
     M.update(vrXScratchOut=pcs(max(sc_["logits"], sc_["logits_network"])), vrXScratchHidden=pcs(sc_["a"]), vrXScratchUntr=pcs(sc_["untrained"]), vrXScratchInput=pcs(sc_["input_same_architecture"]), vrXScratchAcc=pcs(sc_["expert_two_way_accuracy"]),
              vrXWideBreedOut=pcs(wd["pets"]["logits"]), vrXWideBreedHidden=pcs(wd["pets"]["a"]), vrXWideTextureOut=pcs(wd["dtd"]["logits"]), vrXWideTextureHidden=pcs(wd["dtd"]["a"]), vrXWideObjectOut=pcs(wd["imagenette"]["logits"]), vrXWideObjectHidden=pcs(wd["imagenette"]["a"]))
+LS = js("tweets_llm_state.json")
+if LS:
+    for short, tag in (("Qwen2.5-0.5B-Instruct", "Half"), ("Qwen2.5-1.5B-Instruct", "OneHalf")):
+        for t in ("emotion", "irony", "offensive"):
+            e = get(LS, short, t)
+            if e: M[f"vrTLm{tag}{t.title()}"] = pcs(e["llm_state"]); M[f"vrTLmExpert{t.title()}"] = pcs(e["expert_hidden_same_fit"]); M[f"vrTLm{tag}Diff{t.title()}"] = f"{100 * e['llm_minus_expert']:+.1f} {ci(e['llm_minus_expert_ci'])}"
+SO = js("chess_style_output_families.json")
+if SO:
+    for k in ("aggressive", "quiet"):
+        for fam, tag in (("offset", "Offset"), ("scale_offset", "ScaleOffset"), ("hidden_gain_offset", "Hidden")):
+            e = get(SO, k, fam)
+            if e: M[f"vwStyle{k.title()}{tag}"] = pcs(e["obtained"])
+        if get(SO, k, "hidden_gain_offset") and get(SO, k, "scale_offset"): M[f"vwStyleGap{k.title()}"] = f"{100 * (SO[k]['hidden_gain_offset']['obtained'] - SO[k]['scale_offset']['obtained']):.0f}"
+    if "vwStyleGapAggressive" in M and "vwStyleGapQuiet" in M:
+        lo, hi = sorted([int(M["vwStyleGapAggressive"]), int(M["vwStyleGapQuiet"])]); M["vwStyleGap"] = f"{lo} to {hi}" if lo != hi else str(lo)
+RV = js("route_wordcount_variants.json")
+if RV:
+    v = [x["instructions"] for x in RV["variants"].values()]; best = max(RV["variants"], key=lambda q: RV["variants"][q]["instructions"]); pb = RV["paired_vs_3B"][best]
+    M.update(vbVarLow=pcs(min(v)), vbVarHigh=pcs(max(v)), vbVarDiff=f"{pb['difference_points']:.1f}", vbVarP=f"{pb['p']:.2f}", vbVarRefit=pcs(RV["state"]["Qwen2.5-3B-Instruct"]["instructions"]))
+IC = js("image_compose.json")
+if IC and get(IC, "objects", "given_true_class"):
+    g = IC["objects"]["given_true_class"]; M.update(vcNoShare=f"{100 * (1 - g['says_yes']):.0f}\\%", vcCellAcc=f"{100 * g['accuracy']:.0f}\\%", vcAuc=f"{g['auc_of_margin']:.2f}", vcTrueObj=f"{100 * IC['objects']['true']['balanced']:.0f}\\%",
+        vcHiddenObj=f"{100 * IC['objects']['hidden']['balanced']:.0f}\\%", vcDirectObj=f"{100 * IC['objects']['direct_probe_of_a_per_question']['balanced']:.0f}\\%", vcTruePet=f"{100 * IC['pets_species']['true']['balanced']:.0f}\\%",
+        vcHiddenPet=f"{100 * IC['pets_species']['hidden']['balanced']:.0f}\\%", vcDirectPet=f"{100 * IC['pets_species']['direct_probe_of_a_per_question']['balanced']:.0f}\\%")
+EV = js("c4_even_outputs_network.json")
+if EV:
+    v = [x["test_contested"] for x in EV["even"]["network_on_logits_and_legal"]]; M["vwEvenLogitNet"] = f"{100 * min(v):.1f}\\% and {100 * max(v):.1f}\\%"
 # ------------------------------------------------------------------ writing: strength
 ST, SD, CI = js("chess_steer.json"), js("chess_steer_deep.json"), js("chess_steer_ci.json")
 fams = [("temperature", "one temperature on the outputs", "outputs", "convex"), ("output", "scale and offset on the outputs", "outputs", "convex"), ("gain_offset", "gain and offset on $a$", "last layer", "convex"), ("last_layer", "additive change of the final convolution", "last layer", "convex"),
@@ -187,22 +214,28 @@ if TR and GW:
     for k in ("moderate", "sarcasm"):
         for r_ in ("gated_by_probe_of_a", "gated_by_probe_of_outputs", "rehead_soft_gate_by_probe_of_a", "rehead_hard_gate_by_probe_of_a"):
             if get(GW, "tweets", k, r_): TR["write"][k][r_] = GW["tweets"][k][r_]
-rowsW = [("unsteered", "classifier unchanged"), ("output_offset", "offset on the outputs"), ("output_affine", "affine map of the outputs"), ("output_network", "network on the outputs"),
+TRV = js("tweets_trivial_rules.json")
+if TR and TRV:
+    for k in ("moderate", "sarcasm"): TR["write"][k]["always_apply"] = TRV[k]["always_apply"]
+rowsW = [("unsteered", "\\emph{trivial:} classifier unchanged"), ("always_apply", "\\emph{trivial:} the change applied to every tweet"), ("output_offset", "offset on the outputs"), ("output_affine", "affine map of the outputs"), ("output_network", "network on the outputs"),
          ("output_probe_then_rule", "probe of the outputs, then the rule"), ("hidden_gain_offset", "gain and offset on $a$ (convex write)"), ("gated_by_probe_of_outputs", "the same, gated by a probe of the outputs"), ("gated_by_probe_of_a", "the same, gated by a probe of $a$ (convex)"),
          ("probe_then_rule", "probe of $a$, then the rule"), ("rule_with_true_labels", "\\emph{rule with the true property}")]
-L = ["\\begin{tabular}{l rrr rrr}", "\\toprule", " & \\multicolumn{3}{c}{moderate} & \\multicolumn{3}{c}{sarcasm}\\\\", "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
-     " & changed & kept & balanced & changed & kept & balanced\\\\", "\\midrule"]
+L = ["\\begin{tabular}{l rrrr rrrr}", "\\toprule", " & \\multicolumn{4}{c}{moderate} & \\multicolumn{4}{c}{sarcasm}\\\\", "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}",
+     " & changed & kept & mean & right & changed & kept & mean & right\\\\", "\\midrule"]
 for r, lab in rowsW:
     cells = [lab]
     for k in ("moderate", "sarcasm"):
-        e = get(TR, "write", k, r); cells += [P] * 3 if e is None else [f"{100 * e['changed_where_asked']:.1f}", f"{100 * e['kept_where_not_asked']:.1f}", f"{100 * e['balanced']:.1f}"]
+        e = get(TR, "write", k, r); cells += [P] * 4 if e is None else [f"{100 * e['changed_where_asked']:.1f}", f"{100 * e['kept_where_not_asked']:.1f}", f"{100 * e['balanced']:.1f}", f"{100 * e['right']:.1f}"]
     L.append(" & ".join(cells) + "\\\\")
-    if r in ("unsteered", "output_probe_then_rule", "probe_then_rule"): L.append("\\midrule")
+    if r in ("always_apply", "output_probe_then_rule", "probe_then_rule"): L.append("\\midrule")
 L += ["\\bottomrule", "\\end{tabular}"]; write("table_tweets_write.tex", L)
 for k in ("moderate", "sarcasm"):
     K = k.title()
     for tag, r in (("Gated", "gated_by_probe_of_a"), ("GatedOut", "gated_by_probe_of_outputs"), ("GatedLow", "rehead_soft_gate_by_probe_of_a"), ("Write", "hidden_gain_offset"), ("Affine", "output_affine"), ("Net", "output_network"), ("Pipe", "probe_then_rule"), ("OutPipe", "output_probe_then_rule"), ("Offset", "output_offset")):
-        M[f"vw{K}{tag}"] = pcs(get(TR, "write", k, r, "balanced"))
+        M[f"vw{K}{tag}"] = pcs(get(TR, "write", k, r, "balanced")); M[f"vw{K}{tag}Right"] = pcs(get(TR, "write", k, r, "right"))
+    if TRV:
+        M[f"vw{K}AlwaysMean"] = pcs(TRV[k]["always_apply"]["balanced"]); M[f"vw{K}AlwaysRight"] = pcs(TRV[k]["always_apply"]["right"]); M[f"vw{K}NothingRight"] = pcs(TRV[k]["unchanged"]["right"])
+        M[f"vw{K}AlwaysDraw"] = f"{100 * TRV[k]['always_apply']['expected_on_system_draw']:.0f}\\%"; M[f"vw{K}NChange"] = str(TRV[k]["n_change"]); M[f"vw{K}N"] = str(TRV[k]["n"])
     e = get(TR, "write", k, "unsteered", "right"); M[f"vw{K}Share"] = P if e is None else f"{100 * (1 - e):.0f}\\%"
 
 for mode in ("even", "lose"):

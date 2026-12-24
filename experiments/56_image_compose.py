@@ -50,13 +50,13 @@ log("probe accuracy", {t: {k: round(float((p == Z[f'{t}_test_y']).mean()), 3) fo
 
 from transformers import AutoTokenizer, AutoModelForCausalLM
 tok = AutoTokenizer.from_pretrained(args.llm); llm = AutoModelForCausalLM.from_pretrained(args.llm, dtype=torch.bfloat16, low_cpu_mem_usage=True).eval()
-YES, NO = [tok.encode(w, add_special_tokens=False)[0] for w in ("Yes", "No")]; memo = {}
+YES, NO = [tok.encode(w, add_special_tokens=False)[0] for w in ("Yes", "No")]; memo = {}; margin = {}
 def says_yes(context, question):
     """The frozen model's answer: which of 'Yes' and 'No' has the higher logit as the first token of the reply (ChatML, no system prompt)."""
     key = (context, question)
     if key not in memo:
         text = f"<|im_start|>user\n{context} {question} Answer with yes or no.<|im_end|>\n<|im_start|>assistant\n"
-        lg = llm(**tok(text, return_tensors="pt")).logits[0, -1].float(); memo[key] = bool(lg[YES] > lg[NO])
+        lg = llm(**tok(text, return_tensors="pt")).logits[0, -1].float(); memo[key] = bool(lg[YES] > lg[NO]); margin[key] = float(lg[YES] - lg[NO])
     return memo[key]
 # The wording was fixed on eight sanity items that are in neither question set ("eagle ... can it fly?"); an earlier wording that
 # told the model it "cannot see" the picture made it answer no to almost everything, also when given the true object (62% balanced
@@ -85,6 +85,10 @@ def run(task, names, show, questions, truth_of):
         lab = np.array([truth_of(j, c) for c in ytr]); D[:, j] = (fit_predict(Z[f"{task}_train_a"], lab.astype(int), Z[f"{task}_test_a"]).astype(bool) == T_[:, j])
     out["direct_probe_of_a_per_question"] = dict(balanced=bal(D.ravel(), T_.ravel()), accuracy=float(D.mean()), ci=ci(D, T_))
     out.update(n_images=int(len(y)), n_questions=len(questions), share_yes=float(T_.mean()), probe_accuracy={k: float((p == y).mean()) for k, p in pred[task].items()})
+    # the language model alone, given the true class: one cell per (class, question), with no image and no probe involved
+    G = np.array([[says_yes(CTX["word"](show(n)), q) for q in questions] for n in names]); GT = np.array([[truth_of(j, c) for j in range(len(questions))] for c in range(len(names))])
+    GM = np.array([[margin[(CTX["word"](show(n)), q)] for q in questions] for n in names]); from sklearn.metrics import roc_auc_score
+    out["given_true_class"] = dict(cells=int(G.size), says_yes=float(G.mean()), truth_yes=float(GT.mean()), accuracy=float((G == GT).mean()), auc_of_margin=float(roc_auc_score(GT.ravel(), GM.ravel())))
     out["per_question_true_word_accuracy_min"] = float((conds["true"].mean(0)).min()); log(task, {k: (round(v["balanced"], 3) if isinstance(v, dict) and "balanced" in v else v) for k, v in out.items()})
     return out
 res = dict(llm=args.llm, n_object_questions=len(QS))

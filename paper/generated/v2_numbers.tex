@@ -21,6 +21,20 @@
 \newcommand{\vbRefitThree}{91.0\%}
 \newcommand{\vbTfidfChess}{83.0\%}
 \newcommand{\vbTfidfTweets}{84.2\%}
+\newcommand{\vbVarDiff}{5.5}
+\newcommand{\vbVarHigh}{85.5\%}
+\newcommand{\vbVarLow}{79.5\%}
+\newcommand{\vbVarP}{0.09}
+\newcommand{\vbVarRefit}{91.0\%}
+\newcommand{\vcAuc}{0.86}
+\newcommand{\vcCellAcc}{63\%}
+\newcommand{\vcDirectObj}{98\%}
+\newcommand{\vcDirectPet}{98\%}
+\newcommand{\vcHiddenObj}{57\%}
+\newcommand{\vcHiddenPet}{76\%}
+\newcommand{\vcNoShare}{94\%}
+\newcommand{\vcTrueObj}{57\%}
+\newcommand{\vcTruePet}{77\%}
 \newcommand{\vrCConvRange}{86.7 to 87.8}
 \newcommand{\vrCConvValue}{87.2\%}
 \newcommand{\vrCGainOverConv}{2.5}
@@ -140,6 +154,21 @@
 \newcommand{\vrTLlmEmotion}{72.7\%}
 \newcommand{\vrTLlmIrony}{50.0\%}
 \newcommand{\vrTLlmOffensive}{49.8\%}
+\newcommand{\vrTLmExpertEmotion}{78.3\%}
+\newcommand{\vrTLmExpertIrony}{75.1\%}
+\newcommand{\vrTLmExpertOffensive}{77.6\%}
+\newcommand{\vrTLmHalfDiffEmotion}{-6.4 [-9,\,-4]}
+\newcommand{\vrTLmHalfDiffIrony}{-3.1 [-7,\,1]}
+\newcommand{\vrTLmHalfDiffOffensive}{-4.8 [-8,\,-2]}
+\newcommand{\vrTLmHalfEmotion}{71.8\%}
+\newcommand{\vrTLmHalfIrony}{72.0\%}
+\newcommand{\vrTLmHalfOffensive}{72.9\%}
+\newcommand{\vrTLmOneHalfDiffEmotion}{-1.7 [-4,\,1]}
+\newcommand{\vrTLmOneHalfDiffIrony}{+4.3 [1,\,8]}
+\newcommand{\vrTLmOneHalfDiffOffensive}{-2.6 [-6,\,1]}
+\newcommand{\vrTLmOneHalfEmotion}{76.6\%}
+\newcommand{\vrTLmOneHalfIrony}{79.4\%}
+\newcommand{\vrTLmOneHalfOffensive}{75.1\%}
 \newcommand{\vrTNEmotion}{1{,}421}
 \newcommand{\vrTNIrony}{784}
 \newcommand{\vrTNOffensive}{860}
@@ -218,6 +247,7 @@
 \newcommand{\vwCLoseGatedTrue}{[pending]}
 \newcommand{\vwEightMinusLast}{0.5}
 \newcommand{\vwEightMinusLastCI}{[-0.2,\,1.2]}
+\newcommand{\vwEvenLogitNet}{62.0\% and 62.8\%}
 \newcommand{\vwFilmLoglik}{59\%}
 \newcommand{\vwFilmLoglikCI}{[55,\,62]}
 \newcommand{\vwFilmMatch}{27\%}
@@ -247,15 +277,30 @@
 \newcommand{\vwLowrankThreeTwoMatch}{37\%}
 \newcommand{\vwLowrankThreeTwoMatchCI}{[20,\,54]}
 \newcommand{\vwModerateAffine}{64.6\%}
+\newcommand{\vwModerateAffineRight}{89.8\%}
+\newcommand{\vwModerateAlwaysDraw}{80\%}
+\newcommand{\vwModerateAlwaysMean}{74.8\%}
+\newcommand{\vwModerateAlwaysRight}{51.7\%}
 \newcommand{\vwModerateGated}{69.5\%}
 \newcommand{\vwModerateGatedLow}{69.5\%}
+\newcommand{\vwModerateGatedLowRight}{91.4\%}
 \newcommand{\vwModerateGatedOut}{66.1\%}
+\newcommand{\vwModerateGatedOutRight}{90.1\%}
+\newcommand{\vwModerateGatedRight}{91.4\%}
+\newcommand{\vwModerateN}{860}
+\newcommand{\vwModerateNChange}{35}
 \newcommand{\vwModerateNet}{52.1\%}
+\newcommand{\vwModerateNetRight}{94.7\%}
+\newcommand{\vwModerateNothingRight}{95.9\%}
 \newcommand{\vwModerateOffset}{61.2\%}
+\newcommand{\vwModerateOffsetRight}{88.5\%}
 \newcommand{\vwModerateOutPipe}{49.9\%}
+\newcommand{\vwModerateOutPipeRight}{95.7\%}
 \newcommand{\vwModeratePipe}{66.8\%}
+\newcommand{\vwModeratePipeRight}{94.1\%}
 \newcommand{\vwModerateShare}{4\%}
 \newcommand{\vwModerateWrite}{65.7\%}
+\newcommand{\vwModerateWriteRight}{89.3\%}
 \newcommand{\vwNFit}{30{,}376}
 \newcommand{\vwNGames}{2{,}009}
 \newcommand{\vwNTest}{8{,}036}
@@ -269,14 +314,38 @@
 \newcommand{\vwOverTempLowThirtyTwo}{39}
 \newcommand{\vwOverTempOut}{9}
 \newcommand{\vwSarcasmAffine}{48.9\%}
+\newcommand{\vwSarcasmAffineRight}{54.6\%}
+\newcommand{\vwSarcasmAlwaysDraw}{78\%}
+\newcommand{\vwSarcasmAlwaysMean}{72.2\%}
+\newcommand{\vwSarcasmAlwaysRight}{61.2\%}
 \newcommand{\vwSarcasmGated}{73.6\%}
 \newcommand{\vwSarcasmGatedLow}{74.2\%}
+\newcommand{\vwSarcasmGatedLowRight}{75.5\%}
 \newcommand{\vwSarcasmGatedOut}{53.2\%}
+\newcommand{\vwSarcasmGatedOutRight}{61.6\%}
+\newcommand{\vwSarcasmGatedRight}{76.4\%}
+\newcommand{\vwSarcasmN}{784}
+\newcommand{\vwSarcasmNChange}{237}
 \newcommand{\vwSarcasmNet}{69.1\%}
+\newcommand{\vwSarcasmNetRight}{67.9\%}
+\newcommand{\vwSarcasmNothingRight}{69.8\%}
 \newcommand{\vwSarcasmOffset}{43.9\%}
+\newcommand{\vwSarcasmOffsetRight}{59.4\%}
 \newcommand{\vwSarcasmOutPipe}{70.8\%}
+\newcommand{\vwSarcasmOutPipeRight}{68.2\%}
 \newcommand{\vwSarcasmPipe}{82.4\%}
+\newcommand{\vwSarcasmPipeRight}{83.8\%}
 \newcommand{\vwSarcasmShare}{30\%}
 \newcommand{\vwSarcasmWrite}{52.0\%}
+\newcommand{\vwSarcasmWriteRight}{60.2\%}
+\newcommand{\vwStyleAggressiveHidden}{73.7\%}
+\newcommand{\vwStyleAggressiveOffset}{64.4\%}
+\newcommand{\vwStyleAggressiveScaleOffset}{70.0\%}
+\newcommand{\vwStyleGap}{4 to 6}
+\newcommand{\vwStyleGapAggressive}{4}
+\newcommand{\vwStyleGapQuiet}{6}
+\newcommand{\vwStyleQuietHidden}{84.1\%}
+\newcommand{\vwStyleQuietOffset}{72.7\%}
+\newcommand{\vwStyleQuietScaleOffset}{77.7\%}
 \newcommand{\vwTempLL}{33\% [30,\,36]}
 \newcommand{\vwTempScale}{0.69}

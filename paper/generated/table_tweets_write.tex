@@ -1,21 +1,22 @@
-\begin{tabular}{l rrr rrr}
+\begin{tabular}{l rrrr rrrr}
 \toprule
- & \multicolumn{3}{c}{moderate} & \multicolumn{3}{c}{sarcasm}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
- & changed & kept & balanced & changed & kept & balanced\\
+ & \multicolumn{4}{c}{moderate} & \multicolumn{4}{c}{sarcasm}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & changed & kept & mean & right & changed & kept & mean & right\\
 \midrule
-classifier unchanged & 0.0 & 100.0 & 50.0 & 0.0 & 100.0 & 50.0\\
+\emph{trivial:} classifier unchanged & 0.0 & 100.0 & 50.0 & 95.9 & 0.0 & 100.0 & 50.0 & 69.8\\
+\emph{trivial:} the change applied to every tweet & 100.0 & 49.7 & 74.8 & 51.7 & 100.0 & 44.4 & 72.2 & 61.2\\
 \midrule
-offset on the outputs & 31.4 & 90.9 & 61.2 & 4.6 & 83.2 & 43.9\\
-affine map of the outputs & 37.1 & 92.0 & 64.6 & 34.6 & 63.3 & 48.9\\
-network on the outputs & 5.7 & 98.4 & 52.1 & 72.2 & 66.0 & 69.1\\
-probe of the outputs, then the rule & 0.0 & 99.8 & 49.9 & 77.2 & 64.4 & 70.8\\
+offset on the outputs & 31.4 & 90.9 & 61.2 & 88.5 & 4.6 & 83.2 & 43.9 & 59.4\\
+affine map of the outputs & 37.1 & 92.0 & 64.6 & 89.8 & 34.6 & 63.3 & 48.9 & 54.6\\
+network on the outputs & 5.7 & 98.4 & 52.1 & 94.7 & 72.2 & 66.0 & 69.1 & 67.9\\
+probe of the outputs, then the rule & 0.0 & 99.8 & 49.9 & 95.7 & 77.2 & 64.4 & 70.8 & 68.2\\
 \midrule
-gain and offset on $a$ (convex write) & 40.0 & 91.4 & 65.7 & 31.2 & 72.8 & 52.0\\
-the same, gated by a probe of the outputs & 40.0 & 92.2 & 66.1 & 32.1 & 74.4 & 53.2\\
-the same, gated by a probe of $a$ (convex) & 45.7 & 93.3 & 69.5 & 66.7 & 80.6 & 73.6\\
-probe of $a$, then the rule & 37.1 & 96.5 & 66.8 & 78.9 & 85.9 & 82.4\\
+gain and offset on $a$ (convex write) & 40.0 & 91.4 & 65.7 & 89.3 & 31.2 & 72.8 & 52.0 & 60.2\\
+the same, gated by a probe of the outputs & 40.0 & 92.2 & 66.1 & 90.1 & 32.1 & 74.4 & 53.2 & 61.6\\
+the same, gated by a probe of $a$ (convex) & 45.7 & 93.3 & 69.5 & 91.4 & 66.7 & 80.6 & 73.6 & 76.4\\
+probe of $a$, then the rule & 37.1 & 96.5 & 66.8 & 94.1 & 78.9 & 85.9 & 82.4 & 83.8\\
 \midrule
-\emph{rule with the true property} & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0\\
+\emph{rule with the true property} & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0\\
 \bottomrule
 \end{tabular}

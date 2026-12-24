@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  10%|█         | 29/290 [00:00<00:01, 225.00it/s]Loading weights:  18%|█▊        | 52/290 [00:00<00:01, 216.59it/s]Loading weights:  26%|██▌       | 74/290 [00:00<00:01, 207.15it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 654.08it/s]
+emotion states (3631, 3, 896) 363s
+emotion {'n_fit': 3631, 'n_test': 1421, 'llm_state': 0.7181572499707489, 'llm_depth': 19, 'llm_layers': 24, 'llm_C': 0.001, 'llm_cv': 0.7095910348324199, 'expert_hidden_same_fit': 0.7826447195303792, 'llm_minus_expert': -0.06448746955963025, 'llm_minus_expert_ci': [-0.09188962027812618, -0.03676713395884894]} 541s
+irony states (3817, 3, 896) 886s
+irony {'n_fit': 3817, 'n_test': 784, 'llm_state': 0.7196250246425974, 'llm_depth': 14, 'llm_layers': 24, 'llm_C': 0.01, 'llm_cv': 0.7010857512902444, 'expert_hidden_same_fit': 0.7508310503524741, 'llm_minus_expert': -0.03120602570987674, 'llm_minus_expert_ci': [-0.06865402198003633, 0.008118355867296503]} 983s
+offensive states (4000, 3, 896) 1544s
+offensive {'n_fit': 4000, 'n_test': 860, 'llm_state': 0.7286290322580645, 'llm_depth': 14, 'llm_layers': 24, 'llm_C': 0.001, 'llm_cv': 0.7312589113625914, 'expert_hidden_same_fit': 0.7764112903225806, 'llm_minus_expert': -0.04778225806451608, 'llm_minus_expert_ci': [-0.08172269337559153, -0.01553225611857458]} 1636s
+done 1636s
