@@ -16,10 +16,13 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 
 
 class SplitLLM:
-    def __init__(self, name: str, layer: int | None = None, frac: float = 0.5):
+    def __init__(self, name: str, layer: int | None = None, frac: float = 0.5, dtype=torch.float32):
+        """dtype=torch.bfloat16 halves the memory and, on CPUs with AVX512-BF16 or AMX, is about three
+        times faster; the bridge itself always works in float32."""
         self.name = name
+        self.dtype = dtype
         self.tok = AutoTokenizer.from_pretrained(name)
-        self.model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32)
+        self.model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype)
         self.model.eval()
         for p in self.model.parameters():
             p.requires_grad_(False)
@@ -39,7 +42,7 @@ class SplitLLM:
         s = user_text if raw else self.format(user_text)
         ids = self.tok(s, return_tensors="pt", add_special_tokens=False).input_ids
         out = self.model(input_ids=ids, output_hidden_states=True)
-        return out.hidden_states[self.layer][0].clone()
+        return out.hidden_states[self.layer][0].float().clone()
 
     @contextlib.contextmanager
     def _upper_only(self):
@@ -52,14 +55,14 @@ class SplitLLM:
     def upper(self, h: torch.Tensor, attn_mask: torch.Tensor) -> torch.Tensor:
         """h: (B,T,d) residual stream entering layer L.  Returns logits (B,T,V)."""
         with self._upper_only():
-            out = self.model(inputs_embeds=h, attention_mask=attn_mask)
-        return out.logits
+            out = self.model(inputs_embeds=h.to(self.dtype), attention_mask=attn_mask)
+        return out.logits.float()
 
     def upper_last(self, h: torch.Tensor, attn_mask: torch.Tensor) -> torch.Tensor:
         """Next-token logits at the last position only.  (B,V)"""
         with self._upper_only():
-            out = self.model.model(inputs_embeds=h, attention_mask=attn_mask)
-        return self.model.lm_head(out.last_hidden_state[:, -1])
+            out = self.model.model(inputs_embeds=h.to(self.dtype), attention_mask=attn_mask)
+        return self.model.lm_head(out.last_hidden_state[:, -1]).float()
 
     def upper_cached(self, h_last: torch.Tensor, K: torch.Tensor, attn_mask: torch.Tensor,
                      pos: torch.Tensor) -> torch.Tensor:
@@ -70,19 +73,19 @@ class SplitLLM:
         h_last (B,d); K (B, n_upper, 2, kv_heads, T-1, head_dim) left-padded;
         attn_mask (B,T); pos (B,1) position index of the last token.  Returns (B,V)."""
         from transformers import DynamicCache
-        n_up = K.shape[1]
+        n_up = K.shape[1]; K = K.to(self.dtype); h_last = h_last.to(self.dtype)
         dummy = (K[:, 0, 0], K[:, 0, 1])   # layers below L are never run
         cache = DynamicCache([dummy] * self.layer + [(K[:, l, 0], K[:, l, 1]) for l in range(n_up)])
         with self._upper_only():
             out = self.model.model(inputs_embeds=h_last[:, None], attention_mask=attn_mask, cache=cache,
                                    position_ids=pos, use_cache=True)
-        return self.model.lm_head(out.last_hidden_state[:, -1])
+        return self.model.lm_head(out.last_hidden_state[:, -1]).float()
 
     @torch.no_grad()
     def full_logits(self, user_text: str, raw: bool = False) -> torch.Tensor:
         s = user_text if raw else self.format(user_text)
         ids = self.tok(s, return_tensors="pt", add_special_tokens=False).input_ids
-        return self.model(input_ids=ids).logits[0]
+        return self.model(input_ids=ids).logits[0].float()
 
     def first_token(self, word: str) -> int:
         ids = self.tok(word, add_special_tokens=False).input_ids

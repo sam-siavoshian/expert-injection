@@ -1,0 +1,33 @@
+Qwen2.5-3B-Instruct: 36 blocks, depths [9, 14, 20, 25], prompts 3367, to compute 3367
+Loading weights:   0%|          | 0/302 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 198/302 [00:00<00:00, 1979.70it/s]Loading weights: 100%|██████████| 302/302 [00:00<00:00, 2107.62it/s]
+[transformers] [1mQwen2ForCausalLM LOAD REPORT[0m from: Qwen/Qwen2.5-3B-Instruct
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{25...35}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.k_proj.bias           | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.q_proj.bias           | UNEXPECTED |  | 
+model.layers.{25...35}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{25...35}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.v_proj.bias           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  16/3367  4s
+  336/3367  55s
+  656/3367  93s
+  976/3367  130s
+  1296/3367  194s
+  1616/3367  282s
+  1936/3367  440s
+  2256/3367  589s
+  2576/3367  719s
+  2896/3367  843s
+  3216/3367  951s
+saved /home/user/expert-injection/cache/states_Qwen2.5-3B-Instruct.pt 3367
+DONE

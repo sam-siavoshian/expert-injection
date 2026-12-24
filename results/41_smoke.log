@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  51%|█████     | 138/272 [00:00<00:00, 1330.11it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1300.89it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 1303.88it/s]
+solved write for 'beginner': loss 1.982 -> 1.805
+solved write for 'club': loss 1.642 -> 1.574
+solved write for 'aggressive': loss 2.943 -> 1.221
+solved write for 'quiet': loss 2.567 -> 1.827
+fit_steering 327s  selector train acc 0.984
+answer probe for 'value': training accuracy 1.000
+answer probe for 'mate1': training accuracy 1.000
+answer probe for 'capture': training accuracy 1.000
+answer probe for 'check': training accuracy 1.000
+answer probe for 'material': training accuracy 1.000
+answer probe for 'phase': training accuracy 1.000
+fit_answers 23s
+write full {'agree_maia1100': 0.662, 'agree_maia1500': 0.747, 'agree_maia1900': 1.0, 'human_match_1100': 0.456, 'human_match_1500': 0.495, 'human_match_1900': 0.526, 'forcing_rate_where_choice': 0.432, 'cp_loss': 53.432}
+write beginner {'agree_maia1100': 0.654, 'agree_maia1500': 0.702, 'agree_maia1900': 0.779, 'human_match_1100': 0.448, 'human_match_1500': 0.48, 'human_match_1900': 0.483, 'forcing_rate_where_choice': 0.457, 'cp_loss': 57.262}
+write club {'agree_maia1100': 0.655, 'agree_maia1500': 0.728, 'agree_maia1900': 0.851, 'human_match_1100': 0.451, 'human_match_1500': 0.488, 'human_match_1900': 0.51, 'forcing_rate_where_choice': 0.442, 'cp_loss': 57.034}
+write aggressive {'agree_maia1100': 0.395, 'agree_maia1500': 0.391, 'agree_maia1900': 0.386, 'human_match_1100': 0.316, 'human_match_1500': 0.307, 'human_match_1900': 0.293, 'forcing_rate_where_choice': 0.695, 'cp_loss': 144.178}
+write quiet {'agree_maia1100': 0.453, 'agree_maia1500': 0.515, 'agree_maia1900': 0.606, 'human_match_1100': 0.322, 'human_match_1500': 0.37, 'human_match_1900': 0.403, 'forcing_rate_where_choice': 0.22, 'cp_loss': 83.156}
+write rule: forcing {'agree_maia1100': 0.46, 'agree_maia1500': 0.462, 'agree_maia1900': 0.503, 'human_match_1100': 0.354, 'human_match_1500': 0.339, 'human_match_1900': 0.321, 'forcing_rate_where_choice': 1.0, 'cp_loss': 171.128}
+write rule: non-forcing {'agree_maia1100': 0.358, 'agree_maia1500': 0.432, 'agree_maia1900': 0.621, 'human_match_1100': 0.239, 'human_match_1500': 0.287, 'human_match_1900': 0.33, 'forcing_rate_where_choice': 0.0, 'cp_loss': 122.002}
+write public net maia-1100 {'agree_maia1100': 1.0, 'agree_maia1500': 0.75, 'agree_maia1900': 0.662, 'human_match_1100': 0.494, 'human_match_1500': 0.5, 'human_match_1900': 0.47, 'forcing_rate_where_choice': 0.488, 'cp_loss': 65.469}
+write public net maia-1500 {'agree_maia1100': 0.75, 'agree_maia1500': 1.0, 'agree_maia1900': 0.747, 'human_match_1100': 0.481, 'human_match_1500': 0.511, 'human_match_1900': 0.51, 'forcing_rate_where_choice': 0.462, 'cp_loss': 57.032}
+instructions {'n': 200, 'right_write': 0.705, 'right_write_ci': [0.64, 0.765], 'seen_as_unrelated': 0.0, 'answered_as_question': 0.0} {'beginner': 0.75, 'club': 0.725, 'full': 0.55, 'aggressive': 0.775, 'quiet': 0.725} 64s
+unrelated {'n': 260, 'closed': 0.9730769230769231, 'closed_ci': [0.9538461538461539, 0.9923076923076923], 'by_kind': {'ordinary': 0.9875, 'other_games': 0.9166666666666666, 'chess_general': 1.0, 'shared_words': 0.9833333333333333}}
+question value {'n': 20, 'correct': 0.7, 'correct_ci': [0.5, 0.9], 'gate_open': 1.0, 'question_recognised': 0.95} 10s

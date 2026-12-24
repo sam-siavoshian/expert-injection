@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4168.25it/s]
+solved write for 'aggressive': loss 2.611 -> 1.630
+answer probe for 'check': training accuracy 1.000, held-out 0.998 at l2=0.0001
+captures and checks where there is a choice: 56% for the network alone
+  after an unseen 'aggressive' instruction: 66% (instruction recognised 80% of the time)
+  after an unseen 'play your normal game' instruction: 61% (left alone 60% of the time)
+'are you in check?' in five unseen wordings: recognised as that question 80% of the time; when recognised, 98% correct on held-out positions (always 'no': 88%)
+. . . . . n . N
+p p . . k . . .
+. . . . . P . .
+. . . . . n . p
+. . . p p P . .
+P . . . . . . .
+. P . . . . P .
+. . B . . K R .
+'What piece are we moving this turn?' -> 'king.' | question recognised: piece
+'Not one calm move if a check or a capture is there instead.' -> plays e7f6 | says "It sounds like you're describing a chess strategy where"
+unrelated prompt -> gate open: False | same tokens as the base model: True

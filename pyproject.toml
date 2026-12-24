@@ -14,6 +14,7 @@ dependencies = ["torch>=2.2", "transformers>=4.45", "numpy", "scipy", "scikit-le
 [project.optional-dependencies]
 experiments = ["scipy", "scikit-learn", "matplotlib", "pyarrow", "pillow"]
 test = ["pytest"]
+chess = ["chess", "onnx", "onnxruntime", "huggingface_hub", "pyarrow"]
 
 [tool.setuptools]
 packages = ["graft"]

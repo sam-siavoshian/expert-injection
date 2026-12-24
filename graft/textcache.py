@@ -30,10 +30,10 @@ class TextCache:
         hs = out.hidden_states
         L = self.llm.layer
         self.kv_store[text] = torch.stack([torch.stack([l.keys[0, :, :-1], l.values[0, :, :-1]])
-                                           for l in out.cache.layers[L:]]).clone()   # (n_up,2,kvh,T-1,hd)
-        self.base_store[text] = out.logits[0, -1].clone()
-        self.seq_store[text] = hs[self.llm.layer][0].clone()
-        self.last_store[text] = torch.stack([h[0, -1] for h in hs]).clone()  # (n_layers+1, d)
+                                           for l in out.cache.layers[L:]]).float().clone()   # (n_up,2,kvh,T-1,hd)
+        self.base_store[text] = out.logits[0, -1].float().clone()
+        self.seq_store[text] = hs[self.llm.layer][0].float().clone()
+        self.last_store[text] = torch.stack([h[0, -1] for h in hs]).float().clone()  # (n_layers+1, d)
         self._dirty = True
 
     def seq(self, text):
@@ -45,8 +45,32 @@ class TextCache:
     def last(self, text, layer=None):
         """(d,) residual stream at the last position entering `layer`."""
         if text not in self.last_store:
-            self._run(text)
+            self._run_last([text])
         return self.last_store[text][self.llm.layer if layer is None else layer]
+
+    @torch.no_grad()
+    def _run_last(self, texts, batch: int = 16):
+        """Last-position states only (all a selector or a question classifier needs): batched, nothing else kept."""
+        tok = self.llm.tok; side = tok.padding_side; tok.padding_side = "left"
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
+        try:
+            for i in range(0, len(texts), batch):
+                chunk = texts[i:i + batch]
+                enc = tok([self.llm.format(t) for t in chunk], return_tensors="pt", padding=True, add_special_tokens=False)
+                hs = self.llm.model(input_ids=enc.input_ids, attention_mask=enc.attention_mask, output_hidden_states=True).hidden_states
+                st = torch.stack([h[:, -1] for h in hs], 1).float()          # (B, n_layers+1, d)
+                for t, v in zip(chunk, st):
+                    self.last_store[t] = v.clone()
+        finally:
+            tok.padding_side = side
+        self._dirty = True
+
+    def warm_last(self, texts):
+        """Compute the last-position states of many prompts in batches."""
+        need = sorted({t for t in texts if t not in self.last_store}, key=len)
+        if need:
+            self._run_last(need)
 
     def warm(self, texts, kv=False):
         for t in texts:

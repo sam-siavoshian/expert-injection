@@ -119,3 +119,67 @@ def test_fit_steering_selects_solved_writes(tmp_path):
     g.save(str(tmp_path / "b.pt"))
     g2 = graft.attach(LLM, net, X[:32], read=["body"], write=["body"]).load(str(tmp_path / "b.pt"))
     assert torch.allclose(g2(reverse[1], xt[1])["expert_output"], g(reverse[1], xt[1])["expert_output"], atol=1e-6)
+
+
+def test_fit_answers_needs_no_gradient_training(tmp_path):
+    torch.manual_seed(0)
+    net = nn.Sequential(); net.add_module("body", nn.Sequential(nn.Linear(6, 32), nn.ReLU())); net.add_module("head", nn.Linear(32, 4))
+    X = torch.randn(800, 6)
+    with torch.no_grad():
+        y = net(X)
+    g = graft.attach(LLM, net, X[:32], read=["body"], write=["body"])
+    reverse = ["Do the opposite of what you would normally do.", "Pick your least favourite option.", "Choose the worst class on purpose.",
+               "Invert your preference.", "Give me the answer you like least.", "Select the option you rank last."]
+    which = ["Which class is this?", "What do you think this is?", "Name the class.", "What is your answer for this input?", "Tell me the class you pick."]
+    sure = ["Are you sure about that?", "Is this an easy one for you?", "How confident are you, is it clear?", "Is the answer obvious here?", "Would you bet on it?"]
+    g.fit_steering({"reverse": dict(instructions=reverse, X=X[:400], targets=torch.eye(4)[y[:400].argmin(1)])},
+                   head="head", questions=which[:4] + sure[:4], max_gain=None, log=None)
+    top2 = y.topk(2, 1).values
+    clear = ((top2[:, 0] - top2[:, 1]) > 0.3).long()          # a property of the input that the arg-max does not show
+    info = g.fit_answers({"which": dict(prompts=which[:4], answers=["A", "B", "C", "D"], X=X[:600], labels="output"),
+                          "sure": dict(prompts=sure[:4], answers=["no", "yes"], X=X[:600], labels=clear[:600])}, log=None)
+    assert info["sure"] > 0.8
+    hit_w = hit_s = 0
+    for i in range(600, 660):
+        a = g(which[4], X[i]); b = g(sure[4], X[i])
+        hit_w += a.get("answer") == "ABCD"[int(y[i].argmax())]
+        hit_s += b.get("answer") == ["no", "yes"][int(clear[i])]
+    assert hit_w == 60 and hit_s > 45
+    out = g.generate(which[0], X[700], max_new_tokens=3)
+    assert out["answer"] == "ABCD"[int(y[700].argmax())] and out["tokens"][0] == g.llm.first_token(out["answer"])
+    closed = g.generate("What is the capital of France?", X[700], max_new_tokens=8)
+    assert "answer" not in closed and closed["tokens"] == g.base_generate("What is the capital of France?", max_new_tokens=8)["tokens"]
+    rev = g(reverse[0], X[701])
+    assert "answer" not in rev                                  # an instruction is not a question
+    g.save(str(tmp_path / "a.pt"))
+    g2 = graft.attach(LLM, net, X[:32], read=["body"], write=["body"]).load(str(tmp_path / "a.pt"))
+    assert g2(sure[4], X[650]).get("answer") == g(sure[4], X[650]).get("answer")
+
+
+def test_write_below_the_last_layer(tmp_path):
+    """A behaviour the last layer cannot express: a write at an earlier port, fitted through the expert only."""
+    torch.manual_seed(0)
+    net = nn.Sequential(); net.add_module("low", nn.Sequential(nn.Linear(6, 24), nn.Tanh())); net.add_module("body", nn.Sequential(nn.Linear(24, 32), nn.ReLU())); net.add_module("head", nn.Linear(32, 4))
+    other = nn.Sequential(nn.Linear(6, 24), nn.Tanh(), nn.Linear(24, 32), nn.ReLU(), nn.Linear(32, 4))       # the behaviour to imitate
+    X = torch.randn(1200, 6)
+    with torch.no_grad():
+        y0 = net(X); target = torch.softmax(4 * other(X), 1)
+    w = graft.solve.fit_port_write(net, ["low", "body"], X[:800], target[:800], epochs=30, lr=2e-2, batch=100)
+    assert w["_info"]["loss_last_epoch"] < w["_info"]["loss_first_batch"] and not w["_info"]["convex"]
+    g = graft.attach(LLM, net, X[:32], read=["body"], write=["low", "body"])
+    imitate = ["Behave like the other model.", "Act the way the second network would.", "Copy the other system's choices.",
+               "Answer as the other model does.", "Imitate the second model.", "Do what the other network would do."]
+    which = ["Which class is this?", "What do you think this is?", "Name the class.", "What is your answer for this input?"]
+    g.fit_steering({"imitate": dict(instructions=imitate[:5], write=w)}, head="head", port="body", questions=which, log=None)
+    kl = lambda z: float((target[800:] * (target[800:].clamp(min=1e-9).log() - torch.log_softmax(z, 1))).sum(1).mean())
+    with torch.no_grad():
+        steered = torch.stack([g(imitate[5], x)["expert_output"] for x in X[800:900]])
+    assert g(imitate[5], X[800])["selected"] == "imitate"
+    k0 = float((target[800:900] * (target[800:900].clamp(min=1e-9).log() - torch.log_softmax(y0[800:900], 1))).sum(1).mean())
+    k1 = float((target[800:900] * (target[800:900].clamp(min=1e-9).log() - torch.log_softmax(steered, 1))).sum(1).mean())
+    assert k1 < k0                                                             # the unseen instruction moves the expert toward the target
+    assert torch.allclose(g(which[0], X[800])["expert_output"], y0[800], atol=1e-5)          # a question leaves it alone
+    assert torch.allclose(net(X[800:801])[0], y0[800], atol=1e-6)              # and the expert itself is unchanged
+    g.save(str(tmp_path / "w.pt"))
+    g2 = graft.attach(LLM, net, X[:32], read=["body"], write=["low", "body"]).load(str(tmp_path / "w.pt"))
+    assert torch.allclose(g2(imitate[5], X[801])["expert_output"], g(imitate[5], X[801])["expert_output"], atol=1e-6)

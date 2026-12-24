@@ -1,0 +1,149 @@
+{
+ "probe_features": {
+  "last hidden": {
+   "n_features": 261,
+   "fit_seconds": 10.134810209274292,
+   "probe_acc_all_test_positions": {
+    "move": 1.0,
+    "value": 0.786050021648407,
+    "worst": 0.9679499864578247,
+    "tactic": 0.9937999844551086
+   },
+   "blind": {
+    "move": {
+     "n": 20,
+     "type_right": 0.9,
+     "gate_open": 0.95,
+     "answered": 0.95,
+     "acc": 0.8713200002908706
+    },
+    "value": {
+     "n": 20,
+     "type_right": 0.95,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.7467475205659866
+    },
+    "worst": {
+     "n": 20,
+     "type_right": 0.95,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9405874878168106
+    },
+    "tactic": {
+     "n": 20,
+     "type_right": 0.95,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9441099852323532
+    }
+   },
+   "dev": {
+    "move": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 1.0
+    },
+    "value": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.786050021648407
+    },
+    "worst": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9679499864578247
+    },
+    "tactic": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9937999844551086
+    }
+   }
+  },
+  "all taps": {
+   "n_features": 5381,
+   "fit_seconds": 79.60260677337646,
+   "probe_acc_all_test_positions": {
+    "move": 1.0,
+    "value": 0.8974999785423279,
+    "worst": 0.9587500095367432,
+    "tactic": 0.9991999864578247
+   },
+   "blind": {
+    "move": {
+     "n": 20,
+     "type_right": 0.9,
+     "gate_open": 0.95,
+     "answered": 0.95,
+     "acc": 0.8719449996948242
+    },
+    "value": {
+     "n": 20,
+     "type_right": 0.95,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.8526249796152114
+    },
+    "worst": {
+     "n": 20,
+     "type_right": 0.95,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9318475097417831
+    },
+    "tactic": {
+     "n": 20,
+     "type_right": 0.95,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9492399871349335
+    }
+   },
+   "dev": {
+    "move": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 1.0
+    },
+    "value": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.8974999785423279
+    },
+    "worst": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9587500095367432
+    },
+    "tactic": {
+     "n": 2,
+     "type_right": 1.0,
+     "gate_open": 1.0,
+     "answered": 1.0,
+     "acc": 0.9991999864578247
+    }
+   }
+  }
+ },
+ "times": {
+  "question_classifier_s": 1.2570483684539795
+ },
+ "n_test_positions": 20000,
+ "n_question_classifier_prompts": 2910
+}

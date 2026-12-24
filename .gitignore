@@ -21,3 +21,12 @@ ckpt/graft_full_Qwen*
 ckpt/graft_full_v2sel_*
 paper/main.log
 paper/main.synctex.gz
+data/chess_public.npz
+data/chess_humans*.npz
+data/chess_humans*_planes.npy
+results/old/
+run_*.sh
+ckpt/chess_graft_*.pt
+ckpt/chess_deep_writes.pt
+ckpt/chess_steer_writes.pt
+ckpt/chess_style_writes.pt

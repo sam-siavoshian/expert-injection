@@ -29,6 +29,7 @@ ap.add_argument("--n_train_symbols", type=int, default=0, help="0 = the whole tr
 ap.add_argument("--tag", default="")
 ap.add_argument("--probe_train", default="pred", choices=["pred", "true"], help="with --source probe: train the three vectors on the probe's predictions (pred) or on the true values (true); the probe is used at test time in both")
 ap.add_argument("--also_probe_facts", action="store_true", help="with --source textfact: also evaluate with the fact taken from a linear probe of the expert instead of the solver (the pipeline with text delivery)")
+ap.add_argument("--textfact_prompts", type=int, default=300, help="with --source textfact: number of training prompts (each is cached three times, once per stated value)")
 ap.add_argument("--fewshot_only", action="store_true", help="no training: the unmodified model, told the true value as text, with three worked examples as earlier chat turns")
 ap.add_argument("--source", default="expert", choices=["expert", "oracle", "probe", "textfact"],
                 help="expert: the bridge reads the expert's activations.  oracle: one trained vector per TRUE value is added instead "
@@ -120,7 +121,7 @@ if args.fewshot_only:
     log("done"); sys.exit(0)
 t0 = time.time()
 if args.source == "textfact":      # the fact is written into the prompt; one cached prompt per (code, value)
-    train_prompts = train_prompts[:300]
+    train_prompts = train_prompts[:args.textfact_prompts]
     for p in train_prompts + [q for s in SETS.values() for q in s]:
         for f in FACT:
             cache._run(f + p["text"])

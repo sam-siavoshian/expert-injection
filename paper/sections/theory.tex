@@ -16,21 +16,21 @@ If $\phi(s)=\beta(s)$ whenever the gate is closed at $s$, and the gate is closed
 \end{proposition}
 
 Part (i) is a design property of a hard gate, not a result: sigmoid- or tanh-gated adapters are close to the base model when the gate is small and never equal to it.
-Part (ii) is the statement one needs in use, since a reply has many tokens; it holds for our implementation because the gate is evaluated once, at the first generated position, and a closed gate leaves every later computation untouched (Section~\ref{sec:exp-newfull} runs the corresponding regression test on whole replies).
+Part (ii) is the statement one needs in use, since a reply has many tokens; it holds for our implementation because the gate is evaluated once, at the first generated position, and a closed gate leaves every later computation untouched (Appendix~\ref{sec:exp-newfull} runs the corresponding regression test on whole replies).
 
 \begin{remark}[Several experts; \lean{multi\_expert\_all\_closed}, \lean{multi\_expert\_single\_open}]
 \label{rem:multi}
 With experts $i\in I$, hard gates $g_i\in\{0,1\}$ and read-outs $r_i$, the fused state is $h+\sum_i g_i r_i$.
 If all gates are closed this is $h$; if only gate $j$ is open it is $h+r_j$, the state of the single-expert model.
 Bridges trained separately therefore do not interfere on any prompt on which at most one gate opens, and adding an expert changes nothing on prompts where its gate stays closed.
-Whether separately trained gates satisfy the condition is an empirical matter; in our test they do on unrelated prompts and do not on each other's (Section~\ref{sec:exp-two}).
+Whether separately trained gates satisfy the condition is an empirical matter; in our test they do on unrelated prompts and do not on each other's (Appendix~\ref{sec:exp-two}).
 \end{remark}
 
 \begin{remark}[The best hard gate under a price; \lean{hard\_gate\_optimal}]
 \label{rem:gate}
 If a prompt has expected loss $\ell_{\mathrm{open}}$ with the gate open and $\ell_{\mathrm{closed}}$ with it closed, and opening costs $\lambda$, the better hard decision is to open exactly when $\ell_{\mathrm{closed}}-\ell_{\mathrm{open}}>\lambda$.
 A gate trained to that optimum would close not only on prompts unrelated to the expert but on every prompt where the unmodified expert is already within $\lambda$ of the best steered behaviour, such as a request to play well addressed to an expert trained to win.
-The remark concerns the trained gate of the first systems we evaluate; the final configuration replaces it by a classifier (Section~\ref{sec:method}).
+The remark concerns the trained gate of the first systems we evaluate; the final configuration replaces it by a classifier (Appendix~\ref{sec:method}).
 \end{remark}
 
 \subsection{What a consumer of the expert's output can know}
@@ -100,14 +100,15 @@ The steered logits are
 \item The write is a rescaling of the head's columns plus a logit shift in the range of $W$ (\lean{writeLogits\_eq\_rehead}). The reachable behaviours contain every such shift and are contained in the linear re-heads $a\mapsto Va+c$ of the frozen features.
 \item $y$ is affine in $(\gamma,\delta)$. Hence for every loss that is convex in the logits, in particular the cross-entropy to any target policy, the write objective over any weighted set of inputs is convex in $(\gamma,\delta)$, also under the box constraints of a bounded write, and every local optimum is global (\lean{writeLogits\_affine}, \lean{write\_dataset\_objective\_convex\_on}, \lean{write\_local\_min\_is\_global}).
 \item The same holds end to end for a writer that is linear in the language model's state, $(\gamma,\delta)=Mc$: the objective over any set of (prompt, input, target) triples is convex in $M$ (\lean{conditioned\_write\_objective\_convex}).
+\item More generally, let the logits for input $i$ be any affine function $L_i(\theta)$ of the write's parameters: an additive change of the whole final layer, a mixing of channels before it, a scale and offset on the outputs. Then the objective over any weighted set of inputs is convex in $\theta$ (\lean{affine\_write\_objective\_convex}). The families compared in Section~\ref{sec:chess-write} are of this kind, so each of their fits is a global optimum.
 \end{enumerate}
 \end{proposition}
 
 Three consequences.
 The best write of this kind for a given behaviour can be \emph{computed}, with no language model and no stochastic optimisation; we do this in Section~\ref{sec:exp-reach} and find that the write trained through the language model sits at that optimum, so the gap that remains to fine-tuning is a property of the family and not of the training.
 By (1), offsets contribute at most $k$ effective numbers and gains do the rest.
-Part (3) says that even the map from language to write can be fitted without local optima; convexity does not make it a good writer, and Section~\ref{sec:exp-language} finds that it is not one, so its failure is not one of optimisation.
-And the convexity is special to the last layer: a write at an earlier layer passes through the expert's nonlinearities, the objective is no longer convex, and nothing guarantees that training finds a good write. That is what we observe (Section~\ref{sec:exp-ports}).
+Part (3) says that even the map from language to write can be fitted without local optima; convexity does not make it a good writer, and Appendix~\ref{sec:exp-language} finds that it is not one, so its failure is not one of optimisation.
+And the convexity is special to the last layer: a write at an earlier layer passes through the expert's nonlinearities, the objective is no longer convex, and nothing guarantees that training finds a good write. That is what we observe (Appendix~\ref{sec:exp-ports}).
 
 \begin{proposition}[Two closed forms; \lean{last\_layer\_additive\_is\_logit\_shift}, \lean{film\_negates\_logits}, \lean{argmax\_neg\_is\_argmin}]
 \label{prop:negate}
@@ -120,7 +121,7 @@ And the convexity is special to the last layer: a write at an earlier layer pass
 For writes $\theta,\theta'$ and a fixed input, the logits under the blend $(1-t)\theta+t\theta'$ are affine in $t$, so the set of $t$ at which the steered expert prefers a given action to all others is an interval.
 As $t$ runs from $0$ to $1$ the chosen action is a step function that takes each action on one interval and never returns to it.
 A graded behaviour under greedy play can therefore only be an aggregate: the fraction of inputs that have already switched.
-How abruptly that fraction moves is an empirical matter (Section~\ref{sec:exp-reach}), and it decides how a writer should treat its own uncertainty (Section~\ref{sec:exp-language}).
+How abruptly that fraction moves is an empirical matter (Section~\ref{sec:exp-reach}), and it decides how a writer should treat its own uncertainty (Appendix~\ref{sec:exp-language}).
 \end{remark}
 
 Part (ii) is $\arg\min$ of the expert's logits expressed as a write; it needs no training, and no solver.

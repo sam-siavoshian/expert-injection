@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Connect Four prompts (3 behaviours)} & \multicolumn{5}{c}{chess prompts (5 behaviours)}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+representation & depth & right & 95\% & opp. & closed & depth & right & 95\% & opp. & closed\\
+\midrule
+words (TF-IDF, 1--2-grams) & -- & 84.0 & [78,\,90] & 8.0 & 92.3 & -- & 81.0 & [76,\,86] & 7.5 & 90.0\\
+\midrule
+SmolLM2, 135M & 12/30 & 72.0 & [65,\,79] & 13.3 & 94.1 & 17/30 & 74.0 & [68,\,80] & 8.0 & 96.5\\
+SmolLM2, 360M & 22/32 & 89.3 & [85,\,94] & 5.3 & 98.6 & 22/32 & 78.5 & [73,\,84] & 8.0 & 97.3\\
+Qwen2.5, 0.5B & 17/24 & 82.0 & [75,\,88] & 12.7 & 98.6 & 17/24 & 79.5 & [74,\,85] & 8.0 & 96.9\\
+Qwen2.5, 1.5B & 16/28 & 85.3 & [79,\,91] & 6.0 & 99.1 & 20/28 & 85.0 & [80,\,90] & 5.0 & 97.3\\
+Qwen2.5, 3B & 25/36 & 94.0 & [90,\,97] & 2.7 & 99.5 & 25/36 & 92.0 & [88,\,96] & 3.0 & 98.8\\
+Qwen2.5, 7B & 20/28 & 94.7 & [91,\,98] & 4.0 & 99.5 & 20/28 & 93.5 & [90,\,96] & 2.5 & 99.6\\
+\bottomrule
+\end{tabular}

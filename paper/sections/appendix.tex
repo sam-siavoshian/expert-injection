@@ -89,7 +89,7 @@ The files \lean{proofs/Proofs/Basic.lean} and \lean{proofs/Proofs/Theory.lean} b
 \lean{multi\_expert\_all\_closed}, \lean{multi\_expert\_single\_open} and \lean{hard\_gate\_optimal} (Remarks~\ref{rem:multi} and~\ref{rem:gate});
 \lean{interface\_ceiling}, \lean{interface\_ceiling\_uniform}, \lean{interface\_fibre\_decomposition} and \lean{interface\_ceiling\_attained} (Proposition~\ref{prop:ceiling}; the last constructs an optimal decoder);
 \lean{logit\_decoder\_blind}, \lean{kernel\_offset\_invisible}, \lean{gain\_separates} and \lean{kernel\_separation} (Proposition~\ref{prop:kernel});
-\lean{writeLogits\_eq\_rehead}, \lean{writeLogits\_affine}, \lean{write\_objective\_convex}, \lean{write\_dataset\_objective\_convex}, \lean{write\_dataset\_objective\_convex\_on}, \lean{write\_local\_min\_is\_global} and \lean{conditioned\_write\_objective\_convex} (Proposition~\ref{prop:convex}; the loss is an arbitrary convex function of the logits, the constraint set an arbitrary convex set, and in the last theorem the write is an arbitrary linear function of the language model's state);
+\lean{writeLogits\_eq\_rehead}, \lean{writeLogits\_affine}, \lean{write\_objective\_convex}, \lean{write\_dataset\_objective\_convex}, \lean{write\_dataset\_objective\_convex\_on}, \lean{write\_local\_min\_is\_global}, \lean{affine\_write\_objective\_convex} and \lean{conditioned\_write\_objective\_convex} (Proposition~\ref{prop:convex}; the loss is an arbitrary convex function of the logits, the constraint set an arbitrary convex set, and in the last theorem the write is an arbitrary linear function of the language model's state);
 \lean{blend\_preferred\_set\_convex} and \lean{blend\_action\_never\_returns} (Remark~\ref{rem:switch}, first two sentences);
 \lean{last\_layer\_additive\_is\_logit\_shift}, \lean{logit\_shift\_factors\_through\_logits}, \lean{film\_negates\_logits} and \lean{argmax\_neg\_is\_argmin} (Proposition~\ref{prop:negate}).
 An earlier draft named a fibre-counting identity ``attained'' although it did not construct a decoder; the identity now has its proper name and the attainment statement is proved separately.
@@ -97,3 +97,20 @@ Proposition~\ref{prop:finite} is not formalised.
 The statements about aggregates in Remark~\ref{rem:switch} (its last two sentences) are observations and not theorems, the second sentence of Proposition~\ref{prop:convex}(1) (which behaviours are reachable) is not formalised, and \lean{hard\_gate\_optimal} is a one-line statement about a minimum of two numbers.
 That cross-entropy is convex in the logits is used in the text and not formalised either; the Lean statement takes convexity of the loss as a hypothesis.
 The formal statements are about exact real arithmetic; the implementation uses 32-bit floats, and we report the numerical deviation where it matters.
+
+\section{Public chess networks: further tables}
+\label{app:chess}
+
+\begin{table}[h]
+\centering\small
+\pending{table_chess_depth.tex}
+\caption{The selector of Table~\ref{tab:chessscale} at every depth we extracted (relative depth of the tapped block), on the blind instructions. Table~\ref{tab:chessscale} reports, for each model, the depth with the best cross-validated accuracy on the training prompts, which is not always the best column here.}
+\label{tab:chessdepth}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\resizebox{\linewidth}{!}{\pending{table_chess_dial.tex}}
+\caption{The strength dial of Figure~\ref{fig:chessdial} in numbers: a write inside the frozen Maia-1900, fitted once toward Maia-1100, multiplied by a scale. Bold: the band with the highest move matching in each row. ``Best band'': the band with the highest mean log-likelihood of the human move. Centipawn loss on \crNStockfish{} positions. Last rows: a dial that needs both public networks, mixing their logits.}
+\label{tab:chessdial}
+\end{table}

@@ -1,0 +1,87 @@
+\subsection{Steering from the language model's state}
+\label{sec:exp-control}
+
+Table~\ref{tab:control} now puts a language model in front of the expert: the write is produced from the residual state of the instruction and trained by gradient descent, as in Section~\ref{sec:method}.
+The write path needs only the language model's lower half, so no gradient passes through the language model in this experiment.
+These runs use the development phrasings and the first 5{,}000 test positions, on which the move-interface ceilings are \cxSubFiveLose{} (\emph{lose}) and \cxSubFiveEven{} (\emph{even}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\pending{table_control.tex}}
+\caption{Control accuracy (\%) on the \numSubFiveContested{} contested positions among the first 5{,}000 test positions, development phrasings. ``Trainable'' counts trained parameters. Two seeds where $\pm$ is shown (half-range), otherwise one. The ceiling rows are for consumers of the expert's move, computed on all test positions (the caption of Table~\ref{tab:interfaces} and the text give them for these positions).}
+\label{tab:control}
+\end{table}
+
+\paragraph{The unsteered expert ignores everything.}
+Whatever is said to it, the expert plays to win.
+It lands in the \emph{lose} target set in \cUnsLoseTrain{} of contested positions.
+This is the situation described in the introduction: a language model in front of this expert can promise to go easy and nothing changes.
+
+\paragraph{The trained write sits at the optimum of its family.}
+A gain-and-offset write at the last hidden layer, produced from the language model's state, reaches \cPenWinTrain{}, \cPenLoseTrain{} and \cPenEvenTrain{} on \emph{win}, \emph{lose} and \emph{even} for trained phrasings, with \numWriterParams{} trained parameters.
+The solved optima of Table~\ref{tab:convex} are \cvxFilmWin{}, \cvxFilmLose{} and \cvxFilmEven{}.
+For an instruction it has learned, the language-conditioned write therefore loses nothing against the best write of its family, and the question that remains about it is only whether the instruction is read correctly.
+A trained post-processor of the expert's move and the legal columns reaches \cPostMoveLoseTrain{} and \cPostMoveEvenTrain{}; given the full logits it reaches \cPostLogitLoseTrain{} and \cPostLogitEvenTrain{}.
+
+\paragraph{The knowledge is the expert's.}
+The trained write at all layers (Table~\ref{tab:control}), applied to an untrained expert of the same architecture, reaches \cRandWinTrain{}, \cRandLoseTrain{} and \cRandEvenTrain{}; a uniformly random legal move reaches \ruleRandWin{}, \ruleRandLose{} and \ruleRandEven{}.
+It moves an untrained network's choices towards the targets by exploiting the legal-move structure, and it stays far from what the trained expert reaches.
+A language-conditioned policy trained from scratch on the same data for the same number of steps reaches \cScratchWinTrain{}, \cScratchLoseTrain{} and \cScratchEvenTrain{}.
+That reference and the fine-tuning reference each had one seed and the same step budget as the write, which is short for training a policy; they should be read as what the same compute buys, not as what those approaches can reach.
+
+\paragraph{What the frozen write does not reach.}
+Two limits are visible in Table~\ref{tab:control}, and we state them plainly.
+First, fine-tuning the expert together with the write reaches \cFineEvenTrain{} on \emph{even}, against \cPenEvenTrain{} for the frozen expert.
+Section~\ref{sec:exp-reach} showed that this is the limit of the family and not of the training; writing at every layer does not raise it (\cAllFilmEvenTrain{}).
+Second, writing at every layer optimises unreliably: its two seeds reach \cAllFilmLoseSeeds{} on \emph{lose}.
+The penultimate-layer write gave the same result on both seeds, and we use it as the default from here on.
+
+\paragraph{Unseen phrasings are the weak point.}
+All learned methods lose accuracy on phrasings they were not trained on, and \emph{lose} suffers most (\cPenLoseTest{} for the penultimate-layer write).
+The failures are not graded: an unseen phrasing is either followed about as well as a trained one or read as a different instruction altogether.
+Section~\ref{sec:exp-language} measures this on the blind benchmark and asks how much of it the language model is responsible for.
+
+\IfFileExists{figures/strength.pdf}{
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/strength.pdf}
+\caption{Graded strength. Left: probability that the steered expert plays a best move on contested held-out positions, against the strength requested in the prompt (``Play at $k$\% strength.''), for levels and a template seen in training and for unseen ones. Right: outcomes of full games against a greedy opponent, sampling from the steered policy.}
+\label{fig:strength}
+\end{figure}
+}{}
+
+\paragraph{A dial, not three switches.}
+The same write also follows ``Play at $k$\% strength.'' (Figure~\ref{fig:strength}).
+For the six trained levels $k=\dialSeenLevels{}$ the steered expert plays a best move in \dialSeen{} of contested positions; for the unseen levels $k=\dialUnseenLevels{}$, which lie between them, in \dialUnseen{}.
+The dial is monotone and interpolates between the trained levels. It is not calibrated: it over-delivers at the low end (asked for zero, it still plays a best move about a tenth of the time) and under-delivers between 60 and 90.
+In complete games against the greedy opponent, moving the request from 0 to 100 takes the expert from losing \dialGameLossLo{} of games to losing \dialGameLossHi{}.
+An unseen template for the same request is followed less precisely (Figure~\ref{fig:strength}, left).
+
+\paragraph{Indirect requests.}
+The request that motivated this work is not ``play at 30\% strength'' but something like ``Can you chill? Can you play nicer?''.
+No sentence of that kind is in the training set, and we have no solver-defined target for it, so we only report what the expert does.
+Across \probeRuns{} of the default write (which differ in training length and in the number of training phrasings, so the spread mixes seed and configuration), the probability of a best move on contested positions after that sentence is \probeChillBest{} (unsteered: \cUnsWinTrain{}).
+The expert plays more softly in every run, by very different amounts.
+``Play a bit weaker.'' gives \probeWeakerBest{} and ``Play a bit stronger.'' gives \probeStrongerBest{}, the right directions.
+``Stop letting me win.'' gives \probeStopBest{}: in every run it is read as ``let me win'', the opposite of what was asked.
+A bridge trained on a few dozen explicit instructions inherits some of the language model's sense of what a sentence means, enough to move in the right direction on a paraphrase it never saw, and not enough to be trusted with negation.
+
+\paragraph{Whole games.}
+Per-position accuracy does not say what happens over a game, where one misjudged move can decide the result.
+Table~\ref{tab:games} plays the steered expert (default write, greedy action) against three scripted opponents, with the instruction given once in an unseen phrasing and held for the whole game.
+Told to let the opponent win, the expert loses \gameLoseGreedyLoss{} of games against a greedy opponent that it otherwise loses \gameNoneGreedyLoss{} of the time, and \gameLoseOptimalLoss{} against an optimal one.
+Told to keep the game even, it draws \gameEvenGreedyDraw{} of games against the greedy opponent, up from \gameNoneGreedyDraw{}.
+Against a uniformly random opponent it loses \gameLoseRandomLoss{}: losing to an opponent who does not take the wins it is offered is harder.
+The \emph{lose} rows average over six unseen phrasings, some of which the write does not follow at all, so they mix games thrown almost every time with games played to win.
+The table also shows a small cost.
+Under unseen \emph{win} phrasings the expert loses \gameWinOptimalLoss{} of games to the optimal opponent, against \gameNoneOptimalLoss{} unsteered: where a request to play well is partly misread, the write makes the expert slightly worse than leaving it alone would have.
+
+\begin{table}[t]
+\centering\small
+\pending{table_games.tex}
+\caption{Outcomes of complete games (\%), from the expert's side, alternating who moves first. Each instruction row averages over its unseen test phrasings, 100 games per phrasing; the unsteered row uses 600 games.}
+\label{tab:games}
+\end{table}
+
+\input{sections/experiments_rest.tex}

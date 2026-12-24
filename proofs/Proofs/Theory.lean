@@ -219,6 +219,27 @@ theorem conditioned_write_objective_convex {Θ : Type*} [AddCommGroup Θ] [Modul
     exact ((single i).smul (hw i (Finset.mem_insert_self i I))).add
       (ih (fun j hj => hw j (Finset.mem_insert_of_mem hj)))
 
+/-- Any write that enters the logits affinely (an additive change of the whole final layer, a mixing of
+channels, a scale and offset on the outputs): the weighted objective is convex in the write's parameters. -/
+theorem affine_write_objective_convex {Θ : Type*} [AddCommGroup Θ] [Module ℝ Θ] {ι : Type*}
+    (I : Finset ι) (w : ι → ℝ) (hw : ∀ i ∈ I, 0 ≤ w i)
+    (L : ι → Θ →ᵃ[ℝ] (Fin k → ℝ))
+    (ℓ : ι → (Fin k → ℝ) → ℝ) (hℓ : ∀ i, ConvexOn ℝ Set.univ (ℓ i)) :
+    ConvexOn ℝ Set.univ (fun θ : Θ => ∑ i ∈ I, w i • ℓ i (L i θ)) := by
+  classical
+  have single : ∀ i, ConvexOn ℝ Set.univ (fun θ : Θ => ℓ i (L i θ)) := by
+    intro i
+    have h := (hℓ i).comp_affineMap (L i)
+    simpa [Set.preimage_univ, Function.comp_def] using h
+  revert hw
+  refine Finset.induction_on I ?_ ?_
+  · intro _
+    simpa using (convexOn_const (0 : ℝ) (convex_univ : Convex ℝ (Set.univ : Set Θ)))
+  · intro i I hi ih hw
+    simp only [Finset.sum_insert hi]
+    exact ((single i).smul (hw i (Finset.mem_insert_self i I))).add
+      (ih (fun j hj => hw j (Finset.mem_insert_of_mem hj)))
+
 end Convex
 
 /-! ## 5. Several experts -/

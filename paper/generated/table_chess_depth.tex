@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrr}
+\toprule
+task & language model & \multicolumn{4}{c}{blind instructions read correctly (\%), at relative depth}\\
+ & & 0.25 & 0.40 & 0.56 & 0.70\\
+\midrule
+Connect Four & SmolLM2, 135M & 62.7 & 72.0 & 76.7 & 72.7\\
+Connect Four & SmolLM2, 360M & 74.7 & 68.7 & 87.3 & 89.3\\
+Connect Four & Qwen2.5, 0.5B & 68.0 & 72.7 & 79.3 & 82.0\\
+Connect Four & Qwen2.5, 1.5B & 68.7 & 83.3 & 85.3 & 87.3\\
+Connect Four & Qwen2.5, 3B & 76.7 & 76.7 & 92.0 & 94.0\\
+Connect Four & Qwen2.5, 7B & 79.3 & 87.3 & 96.7 & 94.7\\
+chess & SmolLM2, 135M & 57.0 & 65.5 & 74.0 & 71.5\\
+chess & SmolLM2, 360M & 61.5 & 60.0 & 80.5 & 78.5\\
+chess & Qwen2.5, 0.5B & 64.5 & 68.0 & 78.5 & 79.5\\
+chess & Qwen2.5, 1.5B & 57.0 & 75.0 & 82.5 & 85.0\\
+chess & Qwen2.5, 3B & 63.5 & 68.5 & 81.0 & 92.0\\
+chess & Qwen2.5, 7B & 63.5 & 79.5 & 88.0 & 93.5\\
+\bottomrule
+\end{tabular}

@@ -1,5 +1,8 @@
-\section{Method}
+\section{The trained bridge}
 \label{sec:method}
+
+This appendix describes the bridge we built first and trained by gradient descent through both frozen networks.
+The main text's convex graft replaced it; the comparison is in Section~\ref{sec:exp-convexgraft}, and the solved-game study of Appendix~\ref{app:solvedfull} was carried out with it.
 
 \paragraph{Setting.}
 We are given two pretrained networks and may change neither.
@@ -15,8 +18,8 @@ A \emph{tool interface} lets the language model see $y$, or a text rendering of 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/architecture.pdf}
-\caption{\method{}. Both networks are frozen. The bridge (shaded) is the only trained part. Within a single forward pass the language model's state at block $L$ (i) decides whether the expert is used at all, (ii) modulates the expert's hidden activations, and (iii) attends to the modulated activations, whose content is added back into the residual stream. The expert's own output is emitted alongside the language model's tokens.}
-\label{fig:arch}
+\caption{The trained bridge. Both networks are frozen. The bridge (shaded) is the only trained part. Within a single forward pass the language model's state at block $L$ (i) decides whether the expert is used at all, (ii) modulates the expert's hidden activations, and (iii) attends to the modulated activations, whose content is added back into the residual stream. The expert's own output is emitted alongside the language model's tokens.}
+\label{fig:archtrained}
 \end{figure}
 
 \paragraph{Attaching to an expert.}

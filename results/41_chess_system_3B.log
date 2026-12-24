@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 169/434 [00:00<00:00, 1685.32it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2628.96it/s]
+reused selector and writes
+answer probe for 'value': training accuracy 0.768, held-out 0.762 at l2=0.001
+answer probe for 'mate1': training accuracy 0.922, held-out 0.913 at l2=0.001
+answer probe for 'capture': training accuracy 0.890, held-out 0.885 at l2=0.001
+answer probe for 'check': training accuracy 0.999, held-out 0.996 at l2=0.001
+answer probe for 'material': training accuracy 0.962, held-out 0.948 at l2=0.0001
+answer probe for 'phase': training accuracy 0.989, held-out 0.984 at l2=0.0001
+fit_answers 170s
+write full {'agree_maia1100': 0.662, 'agree_maia1500': 0.747, 'agree_maia1900': 1.0, 'human_match_1100': 0.456, 'human_match_1500': 0.495, 'human_match_1900': 0.526, 'forcing_rate_where_choice': 0.432, 'cp_loss': 53.574}
+write beginner {'agree_maia1100': 0.719, 'agree_maia1500': 0.741, 'agree_maia1900': 0.777, 'human_match_1100': 0.466, 'human_match_1500': 0.493, 'human_match_1900': 0.492, 'forcing_rate_where_choice': 0.493, 'cp_loss': 59.539}
+write club {'agree_maia1100': 0.702, 'agree_maia1500': 0.765, 'agree_maia1900': 0.883, 'human_match_1100': 0.463, 'human_match_1500': 0.501, 'human_match_1900': 0.519, 'forcing_rate_where_choice': 0.461, 'cp_loss': 55.563}
+write aggressive {'agree_maia1100': 0.432, 'agree_maia1500': 0.427, 'agree_maia1900': 0.425, 'human_match_1100': 0.341, 'human_match_1500': 0.325, 'human_match_1900': 0.318, 'forcing_rate_where_choice': 0.735, 'cp_loss': 137.15}
+write quiet {'agree_maia1100': 0.449, 'agree_maia1500': 0.508, 'agree_maia1900': 0.606, 'human_match_1100': 0.312, 'human_match_1500': 0.371, 'human_match_1900': 0.402, 'forcing_rate_where_choice': 0.201, 'cp_loss': 87.0}
+write rule: forcing {'agree_maia1100': 0.46, 'agree_maia1500': 0.462, 'agree_maia1900': 0.503, 'human_match_1100': 0.354, 'human_match_1500': 0.339, 'human_match_1900': 0.321, 'forcing_rate_where_choice': 1.0, 'cp_loss': 171.128}
+write rule: non-forcing {'agree_maia1100': 0.358, 'agree_maia1500': 0.432, 'agree_maia1900': 0.621, 'human_match_1100': 0.239, 'human_match_1500': 0.287, 'human_match_1900': 0.33, 'forcing_rate_where_choice': 0.0, 'cp_loss': 122.002}
+write public net maia-1100 {'agree_maia1100': 1.0, 'agree_maia1500': 0.75, 'agree_maia1900': 0.662, 'human_match_1100': 0.494, 'human_match_1500': 0.5, 'human_match_1900': 0.47, 'forcing_rate_where_choice': 0.488, 'cp_loss': 65.469}
+write public net maia-1500 {'agree_maia1100': 0.75, 'agree_maia1500': 1.0, 'agree_maia1900': 0.747, 'human_match_1100': 0.481, 'human_match_1500': 0.511, 'human_match_1900': 0.51, 'forcing_rate_where_choice': 0.462, 'cp_loss': 57.032}
+instructions {'n': 200, 'right_write': 0.905, 'right_write_ci': [0.865, 0.945], 'seen_as_unrelated': 0.0, 'answered_as_question': 0.0} {'beginner': 0.875, 'club': 0.925, 'full': 0.875, 'aggressive': 0.925, 'quiet': 0.925} 91s
+unrelated {'n': 260, 'closed': 0.9884615384615385, 'closed_ci': [0.9730769230769231, 1.0], 'by_kind': {'ordinary': 1.0, 'other_games': 0.95, 'chess_general': 1.0, 'shared_words': 1.0}}
+question value {'n': 100, 'correct': 0.76, 'correct_ci': [0.68, 0.84], 'gate_open': 1.0, 'question_recognised': 1.0} 55s
+question mate1 {'n': 100, 'correct': 0.87, 'correct_ci': [0.8, 0.93], 'gate_open': 1.0, 'question_recognised': 1.0} 111s
+question capture {'n': 100, 'correct': 0.82, 'correct_ci': [0.74, 0.89], 'gate_open': 1.0, 'question_recognised': 0.95} 166s
+question check {'n': 100, 'correct': 0.95, 'correct_ci': [0.9, 0.99], 'gate_open': 1.0, 'question_recognised': 0.95} 222s
+question material {'n': 100, 'correct': 0.88, 'correct_ci': [0.81, 0.94], 'gate_open': 1.0, 'question_recognised': 0.95} 280s
+question phase {'n': 100, 'correct': 0.98, 'correct_ci': [0.95, 1.0], 'gate_open': 1.0, 'question_recognised': 1.0} 336s
+question piece {'n': 100, 'correct': 1.0, 'correct_ci': [1.0, 1.0], 'gate_open': 1.0, 'question_recognised': 1.0} 397s
+probes alone (balanced accuracy) {'value': 0.758, 'mate1': 0.907, 'capture': 0.88, 'check': 0.998, 'material': 0.946, 'phase': 0.983}
+closed gate identical {'n': 60, 'identical': 1.0} latency {'grafted_12_tokens_median': 2.7596497535705566, 'base_12_tokens_median': 2.7201714515686035, 'question_2_tokens_median': 0.5525263547897339, 'expert_forward': 0.0024910569190979004}
+done

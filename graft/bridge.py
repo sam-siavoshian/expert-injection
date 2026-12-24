@@ -188,6 +188,7 @@ class SelectWriter(nn.Module):
         self.sel = nn.Linear(d_llm, n_classes)
         self.register_buffer("gamma", torch.zeros(n_classes, n))
         self.register_buffer("delta", torch.zeros(n_classes, n))
+        self.extra = {}              # class index -> {port: (offset, gain)}: fixed writes below the last layer
         for p in self.parameters():
             p.requires_grad_(False)
 
@@ -196,7 +197,17 @@ class SelectWriter(nn.Module):
 
     def forward(self, h_last: torch.Tensor) -> dict:
         k = self.choose(h_last)
-        return {self.port: (self.delta[k], self.gamma[k])}
+        out = {self.port: (self.delta[k], self.gamma[k])}
+        if self.extra:
+            ks = set(int(v) for v in k.reshape(-1).tolist())
+            if len(ks) > 1 and any(c in self.extra for c in ks):
+                raise NotImplementedError("writes below the last layer are applied one prompt at a time")
+            for port, (add, gain) in self.extra.get(next(iter(ks)), {}).items():
+                if port == self.port:
+                    out[port] = (out[port][0] + add, out[port][1] + gain)
+                else:
+                    out[port] = (add, gain)
+        return out
 
 
 class SelectGate(nn.Module):

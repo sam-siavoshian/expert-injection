@@ -23,8 +23,9 @@
 \newcommand{\method}{\textsc{Graft}}
 \newcommand{\lean}[1]{{\small\ttfamily\let\leanus\_\def\_{\leanus\allowbreak}#1}}
 \input{generated/numbers.tex}
+\input{generated/chess_numbers.tex}
 
-\title{Grafting a Frozen Expert into a Frozen Language Model:\\ Reading, Steering and Routing Through One Small Bridge}
+\title{The Convex Graft: Routing, Steering and Reading a Frozen Expert\\ from a Frozen Language Model Without Gradient Training}
 \author{[Author names to be added]}
 \date{Draft of \today}
 
@@ -37,15 +38,21 @@
 
 \input{sections/intro.tex}
 \input{sections/related.tex}
-\input{sections/method.tex}
+\input{sections/convex.tex}
 \input{sections/theory.tex}
-\input{sections/experiments.tex}
+\input{sections/solved.tex}
+\input{sections/chess.tex}
 \input{sections/limitations.tex}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
 \appendix
+\input{sections/method.tex}
+\section{The full solved-game study}
+\label{app:solvedfull}
+This appendix reports the study on the solved game that Section~\ref{sec:exp-summary} summarises. It was carried out with the trained bridge of Appendix~\ref{sec:method}, on language models of at most 1.5 billion parameters.
+\input{sections/solved_steer.tex}
 \input{sections/appendix.tex}
 
 \end{document}

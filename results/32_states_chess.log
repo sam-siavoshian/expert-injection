@@ -1,0 +1,135 @@
+Qwen2.5-3B-Instruct: 36 blocks, depths [9, 14, 20, 25], prompts 2042, to compute 1996
+Loading weights:   0%|          | 0/302 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 208/302 [00:00<00:00, 2035.28it/s]Loading weights: 100%|██████████| 302/302 [00:00<00:00, 2146.65it/s]
+[transformers] [1mQwen2ForCausalLM LOAD REPORT[0m from: Qwen/Qwen2.5-3B-Instruct
+Key                                                    | Status     |  | 
+-------------------------------------------------------+------------+--+-
+model.layers.{25...35}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.v_proj.bias           | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{25...35}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{25...35}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{25...35}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.k_proj.bias           | UNEXPECTED |  | 
+model.layers.{25...35}.self_attn.q_proj.bias           | UNEXPECTED |  | 
+model.layers.{25...35}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{25...35}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  16/1996  6s
+  336/1996  94s
+  656/1996  209s
+  976/1996  332s
+  1296/1996  593s
+  1616/1996  694s
+  1936/1996  887s
+saved /home/user/expert-injection/cache/states_Qwen2.5-3B-Instruct.pt 5363
+Qwen2.5-1.5B-Instruct: 28 blocks, depths [7, 11, 16, 20], prompts 2042, to compute 1996
+Loading weights:   0%|          | 0/242 [00:00<?, ?it/s]Loading weights: 100%|██████████| 242/242 [00:00<00:00, 2494.88it/s]
+[transformers] [1mQwen2ForCausalLM LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B-Instruct
+Key                                                                           | Status     |  | 
+------------------------------------------------------------------------------+------------+--+-
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.self_attn.k_proj.bias           | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.self_attn.v_proj.bias           | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.self_attn.q_proj.bias           | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{20, 21, 22, 23, 24, 25, 26, 27}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  16/1996  6s
+  336/1996  102s
+  656/1996  134s
+  976/1996  171s
+  1296/1996  199s
+  1616/1996  220s
+  1936/1996  252s
+saved /home/user/expert-injection/cache/states_Qwen2.5-1.5B-Instruct.pt 5363
+Qwen2.5-0.5B-Instruct: 24 blocks, depths [6, 10, 14, 17], prompts 2042, to compute 1996
+Loading weights:   0%|          | 0/206 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 153/206 [00:00<00:00, 1465.28it/s]Loading weights: 100%|██████████| 206/206 [00:00<00:00, 1790.09it/s]
+[transformers] [1mQwen2ForCausalLM LOAD REPORT[0m from: Qwen/Qwen2.5-0.5B-Instruct
+Key                                                                       | Status     |  | 
+--------------------------------------------------------------------------+------------+--+-
+model.layers.{17, 18, 19, 20, 21, 22, 23}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.self_attn.v_proj.bias           | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.self_attn.k_proj.bias           | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.self_attn.q_proj.bias           | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{17, 18, 19, 20, 21, 22, 23}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  16/1996  2s
+  336/1996  8s
+  656/1996  15s
+  976/1996  22s
+  1296/1996  29s
+  1616/1996  37s
+  1936/1996  45s
+saved /home/user/expert-injection/cache/states_Qwen2.5-0.5B-Instruct.pt 5363
+SmolLM2-360M-Instruct: 32 blocks, depths [8, 13, 18, 22], prompts 2042, to compute 1996
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 23/200 [00:00<00:00, 221.18it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 1028.02it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: HuggingFaceTB/SmolLM2-360M-Instruct
+Key                                                                                   | Status     |  | 
+--------------------------------------------------------------------------------------+------------+--+-
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{22, 23, 24, 25, 26, 27, 28, 29, 30, 31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  16/1996  2s
+  336/1996  9s
+  656/1996  16s
+  976/1996  23s
+  1296/1996  30s
+  1616/1996  38s
+  1936/1996  45s
+saved /home/user/expert-injection/cache/states_SmolLM2-360M-Instruct.pt 5363
+SmolLM2-135M-Instruct: 30 blocks, depths [8, 12, 17, 21], prompts 2042, to compute 1996
+Loading weights:   0%|          | 0/191 [00:00<?, ?it/s]Loading weights:  21%|██▏       | 41/191 [00:00<00:00, 401.25it/s]Loading weights: 100%|██████████| 191/191 [00:00<00:00, 1006.38it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: HuggingFaceTB/SmolLM2-135M-Instruct
+Key                                                                               | Status     |  | 
+----------------------------------------------------------------------------------+------------+--+-
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{21, 22, 23, 24, 25, 26, 27, 28, 29}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  16/1996  1s
+  336/1996  6s
+  656/1996  9s
+  976/1996  13s
+  1296/1996  17s
+  1616/1996  20s
+  1936/1996  24s
+saved /home/user/expert-injection/cache/states_SmolLM2-135M-Instruct.pt 5363
+DONE

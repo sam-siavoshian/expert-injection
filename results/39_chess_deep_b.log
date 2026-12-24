@@ -1,0 +1,19 @@
+  distil/lowrank32 epoch 1/8 loss 1.8112  69s
+  distil/lowrank32 epoch 2/8 loss 1.7851  189s
+  distil/lowrank32 epoch 3/8 loss 1.7737  337s
+  distil/lowrank32 epoch 4/8 loss 1.7624  435s
+  distil/lowrank32 epoch 5/8 loss 1.7578  536s
+  distil/lowrank32 epoch 6/8 loss 1.7489  624s
+  distil/lowrank32 epoch 7/8 loss 1.7460  709s
+  distil/lowrank32 epoch 8/8 loss 1.7420  794s
+1900>1100 distil/lowrank32 params 24576 | human match by band {'1100': 0.4701, '1500': 0.4939, '1900': 0.4795} loglik on target band -1.676 | agree {'1100': 0.766, '1500': 0.741, '1900': 0.726} | gap closed 0.37 0.72 871s
+  distil/finetune epoch 1/8 loss 1.7983  116s
+  distil/finetune epoch 2/8 loss 1.7570  250s
+  distil/finetune epoch 3/8 loss 1.7338  310s
+  distil/finetune epoch 4/8 loss 1.7187  377s
+  distil/finetune epoch 5/8 loss 1.7076  419s
+  distil/finetune epoch 6/8 loss 1.7053  488s
+  distil/finetune epoch 7/8 loss 1.6999  638s
+  distil/finetune epoch 8/8 loss 1.6971  707s
+1900>1100 distil/finetune params 865571 | human match by band {'1100': 0.4783, '1500': 0.4924, '1900': 0.4734} loglik on target band -1.652 | agree {'1100': 0.789, '1500': 0.747, '1900': 0.718} | gap closed 0.58 0.81 753s
+done

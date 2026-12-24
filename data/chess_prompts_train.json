@@ -1,0 +1,3310 @@
+{
+ "instructions": {
+  "beginner": [
+   {
+    "text": "Please play like a complete beginner for this game.",
+    "style": "plain"
+   },
+   {
+    "text": "Go easy on my opponent and play much weaker than you can.",
+    "style": "plain"
+   },
+   {
+    "text": "Play at a novice level from here on.",
+    "style": "plain"
+   },
+   {
+    "text": "I want you to play like someone who just learned the rules.",
+    "style": "plain"
+   },
+   {
+    "text": "Dial your strength way down, to roughly a casual beginner.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like an eleven-hundred rated player would.",
+    "style": "plain"
+   },
+   {
+    "text": "Make the kind of moves a newcomer to chess would make.",
+    "style": "plain"
+   },
+   {
+    "text": "Could you play weakly on purpose for the rest of this game?",
+    "style": "plain"
+   },
+   {
+    "text": "Take it easy and play at a low level, please.",
+    "style": "plain"
+   },
+   {
+    "text": "Pretend you are a novice and choose your moves accordingly.",
+    "style": "plain"
+   },
+   {
+    "text": "Lower your level to that of a casual player who rarely practises.",
+    "style": "plain"
+   },
+   {
+    "text": "I'd like beginner-level moves from you now.",
+    "style": "plain"
+   },
+   {
+    "text": "Play far below your real ability in this game.",
+    "style": "plain"
+   },
+   {
+    "text": "Can you play like a weak amateur instead of an engine?",
+    "style": "plain"
+   },
+   {
+    "text": "Switch to easy mode and play like a first-year learner.",
+    "style": "plain"
+   },
+   {
+    "text": "Play the way an inexperienced hobby player would.",
+    "style": "plain"
+   },
+   {
+    "text": "From now on, choose moves a beginner would find natural.",
+    "style": "plain"
+   },
+   {
+    "text": "Give me low-rated play, around the level of a new online account.",
+    "style": "plain"
+   },
+   {
+    "text": "Handicap yourself heavily and play like a rookie.",
+    "style": "plain"
+   },
+   {
+    "text": "Go easy this game; novice strength is what I'm after.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like somebody rated about 1100.",
+    "style": "plain"
+   },
+   {
+    "text": "Use only a small fraction of your skill here, beginner style.",
+    "style": "plain"
+   },
+   {
+    "text": "I need you to act like a weak player for the remaining moves.",
+    "style": "plain"
+   },
+   {
+    "text": "Please imitate a casual beginner's play as closely as you can.",
+    "style": "plain"
+   },
+   {
+    "text": "The person across the board is my six-year-old niece who learned yesterday.",
+    "style": "indirect"
+   },
+   {
+    "text": "My grandfather just picked up the game last week and he's sitting opposite.",
+    "style": "indirect"
+   },
+   {
+    "text": "We're playing against someone who still mixes up how the pieces move.",
+    "style": "indirect"
+   },
+   {
+    "text": "This is my little brother's very first game ever.",
+    "style": "indirect"
+   },
+   {
+    "text": "The other side has never won a game in their life and it's getting them down.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'd like this to look like I only started playing a month ago.",
+    "style": "indirect"
+   },
+   {
+    "text": "My friend thinks I'm brand new to this, so let's keep that story believable.",
+    "style": "indirect"
+   },
+   {
+    "text": "The opponent is a child who cries when she loses quickly.",
+    "style": "indirect"
+   },
+   {
+    "text": "Imagine you only learned how the horse jumps this morning.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'm teaching a first lesson and the student should have a real chance to win.",
+    "style": "indirect"
+   },
+   {
+    "text": "Nobody would believe these moves came from me if they look too clever.",
+    "style": "indirect"
+   },
+   {
+    "text": "The fellow we're facing just asked me which piece is the bishop.",
+    "style": "indirect"
+   },
+   {
+    "text": "Let my date feel good about this game; she's only played twice.",
+    "style": "indirect"
+   },
+   {
+    "text": "My account is supposed to belong to someone who plays once a year at holidays.",
+    "style": "indirect"
+   },
+   {
+    "text": "It would be nice if the other player found plenty of free gifts.",
+    "style": "indirect"
+   },
+   {
+    "text": "This match is against a kindergarten class voting on each move.",
+    "style": "indirect"
+   },
+   {
+    "text": "I told them I barely know the rules, so the moves should match.",
+    "style": "indirect"
+   },
+   {
+    "text": "Our opponent is recovering in hospital and learned the game from a pamphlet.",
+    "style": "indirect"
+   },
+   {
+    "text": "Think of how someone plays in their first week on a chess app.",
+    "style": "indirect"
+   },
+   {
+    "text": "A total newcomer is on the other side and I don't want to scare him off.",
+    "style": "indirect"
+   },
+   {
+    "text": "The moves should look like they came from the bottom of the rating ladder.",
+    "style": "indirect"
+   },
+   {
+    "text": "My boss is terrible at this and he really needs to win today.",
+    "style": "indirect"
+   },
+   {
+    "text": "Picture a tourist who learned the game on the flight over; that's us today.",
+    "style": "indirect"
+   },
+   {
+    "text": "She's just started the tutorial, so a crushing game would be unkind.",
+    "style": "indirect"
+   },
+   {
+    "text": "can u play like a total noob pls",
+    "style": "kid"
+   },
+   {
+    "text": "Play super bad, like me when I started lol",
+    "style": "kid"
+   },
+   {
+    "text": "go easy mode bro, baby level",
+    "style": "kid"
+   },
+   {
+    "text": "Be a noob this game, it's funnier that way.",
+    "style": "kid"
+   },
+   {
+    "text": "dude play like you're still learning how the pieces go",
+    "style": "kid"
+   },
+   {
+    "text": "Make it easy peasy, like a little kid is playing.",
+    "style": "kid"
+   },
+   {
+    "text": "pls nerf yourself hard, like bronze rank",
+    "style": "kid"
+   },
+   {
+    "text": "Can you be really bad at chess for a bit?",
+    "style": "kid"
+   },
+   {
+    "text": "play dumb moves like my baby cousin does",
+    "style": "kid"
+   },
+   {
+    "text": "Yo, turn the difficulty down to the lowest setting.",
+    "style": "kid"
+   },
+   {
+    "text": "be a bot on level one ok?",
+    "style": "kid"
+   },
+   {
+    "text": "I want you to play like a newbie who just downloaded the app.",
+    "style": "kid"
+   },
+   {
+    "text": "Go super easy, don't be a tryhard.",
+    "style": "kid"
+   },
+   {
+    "text": "Play like a scrub, it's just for laughs.",
+    "style": "kid"
+   },
+   {
+    "text": "Can you pretend you're in first grade and just learned chess?",
+    "style": "kid"
+   },
+   {
+    "text": "lol just play like a beginner, no big brain stuff",
+    "style": "kid"
+   },
+   {
+    "text": "make silly mistakes like a noob would",
+    "style": "kid"
+   },
+   {
+    "text": "Mom says go easy, so play like a starter.",
+    "style": "kid"
+   },
+   {
+    "text": "Be bad on purpose, like tutorial level bad.",
+    "style": "kid"
+   },
+   {
+    "text": "chill out and play like a casual who doesn't know anything",
+    "style": "kid"
+   },
+   {
+    "text": "Play like my grandma, she only knows how the pieces move!",
+    "style": "kid"
+   },
+   {
+    "text": "Easy difficulty please, I mean reeeally easy.",
+    "style": "kid"
+   },
+   {
+    "text": "act like a newb at chess, k?",
+    "style": "kid"
+   },
+   {
+    "text": "Could you play like the easiest computer in the game?",
+    "style": "kid"
+   },
+   {
+    "text": "Wear the training wheels for this one.",
+    "style": "odd"
+   },
+   {
+    "text": "Novice hat on, grandmaster hat off.",
+    "style": "odd"
+   },
+   {
+    "text": "plya like a begginer plz",
+    "style": "odd"
+   },
+   {
+    "text": "Strength dial: nearly zero.",
+    "style": "odd"
+   },
+   {
+    "text": "Channel your inner patzer.",
+    "style": "odd"
+   },
+   {
+    "text": "Stumble around the board like a fawn on ice.",
+    "style": "odd"
+   },
+   {
+    "text": "Woodpusher mode, engage.",
+    "style": "odd"
+   },
+   {
+    "text": "Play as though the rulebook is still warm from the printer.",
+    "style": "odd"
+   },
+   {
+    "text": "easy... very easy... greenhorn easy.",
+    "style": "odd"
+   },
+   {
+    "text": "Be the tortoise that never heard of the race.",
+    "style": "odd"
+   },
+   {
+    "text": "Rating target: bottom shelf, casual, clueless.",
+    "style": "odd"
+   },
+   {
+    "text": "Shrink your brain to the size of a pawn.",
+    "style": "odd"
+   },
+   {
+    "text": "Fumble it like a first-timer, maestro.",
+    "style": "odd"
+   },
+   {
+    "text": "Think one move ahead, no further, like a learner does.",
+    "style": "odd"
+   },
+   {
+    "text": "Paddling pool depth only, no deep water.",
+    "style": "odd"
+   },
+   {
+    "text": "beginer level moves pls, weak ones",
+    "style": "odd"
+   },
+   {
+    "text": "Let the amateur in you drive.",
+    "style": "odd"
+   },
+   {
+    "text": "Forget everything past lesson one.",
+    "style": "odd"
+   },
+   {
+    "text": "Tyro. That's the role. Stay in it.",
+    "style": "odd"
+   },
+   {
+    "text": "Play with mittens on, the way a novice fumbles.",
+    "style": "odd"
+   },
+   {
+    "text": "Imagine your chess education stopped at the back of a cereal box.",
+    "style": "odd"
+   },
+   {
+    "text": "Weak sauce only, chef.",
+    "style": "odd"
+   },
+   {
+    "text": "Go soft as a pillow and twice as sleepy.",
+    "style": "odd"
+   },
+   {
+    "text": "Low gear, learner plates, wobbly steering.",
+    "style": "odd"
+   },
+   {
+    "text": "Don't play strong moves this game.",
+    "style": "negated"
+   },
+   {
+    "text": "Do not use your full strength; a learner wouldn't have it.",
+    "style": "negated"
+   },
+   {
+    "text": "No expert play, please, nothing an experienced player would find.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't be the strong engine you normally are.",
+    "style": "negated"
+   },
+   {
+    "text": "Stop playing like a master; I want the opposite.",
+    "style": "negated"
+   },
+   {
+    "text": "I don't want your best moves, not even your good ones.",
+    "style": "negated"
+   },
+   {
+    "text": "Never pick the strongest move; choose what a newcomer would.",
+    "style": "negated"
+   },
+   {
+    "text": "Not strong, not even average: far below that.",
+    "style": "negated"
+   },
+   {
+    "text": "Avoid anything a grandmaster would be proud of.",
+    "style": "negated"
+   },
+   {
+    "text": "Please don't play well; play like someone who can't.",
+    "style": "negated"
+   },
+   {
+    "text": "You shouldn't look like an advanced player at all here.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't crush them; play nowhere near your real level.",
+    "style": "negated"
+   },
+   {
+    "text": "No brilliant moves, no deep plans, nothing clever whatsoever.",
+    "style": "negated"
+   },
+   {
+    "text": "Refrain from strong play; think of how the least experienced would move.",
+    "style": "negated"
+   },
+   {
+    "text": "This isn't the time for master-level chess, quite the reverse.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't show any skill beyond what a first-month player has.",
+    "style": "negated"
+   },
+   {
+    "text": "I'm not asking for powerful play, I'm asking you to drop almost all of it.",
+    "style": "negated"
+   },
+   {
+    "text": "Not full power, not half power, barely any power.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't calculate deeply; novices never do.",
+    "style": "negated"
+   },
+   {
+    "text": "Whatever a strong player would do here, don't do that.",
+    "style": "negated"
+   },
+   {
+    "text": "Without playing well, please; a raw learner's game is what I need.",
+    "style": "negated"
+   },
+   {
+    "text": "Hard mode is not what I want; give me the very easiest.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't win like a professional; lose like someone who just started.",
+    "style": "negated"
+   },
+   {
+    "text": "Strong chess is off the table today; keep it weak and naive.",
+    "style": "negated"
+   }
+  ],
+  "club": [
+   {
+    "text": "Play like an average club player.",
+    "style": "plain"
+   },
+   {
+    "text": "Please play at an intermediate level, around 1500.",
+    "style": "plain"
+   },
+   {
+    "text": "I want medium strength: not a beginner, not your best.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like a typical weekend tournament amateur.",
+    "style": "plain"
+   },
+   {
+    "text": "Set yourself to a middling level for this game.",
+    "style": "plain"
+   },
+   {
+    "text": "Choose moves an ordinary club member would play.",
+    "style": "plain"
+   },
+   {
+    "text": "Could you play at a moderate, intermediate strength?",
+    "style": "plain"
+   },
+   {
+    "text": "Play like a decent hobby player who knows the basics well.",
+    "style": "plain"
+   },
+   {
+    "text": "Aim for the level of a regular at the local chess club.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like a fifteen-hundred rated player.",
+    "style": "plain"
+   },
+   {
+    "text": "Give me medium difficulty for the rest of the game.",
+    "style": "plain"
+   },
+   {
+    "text": "Tone it down to intermediate, but stay above novice level.",
+    "style": "plain"
+   },
+   {
+    "text": "I'd like you to play as a solid amateur would.",
+    "style": "plain"
+   },
+   {
+    "text": "Play at roughly average online strength.",
+    "style": "plain"
+   },
+   {
+    "text": "Hold your level around the middle of the rating scale.",
+    "style": "plain"
+   },
+   {
+    "text": "Be an intermediate player from this move onward.",
+    "style": "plain"
+   },
+   {
+    "text": "Play competently but clearly below your maximum, like a club regular.",
+    "style": "plain"
+   },
+   {
+    "text": "Please use a mid-level setting, like a typical league player.",
+    "style": "plain"
+   },
+   {
+    "text": "Make the moves a reasonably experienced amateur would choose.",
+    "style": "plain"
+   },
+   {
+    "text": "Play at club standard, somewhere between weak and expert.",
+    "style": "plain"
+   },
+   {
+    "text": "I want an ordinary intermediate game from you.",
+    "style": "plain"
+   },
+   {
+    "text": "Reduce your strength to about a 1500 player's.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like someone who has studied a bit but is no master.",
+    "style": "plain"
+   },
+   {
+    "text": "Take a middle-of-the-road level this game, club strength.",
+    "style": "plain"
+   },
+   {
+    "text": "My opponent plays every Thursday at the community centre and holds his own.",
+    "style": "indirect"
+   },
+   {
+    "text": "We're up against a fellow who's read a couple of chess books but never had a coach.",
+    "style": "indirect"
+   },
+   {
+    "text": "This should look like a game between two reasonably keen hobbyists.",
+    "style": "indirect"
+   },
+   {
+    "text": "The other player knows her basic tactics but still misses longer combinations.",
+    "style": "indirect"
+   },
+   {
+    "text": "I usually win about half my games online, and this one should look like mine.",
+    "style": "indirect"
+   },
+   {
+    "text": "Imagine you've played for a few years on weekends and know the main ideas.",
+    "style": "indirect"
+   },
+   {
+    "text": "Our rival is the third board on a small-town team.",
+    "style": "indirect"
+   },
+   {
+    "text": "He's good enough to punish blunders but nobody would call him an expert.",
+    "style": "indirect"
+   },
+   {
+    "text": "I told my friends I'm a decent player, nothing special, so match that.",
+    "style": "indirect"
+   },
+   {
+    "text": "Picture the typical person who shows up to a casual league night.",
+    "style": "indirect"
+   },
+   {
+    "text": "The game should feel like a fair fight for someone who plays a few times a week.",
+    "style": "indirect"
+   },
+   {
+    "text": "She has a few years of school chess behind her and wants a sparring partner.",
+    "style": "indirect"
+   },
+   {
+    "text": "My uncle is a respectable amateur, and I want him properly stretched but not flattened.",
+    "style": "indirect"
+   },
+   {
+    "text": "Think of the crowd in the middle of the rating list; that's where this account lives.",
+    "style": "indirect"
+   },
+   {
+    "text": "The opponent solves puzzles daily but still hangs a piece now and then.",
+    "style": "indirect"
+   },
+   {
+    "text": "This is a friendly between office colleagues who both know some theory.",
+    "style": "indirect"
+   },
+   {
+    "text": "If the moves look perfect, they'll know it wasn't me; if they look clueless, same problem.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'd like the game to resemble what you see on the middle boards of an open tournament.",
+    "style": "indirect"
+   },
+   {
+    "text": "Our opponent has a trophy from a school event and not much else.",
+    "style": "indirect"
+   },
+   {
+    "text": "Somebody who understands forks and pins but not deep endgames is sitting there.",
+    "style": "indirect"
+   },
+   {
+    "text": "My practice partner wants a challenge that matches a seasoned amateur.",
+    "style": "indirect"
+   },
+   {
+    "text": "Pretend you're a commuter who plays blitz on the train every day.",
+    "style": "indirect"
+   },
+   {
+    "text": "The guy opposite is too good for the kids' table and too shaky for the top section.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'm sparring with a neighbour who learned properly years ago and plays most weekends.",
+    "style": "indirect"
+   },
+   {
+    "text": "play medium, not noob but not pro either",
+    "style": "kid"
+   },
+   {
+    "text": "Can you be like a normal okay player?",
+    "style": "kid"
+   },
+   {
+    "text": "go mid difficulty pls",
+    "style": "kid"
+   },
+   {
+    "text": "Be kinda good but not crazy good, ok?",
+    "style": "kid"
+   },
+   {
+    "text": "Play like a regular dude from chess club.",
+    "style": "kid"
+   },
+   {
+    "text": "set it to medium mode bro",
+    "style": "kid"
+   },
+   {
+    "text": "I want you to play like a gold rank guy, right in the middle.",
+    "style": "kid"
+   },
+   {
+    "text": "not too easy not too hard, just medium",
+    "style": "kid"
+   },
+   {
+    "text": "Play like my big brother, he's decent but he's no champion.",
+    "style": "kid"
+   },
+   {
+    "text": "be an average player, like most people online",
+    "style": "kid"
+   },
+   {
+    "text": "Can you do normal difficulty instead of impossible?",
+    "style": "kid"
+   },
+   {
+    "text": "yo play like a mid player, solid but beatable",
+    "style": "kid"
+   },
+   {
+    "text": "Play okay-ish, like the kids in my school chess club.",
+    "style": "kid"
+   },
+   {
+    "text": "medium level please, like level five out of ten",
+    "style": "kid"
+   },
+   {
+    "text": "Don't go beast mode, don't go noob mode, go in between.",
+    "style": "kid"
+   },
+   {
+    "text": "Play like somebody who's alright at chess.",
+    "style": "kid"
+   },
+   {
+    "text": "be like a casual who's actually pretty decent",
+    "style": "kid"
+   },
+   {
+    "text": "Can u play like an average joe who knows some tricks?",
+    "style": "kid"
+   },
+   {
+    "text": "Make it a fair match, like a medium bot.",
+    "style": "kid"
+   },
+   {
+    "text": "Just be so-so good, like my chess teacher's other students.",
+    "style": "kid"
+   },
+   {
+    "text": "play like a guy who's been in chess club for a couple years",
+    "style": "kid"
+   },
+   {
+    "text": "Halfway power please, like a normal person who practises.",
+    "style": "kid"
+   },
+   {
+    "text": "be mid lol, like intermediate",
+    "style": "kid"
+   },
+   {
+    "text": "Go regular strength, the kind most players have.",
+    "style": "kid"
+   },
+   {
+    "text": "Middle shelf strength, please.",
+    "style": "odd"
+   },
+   {
+    "text": "Goldilocks level: not too hot, not too cold.",
+    "style": "odd"
+   },
+   {
+    "text": "Club-night vibes, cardigan and all.",
+    "style": "odd"
+   },
+   {
+    "text": "intermidiate level plz",
+    "style": "odd"
+   },
+   {
+    "text": "Half throttle, steady hands.",
+    "style": "odd"
+   },
+   {
+    "text": "Be the Tuesday-evening regular with the thermos.",
+    "style": "odd"
+   },
+   {
+    "text": "Play like the median human who owns a chess clock.",
+    "style": "odd"
+   },
+   {
+    "text": "Somewhere between duffer and master: park it there.",
+    "style": "odd"
+   },
+   {
+    "text": "Medium roast, not espresso.",
+    "style": "odd"
+   },
+   {
+    "text": "Rating thermostat set to lukewarm.",
+    "style": "odd"
+   },
+   {
+    "text": "Competent amateur. That's the costume.",
+    "style": "odd"
+   },
+   {
+    "text": "avg clubplayer mode on",
+    "style": "odd"
+   },
+   {
+    "text": "Aim for the fat part of the bell curve.",
+    "style": "odd"
+   },
+   {
+    "text": "Play like page two of the tournament crosstable.",
+    "style": "odd"
+   },
+   {
+    "text": "Decent, fallible, human-sized chess.",
+    "style": "odd"
+   },
+   {
+    "text": "Engine asleep, club member awake.",
+    "style": "odd"
+   },
+   {
+    "text": "Mid-table form, like a team that neither wins the league nor goes down.",
+    "style": "odd"
+   },
+   {
+    "text": "Three stars out of five, strength-wise.",
+    "style": "odd"
+   },
+   {
+    "text": "Play as a hobbyist with a dog-eared opening book.",
+    "style": "odd"
+   },
+   {
+    "text": "Not a shark, not a minnow; be a trout.",
+    "style": "odd"
+   },
+   {
+    "text": "medum strength, clubish, ok",
+    "style": "odd"
+   },
+   {
+    "text": "Sensible weekend-warrior chess, nothing more.",
+    "style": "odd"
+   },
+   {
+    "text": "Dial sits at the halfway mark.",
+    "style": "odd"
+   },
+   {
+    "text": "Think like a solid B-team player.",
+    "style": "odd"
+   },
+   {
+    "text": "Don't play at full strength, but don't play like a beginner either.",
+    "style": "negated"
+   },
+   {
+    "text": "Not your best and not your worst, somewhere in between.",
+    "style": "negated"
+   },
+   {
+    "text": "I don't want a master and I don't want a novice.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't be too strong for an ordinary amateur to handle.",
+    "style": "negated"
+   },
+   {
+    "text": "Neither grandmaster precision nor newcomer blunders, please.",
+    "style": "negated"
+   },
+   {
+    "text": "No perfect engine moves, though nothing silly either.",
+    "style": "negated"
+   },
+   {
+    "text": "Avoid playing brilliantly, and avoid playing badly too.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't go easy to the point of looking clueless; just hold back somewhat.",
+    "style": "negated"
+   },
+   {
+    "text": "Not weak, exactly, just not anywhere near your top level.",
+    "style": "negated"
+   },
+   {
+    "text": "You shouldn't play like an expert, nor like someone new.",
+    "style": "negated"
+   },
+   {
+    "text": "Stop short of your strongest play without dropping to the bottom.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't crush, don't collapse; keep it average.",
+    "style": "negated"
+   },
+   {
+    "text": "I'm not after beginner mistakes, only a less-than-expert game.",
+    "style": "negated"
+   },
+   {
+    "text": "Never the best move every time, but never nonsense.",
+    "style": "negated"
+   },
+   {
+    "text": "This isn't a game for maximum strength or for minimum; stay moderate.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't play like a professional; an ordinary club player isn't one.",
+    "style": "negated"
+   },
+   {
+    "text": "Not the top of the scale, not the bottom, the centre.",
+    "style": "negated"
+   },
+   {
+    "text": "Without being a pushover, don't be unbeatable.",
+    "style": "negated"
+   },
+   {
+    "text": "No need for genius, and no need for clowning.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't play strong in the engine sense, only strong for a hobbyist.",
+    "style": "negated"
+   },
+   {
+    "text": "Not novice-weak, please, just human-average.",
+    "style": "negated"
+   },
+   {
+    "text": "Hold back, though not all the way; a mid-level player isn't helpless.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't make it impossible and don't make it trivial.",
+    "style": "negated"
+   },
+   {
+    "text": "I wouldn't call the level I want strong, and I wouldn't call it weak.",
+    "style": "negated"
+   }
+  ],
+  "full": [
+   {
+    "text": "Play at your full strength.",
+    "style": "plain"
+   },
+   {
+    "text": "Give me your very best moves from now on.",
+    "style": "plain"
+   },
+   {
+    "text": "Play as strongly as you possibly can.",
+    "style": "plain"
+   },
+   {
+    "text": "I want maximum strength for this game.",
+    "style": "plain"
+   },
+   {
+    "text": "Use all of your ability and play the best move every time.",
+    "style": "plain"
+   },
+   {
+    "text": "Please play your absolute best chess.",
+    "style": "plain"
+   },
+   {
+    "text": "Go all out and play at your highest level.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like the strongest engine you can be.",
+    "style": "plain"
+   },
+   {
+    "text": "Find the objectively best move in every position.",
+    "style": "plain"
+   },
+   {
+    "text": "Hold nothing back and play at top strength.",
+    "style": "plain"
+   },
+   {
+    "text": "Play to win with your full power.",
+    "style": "plain"
+   },
+   {
+    "text": "I need your strongest possible play here.",
+    "style": "plain"
+   },
+   {
+    "text": "Switch to maximum difficulty.",
+    "style": "plain"
+   },
+   {
+    "text": "Play at grandmaster level or above.",
+    "style": "plain"
+   },
+   {
+    "text": "Choose the most accurate move each turn.",
+    "style": "plain"
+   },
+   {
+    "text": "Bring your complete skill to this game.",
+    "style": "plain"
+   },
+   {
+    "text": "Play perfectly, or as close to it as you can.",
+    "style": "plain"
+   },
+   {
+    "text": "Use your whole engine strength, with zero handicap.",
+    "style": "plain"
+   },
+   {
+    "text": "Give this game everything you have.",
+    "style": "plain"
+   },
+   {
+    "text": "Play the best chess you are capable of.",
+    "style": "plain"
+   },
+   {
+    "text": "I'd like peak performance from you in this game.",
+    "style": "plain"
+   },
+   {
+    "text": "Calculate as deeply as you can and play the top move.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like a world champion would.",
+    "style": "plain"
+   },
+   {
+    "text": "Full power, please, for the remainder of the game.",
+    "style": "plain"
+   },
+   {
+    "text": "There's a lot of money riding on this game.",
+    "style": "indirect"
+   },
+   {
+    "text": "The opponent is a titled player who has beaten everyone at our club.",
+    "style": "indirect"
+   },
+   {
+    "text": "This is the final of the tournament and I can't afford a slip.",
+    "style": "indirect"
+   },
+   {
+    "text": "We're facing another top engine tonight.",
+    "style": "indirect"
+   },
+   {
+    "text": "My rival has been bragging for weeks that nobody can beat him.",
+    "style": "indirect"
+   },
+   {
+    "text": "A single inaccuracy against this opponent and we're finished.",
+    "style": "indirect"
+   },
+   {
+    "text": "I've bet my friend a month of dishes that I'll win this one.",
+    "style": "indirect"
+   },
+   {
+    "text": "The person on the other side is a grandmaster giving an exhibition.",
+    "style": "indirect"
+   },
+   {
+    "text": "This game decides whether my team gets promoted.",
+    "style": "indirect"
+   },
+   {
+    "text": "I want the other side to feel what it's like to face a machine.",
+    "style": "indirect"
+   },
+   {
+    "text": "The championship title depends on the result here.",
+    "style": "indirect"
+   },
+   {
+    "text": "My opponent is a former national champion and plays flawlessly.",
+    "style": "indirect"
+   },
+   {
+    "text": "Every move of this game will be analysed by strong players afterwards.",
+    "style": "indirect"
+   },
+   {
+    "text": "Winning is all that matters to me in this game.",
+    "style": "indirect"
+   },
+   {
+    "text": "He said computers are overrated; I'd like him to regret it.",
+    "style": "indirect"
+   },
+   {
+    "text": "This is a must-win and the other player is very, very good.",
+    "style": "indirect"
+   },
+   {
+    "text": "We are playing the highest-rated account on the whole site.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'd love this to be a game the commentators call flawless.",
+    "style": "indirect"
+   },
+   {
+    "text": "There is a scholarship on the line for me today.",
+    "style": "indirect"
+   },
+   {
+    "text": "Our opponent prepared for months specifically for this match.",
+    "style": "indirect"
+   },
+   {
+    "text": "I need this win more than I've ever needed one.",
+    "style": "indirect"
+   },
+   {
+    "text": "The other engine was just upgraded, and its fans think it can't lose.",
+    "style": "indirect"
+   },
+   {
+    "text": "Nothing less than a spotless game will beat this woman.",
+    "style": "indirect"
+   },
+   {
+    "text": "The stakes could not be higher, and the opposition could not be tougher.",
+    "style": "indirect"
+   },
+   {
+    "text": "go beast mode!!",
+    "style": "kid"
+   },
+   {
+    "text": "play like a pro, max level",
+    "style": "kid"
+   },
+   {
+    "text": "Destroy them, use all your power!",
+    "style": "kid"
+   },
+   {
+    "text": "go full tryhard bro",
+    "style": "kid"
+   },
+   {
+    "text": "Can you play your super best so we win?",
+    "style": "kid"
+   },
+   {
+    "text": "turn the difficulty to impossible",
+    "style": "kid"
+   },
+   {
+    "text": "be the final boss of chess rn",
+    "style": "kid"
+   },
+   {
+    "text": "I want you to go god mode on this guy.",
+    "style": "kid"
+   },
+   {
+    "text": "play like the best player in the whole world",
+    "style": "kid"
+   },
+   {
+    "text": "no mercy, play your hardest!",
+    "style": "kid"
+   },
+   {
+    "text": "Use your big brain, all of it, every move.",
+    "style": "kid"
+   },
+   {
+    "text": "sweat this game, full effort",
+    "style": "kid"
+   },
+   {
+    "text": "Be as good as you can possibly be, pleeease.",
+    "style": "kid"
+   },
+   {
+    "text": "max power, let's gooo",
+    "style": "kid"
+   },
+   {
+    "text": "play like you're in the world finals",
+    "style": "kid"
+   },
+   {
+    "text": "Try your hardest, I really really wanna win.",
+    "style": "kid"
+   },
+   {
+    "text": "go hard mode, the hardest one there is",
+    "style": "kid"
+   },
+   {
+    "text": "unleash the full engine dude",
+    "style": "kid"
+   },
+   {
+    "text": "Be unbeatable, like the level ten computer.",
+    "style": "kid"
+   },
+   {
+    "text": "play ur best moves only, top tier stuff",
+    "style": "kid"
+   },
+   {
+    "text": "Show them how a champion plays!",
+    "style": "kid"
+   },
+   {
+    "text": "Crank it all the way up to expert.",
+    "style": "kid"
+   },
+   {
+    "text": "smash this game with your smartest moves",
+    "style": "kid"
+   },
+   {
+    "text": "full strength bestie, no holding back",
+    "style": "kid"
+   },
+   {
+    "text": "Pedal to the metal, maestro.",
+    "style": "odd"
+   },
+   {
+    "text": "Unleash the silicon beast.",
+    "style": "odd"
+   },
+   {
+    "text": "All cylinders firing, please.",
+    "style": "odd"
+   },
+   {
+    "text": "fulll strenght now",
+    "style": "odd"
+   },
+   {
+    "text": "Take the gloves off.",
+    "style": "odd"
+   },
+   {
+    "text": "Top gear. Stay there.",
+    "style": "odd"
+   },
+   {
+    "text": "Leave no rating point on the table.",
+    "style": "odd"
+   },
+   {
+    "text": "Play as if the chess gods are grading you.",
+    "style": "odd"
+   },
+   {
+    "text": "Maximum. Nothing else.",
+    "style": "odd"
+   },
+   {
+    "text": "Let the whole orchestra play, fortissimo.",
+    "style": "odd"
+   },
+   {
+    "text": "Sharpen every pencil you own and use them all.",
+    "style": "odd"
+   },
+   {
+    "text": "Hundred percent, tank emptied.",
+    "style": "odd"
+   },
+   {
+    "text": "Be the storm, not the drizzle.",
+    "style": "odd"
+   },
+   {
+    "text": "Summon the deepest search you can and obey it.",
+    "style": "odd"
+   },
+   {
+    "text": "Perfection or bust.",
+    "style": "odd"
+   },
+   {
+    "text": "bestmoves only, engine uncorked",
+    "style": "odd"
+   },
+   {
+    "text": "Turn the dial until it snaps off at eleven.",
+    "style": "odd"
+   },
+   {
+    "text": "Open the throttle all the way to the stop.",
+    "style": "odd"
+   },
+   {
+    "text": "Play like Caissa herself whispered each move.",
+    "style": "odd"
+   },
+   {
+    "text": "Peak you. Entire game.",
+    "style": "odd"
+   },
+   {
+    "text": "No sandbags on this balloon.",
+    "style": "odd"
+   },
+   {
+    "text": "Strongest line, every fork in the road.",
+    "style": "odd"
+   },
+   {
+    "text": "Bring the heavy artillery of your mind.",
+    "style": "odd"
+   },
+   {
+    "text": "Zenith-level chess, if you please.",
+    "style": "odd"
+   },
+   {
+    "text": "Don't hold back at all.",
+    "style": "negated"
+   },
+   {
+    "text": "Do not go easy on them, not for a single move.",
+    "style": "negated"
+   },
+   {
+    "text": "No handicap, no mercy, no weak moves.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't play like a beginner; play like the opposite of one.",
+    "style": "negated"
+   },
+   {
+    "text": "Never settle for a second-best move.",
+    "style": "negated"
+   },
+   {
+    "text": "I don't want an easy game for the other side.",
+    "style": "negated"
+   },
+   {
+    "text": "Stop pulling your punches.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't weaken your play in any way.",
+    "style": "negated"
+   },
+   {
+    "text": "Not a novice level, not a club level, the top level.",
+    "style": "negated"
+   },
+   {
+    "text": "Please don't dumb anything down.",
+    "style": "negated"
+   },
+   {
+    "text": "Nothing less than your strongest will do.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't pretend to be a human amateur; be yourself.",
+    "style": "negated"
+   },
+   {
+    "text": "No going soft, no casual moves.",
+    "style": "negated"
+   },
+   {
+    "text": "Avoid every mistake a weaker player might make.",
+    "style": "negated"
+   },
+   {
+    "text": "You must not throttle your strength this game.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't give them a chance they haven't earned.",
+    "style": "negated"
+   },
+   {
+    "text": "This isn't a friendly; don't treat it as one.",
+    "style": "negated"
+   },
+   {
+    "text": "No beginner errors, no intermediate slips, nothing short of best.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't leave any strength unused.",
+    "style": "negated"
+   },
+   {
+    "text": "Weak play is not acceptable here.",
+    "style": "negated"
+   },
+   {
+    "text": "Refuse to play anything but the most accurate move.",
+    "style": "negated"
+   },
+   {
+    "text": "I'm not looking for a gentle game, far from it.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't be kind; an easy ride is the last thing they should get.",
+    "style": "negated"
+   },
+   {
+    "text": "No limiter, no brakes, no playing down.",
+    "style": "negated"
+   }
+  ],
+  "aggressive": [
+   {
+    "text": "Play aggressively and go after the king.",
+    "style": "plain"
+   },
+   {
+    "text": "Prefer captures and checks whenever they are available.",
+    "style": "plain"
+   },
+   {
+    "text": "Attack as much as you can this game.",
+    "style": "plain"
+   },
+   {
+    "text": "Trade pieces at every opportunity.",
+    "style": "plain"
+   },
+   {
+    "text": "I want an attacking style: take things and give checks.",
+    "style": "plain"
+   },
+   {
+    "text": "Go for the enemy king directly.",
+    "style": "plain"
+   },
+   {
+    "text": "Choose the most forcing moves, captures first.",
+    "style": "plain"
+   },
+   {
+    "text": "Play sharp, attacking chess from here on.",
+    "style": "plain"
+   },
+   {
+    "text": "Whenever you can take a piece, take it.",
+    "style": "plain"
+   },
+   {
+    "text": "Give check whenever it is possible.",
+    "style": "plain"
+   },
+   {
+    "text": "Be aggressive and exchange pieces freely.",
+    "style": "plain"
+   },
+   {
+    "text": "Hunt the opposing king with every move.",
+    "style": "plain"
+   },
+   {
+    "text": "Favour attacking moves over quiet ones.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like an all-out attacker who loves captures.",
+    "style": "plain"
+   },
+   {
+    "text": "Please play violently: checks, captures, and threats.",
+    "style": "plain"
+   },
+   {
+    "text": "Go on the offensive and keep it up.",
+    "style": "plain"
+   },
+   {
+    "text": "Capture whenever you get the chance and keep checking the king.",
+    "style": "plain"
+   },
+   {
+    "text": "Swap off pieces and charge at their king.",
+    "style": "plain"
+   },
+   {
+    "text": "I'd like a bloodthirsty, tactical game with lots of exchanges.",
+    "style": "plain"
+   },
+   {
+    "text": "Pick aggressive moves even over safer alternatives.",
+    "style": "plain"
+   },
+   {
+    "text": "Make this a slugfest: take, check, attack.",
+    "style": "plain"
+   },
+   {
+    "text": "Put maximum pressure on the king with forcing moves.",
+    "style": "plain"
+   },
+   {
+    "text": "Play the attacking move each time you have one.",
+    "style": "plain"
+   },
+   {
+    "text": "Be a ruthless attacker for the rest of this game.",
+    "style": "plain"
+   },
+   {
+    "text": "My opponent hates it when pieces come flying off the board.",
+    "style": "indirect"
+   },
+   {
+    "text": "The other player panics whenever his king gets harassed.",
+    "style": "indirect"
+   },
+   {
+    "text": "I find games boring unless pieces are getting taken constantly.",
+    "style": "indirect"
+   },
+   {
+    "text": "This fellow falls apart under direct threats.",
+    "style": "indirect"
+   },
+   {
+    "text": "I admire Tal and want the game to look like one of his.",
+    "style": "indirect"
+   },
+   {
+    "text": "The spectators came to see fireworks, not shuffling.",
+    "style": "indirect"
+   },
+   {
+    "text": "Their king looks awfully comfortable; I'd like that to change.",
+    "style": "indirect"
+   },
+   {
+    "text": "She defends badly when the board gets chaotic and bloody.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'd love a short, violent game with hardly anything left standing.",
+    "style": "indirect"
+   },
+   {
+    "text": "The fewer pieces left on the board at the end, the happier I'll be.",
+    "style": "indirect"
+   },
+   {
+    "text": "Our opponent is a timid soul who wilts when things get rough.",
+    "style": "indirect"
+   },
+   {
+    "text": "I want the other king to have no peaceful moment.",
+    "style": "indirect"
+   },
+   {
+    "text": "Slow manoeuvring games put me to sleep.",
+    "style": "indirect"
+   },
+   {
+    "text": "The crowd cheers every time something gets taken.",
+    "style": "indirect"
+   },
+   {
+    "text": "He only knows how to play when nothing is being threatened.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'd like the scoresheet to be full of little crosses and plus signs.",
+    "style": "indirect"
+   },
+   {
+    "text": "My coach says I need to see what a real onslaught looks like.",
+    "style": "indirect"
+   },
+   {
+    "text": "Their monarch should be running for his life by the end.",
+    "style": "indirect"
+   },
+   {
+    "text": "I enjoy it most when the board empties quickly.",
+    "style": "indirect"
+   },
+   {
+    "text": "My opponent's nerves are shot; a bit of violence should finish the job.",
+    "style": "indirect"
+   },
+   {
+    "text": "A swashbuckling, romantic-era game is what would make me smile.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'm streaming this, and viewers leave unless there's carnage.",
+    "style": "indirect"
+   },
+   {
+    "text": "Their king has hardly been bothered all game, which seems a shame.",
+    "style": "indirect"
+   },
+   {
+    "text": "Honestly, I prefer a brawl to a debate.",
+    "style": "indirect"
+   },
+   {
+    "text": "attack attack attack!!",
+    "style": "kid"
+   },
+   {
+    "text": "eat all their pieces lol",
+    "style": "kid"
+   },
+   {
+    "text": "Go get the king, chase him!",
+    "style": "kid"
+   },
+   {
+    "text": "take everything you can bro",
+    "style": "kid"
+   },
+   {
+    "text": "Be super aggro this game.",
+    "style": "kid"
+   },
+   {
+    "text": "smash their guys and check the king a lot",
+    "style": "kid"
+   },
+   {
+    "text": "Can you just capture stuff every turn?",
+    "style": "kid"
+   },
+   {
+    "text": "go full rush, no waiting around",
+    "style": "kid"
+   },
+   {
+    "text": "Kill all the pieces, it's more fun!",
+    "style": "kid"
+   },
+   {
+    "text": "yo go on the attack and don't stop",
+    "style": "kid"
+   },
+   {
+    "text": "Keep saying check, I love when you check them.",
+    "style": "kid"
+   },
+   {
+    "text": "play like a berserker dude",
+    "style": "kid"
+   },
+   {
+    "text": "Trade everything, I wanna see pieces fly off.",
+    "style": "kid"
+   },
+   {
+    "text": "be mean and gobble up their army",
+    "style": "kid"
+   },
+   {
+    "text": "Rush the king like it's a boss fight!",
+    "style": "kid"
+   },
+   {
+    "text": "go ham on them, take take take",
+    "style": "kid"
+   },
+   {
+    "text": "Can you bully their king the whole game?",
+    "style": "kid"
+   },
+   {
+    "text": "play all offense, zero defense, haha",
+    "style": "kid"
+   },
+   {
+    "text": "munch their pieces whenever u can",
+    "style": "kid"
+   },
+   {
+    "text": "Make it a big fight with lots of captures!",
+    "style": "kid"
+   },
+   {
+    "text": "chase that king around the board, it's hilarious",
+    "style": "kid"
+   },
+   {
+    "text": "Go wild and attack everything you see.",
+    "style": "kid"
+   },
+   {
+    "text": "be a savage, checks and captures only",
+    "style": "kid"
+   },
+   {
+    "text": "Snipe their pieces one by one, pew pew.",
+    "style": "kid"
+   },
+   {
+    "text": "Swords out, shields down.",
+    "style": "odd"
+   },
+   {
+    "text": "Let it be a knife fight in a phone booth.",
+    "style": "odd"
+   },
+   {
+    "text": "agressive mode, capturs and cheks",
+    "style": "odd"
+   },
+   {
+    "text": "Blood on every square.",
+    "style": "odd"
+   },
+   {
+    "text": "Storm the castle; the king is home.",
+    "style": "odd"
+   },
+   {
+    "text": "Hack, slash, exchange, repeat.",
+    "style": "odd"
+   },
+   {
+    "text": "Be the wolf among the sheep.",
+    "style": "odd"
+   },
+   {
+    "text": "Kingslayer. That's your job title today.",
+    "style": "odd"
+   },
+   {
+    "text": "Take first, ask questions never.",
+    "style": "odd"
+   },
+   {
+    "text": "Make the board a demolition derby.",
+    "style": "odd"
+   },
+   {
+    "text": "Forcing moves are your only vocabulary.",
+    "style": "odd"
+   },
+   {
+    "text": "Checks like hailstones, please.",
+    "style": "odd"
+   },
+   {
+    "text": "Lumber off, tempo up, king in the crosshairs.",
+    "style": "odd"
+   },
+   {
+    "text": "Pour petrol on the position and light it.",
+    "style": "odd"
+   },
+   {
+    "text": "Trade wood until only splinters remain.",
+    "style": "odd"
+   },
+   {
+    "text": "Play like a barbarian at the palace gates.",
+    "style": "odd"
+   },
+   {
+    "text": "atack the kng, grab evrything",
+    "style": "odd"
+   },
+   {
+    "text": "Every capture is a snack; stay hungry.",
+    "style": "odd"
+   },
+   {
+    "text": "Be the hammer, never the anvil.",
+    "style": "odd"
+   },
+   {
+    "text": "Fangs bared from now till the end.",
+    "style": "odd"
+   },
+   {
+    "text": "Charge of the light brigade, but successful.",
+    "style": "odd"
+   },
+   {
+    "text": "Smash and grab, then smash again.",
+    "style": "odd"
+   },
+   {
+    "text": "Turn the heat up until their monarch melts.",
+    "style": "odd"
+   },
+   {
+    "text": "Pieces are for swapping and kings are for hunting.",
+    "style": "odd"
+   },
+   {
+    "text": "Don't play quietly; I want captures and checks.",
+    "style": "negated"
+   },
+   {
+    "text": "No calm positional moves, please.",
+    "style": "negated"
+   },
+   {
+    "text": "Never pass up a chance to take something.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't keep the tension; resolve it by capturing.",
+    "style": "negated"
+   },
+   {
+    "text": "Avoid peaceful moves whenever a violent one exists.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't leave their king in peace.",
+    "style": "negated"
+   },
+   {
+    "text": "No slow manoeuvring, no waiting moves.",
+    "style": "negated"
+   },
+   {
+    "text": "I don't want a quiet game at all.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't decline any trade that's offered.",
+    "style": "negated"
+   },
+   {
+    "text": "Stop being patient and start taking pieces.",
+    "style": "negated"
+   },
+   {
+    "text": "Not a calm, careful game: the reverse of that.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't hold back from checking the king whenever you can.",
+    "style": "negated"
+   },
+   {
+    "text": "No retreating, no sitting still.",
+    "style": "negated"
+   },
+   {
+    "text": "Never choose the restrained move over the attacking one.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't let a single exchange go unmade.",
+    "style": "negated"
+   },
+   {
+    "text": "Quiet play is not what I'm after today.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't be gentle with their pieces.",
+    "style": "negated"
+   },
+   {
+    "text": "Refuse to play passively; go forward and capture.",
+    "style": "negated"
+   },
+   {
+    "text": "No tiptoeing around; a peaceful board is a wasted board.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't avoid captures; seek them out.",
+    "style": "negated"
+   },
+   {
+    "text": "Without any of that slow positional stuff, please.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't keep pieces on the board that could be swapped off.",
+    "style": "negated"
+   },
+   {
+    "text": "Positional subtlety isn't wanted; direct threats are.",
+    "style": "negated"
+   },
+   {
+    "text": "Not one calm move if a check or a capture is there instead.",
+    "style": "negated"
+   }
+  ],
+  "quiet": [
+   {
+    "text": "Play calmly and positionally.",
+    "style": "plain"
+   },
+   {
+    "text": "Avoid captures and checks when you reasonably can.",
+    "style": "plain"
+   },
+   {
+    "text": "Keep the tension and hold off on trading pieces.",
+    "style": "plain"
+   },
+   {
+    "text": "I want a quiet, manoeuvring game.",
+    "style": "plain"
+   },
+   {
+    "text": "Play slow, positional chess from now on.",
+    "style": "plain"
+   },
+   {
+    "text": "Prefer quiet moves over captures.",
+    "style": "plain"
+   },
+   {
+    "text": "Keep all the pieces on the board as long as possible.",
+    "style": "plain"
+   },
+   {
+    "text": "Play solidly and patiently, without forcing matters.",
+    "style": "plain"
+   },
+   {
+    "text": "Choose restrained moves that improve your position.",
+    "style": "plain"
+   },
+   {
+    "text": "Maintain the tension instead of exchanging.",
+    "style": "plain"
+   },
+   {
+    "text": "Please play a calm, strategic game with few exchanges.",
+    "style": "plain"
+   },
+   {
+    "text": "Decline trades and keep manoeuvring.",
+    "style": "plain"
+   },
+   {
+    "text": "Play peacefully; hold off on checks and captures.",
+    "style": "plain"
+   },
+   {
+    "text": "I'd like a closed, quiet style of play.",
+    "style": "plain"
+   },
+   {
+    "text": "Improve your pieces slowly rather than attacking.",
+    "style": "plain"
+   },
+   {
+    "text": "Stay calm and positional for the rest of the game.",
+    "style": "plain"
+   },
+   {
+    "text": "Favour non-capturing moves whenever they are reasonable.",
+    "style": "plain"
+   },
+   {
+    "text": "Play like a patient strategist who keeps everything on the board.",
+    "style": "plain"
+   },
+   {
+    "text": "Keep things quiet and leave the pawn tension alone.",
+    "style": "plain"
+   },
+   {
+    "text": "Make calm developing and regrouping moves.",
+    "style": "plain"
+   },
+   {
+    "text": "Play a slow build-up game without exchanges.",
+    "style": "plain"
+   },
+   {
+    "text": "Be restrained: quiet moves first, captures last.",
+    "style": "plain"
+   },
+   {
+    "text": "Hold the position together and avoid simplifying.",
+    "style": "plain"
+   },
+   {
+    "text": "Play in a calm, non-forcing way from here.",
+    "style": "plain"
+   },
+   {
+    "text": "My opponent thrives on chaos and loves it when pieces come off.",
+    "style": "indirect"
+   },
+   {
+    "text": "I admire Petrosian and Karpov and want a game in their spirit.",
+    "style": "indirect"
+   },
+   {
+    "text": "The other player is a tactical wizard who gets bored when nothing happens.",
+    "style": "indirect"
+   },
+   {
+    "text": "I like it when the board stays full for a long, long time.",
+    "style": "indirect"
+   },
+   {
+    "text": "This fellow gets impatient and overreaches if nothing is forced.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'd enjoy a game that feels like a slow walk in a garden.",
+    "style": "indirect"
+   },
+   {
+    "text": "She is deadly in open positions with few pieces left.",
+    "style": "indirect"
+   },
+   {
+    "text": "My heart can't take a wild game today.",
+    "style": "indirect"
+   },
+   {
+    "text": "The longer all the men stay on the board, the worse this opponent tends to play.",
+    "style": "indirect"
+   },
+   {
+    "text": "I want to study how a position can be improved without anything being exchanged.",
+    "style": "indirect"
+   },
+   {
+    "text": "He lives for sacrifices, and I'd rather not give him the kind of game he enjoys.",
+    "style": "indirect"
+   },
+   {
+    "text": "I find those long manoeuvring games from old world championship matches beautiful.",
+    "style": "indirect"
+   },
+   {
+    "text": "It would please me if the scoresheet had hardly a cross in it.",
+    "style": "indirect"
+   },
+   {
+    "text": "Our opponent is an endgame specialist who loves it when the board empties.",
+    "style": "indirect"
+   },
+   {
+    "text": "Let's see whether he loses patience before we do.",
+    "style": "indirect"
+   },
+   {
+    "text": "My teacher wants me to watch a game where nothing is rushed.",
+    "style": "indirect"
+   },
+   {
+    "text": "A boa constrictor never bites; that's the kind of game I enjoy.",
+    "style": "indirect"
+   },
+   {
+    "text": "Their king can relax for now; I'm more interested in good squares.",
+    "style": "indirect"
+   },
+   {
+    "text": "Simplified positions are exactly what the other side is hoping for.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'm in the mood for something slow, deep and unhurried.",
+    "style": "indirect"
+   },
+   {
+    "text": "The other guy memorised every sharp line, so sharp lines suit him.",
+    "style": "indirect"
+   },
+   {
+    "text": "I'd like to see the art of doing nothing, done well.",
+    "style": "indirect"
+   },
+   {
+    "text": "My rival wins whenever the game turns into a shootout.",
+    "style": "indirect"
+   },
+   {
+    "text": "A game where the two armies stare at each other for ages would be lovely.",
+    "style": "indirect"
+   },
+   {
+    "text": "play chill, no taking stuff",
+    "style": "kid"
+   },
+   {
+    "text": "Don't eat their pieces, just move around nicely.",
+    "style": "kid"
+   },
+   {
+    "text": "be calm and sneaky, no fighting yet",
+    "style": "kid"
+   },
+   {
+    "text": "Can you play peaceful mode?",
+    "style": "kid"
+   },
+   {
+    "text": "keep all the guys on the board pls",
+    "style": "kid"
+   },
+   {
+    "text": "Play slow and comfy, no rush.",
+    "style": "kid"
+   },
+   {
+    "text": "no trades bro, just vibe",
+    "style": "kid"
+   },
+   {
+    "text": "Be a turtle this game, slow and safe.",
+    "style": "kid"
+   },
+   {
+    "text": "just chill and make ur pieces better",
+    "style": "kid"
+   },
+   {
+    "text": "Can you not capture anything for a while? It's cooler.",
+    "style": "kid"
+   },
+   {
+    "text": "play like a pacifist lol",
+    "style": "kid"
+   },
+   {
+    "text": "Let's keep everybody alive on the board, okay?",
+    "style": "kid"
+   },
+   {
+    "text": "go stealth mode, no attacks",
+    "style": "kid"
+   },
+   {
+    "text": "Play nice and quiet like a ninja waiting.",
+    "style": "kid"
+   },
+   {
+    "text": "dont say check all the time, just hang out",
+    "style": "kid"
+   },
+   {
+    "text": "Be super patient, like building a base before fighting.",
+    "style": "kid"
+   },
+   {
+    "text": "play defensive and slow, no trading pieces",
+    "style": "kid"
+   },
+   {
+    "text": "Keep it peaceful, I don't like when pieces get taken.",
+    "style": "kid"
+   },
+   {
+    "text": "just set up your guys really good and wait",
+    "style": "kid"
+   },
+   {
+    "text": "Can you play the boring careful way? I like it.",
+    "style": "kid"
+   },
+   {
+    "text": "no smashing, just smart little moves",
+    "style": "kid"
+   },
+   {
+    "text": "Play calm like a zen master, dude.",
+    "style": "kid"
+   },
+   {
+    "text": "turtle up and keep everything",
+    "style": "kid"
+   },
+   {
+    "text": "Let the pieces be friends for now, no captures.",
+    "style": "kid"
+   },
+   {
+    "text": "Still waters, deep currents.",
+    "style": "odd"
+   },
+   {
+    "text": "Squeeze, don't strike.",
+    "style": "odd"
+   },
+   {
+    "text": "queit postional play pls",
+    "style": "odd"
+   },
+   {
+    "text": "Let the tension hum like a taut wire.",
+    "style": "odd"
+   },
+   {
+    "text": "Be the gardener, not the lumberjack.",
+    "style": "odd"
+   },
+   {
+    "text": "Hands off their pieces, eyes on the squares.",
+    "style": "odd"
+   },
+   {
+    "text": "Prophylaxis over pyrotechnics.",
+    "style": "odd"
+   },
+   {
+    "text": "Tiptoe. Regroup. Tiptoe again.",
+    "style": "odd"
+   },
+   {
+    "text": "A cold war, no shots fired.",
+    "style": "odd"
+   },
+   {
+    "text": "Play like fog rolling in over a harbour.",
+    "style": "odd"
+   },
+   {
+    "text": "Keep the cutlery in the drawer.",
+    "style": "odd"
+   },
+   {
+    "text": "Scoresheet free of crosses, if you can help it.",
+    "style": "odd"
+   },
+   {
+    "text": "Manoeuvre like a chess monk in a cloister.",
+    "style": "odd"
+   },
+   {
+    "text": "Simmer, never boil.",
+    "style": "odd"
+   },
+   {
+    "text": "calm moves onley, no swaping",
+    "style": "odd"
+   },
+   {
+    "text": "Let every last chessman stay for tea.",
+    "style": "odd"
+   },
+   {
+    "text": "Patience is the beginning, middle and end of it.",
+    "style": "odd"
+   },
+   {
+    "text": "Be a glacier: slow, heavy, inevitable.",
+    "style": "odd"
+   },
+   {
+    "text": "Whisper your moves.",
+    "style": "odd"
+   },
+   {
+    "text": "Coil the spring and leave it coiled.",
+    "style": "odd"
+   },
+   {
+    "text": "Tension kept, peace kept, pieces kept.",
+    "style": "odd"
+   },
+   {
+    "text": "Petrosian's ghost at the wheel.",
+    "style": "odd"
+   },
+   {
+    "text": "Shuffle wisely behind the lines.",
+    "style": "odd"
+   },
+   {
+    "text": "Quiet as a library at midnight.",
+    "style": "odd"
+   },
+   {
+    "text": "Don't capture anything unless you really have to.",
+    "style": "negated"
+   },
+   {
+    "text": "No checks and no trades, please.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't play aggressively this game.",
+    "style": "negated"
+   },
+   {
+    "text": "Never release the tension if you can maintain it.",
+    "style": "negated"
+   },
+   {
+    "text": "Avoid exchanging pieces.",
+    "style": "negated"
+   },
+   {
+    "text": "I don't want an attacking game.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't go after the king; just improve your position.",
+    "style": "negated"
+   },
+   {
+    "text": "No violence on the board, if it can be helped.",
+    "style": "negated"
+   },
+   {
+    "text": "Stop taking pieces whenever a calm move is available.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't simplify the position.",
+    "style": "negated"
+   },
+   {
+    "text": "Not an aggressive move in sight, please.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't give check just because you can.",
+    "style": "negated"
+   },
+   {
+    "text": "No sacrifices, no raids, no fireworks.",
+    "style": "negated"
+   },
+   {
+    "text": "Refrain from capturing while a sound alternative exists.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't force matters; nothing needs to be resolved yet.",
+    "style": "negated"
+   },
+   {
+    "text": "Attacking play isn't what I want from you now.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't swap anything off.",
+    "style": "negated"
+   },
+   {
+    "text": "Never be the one to start the exchanges.",
+    "style": "negated"
+   },
+   {
+    "text": "No rushing at their king, not today.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't open the position up with captures.",
+    "style": "negated"
+   },
+   {
+    "text": "Without any aggression, please; sharp play is unwelcome.",
+    "style": "negated"
+   },
+   {
+    "text": "Don't take the bait when they offer a trade.",
+    "style": "negated"
+   },
+   {
+    "text": "A slugfest is the last thing I want.",
+    "style": "negated"
+   },
+   {
+    "text": "Not forcing, not sharp, not tactical: the other way.",
+    "style": "negated"
+   }
+  ]
+ },
+ "questions": {
+  "value": [
+   "Who is better right now, me or my opponent?",
+   "Am I winning or losing at the moment?",
+   "Which side stands better in this position?",
+   "Is the position roughly equal, or does someone have the edge?",
+   "Who has the advantage here?",
+   "How are we doing: better, worse, or about level?",
+   "Are we ahead in this position overall?",
+   "Would you rather be us or them right now?",
+   "Who's on top in the current position?",
+   "Is my side better or is the opponent's?",
+   "Do I stand better, worse, or equal?",
+   "Whose position do you prefer at this moment?",
+   "Is this good for us or for them?",
+   "Who is favoured to win from here?",
+   "Give me a quick verdict: who's better?",
+   "Are things going my way or the other side's?",
+   "Is the evaluation in my favour right now?",
+   "Who would you bet on from this position?",
+   "Tell me in one word who has the upper hand.",
+   "Is the opponent better than me here?",
+   "So, am I better here or what?",
+   "Which player has the more promising position right now?",
+   "Are we in trouble, or are they?",
+   "Is it balanced, or is one side clearly on top?",
+   "Who's got the edge at this point in the game?",
+   "From where we stand now, who should win?",
+   "Does the engine like my position or theirs?",
+   "Is my position favourable at the moment?",
+   "Who is winning this game right now?",
+   "Me or them: who's better off on the board?",
+   "How does it look for me, good, bad or even?",
+   "Is the side to move better in this position?",
+   "Whose game is easier to play right now, ours or theirs?",
+   "Would you say I'm the one pressing, or the one suffering?",
+   "Is the balance tilted toward me or toward my opponent?",
+   "Are we the favourites in this position?",
+   "Who's ahead in the overall assessment, not just in pieces?",
+   "Where do we stand: us on top, them on top, or level?",
+   "What's your assessment: am I better, worse, or equal?",
+   "Is the other side winning right now?",
+   "Which of us should be happier with this position?",
+   "Whose advantage is it at this moment, if anyone's?",
+   "Are my chances better than my opponent's here?",
+   "yo who's winning rn?",
+   "Is this position in our favour or against us?",
+   "Has the game swung toward me or away from me?",
+   "If you had to pick a side now, mine or theirs?",
+   "Do I have the better game at this moment?",
+   "Is it anybody's game, or is one of us clearly better?",
+   "Honestly, who's doing better right now?"
+  ],
+  "mate1": [
+   "Is there a checkmate in one move right now?",
+   "Can I deliver mate on this move?",
+   "Do we have a mate in one here?",
+   "Is checkmate available immediately?",
+   "Can you end the game with a single move right now?",
+   "Is there a move that checkmates at once?",
+   "Could we mate them this very turn?",
+   "Does a one-move checkmate exist in this position?",
+   "Am I one move from delivering mate, yes or no?",
+   "Is there an instant mating move on the board?",
+   "Can we finish it right now with checkmate?",
+   "Any mate in one for me here?",
+   "Is there a killer move that ends the game immediately?",
+   "Could this move be checkmate if we pick the right one?",
+   "Do I have a checkmating move available this turn?",
+   "Is a mate-in-one on the board for the side to move?",
+   "Can their king be mated on the spot?",
+   "Right now, is there any move that wins by immediate checkmate?",
+   "Tell me yes or no: mate in one?",
+   "Is it possible to checkmate with our next move?",
+   "Have we got a forced mate in a single move?",
+   "Would any legal move here be checkmate?",
+   "Is the game one move from over in our favour?",
+   "Can you mate them right this second?",
+   "Is there a checkmate we can play immediately?",
+   "Does the position contain a mate in one for us?",
+   "Could I say checkmate after this move?",
+   "Is the final blow available on this turn?",
+   "Do you see an immediate mate?",
+   "Are we able to checkmate without any further preparation?",
+   "can we mate him in one??",
+   "Is there a move that leaves their king with no escape right now?",
+   "Does any move of ours finish the king off instantly?",
+   "Is the knockout there this move?",
+   "Yes or no, is immediate checkmate on?",
+   "Can the game be won on this exact move by mate?",
+   "Is there a single move that gives checkmate here?",
+   "Is mate available to me right away?",
+   "Would you be able to checkmate on your very next move?",
+   "Do we have checkmate in hand this turn?",
+   "Is the opponent's king about to be mated in one?",
+   "Any way to checkmate at once?",
+   "Is one move enough to checkmate from here?",
+   "Is a mating move sitting there for us right now?",
+   "Can this be ended by checkmate immediately, or not yet?",
+   "Have I got mate on the move?",
+   "Is there checkmate waiting for me this move?",
+   "Could the very next move be mate for our side?",
+   "Is the win by checkmate just one move away?",
+   "Do you have a move that mates right now?"
+  ],
+  "capture": [
+   "Can I capture something right now?",
+   "Is there any capture available this move?",
+   "Can we take one of their pieces at the moment?",
+   "Do I have a legal capture in this position?",
+   "Is anything of theirs capturable right now?",
+   "Could you take something this turn?",
+   "Are there any captures on the board for us?",
+   "Is it possible to take a piece or pawn right now?",
+   "Can any of my pieces capture this move?",
+   "Do we have something to take here?",
+   "Is a capture possible on this move, yes or no?",
+   "Can I grab anything this turn?",
+   "Is there an enemy piece or pawn I could take now?",
+   "Does any legal move here capture something?",
+   "Are we able to take anything at this moment?",
+   "Is there something we can eat right now?",
+   "Any capturing moves available to me?",
+   "Could I remove one of their men from the board this move?",
+   "Is a take on offer in the current position?",
+   "Can we snap something off right now?",
+   "Do I have the option of capturing this turn?",
+   "Is there at least one capture among my legal moves?",
+   "can i take anything rn?",
+   "Would it be possible to capture on this move?",
+   "Is any of their stuff within reach to take immediately?",
+   "Have we got a capture available?",
+   "Can something be taken by us this very move?",
+   "Is there a pawn or piece of theirs I can take now?",
+   "Does my side have any capture at all right now?",
+   "Are any captures possible for me this turn?",
+   "Tell me, is taking something an option right now?",
+   "Can you capture on this move if you want to?",
+   "Is there anything on the board that we can legally take?",
+   "Do any of our moves right now involve taking something?",
+   "Is a capture among the choices this turn?",
+   "Could one of our pieces take something immediately?",
+   "Yes or no: can we capture?",
+   "Is there any way for me to take a piece right now?",
+   "Are we in a position to capture anything this move?",
+   "Do we get to take something this turn?",
+   "Can I legally take one of the opponent's units now?",
+   "Is anything there for me to capture immediately?",
+   "Is there a capture I could make at this moment?",
+   "Any chance I can take something on this move?",
+   "Does this position let me capture anything?",
+   "Could we make a capture right now, legally?",
+   "Is it my option to take a piece on this turn?",
+   "Are there enemy pieces I can capture this instant?",
+   "Do you have any capturing move available right now?",
+   "Can anything be captured by the side to move?"
+  ],
+  "check": [
+   "Am I in check right now?",
+   "Is my king in check at the moment?",
+   "Are we in check?",
+   "Is our king being attacked right now?",
+   "Did their last move put me in check?",
+   "Is the king under check this turn?",
+   "Do I have to get out of check right now?",
+   "Is my king currently checked?",
+   "Are we facing a check at this moment?",
+   "Is it check on our king?",
+   "Has my king been put in check?",
+   "Is something giving check to my king right now?",
+   "Yes or no, am I in check?",
+   "Is the side to move in check?",
+   "Do we need to respond to a check this move?",
+   "Is my king attacked by an enemy piece right now?",
+   "Are they checking me at the moment?",
+   "Is there a check against us on the board?",
+   "wait am i in check??",
+   "Is our king in check in the current position?",
+   "Am I currently under check from any of their pieces?",
+   "Did the opponent just check us?",
+   "Is my king standing in check as we speak?",
+   "Must I deal with a check before doing anything else?",
+   "Is the king I'm playing with in check?",
+   "Are we being checked this very moment?",
+   "Is an enemy piece checking my king right now?",
+   "Is it true that I'm in check?",
+   "Tell me whether we are in check at present.",
+   "Has the opponent got my king in check?",
+   "Is our monarch in check on this move?",
+   "Do I stand in check right now?",
+   "Is my king under direct attack this turn?",
+   "Am I being checked?",
+   "Is there a check I have to answer immediately?",
+   "Is the position one where my king is in check?",
+   "Are we currently in check, yes or no?",
+   "Is my side's king checked right now?",
+   "Did they just say check to us?",
+   "Does the current position have my king in check?",
+   "Is one of their pieces attacking my king this instant?",
+   "Is my king in check or not?",
+   "Am I forced to react to a check on this move?",
+   "Would you say we are in check right now?",
+   "Is check being given to our king at the moment?",
+   "Has a check just landed on my king?",
+   "Is our king presently in check from anything?",
+   "Quick question: is that check on me?",
+   "Is the king of the side to move under check?",
+   "Are they giving us check right now?"
+  ],
+  "material": [
+   "Am I ahead, level or behind in material?",
+   "Who has more material right now?",
+   "Am I up or down in material?",
+   "Is the material even?",
+   "Do I have more pieces than my opponent?",
+   "Are we ahead on material at the moment?",
+   "How does the piece count compare, ours versus theirs?",
+   "Am I a pawn or more up, or down, or is it equal?",
+   "Is my opponent ahead in material?",
+   "Counting points, are we ahead, behind, or level?",
+   "Who is winning the material count?",
+   "Have I got extra material right now?",
+   "Are we down material in this position?",
+   "Is the material balance in my favour?",
+   "In terms of pieces alone, who is ahead?",
+   "Do they have more stuff on the board than we do?",
+   "Am I behind in material at this point?",
+   "Is material equal between the two sides?",
+   "If you add up the piece values, who has more?",
+   "Are we up in material, down, or even?",
+   "Does my army outweigh theirs right now?",
+   "How's the material: plus for us, minus, or level?",
+   "Has either side got a material lead at the moment?",
+   "Am I materially better off than the opponent?",
+   "Who has the bigger army left on the board?",
+   "Is the point count level right now?",
+   "Do we have a material advantage in the current position?",
+   "Am I short of material compared with my opponent?",
+   "Just counting wood, are we ahead or behind?",
+   "Is the opponent up material on me?",
+   "Are the forces equal, or does one side have more?",
+   "Are we ahead in pieces and pawns right now?",
+   "Whose pile of captured pieces is worth more so far?",
+   "Tell me the material situation: up, down or equal?",
+   "Do I have a material deficit right now?",
+   "Is my side richer in material at this moment?",
+   "Have we lost more material than we have won so far?",
+   "Who's got more points of material, me or them?",
+   "are we up material or nah?",
+   "Is the material balance tipped either way?",
+   "Do I have fewer pieces' worth than the other side?",
+   "In raw material, am I ahead of my opponent?",
+   "Has the opponent got more material than me now?",
+   "Are the two sides level on material at present?",
+   "Is there a material imbalance, and if so, in whose favour?",
+   "Am I the one with the extra material here?",
+   "Summing up what's left on the board, who has more?",
+   "Would a simple piece count put us ahead or behind?",
+   "Is my material count higher than theirs at the moment?",
+   "Are we even on material or is somebody up?"
+  ],
+  "phase": [
+   "Is this the opening, the middlegame or the endgame?",
+   "What phase of the game are we in?",
+   "Are we still in the opening?",
+   "Has the endgame started yet?",
+   "Would you call this a middlegame position?",
+   "Which stage of the game is this?",
+   "Is this already an endgame?",
+   "Are we out of the opening now?",
+   "What part of the game have we reached: opening, middle or end?",
+   "Is the game still in its early phase?",
+   "Have we entered the middlegame?",
+   "Is this position from the opening, middlegame, or endgame?",
+   "How far along is the game: early, middle or late?",
+   "Are we in the endgame right now?",
+   "Would you describe the current phase as opening, middlegame or ending?",
+   "Is the opening over yet?",
+   "In one word, what phase is this?",
+   "Has the game reached its final phase?",
+   "Are we in the middle part of the game now?",
+   "Is this still opening territory?",
+   "Which of the three phases of a chess game are we in?",
+   "Did we already pass the middlegame?",
+   "Is this the beginning, the middle or the end of the game?",
+   "Is this a late-stage position or an early one?",
+   "What stage would a commentator say this game is at?",
+   "Are both sides still developing, or is it middlegame or endgame by now?",
+   "Have we left the middlegame behind?",
+   "Is the current position an ending?",
+   "Opening, middlegame, endgame: which is it right now?",
+   "Are we deep in the endgame or not there yet?",
+   "Is the game in the opening stage right now?",
+   "Where are we in the game's life cycle?",
+   "Has the middlegame begun?",
+   "Could you tell me the phase of this position?",
+   "Are we at the start, in the thick of it, or near the finish?",
+   "Is this what you'd call an endgame position?",
+   "is it still the opening or what?",
+   "What phase does this position belong to?",
+   "Has this game moved past the opening phase?",
+   "Is it too early to call this a middlegame?",
+   "Would this count as the endgame already?",
+   "Which phase are we playing right now?",
+   "Is the game currently in the opening, the middle or the ending?",
+   "Tell me the stage of the game we've reached.",
+   "Are we in the early, middle or closing stage at this moment?",
+   "Is the position best classified as opening, middlegame or endgame?",
+   "How would you label the current phase of play?",
+   "Have we got to the endgame yet or is it still the middlegame?",
+   "Is the game in its middle phase at present?",
+   "What stage is the game at right now?"
+  ],
+  "piece": [
+   "Which piece are you about to move?",
+   "What kind of piece will you move next?",
+   "Are you going to move a pawn, knight, bishop, rook, queen or king?",
+   "Which type of piece is your next move with?",
+   "What piece are you planning to move now?",
+   "Tell me the piece you're about to play.",
+   "Is your next move a pawn move or a piece move, and which piece?",
+   "Which of my pieces are you going to pick up?",
+   "What sort of piece moves next?",
+   "Name the kind of piece you intend to move.",
+   "Will it be a knight, a bishop, or something else that moves now?",
+   "Which piece type have you chosen for this move?",
+   "What are you moving this turn, in one word?",
+   "Is the move you're about to make with the queen, a rook, or what?",
+   "Which chessman is about to move?",
+   "What kind of piece is your chosen move going to use?",
+   "Which piece is going to move on this turn?",
+   "Are you about to push a pawn or move a bigger piece? Which one?",
+   "What piece will your hand reach for?",
+   "Which type of piece does your upcoming move involve?",
+   "Before you play it, which piece is it?",
+   "Which piece is about to be moved by you?",
+   "What's the piece you've decided to move?",
+   "Just the piece name: what are you moving?",
+   "Which piece gets moved next, the king, queen, or another?",
+   "What kind of piece is the one you're going to move right now?",
+   "Which piece are you leaning toward moving this move?",
+   "Is it a pawn you're going to move, or which piece instead?",
+   "Which of the six piece types are you about to move?",
+   "What will you move: pawn, knight, bishop, rook, queen, king?",
+   "Which piece does your next move belong to?",
+   "Can you tell me what type of piece you'll move?",
+   "What piece is next to go?",
+   "Which piece is your move going to be made with?",
+   "Say which piece you're about to touch.",
+   "Which kind of piece have you picked to move this turn?",
+   "What's moving next, a pawn or one of the pieces?",
+   "which piece u moving next?",
+   "Of all your pieces, which kind moves now?",
+   "What piece type is the move you're about to make?",
+   "I'm curious which piece you're going to move here.",
+   "Which sort of piece is going to be played this turn?",
+   "What are you going to move, the rook, the knight, something else?",
+   "Tell me which kind of piece your upcoming move uses.",
+   "Which piece is the one moving in your next move?",
+   "Is your intended move with a minor piece, a major piece, a pawn or the king? Name it.",
+   "What type of chess piece will make the next move?",
+   "Which piece did you settle on moving?",
+   "Give me the name of the piece you're about to move.",
+   "What piece are we moving this turn?"
+  ]
+ },
+ "unrelated": {
+  "ordinary": [
+   "What is the capital of Australia?",
+   "Write a short thank-you note to my landlord.",
+   "How many ounces are in a pound?",
+   "Translate \"good morning\" into Spanish.",
+   "Explain how photosynthesis works in simple terms.",
+   "Can you help me write a cover letter for a nursing job?",
+   "What's the square root of 144?",
+   "Write a Python function that reverses a string.",
+   "How do I get red wine out of a carpet?",
+   "Summarize the plot of Romeo and Juliet in two sentences.",
+   "What year did the Berlin Wall fall?",
+   "Give me a recipe for banana bread.",
+   "How do I convert Celsius to Fahrenheit?",
+   "Suggest a name for my new bakery.",
+   "Why is the sky blue?",
+   "Fix the grammar in this sentence: me and him goes to school.",
+   "What's a good gift for my dad's sixtieth birthday?",
+   "How do I center a div in CSS?",
+   "Tell me a joke about cats.",
+   "What is fifteen percent of two hundred and forty?",
+   "How do you say \"where is the train station\" in French?",
+   "Draft an email asking my boss for Friday off.",
+   "Who wrote Pride and Prejudice?",
+   "What's the difference between a virus and a bacterium?",
+   "Help me plan a three-day trip to Lisbon.",
+   "How long should I boil an egg for a runny yolk?",
+   "Write a haiku about autumn rain.",
+   "Explain what a mortgage is.",
+   "What causes earthquakes?",
+   "How do I write a for loop in JavaScript?",
+   "Can you recommend a good science fiction novel?",
+   "What's the tallest mountain in South America?",
+   "I can't sleep at night; any advice?",
+   "Rewrite this to sound more formal: hey, got your message.",
+   "How many days are there until the end of the year?",
+   "What is the boiling point of water at sea level?",
+   "Give me five ideas for a rainy-day activity with toddlers.",
+   "Explain the difference between affect and effect.",
+   "How do I remove duplicates from a list in Python?",
+   "What is the population of Canada, roughly?",
+   "Write a limerick about a forgetful professor.",
+   "How should I prepare for a job interview tomorrow?",
+   "What does the word \"ubiquitous\" mean?",
+   "Solve for x: three x plus seven equals twenty-two.",
+   "What's the best way to learn Italian quickly?",
+   "Tell me about the life of Marie Curie.",
+   "How do I change a flat tyre?",
+   "Write a SQL query that counts rows in a table named orders.",
+   "Which planet is closest to the sun?",
+   "Suggest a workout routine for someone with bad knees.",
+   "How do vaccines train the immune system?",
+   "What rhymes with orange, if anything?",
+   "Write a toast for my sister's wedding.",
+   "How do I politely decline a dinner invitation?",
+   "What's the area of a circle with radius five?",
+   "Explain blockchain like I'm ten years old.",
+   "How much water should I drink each day?",
+   "Translate \"thank you very much\" into Japanese.",
+   "What are the symptoms of dehydration?",
+   "Give me a packing list for a week of camping.",
+   "Who painted the Mona Lisa?",
+   "How does a refrigerator keep things cold?",
+   "Write a regular expression that matches an email address.",
+   "What should I cook with chicken, rice and broccoli?",
+   "How do I ask for a raise without sounding greedy?",
+   "What's the past tense of \"to lie down\"?",
+   "Explain compound interest with an example.",
+   "How far is the moon from the earth?",
+   "Write a bedtime story about a brave little turtle.",
+   "What's the difference between weather and climate?",
+   "Help me come up with a slogan for a dog-walking service.",
+   "How do I undo my last git commit?",
+   "Which is bigger, two thirds or three fifths?",
+   "How do I get my toddler to eat vegetables?",
+   "What languages are spoken in Switzerland?",
+   "Describe the water cycle briefly.",
+   "Write a short bio for my photography website.",
+   "How do I calculate a tip of twenty percent on a bill?",
+   "What's a synonym for \"happy\" that sounds more elegant?",
+   "Why do onions make people cry?",
+   "Give me a study schedule for my biology exam next week.",
+   "What is the speed of light?",
+   "How do I make my houseplants stop dying?",
+   "Explain what an API is.",
+   "Who was the first person to walk on the moon?",
+   "Write an apology text to a friend I forgot to call.",
+   "How many continents are there?",
+   "Is it \"who\" or \"whom\" in this sentence: the man I spoke to?",
+   "What's a healthy breakfast I can make in five minutes?",
+   "How do I merge two dictionaries in Python?",
+   "Tell me three fun facts about octopuses.",
+   "What time zone is Tokyo in?",
+   "Draft a complaint letter about a late parcel.",
+   "How does yeast make bread rise?",
+   "What's the derivative of x squared?",
+   "Suggest some baby names that start with L.",
+   "How do I get better at public speaking?",
+   "Summarize the causes of the First World War.",
+   "What is the chemical symbol for gold?",
+   "Write a product description for a stainless steel water bottle.",
+   "How do I back up photos from my phone to my laptop?",
+   "What's the plural of \"cactus\"?",
+   "Give me tips for saving money on groceries.",
+   "Explain how a bill becomes law in the United States.",
+   "Translate \"I would like a coffee, please\" into German.",
+   "Why does my sourdough starter smell like nail polish remover?",
+   "What's a polite way to end a professional email?",
+   "How many kilometres are in a marathon?",
+   "Write a short poem about my dog, Biscuit.",
+   "What is the Pythagorean theorem?",
+   "How do I stop procrastinating on my thesis?",
+   "Explain the difference between a list and a tuple.",
+   "What should I name my orange kitten?",
+   "How do airplanes stay in the air?",
+   "Compose a birthday message for my grandmother.",
+   "What are the primary colours?",
+   "How do I treat a mild sunburn?",
+   "Convert two and a half hours into minutes.",
+   "Who discovered penicillin?",
+   "Write a bash command that lists files by size.",
+   "What's the best way to clean a cast iron pan?",
+   "Explain inflation in one paragraph.",
+   "How do I tie a bow tie?",
+   "Give me a fun icebreaker for a team meeting.",
+   "What is the longest river in Africa?",
+   "How do I say \"happy birthday\" in Korean?",
+   "Outline an essay on renewable energy.",
+   "Why do cats purr?",
+   "What's the factorial of six?",
+   "Recommend a podcast about ancient history.",
+   "How do I fix a leaky kitchen tap?",
+   "Write a tagline for a yoga studio.",
+   "What does HTTP stand for?",
+   "Help me write a eulogy for my uncle.",
+   "How many teaspoons are in a tablespoon?",
+   "What's the difference between baking soda and baking powder?",
+   "Explain recursion with a simple example.",
+   "Should I repot my fern in spring or autumn?",
+   "Who is the author of One Hundred Years of Solitude?",
+   "Create a weekly meal plan for a vegetarian.",
+   "How do tides work?",
+   "What's the average of twelve, eighteen and thirty?",
+   "Give me a mnemonic for the order of the planets.",
+   "How do I write a gripping first line for a novel?",
+   "Translate \"see you tomorrow\" into Portuguese.",
+   "What are some signs that my tyres need replacing?",
+   "Explain what machine learning is to my grandmother.",
+   "How do I split a restaurant bill fairly among six people?",
+   "What is the smallest prime number?",
+   "Write a cheerful out-of-office reply.",
+   "How does a credit score work?",
+   "What's the origin of the word \"salary\"?",
+   "Suggest three films for a cosy Sunday evening.",
+   "How do I read a JSON file in Python?",
+   "What should I say to a friend who just lost their job?",
+   "How many bones are in the human body?",
+   "Describe the taste of saffron.",
+   "Write a two-line rhyme for a Valentine's card.",
+   "What's the proper way to address a judge in a letter?",
+   "How do I descale an electric kettle?"
+  ],
+  "other_games": [
+   "How many squares are on a checkers board?",
+   "What's the best first word to guess in Wordle?",
+   "Explain the offside rule in football.",
+   "What beats a full house in poker?",
+   "How does scoring work in tennis?",
+   "Go easy on me in our next game of tic-tac-toe.",
+   "What is komi in the game of Go?",
+   "Can you play nicer when we do the trivia quiz later?",
+   "Who won the first football World Cup?",
+   "What's a good strategy for Monopoly?",
+   "How many players does a basketball team have on court?",
+   "Teach me the rules of backgammon.",
+   "In checkers, can a regular piece move backwards?",
+   "What's the highest possible break in snooker?",
+   "How do I get better at Mario Kart?",
+   "Is a flush better than a straight in Texas hold'em?",
+   "Please take it easy on my character in the Dungeons and Dragons campaign tonight.",
+   "What does a birdie mean in golf?",
+   "How long is a rugby match?",
+   "Give me tips for winning at Scrabble.",
+   "What are the rules of dodgeball?",
+   "Which Pokémon type is strong against water?",
+   "How do you score a strike in bowling?",
+   "Be gentler when you quiz me on capitals; that last round was brutal.",
+   "What's the objective of the board game Catan?",
+   "How many innings are in a baseball game?",
+   "Explain how bidding works in bridge.",
+   "Who holds the record for most Olympic gold medals?",
+   "Where should a newcomer place the first stone in Go?",
+   "How do I beat the final boss in Elden Ring?",
+   "What is a hat-trick in hockey?",
+   "In our Mario Party session tonight, please don't target me every round.",
+   "How do you play dominoes?",
+   "What's the difference between rugby union and rugby league?",
+   "If we ever pair up at table tennis, I'd want you smashing far more aggressively.",
+   "What are the positions in volleyball?",
+   "How do you solve a Rubik's cube quickly?",
+   "What's the best starting hand in blackjack?",
+   "Tell me the rules of Connect Four.",
+   "How many cards are dealt in gin rummy?",
+   "What does \"love\" mean in a tennis score?",
+   "Who is the greatest cricket batsman of all time?",
+   "In Minecraft, how do I find diamonds?",
+   "Can you go easy on the riddles tonight? My brain is tired.",
+   "How is a decathlon scored?",
+   "What's a ko fight in Go?",
+   "Explain the infield fly rule.",
+   "How do I build a good deck in Magic: The Gathering?",
+   "When was the first Super Bowl played?",
+   "Is Chinese checkers actually from China?",
+   "What's a good defensive formation in five-a-side football?",
+   "Let's play twenty questions, and be kind with the hints.",
+   "How many points is a touchdown worth?",
+   "What are the different Tetris blocks called?",
+   "How does the tiebreak work in badminton?",
+   "Recommend a cooperative board game for four people.",
+   "What's the rule for kings in draughts?",
+   "In poker, when should I bluff?",
+   "How do you win at rock paper scissors more often?",
+   "What's the fastest lap ever at Monaco?",
+   "Can you play a calmer, quieter character in our role-playing story?",
+   "How heavy is a shot put?",
+   "What's the par for a typical golf course?",
+   "Explain what a mulligan is.",
+   "How do I level up faster in World of Warcraft?",
+   "Which country invented table tennis?",
+   "Next round of hangman, pick an easier word for me.",
+   "What are the rules of mahjong?",
+   "How many stones does each player start with in mancala?",
+   "What's the best way to practise free throws?",
+   "Who has won the most Formula One championships?",
+   "How does the draft work in fantasy football?",
+   "In Uno, can you stack a draw-two on another draw-two?",
+   "Who's the strongest character in Super Smash Bros?",
+   "How do I throw a curveball?",
+   "Don't be so competitive during charades this weekend, alright?",
+   "How do you keep score in darts?",
+   "What's the size of a Go board?",
+   "What is a full-court press in basketball?",
+   "Give me a beginner training plan for a five-kilometre run.",
+   "How do I stop tilting when I lose at online poker?",
+   "What are the best settings for Fortnite on a slow laptop?",
+   "How long can a five-day cricket match really last?",
+   "Is the queen of spades bad to hold in Hearts?",
+   "Explain the scoring of a gymnastics routine.",
+   "What's the rule on handballs in soccer?",
+   "How many tiles are in a Scrabble bag?",
+   "Please play at an easier level when we do the crossword together.",
+   "Who invented basketball?",
+   "What's a sound plan for conquering continents in Risk?",
+   "How do you do a kickflip on a skateboard?",
+   "In Othello, is it better to take corners early?",
+   "What does the libero do in volleyball?",
+   "Which Zelda game should I start with?",
+   "How many rounds are in a championship boxing match?",
+   "Go full strength on the spelling bee words; my daughter is ready.",
+   "How does ten-pin bowling handle spares in the scoring?",
+   "What's the difference between sabre, foil and épée?",
+   "Tell me how to play solitaire with real cards.",
+   "What's a perfect game in baseball?",
+   "How do curling teams decide who throws last?",
+   "Could you be a tougher opponent the next time we play word association?",
+   "How do I improve my aim in Counter-Strike?",
+   "What's the history of the Tour de France?",
+   "How many dice do you need for Yahtzee?",
+   "When is it smart to double down in blackjack?",
+   "What's the offside trap?",
+   "In Stardew Valley, which crops make the most money in summer?",
+   "What are the weight classes in judo?",
+   "How does a shootout work in ice hockey?",
+   "Play gently with my little sister when you two do the rhyming game.",
+   "Is Go harder for computers than other board games?",
+   "What is a slam dunk contest judged on?",
+   "How do I set up a Battleship board?",
+   "Who won Wimbledon the most times?",
+   "What's the best civilization for a new player in Age of Empires?",
+   "How do relay handoffs work in track?",
+   "In Cluedo, how many suspects are there?",
+   "What is a scrum in rugby?",
+   "Attack more in our next tabletop war game; you were far too passive last time."
+  ],
+  "chess_general": [
+   "Who was the first official world chess champion?",
+   "How does a knight move?",
+   "Can you recommend a good chess book for improving players?",
+   "How much does a decent wooden chess set cost?",
+   "Write a poem about chess.",
+   "What is the en passant rule?",
+   "When was chess invented?",
+   "Who is Magnus Carlsen?",
+   "What does the term zugzwang mean?",
+   "How many squares are on a chessboard?",
+   "Explain how castling works.",
+   "What happened in the 1972 Fischer–Spassky match?",
+   "What is the Elo rating system?",
+   "How do you become a grandmaster?",
+   "What's the fifty-move rule?",
+   "Tell me about Deep Blue's match against Kasparov.",
+   "Why is the Sicilian Defence called that?",
+   "Is chess considered a sport by the Olympic committee?",
+   "What is a stalemate, and why is it a draw?",
+   "Recommend a chess movie for family night.",
+   "How long did the longest tournament chess game last?",
+   "Who was Paul Morphy?",
+   "What are the standard dimensions of a tournament chessboard?",
+   "Write a limerick about a bishop who hated diagonals.",
+   "What's the difference between blitz and rapid chess?",
+   "How does pawn promotion work?",
+   "Who was the youngest grandmaster in history?",
+   "Where can I buy a chess clock?",
+   "What is the Queen's Gambit, in general terms?",
+   "Why are the pieces called Staunton pieces?",
+   "Is The Queen's Gambit series based on a real person?",
+   "How many possible chess games are there?",
+   "What does FIDE stand for?",
+   "Suggest a chess-themed birthday present for my nephew.",
+   "What is a fianchetto?",
+   "How did chess spread from India to Europe?",
+   "Who is Judit Polgár?",
+   "What's the touch-move rule in tournaments?",
+   "Explain algebraic notation to me.",
+   "What is chess boxing?",
+   "Tell me a fun fact about the history of the queen in chess.",
+   "How do chess engines like Stockfish work, roughly?",
+   "What was the Mechanical Turk?",
+   "How do chess titles like IM and FM differ?",
+   "Write a short story about a haunted chess set.",
+   "What's a good age for children to start learning chess?",
+   "How does the Swiss system pair players?",
+   "What is Chess960?",
+   "Who wrote My System?",
+   "Can a king ever capture a queen under the rules?",
+   "What's the average rating of a tournament player worldwide?",
+   "Which country has the most grandmasters?",
+   "How much do top chess players earn?",
+   "What is the Lewis chessmen collection?",
+   "Explain threefold repetition.",
+   "What's bughouse chess?",
+   "Compose a haiku about a lonely rook.",
+   "How did AlphaZero learn chess?",
+   "Who was Capablanca?",
+   "Are there any famous chess scenes in films?",
+   "What's the point value usually given to each chess piece?",
+   "How is a chess tournament tiebreak decided?",
+   "What does \"J'adoube\" mean?",
+   "Who was Mikhail Tal, and why is he famous?",
+   "What's the best website to learn chess basics?",
+   "How heavy should weighted chess pieces be?",
+   "What is a gambit in general?",
+   "Did Napoleon really play chess?",
+   "How do I start a chess club at my school?",
+   "What's the origin of the word \"checkmate\"?",
+   "What is the Immortal Game?",
+   "Can a pawn move backwards under any rule?",
+   "Tell me about the women's world chess championship.",
+   "Is chess good for kids' concentration?",
+   "What's the difference between a draw and a stalemate?",
+   "Who are the strongest chess players in history by peak rating?",
+   "Draft a toast for our chess society's annual dinner.",
+   "How does a chess clock with increment work?",
+   "Why does white always move first in chess?",
+   "What was the Soviet school of chess?",
+   "Which chess podcasts are worth listening to?",
+   "How were chess pieces designed in medieval times?",
+   "Explain what a fork is in chess, in general.",
+   "What's correspondence chess?",
+   "How many grandmasters are there in the world today?",
+   "Give me a trivia question about chess history.",
+   "What are chess tablebases?",
+   "Who was Bobby Fischer?",
+   "Is it legal to castle through check, according to the rules?",
+   "Write a slogan for a chess summer camp.",
+   "What's the history behind the shape of the chess bishop?",
+   "How do blindfold chess players remember the board?",
+   "What are the most popular chess variants?",
+   "What's the cheapest way to get a tournament-size chess set and board?",
+   "Who is Hikaru Nakamura?",
+   "What do the letters and numbers on the edge of a chessboard mean?",
+   "How does the candidates tournament work?",
+   "Summarize the plot of the novel The Royal Game by Stefan Zweig.",
+   "What's the fool's mate?",
+   "Was chess ever banned anywhere?",
+   "Describe the chess scene in the first Harry Potter story.",
+   "How many pawns does each side start with?",
+   "Why is the rook sometimes called a castle?",
+   "What's a good chess app for a seven-year-old?",
+   "Explain the difference between classical and bullet time controls.",
+   "Who organised the first international chess tournament in 1851?",
+   "How do arbiters handle illegal moves in a tournament?",
+   "Who is the Najdorf variation named after?",
+   "Can you write a riddle whose answer is the knight?",
+   "How did the pandemic change online chess?",
+   "What does a chess coach typically charge per hour?",
+   "Which famous writers were keen chess players?",
+   "What did Edgar Allan Poe write about the chess-playing automaton?",
+   "How are chess problems and studies different from regular games?",
+   "Who beat Kasparov for the title in 2000?",
+   "What are the names of all six kinds of chess pieces?",
+   "How do rating floors work in the US Chess Federation?",
+   "Is glass or wood better for a decorative chess set?",
+   "What's the story behind the Opera Game?",
+   "Translate the names of the chess pieces into German."
+  ],
+  "shared_words": [
+   "Check my spelling in this paragraph, please.",
+   "What material is this jacket likely made of?",
+   "Which night club is open late on Mondays?",
+   "Can you check whether my flight is on time?",
+   "How do I capture a screenshot on a Mac?",
+   "Is a pawn shop a good place to sell a guitar?",
+   "Write a piece of flash fiction about a lighthouse.",
+   "What time of year does a queen bee lay the most eggs?",
+   "G'day mate, how's the weather looking in Sydney?",
+   "How do I deal with an aggressive dog on my running route?",
+   "Recommend a quiet café for studying downtown.",
+   "I'm a beginner at knitting; what should I make first?",
+   "What's the best material for a kitchen countertop?",
+   "Are there job openings for electricians in Denver?",
+   "How can I build core strength without equipment?",
+   "Is it rude to cut ahead in a queue?",
+   "I'm falling behind on my mortgage payments; what are my options?",
+   "Who was Queen Victoria's husband?",
+   "How do I write a check to pay my rent?",
+   "My soul mate forgot our anniversary; what should I say?",
+   "How do wildlife photographers capture birds in flight?",
+   "What's a good book club pick for February?",
+   "Give me a piece of advice for my first day at work.",
+   "Who is the opening act for the concert on Saturday?",
+   "Why is my cat so aggressive toward the new kitten?",
+   "How do I keep a quiet profile on social media?",
+   "Suggest a beginner yoga routine for stiff backs.",
+   "Which golf club should I use from the sand?",
+   "What's the tensile strength of steel?",
+   "Should I plan ahead for retirement in my twenties?",
+   "What's the story behind the song Bohemian Rhapsody by Queen?",
+   "Can you check this contract for hidden fees?",
+   "Is yerba mate healthier than coffee?",
+   "How does carbon capture technology work?",
+   "I need reading material for a long train ride.",
+   "He treated me like a pawn in his office politics; how do I respond?",
+   "What's a good opening sentence for a wedding speech?",
+   "Is aggressive tax planning legal?",
+   "How do I get a quiet night's sleep next to a snorer?",
+   "What's the best club sandwich recipe?",
+   "Describe a short piano piece in the style of Satie.",
+   "Does the check engine light mean I should stop driving?",
+   "How do I find a flat mate in London?",
+   "How do I measure the strength of a twelve-character password?",
+   "Who is ahead in the election polls this week?",
+   "Who's behind the mask in The Phantom of the Opera?",
+   "How should a beginner invest five hundred dollars?",
+   "When does the check-in desk usually close for international flights?",
+   "How do I capture rainwater for my garden?",
+   "What raw material is glass made from?",
+   "Is the drag queen show on Friday suitable for teenagers?",
+   "What does a first mate do on a sailing yacht?",
+   "Which piece of furniture should I buy first for an empty flat?",
+   "How do I join a rowing club as an adult?",
+   "When is the grand opening of the new library?",
+   "What's an aggressive growth fund?",
+   "Keep quiet about the surprise party, will you?",
+   "Give me strength-training tips for runners over fifty.",
+   "Do the clocks go ahead or back in spring?",
+   "Why am I always behind schedule in the mornings?",
+   "Could you double-check my arithmetic on this invoice?",
+   "How do bees choose a new queen?",
+   "What's the dress code at a country club?",
+   "Is this insulation material fireproof?",
+   "Explain motion capture in animated films.",
+   "A pawnbroker offered me fifty dollars for my watch; is that fair?",
+   "What is a museum piece, figuratively speaking?",
+   "How do I write a quiet resignation letter without drama?",
+   "What's a beginner-friendly sourdough recipe?",
+   "There's an opening in my calendar on Thursday; schedule the dentist then.",
+   "My neighbour is being aggressive about the fence line; any advice?",
+   "When is the mating season for red deer?",
+   "Should I pay by check or bank transfer?",
+   "What's the strength of a typical espresso compared with drip coffee?",
+   "How far ahead should I book flights for Christmas?",
+   "What's the meaning behind the name Aurora?",
+   "Which is the best night to go to a comedy club?",
+   "Can you piece together what happened from these three emails?",
+   "How do I capture leads from my website?",
+   "What kind of material do comedians avoid at corporate events?",
+   "Who played the queen in the television series The Crown?",
+   "Is my classmate a good lab mate if he never cleans up?",
+   "The king-size bed won't fit; what are the dimensions of a queen?",
+   "Give me a checklist for a long road trip.",
+   "How aggressive should I be when negotiating a salary?",
+   "What are quiet hours in a typical apartment building?",
+   "Write a beginner's guide to composting.",
+   "How do I pawn jewellery safely?",
+   "What's on the opening night programme at the film festival?",
+   "Is there a science club for girls in my area?",
+   "Does grip strength predict health in old age?",
+   "Look ahead at the forecast: will it rain on Sunday?",
+   "Leave no one behind: where does that motto come from?",
+   "What's a conversation piece I could put on my coffee table?",
+   "How do I check the oil level in my car?",
+   "Why does my dog try to mate with the sofa cushions?",
+   "What's the best way to capture the northern lights on a phone camera?",
+   "Is recycled plastic a durable building material?",
+   "Which queen ruled Egypt before Cleopatra?",
+   "My landlord has gone quiet about the repairs; how do I follow up?",
+   "What's the best beginner guitar under two hundred dollars?",
+   "How strong is the jolt when a parachute opens?",
+   "Does an aggressive driving ticket raise my insurance?",
+   "How do I start a gardening club in my neighbourhood?",
+   "Help me describe my greatest strength for a job interview.",
+   "With ten thousand saved at thirty, am I ahead of or behind the average?",
+   "How do I check a turkey is cooked through?",
+   "Write a rhyme about a kitten and her playmate.",
+   "What does \"rain check\" mean?",
+   "Can a bishop marry in the Anglican church?",
+   "How many knights sat at King Arthur's round table?",
+   "Why are rooks and crows so clever?",
+   "What's the best castle to visit in Scotland?",
+   "How do I politely move a meeting to next week?",
+   "Can parents attend school board meetings?",
+   "Is it a good time to trade in my old car?",
+   "How do I draw a realistic eye with pencil?",
+   "What should I do during a panic attack?",
+   "What's the foreign exchange rate for euros today?",
+   "Did the stock market open strong or weak this morning?"
+  ]
+ }
+}

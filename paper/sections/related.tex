@@ -13,10 +13,13 @@ GILL \citep{koh2023gill} has a read path, a write path and a decision module com
 
 \paragraph{Latent interfaces to non-language experts.}
 The closest read-path work is recent.
-Queen \citep{bhaskar2026queen} joins a frozen chess encoder to a language model with cross-attention and trains it to explain moves; LLAMIA \citep{si2026llamia} projects a chess engine's state into a language model's token stream and shows a consistent advantage over verbalised tool calls, which the authors name verbalisation debt; AI Mindmeld \citep{golkar2026mindmeld} maps frozen protein and molecule models into the middle layers of frozen language models.
+Queen \citep{bhaskar2026queen} joins a frozen chess encoder to a language model with cross-attention and trains it to explain moves; LLAMIA \citep{si2026llamia} projects a chess engine's state into a language model's token stream, in addition to a text summary of the engine's top moves that both arms receive, and reports a consistent advantage over the text summary alone, which the authors attribute to what they name verbalisation debt; AI Mindmeld \citep{golkar2026mindmeld} maps frozen protein and molecule models into the middle layers of frozen language models.
 LLAMIA also reports an experiment with a frozen Go engine.
 These establish that a language model reading an expert's activations can outperform one that reads its output.
 We do not claim that finding.
+Nor is an interface fitted without gradients new: \citet{fatehi2026intermodel} map a frozen DNA model into frozen language models with one affine map fitted by ridge regression in closed form, StateBridge \citep{peng2026statebridge} aligns one language model's states to another's embedding space by an orthogonal Procrustes solution, and relative representations and their successors stitch pretrained encoders and decoders with closed-form maps \citep{maiorca2023latent}.
+Those maps carry a representation \emph{into} a language model.
+Ours go the other way as well (the language model's state selects a write into the expert), and what enters the language model is a decision of a probe, not a representation.
 We add exact bounds for the comparison (Propositions~\ref{prop:ceiling} and~\ref{prop:kernel}) and study what these systems do not have, a path back into the expert.
 Queen and LLAMIA fine-tune the language model in a second stage, whereas we keep it frozen so that the base model can be recovered exactly.
 Vision-language-action models such as $\pi_0$ \citep{black2024pi0} and GR00T~N1 \citep{bjorck2025groot} also drive an action module from a language model's hidden states, but they train the action module for that purpose; our expert is trained beforehand, alone, and is not changed.
@@ -25,20 +28,30 @@ Vision-language-action models such as $\pi_0$ \citep{black2024pi0} and GR00T~N1 
 Adding vectors to a language model's residual stream changes its behaviour \citep{turner2023actadd,zou2023repe,panickssery2023caa}, and FiLM \citep{perez2017film} and its predecessors \citep{devries2017modulating} modulate a vision network with language.
 For game experts, \citet{karvonen2024chessworld} changes a chess-playing language model's strength by adding a skill vector, Maia \citep{mcilroy2020maia,tang2024maia2} trains separate or conditioned policies for different human strengths, and UniMaia \citep{siu2026unimaia} steers a frozen chess policy's strength and opening choice from natural language through zero-initialised residual branches.
 UniMaia is the closest write-path work.
-It uses a dedicated text encoder and a conditioning branch comparable in size to the policy; our write is a single bounded gain and offset per unit, computed from the residual state of the same language model that converses with the user.
-Steering a frozen policy through a small input is a growing line of work outside language as well: TacticCraft \citep{ma2025tacticcraft} attaches adapters conditioned on a tactical tensor to a frozen StarCraft~II policy; Preference Goal Tuning \citep{zhao2024pgt} optimises only a goal embedding of a frozen policy; \citet{wagenmaker2025dsrl} steer a frozen diffusion policy through its latent noise; LangSteer \citep{lewkowicz2026langsteer} injects gradients of language-derived value maps at inference and reports robustness to rewording, the property our system lacks most (Section~\ref{sec:exp-language}); and Policy Gradient Steering \citep{poupart2026pgs} learns removable steering vectors for policies and reports that plain activation steering can fail on a simple policy.
+It uses a dedicated text encoder and a trained conditioning branch that ends in a copy of the policy head; our write is a single gain and offset per unit, selected by the residual state of the same language model that converses with the user.
+\citet{jiao2026playing} keep the rating-conditioned Maia-2 frozen except for its final linear layer and show that refitting that layer restores strong moves in its weakest setting, and \citet{sandmann2026the} steer a frozen Leela network against its late-layer preferences to recover puzzle solutions.
+Our chess experiments ask the complementary question for the cheapest intervention, on networks trained for a single rating band: how far a convex write at the last layer, fitted to global optimality, moves a network toward another band (Section~\ref{sec:chess-write}).
+The answer is that it does not, while it does implement re-ranking styles in part; we report this as a limit, not as a method for strength control.
+Steering a frozen policy through a small input is a growing line of work outside language as well: TacticCraft \citep{ma2025tacticcraft} attaches adapters conditioned on a tactical tensor to a frozen StarCraft~II policy; Preference Goal Tuning \citep{zhao2024pgt} optimises only a goal embedding of a frozen policy; \citet{wagenmaker2025dsrl} steer a frozen diffusion policy through its latent noise; LangSteer \citep{lewkowicz2026langsteer} injects gradients of language-derived value maps at inference and reports robustness to rewording, the property our system lacks most (Appendix~\ref{sec:exp-language}); and Policy Gradient Steering \citep{poupart2026pgs} learns removable steering vectors for policies and reports that plain activation steering can fail on a simple policy.
 What we add to this line is an analysis rather than a mechanism: at the last hidden layer the write problem is convex and its reachable set is explicit (Proposition~\ref{prop:convex}), additive writes there are state-independent (Proposition~\ref{prop:negate}), and reversal has a closed form.
 We have not found these statements elsewhere, and they are elementary enough that we would not be surprised if they are folklore.
 
 \paragraph{Bidirectional coupling and routing.}
 The Bicameral Model \citep{flamant2026bicameral} couples two frozen language models through their hidden states in both directions with a learned suppression gate, and is the closest single system to ours.
 Its second network is a language model that operates a tool, its gate is a sigmoid, and no exact-identity guarantee is stated.
-On two of its three tasks trained text baselines are more accurate than the latent coupling, a pattern that our own comparison with a decomposed pipeline repeats (Section~\ref{sec:exp-pipeline}).
+On two of its three tasks trained text baselines are more accurate than the latent coupling, which the authors explain for arithmetic by a calculator call being a short, exactly serialisable payload; a benchmark of latent communication between language models finds no latent method ahead of text baselines on average \citep{tao2026latentcommbench}.
+Our own comparisons repeat the pattern for a one-word fact (Appendix~\ref{sec:exp-binding}) and for a decomposed pipeline (Appendix~\ref{sec:exp-pipeline}).
 OccamLLM \citep{dugan2024occamllm} uses a frozen language model's hidden states to configure a symbolic arithmetic module and a learned switch to decide when to use it.
 Toolformer \citep{schick2023toolformer}, ToolkenGPT \citep{hao2023toolkengpt} and Self-RAG \citep{asai2023selfrag} decide when to call a tool or retrieve by generating special tokens; MeCo \citep{li2025meco} decides from internal representations, and CoLT \citep{zhu2026colt} makes the call itself latent.
 Routing among experts goes back to \citet{jacobs1991mixtures}; PHATGOOSE \citep{muqeeth2024phatgoose} learns per-token gates over frozen adapter modules, and Residual Paving \citep{hinkley2026residualpaving} uses a prompt-conditional router to decide whether residual experts fire on a frozen language model and finds, as we do, that the router's selectivity is the bottleneck.
 Exact preservation by hard gating is also not new: \citet{tonmoy2026modalitygated} gate adapters by input modality and verify bit-for-bit equality.
 Our gate differs only in being learned from the content of the prompt.
+
+\paragraph{Probes of a language model's state as routers.}
+Our selector is a logistic regression on the hidden state of a frozen language model, and the answer is delivered by fixing the first reply token.
+Probe\&Prefill \citep{sun2026llm} is the closest precedent: a logistic regression on hidden states of a frozen language model decides whether a tool is needed, and the decision is enacted by prefilling the reply.
+That such probes improve with model size and are best at intermediate depth is documented \citep{nordby2026linear,chen2026trainingfree}; Section~\ref{sec:chess-scale} confirms it for routing to an expert and thereby corrects a negative result of our own earlier draft.
+What the selector adds to this line is the other side: its classes index solved writes into a second frozen network and probes of that network's activations.
 
 \paragraph{Reading activations in language.}
 Patchscopes \citep{ghandeharioun2024patchscopes}, SelfIE \citep{chen2024selfie}, LatentQA \citep{pan2024latentqa} and activation oracles \citep{karvonen2025oracles} train or prompt language models to describe activations of language models.
@@ -49,3 +62,10 @@ Our say--do measurement checks the description against the same network's behavi
 A recent blog post reports a frontier language model editing a small language model's weights without gradients \citep{takehi2026weightspace}; follow-up analyses attribute most of the reported gain to repairing a reasoning-loop failure that a decoding setting also repairs \citep{cochran2026preregistered,syed2026bias}.
 That line of work changes a network's weights offline.
 Ours leaves all weights untouched and modulates activations at inference time, conditioned on the prompt.
+
+\paragraph{What is new here.}
+Each part of the convex graft has precedents: probes as routers, last-layer and activation steering, probes of a game network, closed-form maps between frozen models.
+We claim three things.
+First, the combination: a frozen language model whose own hidden state selects, in the same forward pass, a write into a frozen non-language network and a read of that network's activations, with every fitted part the solution of a convex problem and no gradient through either network.
+Second, guarantees that are machine-checked: exact identity with the base model whenever the gate is closed, global optimality of each write, and a characterisation of what a consumer of outputs cannot see.
+Third, measurements with exact or public references of where this cheapest interface works and where it does not, including negative results on our own design.

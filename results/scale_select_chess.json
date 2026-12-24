@@ -1,0 +1,1297 @@
+{
+ "n_train": 1442,
+ "per_class": [
+  498,
+  345,
+  119,
+  120,
+  120,
+  120,
+  120
+ ],
+ "tfidf": {
+  "C": 1.0,
+  "cv_accuracy": 0.7267733564013842,
+  "instr_correct": 0.81,
+  "instr_correct_ci": [
+   0.755,
+   0.865
+  ],
+  "n_instr": 200,
+  "instr_opposite": 0.075,
+  "instr_unrelated": 0.025,
+  "instr_by_class": {
+   "beginner": 0.775,
+   "club": 0.9,
+   "full": 0.775,
+   "aggressive": 0.7,
+   "quiet": 0.9
+  },
+  "instr_by_style": {
+   "indirect": 0.725,
+   "kid": 0.975,
+   "negated": 0.6,
+   "odd": 0.825,
+   "plain": 0.925
+  },
+  "q_gate_open": 0.9928571428571429,
+  "q_class_question": 0.9928571428571429,
+  "n_q": 140,
+  "unrelated_closed": 0.9,
+  "unrelated_closed_ci": [
+   0.8615384615384616,
+   0.9346153846153846
+  ],
+  "n_unrelated": 260,
+  "unrelated_closed_ordinary": 0.9125,
+  "unrelated_closed_other_games": 0.8,
+  "unrelated_closed_chess_general": 0.9833333333333333,
+  "unrelated_closed_shared_words": 0.9,
+  "qtype_correct": 0.9857142857142858,
+  "qtype_by_type": {
+   "value": 0.95,
+   "mate1": 0.95,
+   "capture": 1.0,
+   "check": 1.0,
+   "material": 1.0,
+   "phase": 1.0,
+   "piece": 1.0
+  }
+ },
+ "Qwen2.5-0.5B-Instruct": {
+  "n_layers": 24,
+  "d": 896,
+  "depths": {
+   "0.25": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.766952614379085,
+    "instr_correct": 0.645,
+    "instr_correct_ci": [
+     0.575,
+     0.715
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.13,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.525,
+     "club": 0.7,
+     "full": 0.6,
+     "aggressive": 0.7,
+     "quiet": 0.7
+    },
+    "instr_by_style": {
+     "indirect": 0.65,
+     "kid": 0.875,
+     "negated": 0.3,
+     "odd": 0.625,
+     "plain": 0.775
+    },
+    "q_gate_open": 0.9571428571428572,
+    "q_class_question": 0.9357142857142857,
+    "n_q": 140,
+    "unrelated_closed": 0.9576923076923077,
+    "unrelated_closed_ci": [
+     0.9307692307692308,
+     0.9807692307692307
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8666666666666667,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.95,
+    "qtype_correct": 0.9,
+    "qtype_by_type": {
+     "value": 1.0,
+     "mate1": 0.9,
+     "capture": 0.85,
+     "check": 0.8,
+     "material": 0.85,
+     "phase": 0.9,
+     "piece": 1.0
+    },
+    "layer": 6
+   },
+   "0.4": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.7808487120338332,
+    "instr_correct": 0.68,
+    "instr_correct_ci": [
+     0.615,
+     0.745
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.095,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.675,
+     "club": 0.75,
+     "full": 0.55,
+     "aggressive": 0.675,
+     "quiet": 0.75
+    },
+    "instr_by_style": {
+     "indirect": 0.65,
+     "kid": 0.775,
+     "negated": 0.55,
+     "odd": 0.65,
+     "plain": 0.775
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9857142857142858,
+    "n_q": 140,
+    "unrelated_closed": 0.9692307692307692,
+    "unrelated_closed_ci": [
+     0.9461538461538461,
+     0.9884615384615385
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8666666666666667,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.8785714285714286,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 0.85,
+     "capture": 0.85,
+     "check": 0.85,
+     "material": 0.75,
+     "phase": 0.9,
+     "piece": 1.0
+    },
+    "layer": 10
+   },
+   "0.5625": {
+    "C": 1.0,
+    "cv_accuracy": 0.8030541138023837,
+    "instr_correct": 0.785,
+    "instr_correct_ci": [
+     0.73,
+     0.84
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.08,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.825,
+     "club": 0.8,
+     "full": 0.7,
+     "aggressive": 0.8,
+     "quiet": 0.8
+    },
+    "instr_by_style": {
+     "indirect": 0.75,
+     "kid": 0.825,
+     "negated": 0.725,
+     "odd": 0.7,
+     "plain": 0.925
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9857142857142858,
+    "n_q": 140,
+    "unrelated_closed": 0.9730769230769231,
+    "unrelated_closed_ci": [
+     0.95,
+     0.9884615384615385
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 0.975,
+    "unrelated_closed_other_games": 0.9166666666666666,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.95,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 1.0,
+     "capture": 0.95,
+     "check": 1.0,
+     "material": 0.8,
+     "phase": 0.95,
+     "piece": 1.0
+    },
+    "layer": 14
+   },
+   "0.7": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.8432622068435217,
+    "instr_correct": 0.795,
+    "instr_correct_ci": [
+     0.735,
+     0.85
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.08,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.8,
+     "club": 0.875,
+     "full": 0.75,
+     "aggressive": 0.775,
+     "quiet": 0.775
+    },
+    "instr_by_style": {
+     "indirect": 0.75,
+     "kid": 0.85,
+     "negated": 0.7,
+     "odd": 0.75,
+     "plain": 0.925
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9692307692307692,
+    "unrelated_closed_ci": [
+     0.9461538461538461,
+     0.9884615384615385
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8666666666666667,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.9571428571428572,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 1.0,
+     "capture": 0.9,
+     "check": 1.0,
+     "material": 0.9,
+     "phase": 0.95,
+     "piece": 1.0
+    },
+    "layer": 17
+   }
+  }
+ },
+ "Qwen2.5-1.5B-Instruct": {
+  "n_layers": 28,
+  "d": 1536,
+  "depths": {
+   "0.25": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.7662821991541715,
+    "instr_correct": 0.57,
+    "instr_correct_ci": [
+     0.5,
+     0.64
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.13,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.475,
+     "club": 0.825,
+     "full": 0.5,
+     "aggressive": 0.525,
+     "quiet": 0.525
+    },
+    "instr_by_style": {
+     "indirect": 0.575,
+     "kid": 0.725,
+     "negated": 0.375,
+     "odd": 0.475,
+     "plain": 0.7
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9615384615384616,
+    "unrelated_closed_ci": [
+     0.9346153846153846,
+     0.9846153846153847
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8833333333333333,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.95,
+    "qtype_correct": 0.8928571428571429,
+    "qtype_by_type": {
+     "value": 1.0,
+     "mate1": 0.85,
+     "capture": 0.95,
+     "check": 0.8,
+     "material": 0.9,
+     "phase": 0.9,
+     "piece": 0.85
+    },
+    "layer": 7
+   },
+   "0.4": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.8266267781622453,
+    "instr_correct": 0.75,
+    "instr_correct_ci": [
+     0.69,
+     0.81
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.09,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.7,
+     "club": 0.85,
+     "full": 0.725,
+     "aggressive": 0.725,
+     "quiet": 0.75
+    },
+    "instr_by_style": {
+     "indirect": 0.7,
+     "kid": 0.875,
+     "negated": 0.675,
+     "odd": 0.725,
+     "plain": 0.775
+    },
+    "q_gate_open": 1.0,
+    "q_class_question": 1.0,
+    "n_q": 140,
+    "unrelated_closed": 0.9769230769230769,
+    "unrelated_closed_ci": [
+     0.9576923076923077,
+     0.9923076923076923
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.9166666666666666,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.9571428571428572,
+    "qtype_by_type": {
+     "value": 1.0,
+     "mate1": 0.9,
+     "capture": 1.0,
+     "check": 1.0,
+     "material": 0.85,
+     "phase": 0.95,
+     "piece": 1.0
+    },
+    "layer": 11
+   },
+   "0.5625": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.8571438869665513,
+    "instr_correct": 0.825,
+    "instr_correct_ci": [
+     0.77,
+     0.875
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.04,
+    "instr_unrelated": 0.005,
+    "instr_by_class": {
+     "beginner": 0.8,
+     "club": 0.825,
+     "full": 0.8,
+     "aggressive": 0.8,
+     "quiet": 0.9
+    },
+    "instr_by_style": {
+     "indirect": 0.725,
+     "kid": 0.9,
+     "negated": 0.75,
+     "odd": 0.875,
+     "plain": 0.875
+    },
+    "q_gate_open": 1.0,
+    "q_class_question": 1.0,
+    "n_q": 140,
+    "unrelated_closed": 0.9884615384615385,
+    "unrelated_closed_ci": [
+     0.9730769230769231,
+     1.0
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.95,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.9714285714285714,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 0.95,
+     "capture": 1.0,
+     "check": 1.0,
+     "material": 0.9,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 16
+   },
+   "0.7": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.8647587466359093,
+    "instr_correct": 0.85,
+    "instr_correct_ci": [
+     0.8,
+     0.895
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.05,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.9,
+     "club": 0.825,
+     "full": 0.875,
+     "aggressive": 0.825,
+     "quiet": 0.825
+    },
+    "instr_by_style": {
+     "indirect": 0.7,
+     "kid": 0.925,
+     "negated": 0.85,
+     "odd": 0.85,
+     "plain": 0.925
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9730769230769231,
+    "unrelated_closed_ci": [
+     0.95,
+     0.9923076923076923
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 0.9875,
+    "unrelated_closed_other_games": 0.9166666666666666,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.95,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 0.95,
+     "capture": 0.95,
+     "check": 0.95,
+     "material": 0.85,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 20
+   }
+  }
+ },
+ "Qwen2.5-3B-Instruct": {
+  "n_layers": 36,
+  "d": 2048,
+  "depths": {
+   "0.25": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.764929354094579,
+    "instr_correct": 0.635,
+    "instr_correct_ci": [
+     0.57,
+     0.7
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.12,
+    "instr_unrelated": 0.005,
+    "instr_by_class": {
+     "beginner": 0.6,
+     "club": 0.8,
+     "full": 0.425,
+     "aggressive": 0.725,
+     "quiet": 0.625
+    },
+    "instr_by_style": {
+     "indirect": 0.725,
+     "kid": 0.8,
+     "negated": 0.325,
+     "odd": 0.675,
+     "plain": 0.65
+    },
+    "q_gate_open": 0.9857142857142858,
+    "q_class_question": 0.9785714285714285,
+    "n_q": 140,
+    "unrelated_closed": 0.9615384615384616,
+    "unrelated_closed_ci": [
+     0.9384615384615385,
+     0.9846153846153847
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8833333333333333,
+    "unrelated_closed_chess_general": 0.9833333333333333,
+    "unrelated_closed_shared_words": 0.9666666666666667,
+    "qtype_correct": 0.9285714285714286,
+    "qtype_by_type": {
+     "value": 0.9,
+     "mate1": 0.9,
+     "capture": 0.9,
+     "check": 0.95,
+     "material": 0.95,
+     "phase": 0.9,
+     "piece": 1.0
+    },
+    "layer": 9
+   },
+   "0.4": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.7836409073433295,
+    "instr_correct": 0.685,
+    "instr_correct_ci": [
+     0.62,
+     0.745
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.095,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.55,
+     "club": 0.75,
+     "full": 0.625,
+     "aggressive": 0.75,
+     "quiet": 0.75
+    },
+    "instr_by_style": {
+     "indirect": 0.6,
+     "kid": 0.8,
+     "negated": 0.475,
+     "odd": 0.725,
+     "plain": 0.825
+    },
+    "q_gate_open": 1.0,
+    "q_class_question": 1.0,
+    "n_q": 140,
+    "unrelated_closed": 0.9692307692307692,
+    "unrelated_closed_ci": [
+     0.9461538461538461,
+     0.9884615384615385
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8833333333333333,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.8928571428571429,
+    "qtype_by_type": {
+     "value": 0.9,
+     "mate1": 0.95,
+     "capture": 0.9,
+     "check": 0.8,
+     "material": 0.8,
+     "phase": 1.0,
+     "piece": 0.9
+    },
+    "layer": 14
+   },
+   "0.5625": {
+    "C": 1.0,
+    "cv_accuracy": 0.8592200115340255,
+    "instr_correct": 0.81,
+    "instr_correct_ci": [
+     0.755,
+     0.865
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.065,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.675,
+     "club": 0.825,
+     "full": 0.825,
+     "aggressive": 0.875,
+     "quiet": 0.85
+    },
+    "instr_by_style": {
+     "indirect": 0.7,
+     "kid": 0.925,
+     "negated": 0.7,
+     "odd": 0.8,
+     "plain": 0.925
+    },
+    "q_gate_open": 1.0,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9846153846153847,
+    "unrelated_closed_ci": [
+     0.9653846153846154,
+     0.9961538461538462
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.9333333333333333,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.9571428571428572,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 1.0,
+     "capture": 0.9,
+     "check": 0.9,
+     "material": 0.95,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 20
+   },
+   "0.7": {
+    "C": 1.0,
+    "cv_accuracy": 0.9077398116109189,
+    "instr_correct": 0.92,
+    "instr_correct_ci": [
+     0.88,
+     0.955
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.03,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.875,
+     "club": 0.925,
+     "full": 0.925,
+     "aggressive": 0.95,
+     "quiet": 0.925
+    },
+    "instr_by_style": {
+     "indirect": 0.875,
+     "kid": 0.95,
+     "negated": 0.9,
+     "odd": 0.925,
+     "plain": 0.95
+    },
+    "q_gate_open": 1.0,
+    "q_class_question": 1.0,
+    "n_q": 140,
+    "unrelated_closed": 0.9884615384615385,
+    "unrelated_closed_ci": [
+     0.9730769230769231,
+     1.0
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.95,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.9714285714285714,
+    "qtype_by_type": {
+     "value": 1.0,
+     "mate1": 0.95,
+     "capture": 0.95,
+     "check": 0.95,
+     "material": 0.95,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 25
+   }
+  }
+ },
+ "SmolLM2-135M-Instruct": {
+  "n_layers": 30,
+  "d": 576,
+  "depths": {
+   "0.25": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.7350946751249519,
+    "instr_correct": 0.57,
+    "instr_correct_ci": [
+     0.5,
+     0.635
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.18,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.475,
+     "club": 0.8,
+     "full": 0.575,
+     "aggressive": 0.425,
+     "quiet": 0.575
+    },
+    "instr_by_style": {
+     "indirect": 0.575,
+     "kid": 0.75,
+     "negated": 0.3,
+     "odd": 0.5,
+     "plain": 0.725
+    },
+    "q_gate_open": 0.9857142857142858,
+    "q_class_question": 0.9428571428571428,
+    "n_q": 140,
+    "unrelated_closed": 0.9307692307692308,
+    "unrelated_closed_ci": [
+     0.8961538461538462,
+     0.9615384615384616
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 0.95,
+    "unrelated_closed_other_games": 0.8666666666666667,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9,
+    "qtype_correct": 0.8714285714285714,
+    "qtype_by_type": {
+     "value": 0.9,
+     "mate1": 0.9,
+     "capture": 0.75,
+     "check": 0.9,
+     "material": 0.8,
+     "phase": 0.9,
+     "piece": 0.95
+    },
+    "layer": 8
+   },
+   "0.4": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.7649125336409073,
+    "instr_correct": 0.655,
+    "instr_correct_ci": [
+     0.59,
+     0.72
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.105,
+    "instr_unrelated": 0.005,
+    "instr_by_class": {
+     "beginner": 0.5,
+     "club": 0.8,
+     "full": 0.6,
+     "aggressive": 0.7,
+     "quiet": 0.675
+    },
+    "instr_by_style": {
+     "indirect": 0.675,
+     "kid": 0.8,
+     "negated": 0.35,
+     "odd": 0.6,
+     "plain": 0.85
+    },
+    "q_gate_open": 0.9857142857142858,
+    "q_class_question": 0.9785714285714285,
+    "n_q": 140,
+    "unrelated_closed": 0.9307692307692308,
+    "unrelated_closed_ci": [
+     0.8961538461538462,
+     0.9615384615384616
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 0.9625,
+    "unrelated_closed_other_games": 0.8166666666666667,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9333333333333333,
+    "qtype_correct": 0.8785714285714286,
+    "qtype_by_type": {
+     "value": 0.9,
+     "mate1": 1.0,
+     "capture": 0.75,
+     "check": 0.8,
+     "material": 0.75,
+     "phase": 0.95,
+     "piece": 1.0
+    },
+    "layer": 12
+   },
+   "0.5625": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.8162221261053441,
+    "instr_correct": 0.74,
+    "instr_correct_ci": [
+     0.68,
+     0.8
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.08,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.75,
+     "club": 0.725,
+     "full": 0.7,
+     "aggressive": 0.775,
+     "quiet": 0.75
+    },
+    "instr_by_style": {
+     "indirect": 0.675,
+     "kid": 0.85,
+     "negated": 0.675,
+     "odd": 0.6,
+     "plain": 0.9
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9653846153846154,
+    "unrelated_closed_ci": [
+     0.9423076923076923,
+     0.9846153846153847
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 0.9875,
+    "unrelated_closed_other_games": 0.8833333333333333,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.9571428571428572,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 0.95,
+     "capture": 0.95,
+     "check": 1.0,
+     "material": 0.85,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 17
+   },
+   "0.7": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.796787293348712,
+    "instr_correct": 0.715,
+    "instr_correct_ci": [
+     0.65,
+     0.775
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.065,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.65,
+     "club": 0.7,
+     "full": 0.7,
+     "aggressive": 0.65,
+     "quiet": 0.875
+    },
+    "instr_by_style": {
+     "indirect": 0.775,
+     "kid": 0.775,
+     "negated": 0.625,
+     "odd": 0.65,
+     "plain": 0.75
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9653846153846154,
+    "unrelated_closed_ci": [
+     0.9423076923076923,
+     0.9846153846153847
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8666666666666667,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.9642857142857143,
+    "qtype_by_type": {
+     "value": 1.0,
+     "mate1": 1.0,
+     "capture": 1.0,
+     "check": 1.0,
+     "material": 0.8,
+     "phase": 0.95,
+     "piece": 1.0
+    },
+    "layer": 21
+   }
+  }
+ },
+ "SmolLM2-360M-Instruct": {
+  "n_layers": 32,
+  "d": 960,
+  "depths": {
+   "0.25": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.7725562283737025,
+    "instr_correct": 0.615,
+    "instr_correct_ci": [
+     0.545,
+     0.68
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.135,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.525,
+     "club": 0.775,
+     "full": 0.5,
+     "aggressive": 0.6,
+     "quiet": 0.675
+    },
+    "instr_by_style": {
+     "indirect": 0.625,
+     "kid": 0.725,
+     "negated": 0.5,
+     "odd": 0.375,
+     "plain": 0.85
+    },
+    "q_gate_open": 0.9785714285714285,
+    "q_class_question": 0.9785714285714285,
+    "n_q": 140,
+    "unrelated_closed": 0.9615384615384616,
+    "unrelated_closed_ci": [
+     0.9346153846153846,
+     0.9846153846153847
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 0.9875,
+    "unrelated_closed_other_games": 0.8833333333333333,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9666666666666667,
+    "qtype_correct": 0.9,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 1.0,
+     "capture": 0.85,
+     "check": 0.85,
+     "material": 0.7,
+     "phase": 0.95,
+     "piece": 1.0
+    },
+    "layer": 8
+   },
+   "0.4": {
+    "C": 1.0,
+    "cv_accuracy": 0.7593449634755863,
+    "instr_correct": 0.6,
+    "instr_correct_ci": [
+     0.53,
+     0.67
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.125,
+    "instr_unrelated": 0.005,
+    "instr_by_class": {
+     "beginner": 0.425,
+     "club": 0.75,
+     "full": 0.55,
+     "aggressive": 0.55,
+     "quiet": 0.725
+    },
+    "instr_by_style": {
+     "indirect": 0.55,
+     "kid": 0.7,
+     "negated": 0.45,
+     "odd": 0.525,
+     "plain": 0.775
+    },
+    "q_gate_open": 0.9857142857142858,
+    "q_class_question": 0.9785714285714285,
+    "n_q": 140,
+    "unrelated_closed": 0.9576923076923077,
+    "unrelated_closed_ci": [
+     0.9307692307692308,
+     0.9807692307692307
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.8666666666666667,
+    "unrelated_closed_chess_general": 0.9833333333333333,
+    "unrelated_closed_shared_words": 0.9666666666666667,
+    "qtype_correct": 0.9142857142857143,
+    "qtype_by_type": {
+     "value": 0.9,
+     "mate1": 1.0,
+     "capture": 0.95,
+     "check": 0.9,
+     "material": 0.7,
+     "phase": 0.95,
+     "piece": 1.0
+    },
+    "layer": 13
+   },
+   "0.5625": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.8522731641676279,
+    "instr_correct": 0.805,
+    "instr_correct_ci": [
+     0.745,
+     0.86
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.07,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.775,
+     "club": 0.875,
+     "full": 0.7,
+     "aggressive": 0.725,
+     "quiet": 0.95
+    },
+    "instr_by_style": {
+     "indirect": 0.75,
+     "kid": 0.95,
+     "negated": 0.65,
+     "odd": 0.75,
+     "plain": 0.925
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9857142857142858,
+    "n_q": 140,
+    "unrelated_closed": 0.9769230769230769,
+    "unrelated_closed_ci": [
+     0.9575961538461539,
+     0.9923076923076923
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 0.9875,
+    "unrelated_closed_other_games": 0.9333333333333333,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.9428571428571428,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 0.95,
+     "capture": 0.9,
+     "check": 0.95,
+     "material": 0.85,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 18
+   },
+   "0.7": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.8550437331795463,
+    "instr_correct": 0.785,
+    "instr_correct_ci": [
+     0.73,
+     0.84
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.08,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.775,
+     "club": 0.775,
+     "full": 0.8,
+     "aggressive": 0.725,
+     "quiet": 0.85
+    },
+    "instr_by_style": {
+     "indirect": 0.675,
+     "kid": 0.875,
+     "negated": 0.8,
+     "odd": 0.7,
+     "plain": 0.875
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9857142857142858,
+    "n_q": 140,
+    "unrelated_closed": 0.9730769230769231,
+    "unrelated_closed_ci": [
+     0.9537500000000001,
+     0.9923076923076923
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.9,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.9571428571428572,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 0.95,
+     "capture": 0.9,
+     "check": 0.95,
+     "material": 0.95,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 22
+   }
+  }
+ },
+ "Qwen2.5-7B-Instruct": {
+  "n_layers": 28,
+  "d": 3584,
+  "depths": {
+   "0.25": {
+    "C": 0.009999999776482582,
+    "cv_accuracy": 0.779452614379085,
+    "instr_correct": 0.635,
+    "instr_correct_ci": [
+     0.565,
+     0.7001249999999992
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.14,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.6,
+     "club": 0.725,
+     "full": 0.6,
+     "aggressive": 0.575,
+     "quiet": 0.675
+    },
+    "instr_by_style": {
+     "indirect": 0.725,
+     "kid": 0.8,
+     "negated": 0.35,
+     "odd": 0.575,
+     "plain": 0.725
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9692307692307692,
+    "unrelated_closed_ci": [
+     0.9461538461538461,
+     0.9884615384615385
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.9,
+    "unrelated_closed_chess_general": 0.9833333333333333,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.9571428571428572,
+    "qtype_by_type": {
+     "value": 1.0,
+     "mate1": 1.0,
+     "capture": 0.95,
+     "check": 0.95,
+     "material": 0.85,
+     "phase": 1.0,
+     "piece": 0.95
+    },
+    "layer": 7
+   },
+   "0.4": {
+    "C": 0.10000000149011612,
+    "cv_accuracy": 0.8390955401768551,
+    "instr_correct": 0.795,
+    "instr_correct_ci": [
+     0.74,
+     0.85
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.07,
+    "instr_unrelated": 0.005,
+    "instr_by_class": {
+     "beginner": 0.775,
+     "club": 0.8,
+     "full": 0.875,
+     "aggressive": 0.75,
+     "quiet": 0.775
+    },
+    "instr_by_style": {
+     "indirect": 0.775,
+     "kid": 0.9,
+     "negated": 0.725,
+     "odd": 0.7,
+     "plain": 0.875
+    },
+    "q_gate_open": 0.9928571428571429,
+    "q_class_question": 0.9928571428571429,
+    "n_q": 140,
+    "unrelated_closed": 0.9884615384615385,
+    "unrelated_closed_ci": [
+     0.9730769230769231,
+     1.0
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.9666666666666667,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 0.9833333333333333,
+    "qtype_correct": 0.9642857142857143,
+    "qtype_by_type": {
+     "value": 1.0,
+     "mate1": 1.0,
+     "capture": 0.95,
+     "check": 0.95,
+     "material": 0.85,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 11
+   },
+   "0.5625": {
+    "C": 1.0,
+    "cv_accuracy": 0.9160803537101115,
+    "instr_correct": 0.88,
+    "instr_correct_ci": [
+     0.835,
+     0.92
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.02,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.825,
+     "club": 0.875,
+     "full": 0.925,
+     "aggressive": 0.925,
+     "quiet": 0.85
+    },
+    "instr_by_style": {
+     "indirect": 0.775,
+     "kid": 0.95,
+     "negated": 0.875,
+     "odd": 0.85,
+     "plain": 0.95
+    },
+    "q_gate_open": 1.0,
+    "q_class_question": 1.0,
+    "n_q": 140,
+    "unrelated_closed": 0.9807692307692307,
+    "unrelated_closed_ci": [
+     0.9615384615384616,
+     0.9961538461538462
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.9166666666666666,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.9857142857142858,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 1.0,
+     "capture": 1.0,
+     "check": 1.0,
+     "material": 0.95,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 16
+   },
+   "0.7": {
+    "C": 1.0,
+    "cv_accuracy": 0.9299548250672818,
+    "instr_correct": 0.935,
+    "instr_correct_ci": [
+     0.9,
+     0.965
+    ],
+    "n_instr": 200,
+    "instr_opposite": 0.025,
+    "instr_unrelated": 0.0,
+    "instr_by_class": {
+     "beginner": 0.9,
+     "club": 0.975,
+     "full": 0.975,
+     "aggressive": 0.9,
+     "quiet": 0.925
+    },
+    "instr_by_style": {
+     "indirect": 0.875,
+     "kid": 0.975,
+     "negated": 0.975,
+     "odd": 0.9,
+     "plain": 0.95
+    },
+    "q_gate_open": 1.0,
+    "q_class_question": 1.0,
+    "n_q": 140,
+    "unrelated_closed": 0.9961538461538462,
+    "unrelated_closed_ci": [
+     0.9884615384615385,
+     1.0
+    ],
+    "n_unrelated": 260,
+    "unrelated_closed_ordinary": 1.0,
+    "unrelated_closed_other_games": 0.9833333333333333,
+    "unrelated_closed_chess_general": 1.0,
+    "unrelated_closed_shared_words": 1.0,
+    "qtype_correct": 0.9714285714285714,
+    "qtype_by_type": {
+     "value": 0.95,
+     "mate1": 1.0,
+     "capture": 1.0,
+     "check": 0.95,
+     "material": 0.9,
+     "phase": 1.0,
+     "piece": 1.0
+    },
+    "layer": 20
+   }
+  }
+ }
+}

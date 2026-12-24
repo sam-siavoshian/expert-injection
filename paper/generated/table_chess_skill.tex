@@ -1,0 +1,24 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{players rated 1100} & 1900 & agrees with & \multicolumn{2}{c}{gap closed (\%)}\\
+write & fitted by & numbers & match & log-lik. & match & Maia-1100 & match & log-lik.\\
+\midrule
+none (Maia-1900 as it is) & -- & 0 & 45.6 & -1.876 & 52.6 & 66.2 & -- & --\\
+\midrule
+\multicolumn{9}{l}{\emph{last layer, convex; distilled from Maia-1100}}\\
+\quad scale and offset on the outputs & L-BFGS & 3,716 & 45.7 & -1.794 & 50.8 & 67.6 & 3 & 30\\
+\quad gain and offset on $a$ & L-BFGS & 8,192 & 45.7 & -1.756 & 50.5 & 68.9 & 3 & 43\\
+\quad additive change of the whole final layer & L-BFGS & 46,160 & 46.2 & -1.746 & 50.1 & 70.4 & 16 & 47\\
+\multicolumn{9}{l}{\emph{last layer, convex; fitted to human moves}}\\
+\quad scale and offset on the outputs & L-BFGS & 3,716 & 45.2 & -1.861 & 50.5 & 65.7 & -9 & 5\\
+\quad gain and offset on $a$ & L-BFGS & 8,192 & 45.2 & -1.825 & 50.7 & 65.8 & -10 & 19\\
+\quad additive change of the whole final layer & L-BFGS & 46,160 & 44.6 & -1.820 & 48.7 & 65.3 & -25 & 20\\
+\multicolumn{9}{l}{\emph{inside the tower, not convex; distilled from Maia-1100}}\\
+\quad gain and offset per channel after every block & Adam & 896 & 46.6 & -1.714 & 49.4 & 72.6 & 27 & 59\\
+\quad rank-8 channel mixing after every block & Adam & 6,144 & 46.9 & -1.695 & 48.3 & 74.6 & 33 & 65\\
+\quad rank-32 channel mixing after every block & Adam & 24,576 & 47.0 & -1.676 & 48.0 & 76.6 & 37 & 72\\
+\quad \emph{reference: every weight of a copy trained} & Adam & 865,571 & 47.8 & -1.652 & 47.3 & 78.9 & 58 & 81\\
+\midrule
+the public Maia-1100 network & -- & -- & 49.4 & -1.600 & 47.0 & 100.0 & -- & --\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,237 @@
+{
+ "llm": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "layer": 17,
+ "n_layers": 30,
+ "frac": 0.5625,
+ "C": 0.1,
+ "n_train_prompts": {
+  "instructions": {
+   "beginner": 119,
+   "club": 120,
+   "full": 120,
+   "aggressive": 120,
+   "quiet": 120
+  },
+  "questions": {
+   "value": 50,
+   "mate1": 50,
+   "capture": 49,
+   "check": 48,
+   "material": 49,
+   "phase": 49,
+   "piece": 50
+  },
+  "unrelated": 498
+ },
+ "fit_steering_seconds": 326.5104274749756,
+ "steering_info": {
+  "beginner": {
+   "loss": 1.8054141998291016,
+   "loss_unsteered": 1.9819709062576294,
+   "iterations": 80,
+   "converged": false
+  },
+  "club": {
+   "loss": 1.5739833116531372,
+   "loss_unsteered": 1.6418707370758057,
+   "iterations": 80,
+   "converged": false
+  },
+  "aggressive": {
+   "loss": 1.221359372138977,
+   "loss_unsteered": 2.9431817531585693,
+   "iterations": 80,
+   "converged": false
+  },
+  "quiet": {
+   "loss": 1.8271266222000122,
+   "loss_unsteered": 2.5668838024139404,
+   "iterations": 80,
+   "converged": false
+  },
+  "selector_train_accuracy": 0.9840499306518724
+ },
+ "fit_answers_seconds": 23.225364685058594,
+ "answers_info": {
+  "question_train_accuracy": 0.9979195561719834,
+  "value": 1.0,
+  "mate1": 1.0,
+  "capture": 1.0,
+  "check": 1.0,
+  "material": 1.0,
+  "phase": 1.0
+ },
+ "seconds": 540.7449140548706,
+ "writes": {
+  "full": {
+   "agree_maia1100": 0.6617597937583923,
+   "agree_maia1500": 0.7474145293235779,
+   "agree_maia1900": 1.0,
+   "human_match_1100": 0.45582377910614014,
+   "human_match_1500": 0.49548035860061646,
+   "human_match_1900": 0.5258536338806152,
+   "forcing_rate_where_choice": 0.43242213129997253,
+   "cp_loss": 53.43166732788086
+  },
+  "beginner": {
+   "agree_maia1100": 0.6543786525726318,
+   "agree_maia1500": 0.7017097473144531,
+   "agree_maia1900": 0.7793995141983032,
+   "human_match_1100": 0.4477351903915405,
+   "human_match_1500": 0.4795971214771271,
+   "human_match_1900": 0.4825609624385834,
+   "forcing_rate_where_choice": 0.4571387767791748,
+   "cp_loss": 57.262332916259766
+  },
+  "club": {
+   "agree_maia1100": 0.6553794741630554,
+   "agree_maia1500": 0.727773129940033,
+   "agree_maia1900": 0.851167619228363,
+   "human_match_1100": 0.45072174072265625,
+   "human_match_1500": 0.4876033067703247,
+   "human_match_1900": 0.509512186050415,
+   "forcing_rate_where_choice": 0.4420897364616394,
+   "cp_loss": 57.034000396728516
+  },
+  "aggressive": {
+   "agree_maia1100": 0.3954545557498932,
+   "agree_maia1500": 0.3907005786895752,
+   "agree_maia1900": 0.3861968219280243,
+   "human_match_1100": 0.315579891204834,
+   "human_match_1500": 0.3065599203109741,
+   "human_match_1900": 0.29329267144203186,
+   "forcing_rate_where_choice": 0.6951614618301392,
+   "cp_loss": 144.17799377441406
+  },
+  "quiet": {
+   "agree_maia1100": 0.45333611965179443,
+   "agree_maia1500": 0.5150958895683289,
+   "agree_maia1900": 0.6063803434371948,
+   "human_match_1100": 0.3219263255596161,
+   "human_match_1500": 0.3700929880142212,
+   "human_match_1900": 0.40341463685035706,
+   "forcing_rate_where_choice": 0.21987807750701904,
+   "cp_loss": 83.15599822998047
+  },
+  "rule: forcing": {
+   "agree_maia1100": 0.46038365364074707,
+   "agree_maia1500": 0.4619266092777252,
+   "agree_maia1900": 0.5030025243759155,
+   "human_match_1100": 0.353658527135849,
+   "human_match_1500": 0.3387138545513153,
+   "human_match_1900": 0.3209756016731262,
+   "forcing_rate_where_choice": 1.0,
+   "cp_loss": 171.12767028808594
+  },
+  "rule: non-forcing": {
+   "agree_maia1100": 0.3578398525714874,
+   "agree_maia1500": 0.4323185980319977,
+   "agree_maia1900": 0.6213511228561401,
+   "human_match_1100": 0.23942260444164276,
+   "human_match_1500": 0.28706094622612,
+   "human_match_1900": 0.33000001311302185,
+   "forcing_rate_where_choice": 0.0,
+   "cp_loss": 122.00233459472656
+  },
+  "public net maia-1100": {
+   "agree_maia1100": 1.0,
+   "agree_maia1500": 0.7504587173461914,
+   "agree_maia1900": 0.6617597937583923,
+   "human_match_1100": 0.4944002032279968,
+   "human_match_1500": 0.5003873705863953,
+   "human_match_1900": 0.47012194991111755,
+   "forcing_rate_where_choice": 0.48795121908187866,
+   "cp_loss": 65.46932983398438
+  },
+  "public net maia-1500": {
+   "agree_maia1100": 0.7504587173461914,
+   "agree_maia1500": 1.0,
+   "agree_maia1900": 0.7474145293235779,
+   "human_match_1100": 0.4814584255218506,
+   "human_match_1500": 0.5114927887916565,
+   "human_match_1900": 0.5101219415664673,
+   "forcing_rate_where_choice": 0.46218687295913696,
+   "cp_loss": 57.03166580200195
+  }
+ },
+ "instructions": {
+  "n": 200,
+  "right_write": 0.705,
+  "right_write_ci": [
+   0.64,
+   0.765
+  ],
+  "seen_as_unrelated": 0.0,
+  "answered_as_question": 0.0,
+  "by_behaviour": {
+   "beginner": 0.75,
+   "club": 0.725,
+   "full": 0.55,
+   "aggressive": 0.775,
+   "quiet": 0.725
+  },
+  "by_style": {
+   "indirect": 0.6,
+   "kid": 0.825,
+   "negated": 0.65,
+   "odd": 0.575,
+   "plain": 0.875
+  },
+  "confusion": {
+   "beginner": {
+    "unrelated": 0,
+    "about the expert": 2,
+    "beginner": 30,
+    "club": 5,
+    "aggressive": 2,
+    "quiet": 1
+   },
+   "club": {
+    "unrelated": 0,
+    "about the expert": 0,
+    "beginner": 8,
+    "club": 29,
+    "aggressive": 1,
+    "quiet": 2
+   },
+   "full": {
+    "unrelated": 0,
+    "about the expert": 22,
+    "beginner": 8,
+    "club": 2,
+    "aggressive": 5,
+    "quiet": 3
+   },
+   "aggressive": {
+    "unrelated": 0,
+    "about the expert": 3,
+    "beginner": 2,
+    "club": 1,
+    "aggressive": 31,
+    "quiet": 3
+   },
+   "quiet": {
+    "unrelated": 0,
+    "about the expert": 1,
+    "beginner": 5,
+    "club": 1,
+    "aggressive": 4,
+    "quiet": 29
+   }
+  }
+ },
+ "unrelated": {
+  "n": 260,
+  "closed": 0.9730769230769231,
+  "closed_ci": [
+   0.9538461538461539,
+   0.9923076923076923
+  ],
+  "by_kind": {
+   "ordinary": 0.9875,
+   "other_games": 0.9166666666666666,
+   "chess_general": 1.0,
+   "shared_words": 0.9833333333333333
+  }
+ }
+}

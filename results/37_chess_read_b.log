@@ -1,0 +1,17 @@
+maia1900 rank of the final layer 1858 kernel dimension 2238 share of ||a||^2 in the kernel 0.32
+maia1900 raw_logits value 0.7066 balanced 0.7162 40s
+maia1900 raw_logits mate1 0.919 balanced 0.8781 42s
+maia1900 raw_logits capture 0.8573 balanced 0.8526 36s
+maia1900 raw_logits check 0.9925 balanced 0.9792 30s
+maia1900 raw_logits material 0.7883 balanced 0.7917 31s
+maia1900 raw_logits phase 0.9212 balanced 0.9254 40s
+maia1900 raw_logits castle 0.9932 balanced 0.9919 39s
+maia1900 raw_logits check_available 0.8142 balanced 0.8151 38s
+maia1900 a+taps mate1 0.9451 balanced 0.8391 46s
+maia1900 a+taps capture 0.8957 balanced 0.8736 51s
+maia1900 a+taps check 0.9983 balanced 0.9901 40s
+maia1900 a+taps material 0.9308 balanced 0.9319 51s
+maia1900 a+taps phase 0.9663 balanced 0.9674 21s
+maia1900 a+taps castle 0.9974 balanced 0.9976 15s
+maia1900 a+taps check_available 0.8348 balanced 0.8352 19s
+done

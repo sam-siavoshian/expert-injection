@@ -1,0 +1,63 @@
+\section{The convex graft}
+\label{sec:convex}
+
+\paragraph{Setting.}
+We are given two pretrained networks and may change the weights of neither.
+The \emph{language model} is a decoder-only transformer with $N$ blocks and residual width $d$; $c\in\R^d$ denotes its residual state at block $L$ at the position that is being generated (for the first token of a reply, the last position of the prompt).
+The \emph{expert} $E$ maps an observation $x$ (a board, an image) to output logits $y=Wa(x)+b$, where $a(x)\in\R^n$ is the activation that feeds its final linear layer; $t(x)$ denotes any further activations we choose to tap.
+A final convolution followed by a fixed selection of entries, as in the chess networks of Section~\ref{sec:chess}, is a linear layer in this sense.
+The expert has never seen language.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/convex_graft.pdf}
+\caption{The convex graft. Both networks are frozen. The selector, the writes and the probes are fitted by convex solves on activations; no gradient passes through either network. When the selector assigns a prompt to the class \emph{unrelated}, nothing else runs and the output is the base model's.}
+\label{fig:arch}
+\end{figure}
+
+The graft has four parts (Figure~\ref{fig:arch}).
+Each is fitted by solving a convex problem, or is given in closed form, and no gradient is ever taken through the language model or through the expert.
+
+\paragraph{1. Selector (router).}
+A multinomial logistic regression on the standardised state $c$ assigns the prompt to one of the classes
+\{\emph{unrelated}, \emph{about the expert}, behaviour $1,\dots,K$\}:
+$s(c)=\arg\max_k (Sc+u)_k$.
+The gate is $g=\mathbb{1}[s(c)\neq\text{\emph{unrelated}}]$.
+When $g=0$ nothing else runs and the language model is untouched.
+The training set is a list of example prompts per class; with several experts, one selector is fitted over the union of their classes, because separately fitted selectors open on each other's prompts (Appendix~\ref{sec:exp-two}).
+
+\paragraph{2. Writes.}
+A behaviour $k$ is specified by a target distribution $\tau_k(x)$ over the expert's outputs on a set of observations: a rule (``the worst legal move''), recorded data, or the outputs of another network.
+The write for behaviour $k$ is a gain and an offset on $a$,
+\begin{equation}
+(\gamma^{(k)},\delta^{(k)})=\arg\min_{\gamma,\delta}\ \frac1m\sum_{i=1}^m \mathrm{CE}\Bigl(\tau_k(x_i),\ \mathrm{softmax}\bigl(W((1+\gamma)\odot a(x_i)+\delta)+b\bigr)\Bigr)+\lambda\bigl(\|\gamma\|^2+\|\delta\|^2\bigr),
+\label{eq:convexwrite}
+\end{equation}
+which is a convex problem, because the logits are affine in $(\gamma,\delta)$ (Proposition~\ref{prop:convex}); L-BFGS finds its optimum.
+The same holds for every write that enters the logits affinely, up to an additive change of the whole final layer.
+At inference the selected write is applied, $a\leftarrow a\odot(1+\gamma^{(s)})+\delta^{(s)}$, with no write for the classes \emph{unrelated} and \emph{about the expert}, or for the expert's native behaviour.
+The write depends on the instruction and not on the observation: everything state-dependent in the resulting behaviour is computed by the frozen expert.
+
+\paragraph{3. Reads.}
+A second multinomial logistic regression on $c$ names the question being asked, among the questions the graft was fitted for, or none.
+For each question a multinomial logistic regression on the expert's activations, $(a(x),t(x))$ \emph{after} the write has been applied, gives the answer.
+Questions about the expert's own decision (``which move will you play?'') need no probe: the answer is computed from the steered output.
+
+\paragraph{4. Delivery.}
+The answer enters the language model as an offset on its next-token logits, large enough to make the tokens of the answer word, followed by a full stop, the arg-max at the first positions of the reply.
+This is a write at the language model's last layer, where its logits are affine in the write; the rest of the reply is the language model's own continuation.
+We state plainly what this is: for the answer word it is constrained decoding, and the language model's contribution to the answer is recognising the question and continuing the reply.
+Appendix~\ref{sec:method} describes the alternative we built first, a trained cross-attention reader that adds the expert's state to the residual stream at block $L$, and Section~\ref{sec:exp-convexgraft} compares the two.
+
+\paragraph{What it costs and what it assumes.}
+Fitting needs forward passes only: one per training prompt through the lower $L$ blocks of the language model, and one per training observation through the expert.
+In our largest configuration (a 3-billion-parameter language model, a public chess network, \csNTrainPrompts{} prompts and \csNFit{} positions per behaviour) everything is fitted in \csFitMinutes{} minutes on four CPU cores.
+The graft assumes that the expert ends in a linear layer, that behaviours can be specified as target distributions, and that questions come with labelled observations.
+It is, deliberately, a pipeline of linear models placed inside one forward pass.
+We do not claim that this is more than a pipeline; we claim that it is the baseline any trained bridge has to beat, that each of its parts is optimal within its family, and that in our experiments the trained bridge we built first does not beat it (Sections~\ref{sec:exp-convexgraft} and~\ref{sec:exp-pipeline}).
+
+\paragraph{Guarantees.}
+Three properties hold by construction and are machine-checked in Lean~4 (Section~\ref{sec:theory}, Appendix~\ref{app:lean}).
+With the gate closed at every generated position, the output is the base model's, token for token, over a whole reply, and with several experts each can be removed without affecting prompts that never open its gate (Proposition~\ref{prop:closed}, Remark~\ref{rem:multi}).
+Each write is a global optimum of its objective, on any convex constraint set, and every local minimum is global (Proposition~\ref{prop:convex}).
+A consumer of the expert's outputs alone cannot recover what lies in the kernel of $W$, while a gain on $a$ can make the outputs depend on it (Proposition~\ref{prop:kernel}).

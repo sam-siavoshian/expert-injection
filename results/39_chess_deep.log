@@ -1,0 +1,20 @@
+1900>1100 unsteered {'match': 0.45582377910614014, 'loglik': -1.8760257959365845, 'n': 8036} {'1100': 0.6617597937583923, '1500': 0.7474145293235779, '1900': 1.0} | native {'match': 0.4944002032279968, 'loglik': -1.5998692512512207, 'n': 8036}
+  distil/film epoch 1/8 loss 1.8551  168s
+  distil/film epoch 2/8 loss 1.8219  362s
+  distil/film epoch 3/8 loss 1.8144  541s
+  distil/film epoch 4/8 loss 1.8107  888s
+  distil/film epoch 5/8 loss 1.8072  1353s
+  distil/film epoch 6/8 loss 1.8125  1742s
+  distil/film epoch 7/8 loss 1.8088  1976s
+  distil/film epoch 8/8 loss 1.8078  2302s
+1900>1100 distil/film params 896 | human match by band {'1100': 0.4664, '1500': 0.4944, '1900': 0.4939} loglik on target band -1.714 | agree {'1100': 0.726, '1500': 0.745, '1900': 0.779} | gap closed 0.27 0.59 2403s
+  distil/lowrank8 epoch 1/8 loss 1.8342  184s
+  distil/lowrank8 epoch 2/8 loss 1.8012  352s
+  distil/lowrank8 epoch 3/8 loss 1.7907  478s
+  distil/lowrank8 epoch 4/8 loss 1.7811  618s
+  distil/lowrank8 epoch 5/8 loss 1.7784  743s
+  distil/lowrank8 epoch 6/8 loss 1.7745  873s
+  distil/lowrank8 epoch 7/8 loss 1.7753  996s
+  distil/lowrank8 epoch 8/8 loss 1.7700  1123s
+1900>1100 distil/lowrank8 params 6144 | human match by band {'1100': 0.4685, '1500': 0.4941, '1900': 0.4827} loglik on target band -1.695 | agree {'1100': 0.746, '1500': 0.736, '1900': 0.736} | gap closed 0.33 0.65 1178s
+done
