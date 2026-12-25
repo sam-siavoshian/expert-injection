@@ -6,7 +6,7 @@
 #   ARMS="nsfw_hidden none" LM=Qwen/Qwen3-4B EPOCHS=2 [SEEDS="0 1 2"] [EVAL="val:1000 test"] [TRAIN_FLAGS="--lr 3e-4"]
 set -euo pipefail
 
-: "${WORK:?}" "${RUNS:?}" "${FEATS:?}" "${SCRATCH:?}" "${LM:?}"
+: "${WORK:?}" "${RUNS:?}" "${KEEP:?}" "${FEATS:?}" "${SCRATCH:?}" "${LM:?}"
 PY="$WORK/.venv/bin/python"
 TRAIN_IMAGES=113287
 export HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false PYTHONWARNINGS=ignore STUDY_COMMIT="${STUDY_COMMIT:-}"
@@ -15,8 +15,21 @@ export SKIP_COCO="${SKIP_COCO:-1}"            # set to 0 for arms that read pixe
 echo "started $(date -u +%FT%TZ), commit ${STUDY_COMMIT:-unknown}"
 bash "$WORK/study/aws/setup.sh"
 cd "$WORK"
-mkdir -p "$RUNS"
+mkdir -p "$RUNS" "$KEEP"
 [ -f "$FEATS/.done" ] || { echo "no stored features in $FEATS" >&2; exit 1; }
+( cd "$FEATS" && sha256sum -c --quiet sha256.txt ) && echo "stored features match their checksums"
+if [ -n "${HF_HUB_OFFLINE:-}" ] && [ -f "$HF_HOME/sha256.txt" ]; then
+  ( cd "$HF_HOME" && sha256sum -c --quiet sha256.txt ) && echo "stored models match their checksums"
+fi
+for d in "$KEEP"/*/; do                               # a restarted job: finished arms come back from the bucket
+  [ -d "$d" ] && [ ! -e "$RUNS/$(basename "$d")" ] && cp -r "$d" "$RUNS/$(basename "$d")"
+done
+keep() {                                              # copy each finished arm to the saved directory exactly once
+  for d in "$RUNS"/*/; do
+    n="$(basename "$d")"
+    if [ -f "$d/result.json" ] && [ ! -e "$KEEP/$n" ]; then cp -r "$d" "$KEEP/$n"; fi
+  done
+}
 
 if [ "${BENCH:-0}" = "1" ]; then                      # speed only: nothing is evaluated here
   "$PY" -m study.train --arm nsfw_hidden --lm "$LM" --feats "$FEATS" --out "$SCRATCH/bench" --bench 60 --log_every 20 | tee "$RUNS/bench.log"
@@ -28,6 +41,7 @@ minutes = 2 * images / rate / 60
 print(json.dumps({"examples_per_second": rate, "minutes_for_two_passes": minutes, "epochs": 2 if minutes <= limit else 1}))
 PYEOF
   echo "budget: $(cat "$RUNS/budget.json")"
+  cp "$RUNS/budget.json" "$RUNS/bench.log" "$KEEP/"
   nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader
   exit 0
 fi
@@ -39,6 +53,7 @@ for seed in ${SEEDS:-0}; do
     # shellcheck disable=SC2086
     "$PY" -m study.train --arm "$arm" --lm "$LM" --feats "$FEATS" --out "$RUNS" --seed "$seed" --epochs "$EPOCHS" \
       --eval ${EVAL:-val:1000 test} --eval_shuffled $IMAGES ${TRAIN_FLAGS:-}
+    keep
     echo "done $arm seed $seed $(date -u +%FT%TZ)"
   done
 done

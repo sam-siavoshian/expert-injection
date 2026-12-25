@@ -18,9 +18,11 @@ chmod 1777 /tmp                                    # the job's scratch disk is m
 mkdir -p "$SCRATCH" "$SAVED"
 if [ -f /opt/ml/input/data/feats/.done ]; then export FEATS=/opt/ml/input/data/feats; else export FEATS="$SCRATCH/feats"; fi
 if [ -d /opt/ml/input/data/hf/hub ]; then export HF_HOME=/opt/ml/input/data/hf HF_HUB_OFFLINE=1; fi   # models stored by run_models.sh
-export RUNS="$SAVED/${RUN_NAME:?RUN_NAME is not set}"
+# The service renames files in the saved directory while it copies them, so nothing works in there: scripts
+# write under RUNS on the scratch disk and copy finished things to KEEP once.
+export RUNS="$SCRATCH/${RUN_NAME:?RUN_NAME is not set}" KEEP="$SAVED/$RUN_NAME"
 
-echo "script ${SCRIPT:?SCRIPT is not set}, runs in $RUNS, features in $FEATS, commit ${STUDY_COMMIT:-unknown}"
+echo "script ${SCRIPT:?SCRIPT is not set}, runs in $RUNS, kept in $KEEP, features in $FEATS, commit ${STUDY_COMMIT:-unknown}"
 df -h /opt/ml /tmp | sed 's/^/disk: /'
 case "$SCRIPT" in run_*.sh) ;; *) echo "SCRIPT must be one of the run_*.sh files" >&2; exit 1 ;; esac
 exec bash "$WORK/study/aws/$SCRIPT"

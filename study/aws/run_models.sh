@@ -17,11 +17,14 @@ for repo, rev in REVISIONS.items():
     path = snapshot_download(repo, revision=rev, repo_type=kind, allow_patterns=keep)
     print("fetched", repo, rev, path, flush=True)
 PYEOF
-mkdir -p "$SAVED/hf/hub"
+STORE="$SCRATCH/hf_store"
+mkdir -p "$STORE/hub"
 for d in "$HF_HOME"/hub/*--*; do                     # the bucket cannot hold links: copy the files they point to
-  mkdir -p "$SAVED/hf/hub/$(basename "$d")"
-  cp -rL "$d/snapshots" "$SAVED/hf/hub/$(basename "$d")/"
+  mkdir -p "$STORE/hub/$(basename "$d")"
+  cp -rL "$d/snapshots" "$STORE/hub/$(basename "$d")/"
 done
-( cd "$SAVED/hf" && find . -type f ! -name sha256.txt -print0 | sort -z | xargs -0 sha256sum > sha256.txt )
-du -sh "$SAVED/hf"
+( cd "$STORE" && find . -type f ! -name sha256.txt -print0 | sort -z | xargs -0 sha256sum > sha256.txt )
+du -sh "$STORE"
+mkdir -p "$SAVED/hf"
+cp -r "$STORE/." "$SAVED/hf/"                        # written once, complete; never read back from here (see sm_entry.sh)
 echo "finished $(date -u +%FT%TZ)"

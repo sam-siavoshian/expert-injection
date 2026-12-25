@@ -15,6 +15,6 @@ cd "$WORK"
 touch "$OUT/.done"
 ( cd "$OUT" && find . -type f ! -name sha256.txt -print0 | sort -z | xargs -0 sha256sum > sha256.txt )
 mkdir -p "$SAVED/feats"
-cp -r "$OUT/." "$SAVED/feats/"                      # written once, complete: the copy to the bucket sees finished files
-du -sh "$SAVED/feats"
+du -sh "$OUT"
+cp -r "$OUT/." "$SAVED/feats/"                      # written once, complete; never read back from here (see sm_entry.sh)
 echo "finished $(date -u +%FT%TZ)"
