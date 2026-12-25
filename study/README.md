@@ -13,7 +13,10 @@ nothing.  The design and the bar of the first test are in `REGISTERED_gate.md`, 
 | `model.py` | the conditioner (the only trained part) and the frozen language model that takes soft tokens |
 | `train.py` | trains and evaluates one arm on captions or on questions; resumable |
 | `cider.py`, `score.py` | CIDEr-D with per-image scores, paired bootstrap, the registered rule; VQA accuracy per arm |
-| `aws/` | start and stop the one GPU instance, set it up, run the test on it |
+| `analyze.py` | object-mention precision and recall of stored captions against COCO instance labels, caption statistics |
+| `aws/` | run the study as SageMaker training jobs (`sm.sh`), or on one rented GPU instance (`launch.sh`) |
+
+The second registration, `REGISTERED_stage3.md`, lists the runs that follow a pass of the first test.
 
 ## On a laptop (no GPU needed for the checks)
 
@@ -46,10 +49,31 @@ image.  The runs go to `<arm>_vqa_s<seed>/`, next to the caption runs.
 
 ## On AWS
 
-`aws/launch.sh` starts one `g6e.xlarge` that powers itself off after `MAX_HOURS`; `aws/remote.sh start
-run_gate.sh` copies the code and starts the registered test under `nohup`; the instance powers itself off when the
-script ends.  `aws/remote.sh pull` copies scores, captions and logs back; `aws/stop.sh terminate` deletes the
-instance and its disk.  The account needs a quota of at least 4 vCPUs for "Running On-Demand G and VT instances".
+**As training jobs (what the study used).**  The account had no EC2 GPU quota, but SageMaker training jobs on
+L40S instances were accepted.  A job is billed per second while it runs and the service stops it at its time
+limit.  `aws/sm.sh init` creates a private bucket and a role that can reach only that bucket; `submit` packs the
+committed `study/` directory and starts one of the `aws/run_*.sh` scripts inside the AWS PyTorch container.
+Features and models are stored in the bucket once and read by later jobs.
+
+```bash
+study/aws/sm.sh init
+GROUP=models TYPE=ml.m5.2xlarge study/aws/sm.sh submit models-1 models SCRATCH=/opt/ml/scratch   # pinned models
+GROUP=extract study/aws/sm.sh submit extract-1 extract                                           # features
+export FEATS_FROM=extract HF_FROM=models
+study/aws/sm.sh submit bench-1 arms BENCH=1 MAX_MINUTES=75 LM=Qwen/Qwen3-4B                       # passes per arm
+study/aws/sm.sh submit gate-a arms "ARMS=nsfw_hidden nsfw_shuffled" EPOCHS=2 LM=Qwen/Qwen3-4B
+study/aws/sm.sh logs gate-a; study/aws/sm.sh pull gate-a results/study/gate
+python -m study.score --runs results/study/gate/runs --split test --gate
+```
+
+On an instance with several GPUs `run_arms.sh` runs one arm per GPU.  `TRAIN_FLAGS="--accum 2"` computes each
+batch in two halves for arms that do not fit the card (same gradient).
+
+**On one rented instance.**  `aws/launch.sh` starts one `g6e.xlarge` that powers itself off after `MAX_HOURS`;
+`aws/remote.sh start run_gate.sh` copies the code and starts the registered test under `nohup`; the instance
+powers itself off when the script ends.  `aws/remote.sh pull` copies scores, captions and logs back;
+`aws/stop.sh terminate` deletes the instance and its disk.  This needs a quota of at least 4 vCPUs for "Running
+On-Demand G and VT instances".
 
 ```bash
 MAX_HOURS=16 study/aws/launch.sh && study/aws/remote.sh start run_gate.sh
