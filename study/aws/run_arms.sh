@@ -50,13 +50,35 @@ fi
 
 : "${ARMS:?}" "${EPOCHS:?}"
 IMAGES=""; [ "$SKIP_COCO" = "1" ] || IMAGES="--images $SCRATCH/coco"
-for seed in ${SEEDS:-0}; do
-  for arm in $ARMS; do
-    # shellcheck disable=SC2086
-    "$PY" -m study.train --arm "$arm" --lm "$LM" --feats "$FEATS" --out "$RUNS" --seed "$seed" --epochs "$EPOCHS" \
-      --eval ${EVAL:-val:1000 test} --eval_shuffled $IMAGES ${TRAIN_FLAGS:-}
-    keep
-    echo "done $arm seed $seed $(date -u +%FT%TZ)"
+GPUS="$(nvidia-smi -L | wc -l)"
+# One worker per GPU; the (seed, arm) pairs are dealt out in turn.  A failed arm does not stop the others: the
+# job ends with an error after every worker has finished, and the finished arms are already saved.
+worker() {
+  local gpu="$1" i=0 failed=0 seed arm
+  for seed in ${SEEDS:-0}; do
+    for arm in $ARMS; do
+      if [ $(( i % GPUS )) = "$gpu" ]; then
+        # shellcheck disable=SC2086
+        if CUDA_VISIBLE_DEVICES="$gpu" "$PY" -m study.train --arm "$arm" --lm "$LM" --feats "$FEATS" --out "$RUNS" \
+            --seed "$seed" --epochs "$EPOCHS" --eval ${EVAL:-val:1000 test} --eval_shuffled $IMAGES ${TRAIN_FLAGS:-}; then
+          flock "$RUNS/.keep.lock" bash -c "$(declare -f keep); keep"
+          echo "done $arm seed $seed gpu $gpu $(date -u +%FT%TZ)"
+        else
+          echo "FAILED $arm seed $seed gpu $gpu $(date -u +%FT%TZ)"; failed=1
+        fi
+      fi
+      i=$(( i + 1 ))
+    done
   done
+  return "$failed"
+}
+export RUNS KEEP
+pids=""
+for gpu in $(seq 0 $(( GPUS - 1 ))); do
+  if [ "$GPUS" = "1" ]; then worker "$gpu" & else worker "$gpu" > >(sed -u "s/^/[gpu $gpu] /") 2>&1 & fi
+  pids="$pids $!"
 done
-echo "finished $(date -u +%FT%TZ)"
+status=0
+for pid in $pids; do wait "$pid" || status=1; done
+echo "finished $(date -u +%FT%TZ) with status $status"
+exit "$status"
