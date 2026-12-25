@@ -21,12 +21,16 @@ Final totals, all jobs finished (25 Dec 2026, `REGION=<region> study/aws/sm.sh c
 
 | where | $ |
 | --- | --- |
-| SageMaker training jobs, us-east-1 | 208.28 |
-| SageMaker training jobs, us-east-2 | 68.75 |
-| SageMaker training jobs, us-west-2 | 47.92 |
+| SageMaker training jobs, us-east-1 | 221.93 |
+| SageMaker training jobs, us-east-2 | 82.04 |
+| SageMaker training jobs, us-west-2 | 60.62 |
 | EC2 CPU pilot | 4.50 |
 | S3 storage and transfer between regions (estimate) | 4 |
-| **all** | **about 334** |
+| **all** | **about 373** |
+
+Of this, $334 was the registered stage and its first addenda.  After the first referee round, blocks M and N
+(20 runs: other random draws, narrow experts with a trained reader) cost $39.37 on ml.g6e.xlarge ($2.61/h) and
+ml.g6e.2xlarge ($2.80/h), and nine more paper builds about $0.40.
 
 The registered stop rule was $400 and the cap $500.  Nothing is running in any of the three regions.
 
