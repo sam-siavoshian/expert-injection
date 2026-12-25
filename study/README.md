@@ -69,6 +69,20 @@ python -m study.score --runs results/study/gate/runs --split test --gate
 On an instance with several GPUs `run_arms.sh` runs one arm per GPU.  `TRAIN_FLAGS="--accum 2"` computes each
 batch in two halves for arms that do not fit the card (same gradient).
 
+**After the runs.**  Everything the paper states is computed from the pulled run directories:
+
+```bash
+study/aws/sm.sh pull <job> results/study/<job>                 # once per job
+python -m study.report --root results/study                    # one table over jobs, settings and seeds
+python -m study.probe --feats FEATS --instances ANN --out results/study/probe.json       # linear probe per interface
+python paper/make_bridge.py --root results/study --instances ANN   # numbers, tables, figures, prediction verdicts
+GROUP=paper TYPE=ml.m5.2xlarge MAX_HOURS=1 study/aws/sm.sh submit paper-1 paper SCRATCH=/opt/ml/scratch   # PDF without a local TeX
+```
+
+`study/lineage.py` (run by the extraction job with `LINEAGE=1`) measures how far each expert's weights are from
+the checkpoint its card names as its parent.  `REGISTERED_probe_predictions.json` holds the probe's predictions
+for arms whose bridges had not been scored when it was committed.
+
 **On one rented instance.**  `aws/launch.sh` starts one `g6e.xlarge` that powers itself off after `MAX_HOURS`;
 `aws/remote.sh start run_gate.sh` copies the code and starts the registered test under `nohup`; the instance
 powers itself off when the script ends.  `aws/remote.sh pull` copies scores, captions and logs back;

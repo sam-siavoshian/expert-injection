@@ -1,33 +1,31 @@
-\section{Limits of this study}
-\label{sec:limits}
+\section{Limitations}\label{sec:limits}
 
-\paragraph{The language model does little.}
-In the graft the language model contributes a classification of the prompt and the continuation after a forced word.
-Nothing here shows a language model \emph{using} an expert's state for something a probe and a rule cannot do, such as a multi-step explanation grounded in that state; in the one experiment where we trained a reader to pass the state into the residual stream, a text channel did as well (Appendix~\ref{app:bridge}).
-We tried the simplest form of composition and it failed. A probe of the image classifier's hidden layer names the object in a photograph, the name is given to the frozen 3-billion-parameter model as text, and the model is asked yes/no questions that need knowledge about the object (thirty questions written by a separate model instance; nothing is fitted for them). Even when given the true object the model answers ``no'' to \vcNoShare{} of object-question pairs and is right on \vcCellAcc{} of them; its balanced accuracy over test images is \vcTrueObj{} with the true object and \vcHiddenObj{} with the probe's, against \vcDirectObj{} for a probe of the hidden layer fitted on labels for each question. For whether a pet is a cat or a dog, from a probe that names one of 37 breeds, the figures are \vcTruePet{}, \vcHiddenPet{} and \vcDirectPet{}. An earlier wording of the context did no better. The yes-minus-no margin does rank the answers (area under the curve \vcAuc{} on the object questions), so a calibrated readout or a larger model would do better; we did not tune one on these questions. As it stands, labels for each question and a probe beat the language model's knowledge by a wide margin. Whether a larger language model with a trained reader does better is open, and we could not test it on the hardware we had (four CPU cores).
+\paragraph{One family of language model, one kind of input.}
+All runs use Qwen3 at three sizes, and every expert is an image classifier.
+Whether $k$ outputs behave like $k$ random directions for experts on audio, molecules or game states is not tested here.
 
-\paragraph{The positive reading results are about pretrained encoders with narrow heads.}
-Hidden access beat every output reader and every control on the image classifier and, for emotion and irony but not for offensive language, on the tweet classifier, and in both the information read is what the expert's pretraining left in it; for images the encoder it was fine-tuned from is the better source.
-The experts with the most to offer by this route are therefore fine-tuned encoders, where it is least surprising \citep{yang2023neurons}. The two experts we added to separate narrow outputs from pretraining are one network and one seed each. The questions were chosen by us, two of the Maia questions after the first results, and for Maia the properties that hidden layers read much better than the outputs (material, 95.7\% against 68.5\%) are ones a rule computes from the position.
-For the two policies, whose hidden state is shaped by the task alone, the gain is small (solved game) or absent (Maia).
-A robot policy or a game agent with a low-dimensional action head and a rich input would be the test that is missing.
+\paragraph{A small bridge and a simple task.}
+The conditioner writes 8 tokens from one pooled vector.
+Captioning and question answering on COCO reward naming common objects, which a 1,000-class head is well placed to pass; a task that needs counts, positions or text in the image would stress the interface differently, and our failed prediction on token grids (Section~\ref{sec:predictions}) shows that this bridge and budget do not use more tokens well.
+The absolute scores are far below captioning systems and should not be read as what a frozen language model can do with these encoders.
 
-\paragraph{Behaviours and questions are a closed list.}
-The selector chooses among $K$ fitted behaviours and the reader among fitted questions; an instruction outside the list is at best left to the base model.
-The fits need target distributions and labelled observations, which in our testbeds come from a solver, an engine, other networks or existing datasets.
+\paragraph{Width is not information.}
+We count values, not bits.
+Principal components beat logits and random directions at equal width, so the choice of directions matters as well as their number, and the linear probe of Section~\ref{sec:probe} is the better single predictor.
+We have no result that bounds what a bridge can extract from a given interface.
 
-\paragraph{Evaluation.}
-Every prompt was written by a language model, none by people.
-The Connect Four and chess prompt sets were scored more than once (Section~\ref{sec:routing}).
-The trained-bridge comparison has one seed for the full system.
-Playing strength is measured by agreement with human moves and centipawn loss, not by playing games.
-Chess instructions are scored by the selector's choice, and the behaviour that follows is measured separately on positions; no human judged whether the play ``feels'' like what was asked.
+\paragraph{The text arm is one text arm.}
+Labels with probabilities in one fixed sentence format, read by a frozen model with trained soft tokens or by a model with LoRA.
+Other formats, in-context examples or a fully fine-tuned reader could narrow the gap to the vector arms.
 
-\paragraph{Scope of the convexity results.}
-They hold for experts that end in a linear layer and for writes that enter the logits affinely.
-The solver is an iterative method; we report its gradient norm and iteration count, and the fits that stopped at their iteration limit (the gated writes on the solved game, and the two style writes inside the assembled chess system) are marked where they are used.
-Writes below the last layer are fitted by gradient descent with no guarantee.
+\paragraph{Seeds and tuning.}
+Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points, which is small beside the effects we report and not small beside differences of two or three points, which we do not interpret.
+Learning rates were compared for five arms, not for all.
 
-\paragraph{Safety.}
-A selector that reads an instruction as its opposite acts on it in full, and \scThreeChessOpp{} of chess instructions are still read that way.
-A write that makes an expert play badly on request is harmless in a game and would not be in a controller; the method has no notion of which behaviours may be requested by whom.
+\paragraph{Public experts.}
+The narrow experts are community checkpoints with short model cards.
+We verified each stated parent on the weights, but we did not verify their training data or accuracy on their own tasks.
+
+\paragraph{Additions after registration.}
+Blocks K and L, predictions 17 to 19 and the probe analysis were added after the first results were seen.
+They are marked with an asterisk in Table~\ref{tab:predictions}; the probe's predictions for unscored arms were committed before those arms were scored, but the idea of the probe came from looking at results.

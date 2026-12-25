@@ -1,119 +1,62 @@
-\section{Data, prompts and compute}
-\label{app:data}
-
-\paragraph{Compute.} Everything ran on one machine with four CPU cores, 16\,GB of memory and no GPU. Language models are run in bfloat16. This limits the language models to 7 billion parameters for extracting states and 3 billion for generation, and limits the number of seeds.
-
-\paragraph{Connect Four.} Five columns, four rows, four in a row to win; solved by memoised negamax (a draw under perfect play). The dataset has the 363{,}848 distinct positions met in 60{,}000 games in which each move is optimal with a per-game probability from $\{0,\tfrac14,\tfrac12,\tfrac34,1\}$ and random otherwise; 20{,}000 positions are held out for testing. A position is \emph{contested} if its best and worst legal moves differ (\numContested{} of \numTestPos{}); control accuracy is reported on these. \mirrorFrac{} of test positions have their mirror image in the training split; the repository repeats the reference numbers on the others, with the same conclusions. The expert has a convolutional stem, three residual blocks, one self-attention block, a 256-unit layer and a linear head, and is trained for 14 epochs to imitate optimal moves. Behaviours: \emph{win} (a best move), \emph{lose} (a worst move), \emph{even} (a move whose score is closest to zero). Questions: \emph{move} (the column the expert will play), \emph{value} (win, draw or loss under perfect play), \emph{worst} (a worst column), \emph{tactic} (is there an immediate win).
-
-\paragraph{Chess.} The Maia networks are rebuilt as PyTorch modules from the public ONNX files and checked against them (largest logit difference $6\times10^{-6}$). The policy head ends in a convolution followed by a fixed selection of 1{,}858 entries; as a linear map from the 4{,}096-dimensional activation it has rank \rdRank{}. For writing we take, from the public Lichess database for February 2020, games in which both players are in one 100-point band (no bullet games, positions from the tenth ply on, at least thirty seconds on the clock, at most four positions per game, the real eight-position history as input): \crNGames{} games and 60{,}000 positions for the bands 1100, 1500 and 1900 (60\% of games for fitting), and 24{,}000 positions from four further bands used for no fit. Player names are not stored. Centipawn loss is computed with Stockfish~16 at depth 10 on \crNStockfish{} held-out positions. For reading we use 60{,}000 positions of the public Lichess evaluation database (42{,}000 to fit, 6{,}000 to choose penalties, 12{,}000 to test) with the Stockfish evaluation in three classes (the mover is better by more than 150 centipawns, worse by more than 150, or neither).
-
-\paragraph{Tweets.} The expert is the public checkpoint \texttt{cardiffnlp/\allowbreak twitter-\allowbreak roberta-\allowbreak base-\allowbreak sentiment-\allowbreak latest}; on the TweetEval sentiment test set (first 3{,}000 tweets) our copy has accuracy \vrTSentAcc{}. Probes and writes are fitted on the TweetEval training splits for emotion, irony and offensive language and tested on the test splits (\vrTNEmotion{}, \vrTNIrony{} and \vrTNOffensive{} tweets). Tapped activations: the input of the final linear layer ($a$, 768 units) and the mean over tokens of encoder layers 6 and 9.
-
-\paragraph{Images.} The expert is the public checkpoint \texttt{Falconsai/nsfw\_image\_detection}; it labels \vrINsfwShare{} of our photographs as not safe. Images are resized to $224\times224$. Imagenette is a ten-class subset of ImageNet distributed by fast.ai; we take 800 training and 400 test images at random from each of the three datasets. Tapped activations: the class token after the final layer normalisation ($a$, 768 units) and the mean over patches of encoder layers 6 and 9. The pixel control is a four-layer convolutional network on $48\times48$ images, trained for 40 epochs with flips.
-
-\paragraph{Prompts.} All prompts were written by instances of a language model. For each testbed one instance, given a description of the classes and a grid of styles (plain, polite, indirect, negated, in a child's voice, odd), wrote training prompts; another instance, given only the description, wrote the test prompts, which we did not read: scripts print aggregate scores only. One Connect Four test instruction was displayed to us by an error message; nothing was changed in response. Training prompts that coincide with a test prompt after normalisation were removed. Sizes: Connect Four, 150 test instructions, 220 unrelated test prompts, 80 test questions; chess, 200, 260 and 140; tweets, 120, 260 and 80. Reviewers of earlier versions measured the overlap between unrelated chess test prompts and unrelated training prompts: 9.6\% of test prompts by one measure of near-duplication and 1.2\% by word-set Jaccard similarity of at least 0.8. Some overlap is what one would expect of two instances of one model asked for ordinary questions.
-
-\paragraph{How often the test prompts were scored.} The Connect Four set was scored many times while the trained bridge was developed and is a development set in all but name; a second set, written after that design was frozen, was scored once (\freshFollowed{} of 120 instructions right, \freshUnrel{} of 120 unrelated prompts closed). The chess set was scored four times (Section~\ref{sec:routing}). The tweet set was scored once by each router of Table~\ref{tab:route} and once by the assembled system; an earlier attempt at the system run stopped for lack of memory before any prompt was scored.
-
-\section{Lean formalisation}
-\label{app:lean}
-The files \lean{proofs/Proofs/Basic.lean} and \lean{proofs/Proofs/Theory.lean} build against Lean 4.37.1 and Mathlib with no \lean{sorry} and no axioms beyond the three standard ones.
-\sloppy They contain:
-\lean{fused\_gate\_closed} and \lean{generation\_preserved} (Proposition~\ref{prop:closed}; an induction over iterates of an abstract step function), with \lean{multi\_expert\_all\_closed} and \lean{multi\_expert\_single\_open} for several gated experts;
-\lean{interface\_ceiling} and \lean{interface\_ceiling\_attained} (Proposition~\ref{prop:ceiling}, first sentence; the Hoeffding bound is not formalised);
-\lean{logit\_decoder\_blind}, \lean{kernel\_offset\_invisible}, \lean{gain\_separates} and \lean{kernel\_separation} (Proposition~\ref{prop:kernel});
-\lean{writeLogits\_affine}, \lean{write\_dataset\_objective\_convex\_on}, \lean{write\_local\_min\_is\_global} and \lean{affine\_write\_objective\_convex} (Proposition~\ref{prop:convex});
-\lean{last\_layer\_additive\_is\_logit\_shift}, \lean{film\_negates\_logits} and \lean{argmax\_neg\_is\_argmin} (the two closed forms);
-\lean{blend\_preferred\_set\_convex} and \lean{blend\_action\_never\_returns} (Remark~\ref{rem:switch}, first sentence).
-What they do not contain: the convexity of cross-entropy in the logits, which is a hypothesis of the Lean statements; any statement about floating-point arithmetic, about L-BFGS reaching the optimum, or about our implementation; the finite-sample bound.
-The theorem \texttt{gain\_separates} proves part (iii) of Proposition~\ref{prop:kernel} with a mask that keeps one unit, not with a gain in the $(1+\gamma)$ form of the text. Two parts of Proposition~\ref{prop:convex} as worded go slightly beyond the files: the statements about a convex constraint set and about local minima are proved for the gain-and-offset family, and the $\ell_2$ penalty used in the experiments is not part of the formal objective; both extensions are immediate. The proofs are a few lines each. Their purpose is to make hypotheses explicit, not to certify the experiments.
-
-\section{Solved game: further tables}
-\label{app:c4}
-Table~\ref{tab:interfaces} gives the exact ceilings of the discrete output interfaces and Table~\ref{tab:convex} the solved write families for the three behaviours.
+\section{Every prediction and its outcome}\label{app:predictions}
 
 \begin{table}[h]
-\centering\small
+\centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\pending{table_interfaces.tex}}
-\caption{What each interface to the frozen Connect Four expert allows, on all \numTestPos{} held-out positions (control: the \numContested{} contested ones). Ceilings are exact (Proposition~\ref{prop:ceiling}); probe rows are trained readers that are given the question. This table has no input-only or untrained-network rows; Table~\ref{tab:read} adds them. $^\dagger$The richest discrete interface; a consumer of the real-valued logits is not bounded by this row (Section~\ref{sec:writing}).}
-\label{tab:interfaces}
+\input{generated/bridge_table_predictions.tex}
+\caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
+Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: accuracy).}
+\label{tab:predictions}
 \end{table}
+
+\section{Reference points}\label{app:reference}
 
 \begin{table}[h]
 \centering\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\pending{table_convex.tex}}
-\caption{Solved writes at the last hidden layer of the Connect Four expert for each behaviour (\cvxNTrain{} training positions, box constraints, L-BFGS). Loss: cross-entropy to the solver's target policy. Acc.: \% of contested test positions in which the steered expert's move is in the target set. The unrestricted-head row stopped at its iteration limit for \emph{even} and is a lower bound for that family.}
-\label{tab:convex}
+\input{generated/bridge_table_reference.tex}
+\caption{Other encoders through the same bridge, the image encoder trained together with the bridge, and earlier layers of the moderation expert and its parent (test CIDEr-D, seed 0).}
+\label{tab:reference}
 \end{table}
 
-\section{Chess: further tables, and the state of every solver}
-\label{app:chess}
-Table~\ref{tab:chessreadfull} lists every reader of Maia-1900, Table~\ref{tab:solver} the state of the solver for every convex fit in the paper (all three experts), Figure~\ref{fig:chessdial} and Table~\ref{tab:chessdial} the strength dial, and Table~\ref{tab:chessq} the questions of the assembled chess graft.
+\section{Seeds}\label{app:seeds}
 
 \begin{table}[h]
 \centering\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\pending{table_chess_read_full.tex}}
-\caption{Every reader of Maia-1900 that we fitted (balanced accuracy on 12{,}000 test positions, \%). \emph{Material} (three classes) and \emph{mate in one} are computable from the position by a rule and are included only to show how the readers behave. ``Outputs'': policy logits, legal-move mask and value-head logits. Linear readers are logistic regressions; ``network'' readers have two hidden layers of 512 units.}
-\label{tab:chessreadfull}
+\input{generated/bridge_table_seeds.tex}
+\caption{Three seeds for seven arms (test CIDEr-D). The seed fixes the order of training examples, the caption drawn for each, and the initial weights of the projection's first layers.}
+\label{tab:seeds}
 \end{table}
+
+\section{Lineage of the experts}\label{app:lineage}
 
 \begin{table}[h]
 \centering\small
-\resizebox{\linewidth}{!}{\pending{table_solver.tex}}
-\caption{State of the L-BFGS solver for the convex fits reported in the paper. A fit that stopped at its iteration limit is marked; its objective is an upper bound on the optimum of its family.}
-\label{tab:solver}
+\input{generated/bridge_table_lineage.tex}
+\caption{Each expert against the checkpoint its model card names as its starting point: distance between all shared weight tensors (output heads excluded) relative to the parent's norm, and their cosine.
+Unrelated networks of one architecture are at a relative distance near 1.4 and a cosine near 0.}
+\label{tab:lineage}
 \end{table}
 
-\begin{figure}[h]
-\centering
-\IfFileExists{figures/chess_dial.pdf}{\includegraphics[width=0.95\linewidth]{figures/chess_dial.pdf}}{\emph{[figure pending]}}
-\caption{An in-tower write (a gain and an offset per channel after each block of Maia-1900), fitted once toward Maia-1100 and multiplied by a factor. Left: move matching on held-out human games by rating band (the bands 900, 1300, 1700 and 2100 were used for no fit). Right: centipawn loss of the steered network's moves, with the losses of human players for reference.}
-\label{fig:chessdial}
-\end{figure}
+\section{Details of the runs}\label{app:details}
 
-\begin{table}[h]
-\centering\small
-\resizebox{\linewidth}{!}{\pending{table_chess_dial.tex}}
-\caption{The dial of Figure~\ref{fig:chessdial} in numbers. Bold: the band with the highest move matching in each row. ``Best band (log-lik.)'': the band whose players' moves have the highest log-likelihood under the steered network, which is the quantity the text refers to and can differ from the bold entry. Last rows: a dial that needs both public networks, mixing their logits, which is better at every setting.}
-\label{tab:chessdial}
-\end{table}
+\paragraph{Models.} Language models: \texttt{Qwen/Qwen3-0.6B}, \texttt{Qwen3-4B}, \texttt{Qwen3-8B}, in bfloat16, with the chat template's thinking mode disabled.
+Experts and encoders are listed with their commits in \texttt{study/\_\_init\_\_.py}; weights are read from safetensors files only.
+Each network's own image preprocessing is used.
 
-\begin{table}[h]
-\centering\small
-\resizebox{\linewidth}{!}{\pending{table_chess_questions.tex}}
-\caption{Questions answered by the assembled chess graft (Section~\ref{sec:systems}), 100 per type with answers balanced across classes. ``Recognised'': the question classifier names the right question. Four of the seven are computable from the position by a rule.}
-\label{tab:chessq}
-\end{table}
+\paragraph{Conditioner.} Soft tokens are initialised from the embeddings of a fixed phrase.
+The projection is $\mathrm{Linear}(d, 1024)$, GELU, $\mathrm{Linear}(1024, 1024)$, GELU, $\mathrm{Linear}(1024, 8 \cdot d_{\mathrm{LM}})$ with the last layer initialised at zero, after standardising each input coordinate with its training mean and standard deviation.
+Token-grid arms add 50 tokens after the 8 soft tokens, each through a two-layer projection.
+Text arms list the top classes as ``label probability'' pairs in one sentence; an expert with at most ten classes has all of them listed.
 
-\section{Tweets: further tables}
-\label{app:tweets}
-Table~\ref{tab:tweetsreadfull} lists every reader of the tweet classifier.
+\paragraph{Optimisation.} AdamW, no weight decay, learning rate $10^{-3}$, 3\% linear warm-up, cosine decay to zero, gradient norm clipped at 1.0, batch 64, 3,540 steps.
+Runs that do not fit a 48 GB card at batch 64 compute each batch in two or four pieces and add the gradients, which gives the same update.
+LoRA runs add rank-16 adapters to the attention query and value projections with learning rate $10^{-4}$.
 
-\begin{table}[h]
-\centering\small
-\pending{table_tweets_read_full.tex}
-\caption{Every reader of the tweet classifier that we fitted (balanced accuracy on the TweetEval test sets, \%).}
-\label{tab:tweetsreadfull}
-\end{table}
+\paragraph{Reductions.} Principal components are fitted on the training images' vectors; random directions are an orthonormal set drawn once with a fixed seed; the $k$ logits are a fixed random subset of classes.
+The same map is used for training and test images.
 
-\section{The trained bridge that preceded the graft}
-\label{app:bridge}
+\paragraph{Second task.} VQAv2 restricted to the same image split: one question per training image per pass, two passes; the standard accuracy with the official answer normalisation on two questions per test image (10,000 questions), bootstrap over images.
 
-Before the convex graft we built, on the solved game, a system trained by gradient descent through both frozen networks: a gate (a small network on the language model's state with a hard threshold), a writer that maps the state to a gain and an offset at the expert's last hidden layer, and a reader (one cross-attention per tapped layer, three million parameters) whose output is added to the residual stream at one block.
-The repository contains its code and every result file; the long report of that study is in the repository's history, and the present paper corrects several of its claims.
-What it established, and why each trained part was replaced:
+\paragraph{Probe.} Ridge regression on standardised inputs from the arm's vector to the presence of each of the 80 COCO categories, fitted on the first 20,000 training images, penalty chosen among five values on 1,000 validation images, scored by mean average precision over categories on the 5,000 test images.
 
-\emph{The trained write sits at the convex optimum.} Written through the language model, the write reaches the accuracy of the solved write of Table~\ref{tab:convex} on trained phrasings; what limits it is the family, not the training.
-
-\emph{A writer should select, not regress or blend.} Writers that regress a write from the language model's state follow between 31 and 72\% of test instructions. With the selector and the solved writes fixed, committing to one write follows \svbSelect{} of them and blending writes by the selector's probabilities \svbBlend{} (difference \svbDiff{} points, 95\% interval \svbDiffCI{}), as Remark~\ref{rem:switch} predicts.
-
-\emph{A pipeline does the same.} A program that classifies the prompt with the same selector, applies the same write and answers with the same probes has the accuracy of the fused system on every measure we have; the supervision is the same on both sides.
-
-\emph{The language model can use an injected state, and text is as good.} We trained a read-only bridge on prompts that define an arbitrary code (``if the player to move is winning, say \emph{lemon} \dots''), so that the answer depends on combining the expert's state with the prompt. For code symbols never seen in training the frozen language model (Qwen2.5-0.5B) answers correctly in \bindSeedsSym{} of cases (three seeds) against \bindMajority{} for the best answer that ignores the position, and not when the expert is untrained. But told the true value as text, with a single trained vector to teach the answer format, the same model reaches \bindTextVecSym{}; and a linear probe of the expert followed by text reaches \bindTextProbeSym{}, followed by three injected vectors \bindProbeTrueSym{} (single runs). We could not show that injection is a better channel than text for a one-word payload.
-
-\emph{Two experts need one selector.} With a second expert (an image classifier), separately fitted gates open on each other's prompts (the image expert's gate on \twoQBlindImage{} of game questions); one selector over the union of classes sends \jrQGame{} of them to the game expert and keeps \jrUnrel{} of unrelated prompts closed.
-
-\emph{Writes below the last layer are harder to train.} A single-layer write steers better the later it is applied, and an all-layer write trained through the language model was unstable across seeds; this is why the convex family at the last layer is the default.
+\paragraph{Compute.} All runs are single-GPU jobs on rented L40S cards (A10G for the 0.6B model); the whole study, including failed and repeated jobs, cost \fact{dollars} US dollars.

@@ -2,7 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -11,23 +11,12 @@
 \usepackage{microtype}
 \usepackage{caption}
 \captionsetup{font=small}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 
-\newtheorem{proposition}{Proposition}
-\newtheorem{corollary}{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\newcommand{\arm}[1]{\texttt{\detokenize{#1}}}
+\input{generated/bridge_numbers.tex}
 
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\method}{\textsc{Graft}}
-\newcommand{\lean}[1]{{\small\ttfamily\let\leanus\_\def\_{\leanus\allowbreak}#1}}
-\input{generated/numbers.tex}
-\input{generated/chess_numbers.tex}
-\input{generated/v2_numbers.tex}
-\newcommand{\pending}[1]{\IfFileExists{generated/#1}{\input{generated/#1}}{\emph{[results pending]}}}
-
-\title{What Does the Inside of a Frozen Expert Offer a Language Model?\\ Exact Reference Points, Controls and a Convex Baseline}
+\title{Hidden States Beat Outputs Because They Are Wider:\\ A Registered Study of What a Frozen Language Model Gets from a Frozen Expert}
 \author{[Author names to be added]}
 \date{Draft of \today}
 
@@ -39,17 +28,14 @@
 \end{abstract}
 
 \input{sections/intro.tex}
-\input{sections/graft.tex}
-\input{sections/theory.tex}
-\input{sections/reading.tex}
-\input{sections/writing.tex}
-\input{sections/routing.tex}
-\input{sections/systems.tex}
+\input{sections/setup.tex}
+\input{sections/results.tex}
+\input{sections/predictions.tex}
 \input{sections/related.tex}
 \input{sections/limitations.tex}
 
 \bibliographystyle{plainnat}
-\bibliography{refs}
+\bibliography{refs_bridge}
 
 \appendix
 \input{sections/appendix.tex}

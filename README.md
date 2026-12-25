@@ -21,7 +21,11 @@ has a computable optimum or ceiling, so that claims about "reading" and "steerin
 checked against exact reference points and against controls (all of the expert's real outputs, a reader of
 the input trained on the same labels, an untrained network).
 
-The paper is `paper/main.pdf` (source in `paper/`). The elementary statements it relies on are checked in
+**Current paper.** `paper/` now holds the paper of the registered GPU study in `study/` (a trained bridge from a
+frozen image classifier into a frozen language model, with every arm differing only in what the bridge is given;
+see `study/README.md`). The paper of the convex graft described on this page is at commit `627155b`
+(`git show 627155b:paper/main.tex`, with its table generators beside it); the library, experiments and results
+it used are unchanged here. The elementary statements that paper relies on are checked in
 Lean 4 (`proofs/`); they are a few lines each and make hypotheses explicit, nothing more.
 
 ## Install
@@ -195,11 +199,12 @@ Read this before building on the library.
 | `examples/`, `tests/` | Quickstart and tests |
 | `experiments/` | One numbered script per experiment |
 | `proofs/` | Lean 4 + Mathlib formalisation (no `sorry`) |
-| `paper/` | LaTeX source and the generators that turn `results/` into the tables and nearly every number (a few are typed by hand in `paper/v2_hand.json` and the text) |
+| `paper/` | LaTeX source of the current paper (the GPU study) and `make_bridge.py`, which computes every number, table and figure from `results/study/` |
+| `study/` | The GPU study: registered files, training and scoring code, AWS scripts |
 | `results/` | Raw outputs (JSON / JSONL) and logs |
 | `notes/` | Annotated related work and the critical reviews of earlier versions, unedited |
 
-## Reproducing the paper
+## Reproducing the earlier paper (the convex graft)
 
 Run one job at a time; the full set takes roughly a day on four cores.
 
@@ -338,11 +343,8 @@ python experiments/61_tweets_llm_state.py --llm Qwen/Qwen2.5-1.5B-Instruct && py
 ```
 
 The remaining scripts (`02`, `03`, `05` to `13`, `15` to `27`) belong to the trained bridge that preceded the
-graft (paper, last appendix); each script's docstring says what it produces. Then:
-
-```bash
-cd paper && python make_tables.py && python make_tables_chess.py && python make_tables_v2.py && python make_convex_figure.py && latexmk -pdf main.tex
-```
+graft (earlier paper, last appendix); each script's docstring says what it produces. The table generators of
+that paper are at commit `627155b` under `paper/`.
 
 Proofs:
 

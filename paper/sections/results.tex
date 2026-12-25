@@ -1,0 +1,112 @@
+\section{Results}\label{sec:results}
+
+\subsection{A narrow expert: its hidden state against everything it outputs}\label{sec:gate}
+
+\begin{table}[t]
+\centering\small
+\input{generated/bridge_table_gate.tex}
+\caption{Test CIDEr-D ($\times 100$) on COCO, Qwen3-4B frozen, seed 0.
+Top block: the registered go/no-go arms for the two-logit moderation expert, and its token grid.
+Middle: the same architecture with fresh weights, and the encoder the expert was fine-tuned from.
+Bottom: the 1,000-class expert.
+``Other image'': the same run given another image's features at test time.
+``Objects'': precision and recall (\%) of the COCO object categories a caption mentions, against the image's instance labels; a human reference caption scores \obj{P}{human_first_reference} / \obj{R}{human_first_reference}.}
+\label{tab:gate}
+\end{table}
+
+Table~\ref{tab:gate} gives the go/no-go test.
+The bar, fixed in advance, was a lead of 20 points for \arm{nsfw_hidden} over the best of the four other arms with the interval above 10.
+The lead is \cdiff{nsfw_hidden}{none} points [\cci{nsfw_hidden}{none}]: the test passes.
+The hidden arm describes the image it is given: with another image's hidden state at test time it falls to \cid{nsfw_hidden@shuffled_at_test}, below the arm given nothing, and \obj{P}{nsfw_hidden}\% of the objects it names are in the image (a human reference: \obj{P}{human_first_reference}\%).
+The expert's two logits carry nothing the bridge can use, as a vector (\cid{nsfw_outputs}) or as text (\cid{nsfw_text}); the arm given nothing (\cid{none}) writes one caption for \fact{none_same_caption}\% of the test images.
+
+Passing was expected and is not a finding about bridges: a trained projection into a frozen language model is a known construction (Section~\ref{sec:related}), and 768 numbers against 2 is not a fair fight.
+The rest of the paper takes the comparison apart.
+Two reference rows already say where the hidden arm's content comes from.
+The encoder the expert was fine-tuned from scores \cid{in21k_hidden}, which is \cdiff{in21k_hidden}{nsfw_hidden} above the expert [\cci{in21k_hidden}{nsfw_hidden}]: what the bridge reads is what pretraining left in the expert, less what the moderation fine-tune removed.
+The same architecture with fresh weights scores \cid{untrained_hidden}: random features pass a little about the image (the score falls to \cid{untrained_hidden@shuffled_at_test} with another image's features) and not much.
+
+\subsection{The gap is width}\label{sec:width}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.52\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/bridge_width.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrr}
+\toprule
+$k$ & logits & random & principal \\
+\midrule
+2 & \cid{in1k_outputs_k2} & \cid{in1k_hidden_rand2} & \cid{in1k_hidden_pca2} \\
+10 & \cid{in1k_outputs_k10} & \cid{in1k_hidden_rand10} & \cid{in1k_hidden_pca10} \\
+100 & \cid{in1k_outputs_k100} & \cid{in1k_hidden_rand100} & \cid{in1k_hidden_pca100} \\
+all & \cid{in1k_outputs} & \multicolumn{2}{c}{\cid{in1k_hidden}} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{The 1,000-class expert cut to $k$ values: $k$ of its logits, $k$ random directions of its hidden state, or the $k$ leading principal components of its hidden state, each through the same projection (test CIDEr-D, seed 0).
+At every width the logits score within \fact{logit_rand_max} points of random directions.}
+\label{fig:width}
+\end{figure}
+
+The wide expert has the same architecture and the same pretraining as the narrow one, and a head with 1,000 outputs.
+Given all 1,000 logits the bridge reaches \cid{in1k_outputs}; given the hidden state, \cid{in1k_hidden}.
+The difference is \cdiff{in1k_hidden}{in1k_outputs} points [\cci{in1k_hidden}{in1k_outputs}], inside the 5 points we predicted on the grounds that a full-rank head discards nothing.
+So the \cdiff{nsfw_hidden}{nsfw_outputs}-point gap of the narrow expert is not a property of hidden states against outputs.
+
+Figure~\ref{fig:width} varies the width inside this one expert.
+Three things hold at $k = 2$, 10 and 100.
+The score rises with $k$ for every kind of interface.
+$k$ logits are worth about as much as $k$ random directions of the hidden state: the differences are \cdiff{in1k_outputs_k2}{in1k_hidden_rand2}, \cdiff{in1k_outputs_k10}{in1k_hidden_rand10} and \cdiff{in1k_outputs_k100}{in1k_hidden_rand100} points.
+And a summary chosen for variance does better than either: the $k$ leading principal components lead the $k$ logits by \cdiff{in1k_hidden_pca2}{in1k_outputs_k2}, \cdiff{in1k_hidden_pca10}{in1k_outputs_k10} and \cdiff{in1k_hidden_pca100}{in1k_outputs_k100} points.
+One hundred components (\cid{in1k_hidden_pca100}) match all 1,000 logits (\cid{in1k_outputs}).
+An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are no better than directions picked at random, and a head with few outputs passes few of them.
+
+For the two-logit expert the same reading predicts that no two numbers from its hidden state would help much, and that is what we find: its two leading principal components score \cid{nsfw_hidden_pca2}, only \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits.
+We had predicted at least 5; the prediction failed, in the direction of the width account.
+
+\subsection{Seven narrow experts, and what fine-tuning cost them}\label{sec:experts}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\input{generated/bridge_table_experts.tex}
+\caption{Eight experts through the same bridge (test CIDEr-D, seed 0; \arm{none} scores \cid{none}).
+``Text'': every class with its probability in the prompt (five labels for ImageNet-1k).
+``$k$ comp.''\ and ``$k$ rand.'': the $k$ leading principal components and $k$ random directions of the hidden state, with $k$ the number of classes.
+``Parent'': the hidden state of the checkpoint the expert was fine-tuned from; ``kept'' is hidden over parent.}
+\label{tab:experts}
+\end{table}
+
+\subsection{Outputs as text and outputs as a vector}\label{sec:text}
+
+\begin{table}[t]
+\centering\small
+\input{generated/bridge_table_text.tex}
+\caption{The 1,000-class expert's outputs in different forms (test CIDEr-D, seed 0). ``With LoRA'': rank-16 adapters on the language model trained together with the conditioner.}
+\label{tab:text}
+\end{table}
+
+\subsection{A linear probe predicts the bridge}\label{sec:probe}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/bridge_probe.pdf}
+\caption{Each point is one vector interface. Horizontal: mean average precision of a ridge probe for the 80 COCO object categories, computed from the values the interface passes. Vertical: test CIDEr-D of the bridge trained on that interface.}
+\label{fig:probe}
+\end{figure}
+
+\subsection{Do the orderings survive other settings?}\label{sec:robust}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{generated/bridge_table_core.tex}
+\caption{The six core arms under changes of setting (test CIDEr-D; the last column is VQAv2 accuracy).
+4B and 0.6B: mean and standard deviation over three seeds. Other columns: seed 0 with Qwen3-4B unless the column is a model size.}
+\label{tab:core}
+\end{table}

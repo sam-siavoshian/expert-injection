@@ -1,55 +1,35 @@
-\section{Introduction}
-\label{sec:intro}
+\section{Introduction}\label{sec:intro}
 
-Networks that do one thing well, such as a game-playing policy, a classifier or a controller, are attached to language models as tools.
-The language model writes a call, the expert runs, and its output comes back as text.
-The interface is narrow in both directions.
-The language model learns what the expert decided and nothing of what it computed on the way; and it cannot change how the expert behaves, only accept or discard the result.
-A user who asks a chess assistant to ``go easy on me'' or asks ``are you winning?'' is asking for things that are not in the expert's output.
+There are two ways to give a language model the use of a specialised network.
+One calls the network as a tool and writes its outputs into the prompt.
+The other connects the network's internal state to the language model through a small trained projection, the construction behind most vision-language models~\citep{tsimpoukelli2021frozen,mokady2021clipcap,merullo2022limber,liu2023llava}.
+Recent work reports that the second way carries more than the first~\citep{si2026llamia}, and it is tempting to conclude that hidden states hold something outputs do not.
 
-A growing line of work connects frozen networks through their hidden states instead \citep{flamant2026bicameral,si2026llamia,peng2026statebridge,fatehi2026intermodel}, usually with trained adapters and with mixed reports on whether a latent channel is better than text \citep{tao2026latentcommbench,flamant2026bicameral}.
-Before building such a system it is worth knowing what access to the inside of a frozen expert can buy at all.
-This paper measures that, with three commitments.
+The two ways differ in three things at once: where in the expert the signal is read (a hidden layer or the output layer), how many values are passed (hundreds or a handful), and in what form (a vector through a trained projection, or text).
+A comparison of ``hidden state through a projector'' with ``outputs as text'' cannot say which of the three made the difference.
+This paper separates them.
 
-\paragraph{Exact reference points.}
-Whether a trained reader of an expert's output is good, or a trained steering write is good, is normally known only relative to other trained things.
-Three elementary facts remove the training from the comparison (Section~\ref{sec:theory}).
-The accuracy of \emph{every} consumer of a discrete output interface is bounded by a ceiling that can be computed on a test set.
-Whatever the expert represents in the kernel of its final linear layer is invisible to every consumer of its logits.
-And a write that enters the logits affinely, in particular a gain and an offset on the last hidden layer, is the solution of a convex problem, so the best write of a family is found by a solver and not by stochastic training.
-The facts are simple and we claim no depth for them; we check them in Lean so that the hypotheses are explicit.
+We freeze a text-only language model and an image classifier, train only a 23-million-parameter conditioner between them, and change one thing between runs: what the conditioner is given.
+The task is to caption an image the language model never sees.
+The design, the analysis and nineteen predictions with numeric thresholds were written down before the runs they concern, in files committed to the repository; \fact{runs} training runs cover eight experts on six architectures, three sizes of language model, and a second task.
+The findings:
 
-\paragraph{A baseline made only of such parts.}
-The \emph{convex graft} (Section~\ref{sec:graft}, Figure~\ref{fig:arch}) is the simplest system we could build that gives a frozen language model a read path and a write path into a frozen expert.
-A logistic regression on the language model's residual state classifies the prompt as unrelated, as a question about the expert, or as a request for one of $K$ behaviours.
-Each behaviour is a fixed write into the expert; each question is answered by a linear probe of the expert's activations, and the answer word is placed at the start of the reply.
-When the classifier says ``unrelated'' nothing is added to the language model, and its reply is the base model's.
-It is a pipeline placed inside a forward pass, and we use it as an instrument: every part has a known optimum or a known ceiling to compare with.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{The gap between hidden state and outputs is a gap in width.}
+For a two-logit moderation classifier the hidden state gives \cid{nsfw_hidden} CIDEr-D and the logits \cid{nsfw_outputs}, no better than nothing (\cid{none}).
+For a 1,000-class classifier of the same architecture the logits give \cid{in1k_outputs} and the hidden state \cid{in1k_hidden}.
+Cut to $k$ values, $k$ logits score within \fact{logit_rand_max} points of $k$ random directions of the hidden state at every $k$ tested (Section~\ref{sec:width}).
+\item \textbf{A narrow expert passes what its parent left in it.}
+Across seven narrow experts the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the encoder it was fine-tuned from, and nothing the fine-tune added helps (Section~\ref{sec:experts}).
+\item \textbf{Text is a narrow interface, not a bad one.}
+Five labels with probabilities, as text, score \cid{in1k_text}: above ten logits as a vector (\cid{in1k_outputs_k10}) and far below all thousand (\cid{in1k_outputs}) (Section~\ref{sec:text}).
+\item \textbf{A linear probe predicts the bridge.}
+The mean average precision of a ridge probe for object presence, computed from the interface's values in under a second per arm, predicted the CIDEr-D of \fact{probe_new_arms} bridges before they were scored, with a mean error of \fact{probe_new_mae} points (Section~\ref{sec:probe}).
+\end{itemize}
 
-\paragraph{Controls.}
-A probe that reads a property from a hidden layer shows little unless the same property cannot be read from the expert's real outputs, from the input by a reader trained on the same labels, or from an untrained network of the same shape \citep{hewitt-liang-2019-designing}.
-We run all three for every reading claim, and for steering we compare each write with the best function of the outputs and, where one exists, with the rule that achieves the behaviour exactly.
+\noindent
+The orderings hold at 0.6, 4 and 8 billion parameters, at three learning rates, over seeds, with LoRA on the language model, and on visual question answering (Section~\ref{sec:robust}).
+\fact{pred_failed} of the \fact{pred_parts} registered claims failed; they are listed with the rest in Section~\ref{sec:predictions}.
 
-\paragraph{Findings.}
-We use three frozen experts for reading, writing, routing and an assembled system, a fourth for reading only, and two more as controls for reading: a policy network for a Connect Four variant that we solve exactly, so that every instruction has a known target and every question a known answer; the public Maia chess networks \citep{mcilroy2020maia}, on human games played after their training period; a public tweet-sentiment classifier \citep{loureiro-etal-2022-timelms} on TweetEval tasks it was not trained for \citep{barbieri-etal-2020-tweeteval}; and a public image-moderation classifier with two output logits, on ordinary photographs.
-\begin{enumerate}
-\item \textbf{Reading from inside beats the outputs when they are narrow; among narrow experts it beats a reader of the input only where the encoder was pretrained} (Section~\ref{sec:reading}).
-The image classifier outputs two logits, from which the object in a photograph is read at \vrIOutObject{}; from its last hidden layer it is read at \vrILastObject{}, against \vrIInputObject{} for a network trained on the pixels with the same labels.
-The tweet classifier outputs three logits, and its last hidden layer answers what they do not: emotion at \vrTLastEmotion{} balanced accuracy against \vrTOutLinEmotion{}, irony at \vrTLastIrony{} against \vrTOutBestIrony{}; a word-count reader trained on the text with the same labels reaches \vrTInputEmotion{} and \vrTInputIrony{}, but a probe of a 1.5-billion-parameter language model's own state on the tweet reaches \vrTLmOneHalfEmotion{} and \vrTLmOneHalfIrony{}, so a language model that can read the tweet gains nothing from the expert's hidden layer.
-Maia outputs 1{,}858 move logits and a value head, and no question we asked that is not computable from the position by a rule is read better from its hidden layers than from those outputs.
-On the solved game the gain over the best reader of the board is \vrCGainOverConv{} points. Two further experts separate the explanations: a pretrained classifier with 1{,}000 logits has an invertible head, so its hidden layer holds nothing its logits do not (the three to six points we measure are a reader artefact), and a narrow classifier trained from scratch gains 26 points over its outputs but is beaten by a network trained on the input with the same labels (\vrXScratchHidden{} against \vrXScratchInput{}).
-\item \textbf{A convex last-layer write re-ranks, and for playing strength closes half the gap} (Section~\ref{sec:writing}).
-It reverses a policy in closed form and implements playing styles in part, always worse than a rule on the outputs where a rule exists.
-It closes \vwLastLoglik{} of the log-likelihood gap between Maia-1900 and Maia-1100, of which a single temperature already closes 33\%, where 896 numbers written inside the network close \vwFilmLoglik{}, 24{,}576 close \vwLowrankThreeTwoLoglik{} and full fine-tuning \vwFinetuneLoglik{}.
-On a behaviour that is conditional on a property the outputs carry only in part (reversing the polarity of ironic tweets), with every family fitted under one protocol, a network on the outputs gives the requested label on \vwOneSarcasmOutputs{} of tweets, the fixed write on \vwOneSarcasmFixed{}, a write gated by a probe of the hidden layer (still a convex problem) on \vwOneSarcasmGated{}, and reading the property and then applying a rule on \vwOneSarcasmRule{}; doing nothing gives \vwOneSarcasmNothing{}. An earlier version of this paper reported that the fixed write fails and that gating repairs it; that was an artefact of our fitting protocol. On a second conditional behaviour, with 35 test tweets that need a change, nothing we tried beats doing nothing.
-Since the optimum of each family is computed, these are limits of the family and not of an optimiser.
-\item \textbf{The language model's state is a usable router once the model is large enough, with a margin over text baselines that is suggestive only} (Section~\ref{sec:routing}).
-With 3 billion parameters it assigns \scThreeChess{} of chess instructions written by a separate model instance to the right behaviour, against \vbTfidfChess{} for word counts, \vbBgeChess{} for a sentence encoder and \vbMenuChess{} for the same model choosing from a menu; up to 1.5 billion parameters it is not clearly better than word counts. Stronger word-count variants reach up to 85.5\%, and on a three-way tweet task a sentence encoder matches the state.
-\item \textbf{The assembled system routes and reads well, behaves only as well as its writes, and a pipeline does the same} (Section~\ref{sec:systems}).
-With a frozen 3-billion-parameter model the chess graft sends \csRight{} of unseen instructions to the behaviour they ask for, leaves \csClosed{} of unrelated prompts to the base model with identical replies, and answers \csQAll{} of questions. The tweet graft reads \vsTRight{} of instructions correctly and leaves every unrelated prompt alone, and its fixed writes then deliver the requested label in \vsTAskedModerate{} and \vsTAskedSarcasm{} of cases on a draw of tweets where doing nothing gives 40\%; with probe-gated writes, \vsTGGatedModerate{} and \vsTGGatedSarcasm{}, which is still below what applying the change to every tweet would give on that draw (about \vwSarcasmAlwaysDraw{}). The same parts run as separate programs reach the same accuracy, and for a one-word fact a text channel was as good as injection.
-\end{enumerate}
-
-\paragraph{What we do not claim.}
-We do not claim a new mechanism: probes as routers \citep{sun2026llm,nordby2026linear,chen2026trainingfree,wu2026toolcalling}, last-layer refitting \citep{kirichenko2023last}, affine steering with closed-form optima \citep{singh2024representation,gaintseva2026midsteer} and hard gating all exist.
-We do not claim that placing the parts inside the language model beats running them outside it.
-The contribution is the measurement: where access to the inside of a frozen expert pays, where it does not, and a baseline with known optima against which trained couplings can be judged.
+We do not propose an architecture, and the trained projection is not ours.
+The practical reading is a short checklist for anyone about to wire an expert into a language model: if its head is wide, its outputs through a projection are nearly as good as its hidden state; if its head is narrow, access to its hidden state buys back its parent encoder, at a discount, and the parent itself is the better source; and a probe that runs in seconds says in advance which case applies.

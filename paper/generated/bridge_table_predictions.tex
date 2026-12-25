@@ -1,0 +1,38 @@
+\begin{tabular}{rp{0.47\textwidth}lp{0.30\textwidth}}
+\toprule
+ & prediction & outcome & numbers (points) \\
+\midrule
+1 & parent encoder $\geq$ moderation expert (hidden) & held & 92.6 against 79.2 \\
+2 & untrained network $<$ 10 above nothing & held &  $+$7.4 \\
+3 & 1,000 logits within 5 of the hidden state & held &  $+$3.6 \\
+4 & 1,000 logits $\geq$ 10 above five labels as text & held &  $+$36.6 \\
+5 & two logits, as vector and as text, $<$ 5 above the floor & held & vector $-$2.6; text $-$0.0 \\
+6 & hidden arm with another image's state: within 5 of nothing & held &  $-$4.8 \\
+7 & token grid above the pooled state & \textbf{failed} &  $-$23.9 \\
+8a & components $\geq$ 5 above logits at $k$ = 10, 100 & held & $k$=10: $+$20.7; $k$=100: $+$7.8 \\
+8b & logits within 8 of random directions at every $k$ & held & $k$=2: $+$2.1; $k$=10: $+$2.8; $k$=100: $-$3.3 \\
+8c & all three interfaces rise with $k$ & held & see Figure~\ref{fig:width} \\
+8d & moderation expert: 2 components $\geq$ 5 above its 2 logits & \textbf{failed} &  $+$3.1 \\
+9a & six experts: hidden $\geq$ 20 above logits & not run & runs not finished \\
+9b & experts with 2 or 3 classes: logits $<$ 10 above nothing & not run & runs not finished \\
+9c & six experts: $k$ components at or above the $k$ logits & not run & runs not finished \\
+9d & six experts: logits within 5 of the same outputs as text & not run & runs not finished \\
+10a & parent at or above expert: moderation, emotion, leaf & not run & runs not finished \\
+10b & parent minus expert is smaller after block 9 than at the last layer & not run & runs not finished \\
+11a & CLIP $\geq$ 10 above the ImageNet-21k encoder & not run & runs not finished \\
+11b & CLIP token grid above CLIP pooled & not run & runs not finished \\
+11c & encoder trained with the bridge above the frozen encoder & not run & runs not finished \\
+11d & encoder trained from fresh weights $\geq$ 20 below the expert & not run & runs not finished \\
+11e & linear projection: within 5 for hidden arms, $>$ 5 below for 1,000 logits & not run & runs not finished \\
+12 & order of the five arms at tuned learning rates = order at $10^{-3}$ & not run & runs not finished \\
+13 & s.d. over three seeds below 2 for seven arms & not run & runs not finished \\
+14a & twenty labels above five; $\geq$ 10 below 1,000 logits & not run & runs not finished \\
+14b & with LoRA: logits above text; hidden within 5 of logits & not run & runs not finished \\
+15a & 0.6B model: narrow gap $\geq$ 20; logits above text; hidden within 5 of logits & not run & runs not finished \\
+15b & 8B model: narrow gap $\geq$ 20; logits above text; hidden within 5 of logits & not run & runs not finished \\
+16 & second task: two logits within 1 of nothing; hidden $\geq$ 3 above; 1,000 logits above text; CLIP highest & not run & runs not finished \\
+17$^*$ & four further parents at or above their experts & not run & runs not finished \\
+18$^*$ & seven narrow experts: logits within 8 of $k$ random directions & not run & runs not finished \\
+19$^*$ & probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring & not run & runs not finished \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,41 @@
+\section{Setup}\label{sec:setup}
+
+\paragraph{Two frozen networks and one trained part.}
+The \emph{expert} is a public image classifier.
+The language model is Qwen3-4B, text only, with its weights frozen (two other sizes in Section~\ref{sec:robust}).
+Between them sits a \emph{conditioner}, the only trained part: 8 free soft tokens, placed at the start of the user turn, plus a projection whose output is added to those tokens.
+The projection standardises its input with training-set statistics and passes it through an MLP with two hidden layers of 1,024 units; its last layer starts at zero, so every arm starts as the same function.
+For a 768-dimensional input the conditioner has 22.8 million parameters.
+The user turn continues with the instruction ``Write a one-sentence caption for the image.''
+The language model never sees pixels.
+
+\paragraph{Arms.}
+An arm is a choice of what the conditioner receives from the expert; nothing else differs between arms.
+\arm{hidden}: the activation that feeds the expert's output layer (for a ViT, the final CLS token after the layer norm).
+\arm{outputs}: all of the expert's logits, through the same projection.
+\arm{text}: no vector; the expert's outputs are written into the prompt the way a tool call would return them (``An image classifier reports: normal 0.97; nsfw 0.03.''), and the 8 free tokens are still trained.
+\arm{shuffled}: the hidden state of a different image, at training and at test time, which has the parameters of \arm{hidden} and no information.
+\arm{none}: the free tokens alone.
+Further arms cut a vector to $k$ values before the projection: $k$ logits (a fixed random choice of classes), the $k$ leading principal components of the hidden state, or $k$ random orthogonal directions of it.
+
+\paragraph{Experts.}
+The main narrow expert is a moderation classifier with two logits (\texttt{Falconsai/nsfw\_image\_detection}, a ViT-B/16 fine-tuned from the ImageNet-21k ViT).
+The wide expert is the ImageNet-1k ViT-B/16 fine-tuned from the same encoder, whose 1,000-by-768 output layer has rank 768, so its logits determine its hidden state.
+Six further narrow experts were chosen before any of them was run, for variety of task, architecture and pretraining (Table~\ref{tab:experts}); none was trained to describe scenes.
+Every repository is pinned by commit.
+For each expert we also run the public checkpoint it was fine-tuned from, and we check that lineage on the weights (Appendix~\ref{app:lineage}).
+
+\paragraph{Data, training, scoring.}
+COCO captions on the Karpathy split: 113,287 training images, 5,000 test images.
+Each run makes two passes over the training images with one reference caption drawn per image per pass, batch 64, AdamW at $10^{-3}$ with warm-up and cosine decay; the order of examples depends only on the seed, so all arms see the same examples in the same order.
+A run takes about 30 minutes on one L40S.
+Captions are decoded greedily (at most 30 new tokens) and scored with CIDEr-D ($\times 100$) against the five references using the COCO toolkit's tokenizer.
+Every difference we quote is a paired bootstrap over the 5,000 test images (10,000 draws) with its 95\% interval in brackets.
+Each run is also evaluated with another image's features at test time, and each caption is checked against the COCO instance labels of its image (precision and recall of the 80 object categories it mentions).
+Unless a table says otherwise the numbers are from seed 0; Section~\ref{sec:robust} gives three seeds, two other model sizes, other learning rates, LoRA on the language model, and a second task.
+
+\paragraph{Registration.}
+The study has two registered files, each committed before the runs it describes: a go/no-go test with a fixed bar, and the main stage with ten blocks of runs and sixteen predictions with numeric thresholds.
+Two blocks and two predictions were added after the first results and are marked as such.
+Section~\ref{sec:predictions} lists every prediction with its outcome, including the ones that failed.
+The scores are far below captioning systems that feed a language model hundreds of image tokens, and that is not the comparison of interest: the arms differ only in the interface, and the question is what each interface lets through.
