@@ -14,7 +14,7 @@ A bridge needs more than a linear map to use what a linear probe finds.
 
 \emph{Token grids did not beat the pooled vector (7, 11b).}
 Fifty tokens of the last layer scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP; a lower learning rate did not help (\cid{nsfw_grid[lr3e-4]}).
-With this bridge and budget more tokens were not used well; we do not claim that the pooled state is the better interface in general.
+We do not claim that the pooled state is the better interface in general.
 
 \emph{Three small margins (8d, 14b, 16).}
 Two principal components of the moderation expert are \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits (predicted: at least 5).

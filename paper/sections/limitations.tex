@@ -7,7 +7,7 @@ Whether $k$ outputs behave like $k$ random directions for experts on audio, mole
 \emph{A small bridge and a simple task.}
 The conditioner writes 8 tokens from one pooled vector, and the failed predictions on token grids show that it does not use more tokens well.
 Captioning and question answering on COCO reward naming common objects, which a 1,000-class head is well placed to pass; a task that needs counts, positions or text in the image would stress the interface differently.
-The scores are far below captioning systems that feed a language model hundreds of image tokens; the arms differ only in the interface, and the question was what each interface lets through.
+The scores are far below captioning systems that feed a language model hundreds of image tokens; the arms differ only in the interface.
 
 \emph{Width is not information.}
 We count values, not bits.
@@ -15,9 +15,9 @@ Principal components beat logits and random directions at equal width, so the ch
 
 \emph{One text arm.}
 Labels with probabilities in one sentence format, read by a frozen model with trained soft tokens or with LoRA, and LoRA only for the wide expert.
-Other formats, in-context examples or a fully trained reader could narrow the gap to the vector arms.
+Other formats or a fully trained reader could narrow the gap to the vector arms.
 
-\emph{Seeds, tuning, public experts.}
+\emph{Seeds and public experts.}
 Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points, small beside the effects we report and not beside differences of two or three points, which we do not interpret.
 The narrow experts are community checkpoints: we verified each stated parent on the weights, and not their training data or their accuracy on their own tasks.
 
