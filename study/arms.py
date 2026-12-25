@@ -67,6 +67,8 @@ for _n, _k in EXPERTS.items():
     ARMS[f"{_n}_outputs"] = Arm(vector=(_n, "z"))
     ARMS[f"{_n}_text"] = Arm(text=_n, text_top_k=10)
     ARMS[f"{_n}_hidden_pca{_k}"] = Arm(vector=(_n, "a"), reduce=("pca", _k))
+    ARMS[f"{_n}_hidden_rand{_k}"] = Arm(vector=(_n, "a"), reduce=("rand", _k))      # block L (added after registration)
+ARMS["nsfw_hidden_rand2"] = Arm(vector=("nsfw", "a"), reduce=("rand", 2))
 
 # Reference points: a wide convolutional classifier, two general encoders, and earlier layers of the expert.
 ARMS["resnet50_hidden"] = Arm(vector=("resnet50", "a"))

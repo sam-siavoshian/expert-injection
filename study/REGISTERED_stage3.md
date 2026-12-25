@@ -162,3 +162,17 @@ apart as unrelated networks is reported as unverified and left out of the compar
     narrow fine-tuning kept; no size is predicted.
 
 Results from this block are marked in the paper as added after the first results were seen.
+
+## Addendum, 25 Dec 2026, 13:35 UTC: block L (added after results; not part of the registration above)
+
+**What was known.**  As for block K, plus the width block: for the 1,000-class expert, k of its logits scored within
+3.3 points of k random directions of its hidden state at k = 2, 10 and 100, and the k leading principal components
+scored 8 to 21 above the logits.  No `outputs` arm of the six further experts had been scored.
+
+**L. Random directions for the narrow experts (7 runs).**  `<name>_hidden_rand<k>` with k = the number of classes,
+for `nsfw` and the six experts of block C: k random directions of the hidden state, through the same projection.
+It asks whether the one-expert finding (logits are worth about as much as random directions of the same width)
+holds for narrow heads.
+
+18. **Prediction.**  For each of the seven narrow experts, `outputs` is within 8 points of `hidden_rand<k>` (the
+    tolerance of prediction 8).  No direction is predicted.
