@@ -528,3 +528,35 @@ def test_linear_projection_is_one_layer_and_trains(feats, tmp_path, lm):
     state = torch.load(tmp_path / "nsfw_hidden_s0" / "cond.pt", weights_only=True)
     assert [k for k in state if k.startswith("mlp.")] == ["mlp.0.weight", "mlp.0.bias"]
     assert float(state["mlp.0.weight"].abs().max()) > 0 and result["settings"]["hidden"] == 0
+
+
+def test_report_merges_jobs_variants_and_seeds(tmp_path):
+    """Runs from several jobs and settings end in one table; a variant directory becomes ``arm[variant]``."""
+    from study import report as R
+    from study.coco import load_split
+
+    images = load_split("test", 4)
+    caps = {str(im.cocoid): im.captions[0] for im in images}
+
+    def write(job, vdir, arm, seed, gens):
+        d = tmp_path / job / vdir / f"{arm}_s{seed}"
+        d.mkdir(parents=True)
+        ev = {"nll_per_caption": 1.0, "nll_per_token": 0.1, "nll_per_caption_by_image": [1.0] * len(gens)}
+        (d / "result.json").write_text(json.dumps({"arm": arm, "eval": {"test": ev}}))
+        (d / "gens_test.json").write_text(json.dumps(gens))
+
+    write("job1", "runs", "good", 0, caps)
+    write("job2", "runs", "good", 1, caps)
+    write("job2", "runs", "bad", 0, {k: "a" for k in caps})
+    write("job3", "runs_lr3e-4", "good", 0, {k: "a" for k in caps})
+    found = R.collect(str(tmp_path), "test")
+    assert set(found) == {("good", 0), ("good", 1), ("bad", 0), ("good[lr3e-4]", 0)}
+    rows, per, groups = R.table(found, "test", "caption", "simple")
+    assert rows["good"]["seeds"] == [0, 1] and rows["good"]["sd"] == 0.0 and rows["bad"]["sd"] is None
+    assert rows["good"]["mean"] > rows["bad"]["mean"] == rows["good[lr3e-4]"]["mean"]
+    c = R.compare(per, groups, found, "good", "bad")
+    assert list(c["by_seed"]) == ["0"] and c["mean_diff"] > 0
+    write("job4", "runs", "good", 1, caps)
+    with pytest.raises(ValueError, match="twice"):
+        R.collect(str(tmp_path), "test")
+    assert R.label_of("x@shuffled_at_test", "v") == "x[v]@shuffled_at_test"
