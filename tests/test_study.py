@@ -507,3 +507,17 @@ def test_text_arm_can_list_more_classes_with_more_digits():
     assert wide.count(";") == 6 and wide.startswith("An image classifier reports: c0 0.00; c1")
     assert "c5 0.2328; c6 0.6327." in facts_text(z, labels, 20, 4)       # softmax of 0..6, four decimals
     assert ARMS["nsfw_text"].text_top_k == 5 and ARMS["nsfw_text"].text_digits == 2
+
+
+def test_a_batch_computed_in_pieces_gives_the_same_training(feats, tmp_path, lm):
+    """--accum splits each batch to save memory; the gradient, and so the trained conditioner, must not change."""
+    whole = T.run(_args(feats, tmp_path / "whole", "nsfw_hidden", eval=[], epochs=2.0), lm)
+    pieces = T.run(_args(feats, tmp_path / "pieces", "nsfw_hidden", eval=[], epochs=2.0, accum=2), lm)
+    assert pieces["settings"]["accum"] == 2 and "accum" not in whole["settings"]
+    a = torch.load(tmp_path / "whole" / "nsfw_hidden_s0" / "cond.pt", weights_only=True)
+    b = torch.load(tmp_path / "pieces" / "nsfw_hidden_s0" / "cond.pt", weights_only=True)
+    worst = max(float((a[k].float() - b[k].float()).abs().max()) for k in a)
+    assert worst < 2e-4, worst
+    assert abs(whole["loss_curve"][-1][1] - pieces["loss_curve"][-1][1]) < 1e-3
+    with pytest.raises(ValueError, match="accum"):
+        T.run(_args(feats, tmp_path / "bad", "nsfw_hidden", eval=[], accum=9), lm)

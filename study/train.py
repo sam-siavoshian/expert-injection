@@ -293,6 +293,9 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
 
     cond.train()
     t0, window, epoch_now, order = time.time(), [], -1, None
+    accum = getattr(args, "accum", 1)
+    if not 1 <= accum <= args.bs:
+        raise ValueError("--accum must be between 1 and the batch size")
     while step < total:
         epoch, k = divmod(step, steps_per_epoch)
         if epoch != epoch_now:
@@ -302,12 +305,26 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         caps = [train.cap_ids[i][c] for i, c in zip(idx, picks)]
         for group in opt.param_groups:
             group["lr"] = lr_at(step, total, group["base"])
-        nll, ntok = lm.nll(soft_tokens(cond, train, idx, device), prompts(lm, train, idx, picks), caps)
-        loss = nll.sum() / ntok.sum()
-        if not torch.isfinite(loss):
-            raise RuntimeError(f"loss is not finite at step {step}")
         opt.zero_grad(set_to_none=True)
-        loss.backward()
+        if accum == 1:
+            nll, ntok = lm.nll(soft_tokens(cond, train, idx, device), prompts(lm, train, idx, picks), caps)
+            loss = nll.sum() / ntok.sum()
+            if not torch.isfinite(loss):
+                raise RuntimeError(f"loss is not finite at step {step}")
+            loss.backward()
+        else:                                                      # the same batch in pieces: same gradient, less memory
+            nll_sum, tokens = torch.zeros((), device=device), 0
+            for part in np.array_split(np.arange(len(idx)), accum):
+                sub, sub_picks = idx[part], [picks[j] for j in part]
+                nll, ntok = lm.nll(soft_tokens(cond, train, sub, device), prompts(lm, train, sub, sub_picks), [caps[j] for j in part])
+                nll.sum().backward()
+                nll_sum, tokens = nll_sum + nll.sum().detach(), tokens + int(ntok.sum())
+            loss = nll_sum / tokens
+            if not torch.isfinite(loss):
+                raise RuntimeError(f"loss is not finite at step {step}")
+            for p in params:
+                if p.grad is not None:
+                    p.grad /= tokens
         torch.nn.utils.clip_grad_norm_(params, args.clip)
         opt.step()
         window.append(float(loss))
@@ -334,6 +351,8 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
               "train_seconds": seen_s, "loss_curve": curve, "torch": torch.__version__,
               "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else str(device), "eval": {}}
     result["settings"]["max_new_tokens"] = max_new_tokens
+    if accum > 1:
+        result["settings"]["accum"] = accum
     if task != "caption":                                         # a caption result keeps the layout it always had
         result["task"] = task
     variants = [("", None)] + ([("_shuffled_at_test", True)] if args.eval_shuffled and (arm.vector or arm.grid) and not arm.shuffle else [])
@@ -375,6 +394,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--m", type=int, default=8, help="soft tokens produced by the prefix and the vector projection")
     ap.add_argument("--hidden", type=int, default=1024)
     ap.add_argument("--clip", type=float, default=1.0)
+    ap.add_argument("--accum", type=int, default=1, help="compute each batch in this many pieces (same gradient, less GPU memory)")
     ap.add_argument("--lora", type=int, default=0, help="rank of low-rank adapters on the language model's attention (0: frozen model)")
     ap.add_argument("--lora_lr", type=float, default=1e-4)
     ap.add_argument("--images", default=None, help="directory with train2014/ and val2014/ (arms that read the pixels)")
