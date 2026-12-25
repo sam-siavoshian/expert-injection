@@ -2,9 +2,9 @@
 \toprule
 arm & given to the language model & CIDEr-D \\
 \midrule
-\texttt{clip\_hidden} & CLIP ViT-B/16 image tower, pooled & n/a \\
+\texttt{clip\_hidden} & CLIP ViT-B/16 image tower, pooled & 105.9 \\
 \texttt{clip\_grid} & CLIP ViT-B/16, 50 tokens & n/a \\
-\texttt{dinov2\_hidden} & DINOv2 ViT-B/14, CLS token & n/a \\
+\texttt{dinov2\_hidden} & DINOv2 ViT-B/14, CLS token & 100.4 \\
 \texttt{dinov2cat\_hidden} & DINOv2 ViT-B/14, CLS and mean patch token (1,536) & n/a \\
 \texttt{in21k\_hidden} & ViT-B/16 ImageNet-21k, pooled & 92.6 \\
 \texttt{beit22k\_hidden} & BEiT-B/16 ImageNet-22k classifier, pooled & n/a \\
@@ -13,7 +13,7 @@ arm & given to the language model & CIDEr-D \\
 \texttt{resnet50\_outputs} & ResNet-50, all 1,000 logits & n/a \\
 \texttt{resnet101\_hidden} & ResNet-101 ImageNet-1k, pooled & n/a \\
 \texttt{convnext\_hidden} & ConvNeXt-T ImageNet-1k, pooled & n/a \\
-\texttt{pixels\_in21k} & ViT-B/16 ImageNet-21k, trained with the bridge & n/a \\
+\texttt{pixels\_in21k} & ViT-B/16 ImageNet-21k, trained with the bridge & 95.9 \\
 \texttt{pixels\_scratch} & ViT-B/16 from fresh weights, trained with the bridge & 20.3 \\
 \texttt{nsfw\_hidden\_l6} & moderation expert, CLS after block 6 & n/a \\
 \texttt{in21k\_hidden\_l6} & its parent, CLS after block 6 & n/a \\

@@ -27,7 +27,7 @@ Two reference rows already say where the hidden arm's content comes from.
 The encoder the expert was fine-tuned from scores \cid{in21k_hidden}, which is \cdiff{in21k_hidden}{nsfw_hidden} above the expert [\cci{in21k_hidden}{nsfw_hidden}]: what the bridge reads is what pretraining left in the expert, less what the moderation fine-tune removed.
 The same architecture with fresh weights scores \cid{untrained_hidden}: random features pass a little about the image (the score falls to \cid{untrained_hidden@shuffled_at_test} with another image's features) and not much.
 
-\subsection{The gap is width}\label{sec:width}
+\subsection{A head's outputs are directions like any others}\label{sec:width}
 
 \begin{figure}[t]
 \centering
@@ -68,7 +68,7 @@ One hundred components (\cid{in1k_hidden_pca100}) match all 1,000 logits (\cid{i
 An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are no better than directions picked at random, and a head with few outputs passes few of them.
 
 For the two-logit expert the same reading predicts that no two numbers from its hidden state would help much, and that is what we find: its two leading principal components score \cid{nsfw_hidden_pca2}, only \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits.
-We had predicted at least 5; the prediction failed, in the direction of the width account.
+We had predicted at least 5; the prediction failed, and it failed towards the account given here.
 
 \subsection{Seven narrow experts, and what fine-tuning cost them}\label{sec:experts}
 
@@ -121,9 +121,13 @@ The ranking of experts follows their parents, not their tasks: the two highest h
 Table~\ref{tab:text} takes the 1,000-class expert's outputs and changes only their form.
 As text, five labels with probabilities give \cid{in1k_text}.
 That is \cdiff{in1k_outputs}{in1k_text} points below all 1,000 logits as a vector, and it is above ten logits as a vector (\cid{in1k_outputs_k10}): the five labels are the five most probable of a thousand, chosen per image, and their names are words the language model already knows, so a short text can carry more than a short vector.
+% CHECK wording once top20 and LoRA are scored
 Passing twenty labels with four decimals gives \cid{in1k_text_top20}.
 With LoRA on the language model the text arm reaches \cid{in1k_text[lora]} and the vector of logits \cid{in1k_outputs[lora]}.
-So text is not a bad interface for what it carries; a tool call simply carries little of a wide head, and for a narrow head there is little to carry in any form (Table~\ref{tab:experts}, columns ``text'' and ``logits'').
+
+Set beside the narrow experts of Section~\ref{sec:experts}, where text gave nothing although the sentences differed for nearly every image, this says what a text interface passed here: the names of classes, and not the numbers attached to them.
+A tool call is worth reading when the expert's classes are things the task is about.
+It carries a small part of a wide head, and of a narrow head it carried nothing.
 
 \subsection{A linear probe predicts the bridge}\label{sec:probe}
 
