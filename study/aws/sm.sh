@@ -7,6 +7,7 @@
 #   study/aws/sm.sh status [job]                       state, seconds billed
 #   study/aws/sm.sh logs <job> [since]                 the job's output (default: last 10 minutes)
 #   study/aws/sm.sh pull <group> [dir]                 copy saved results from the bucket (features excluded)
+#   study/aws/sm.sh cost                                seconds billed and dollars, per job and in total
 #   study/aws/sm.sh stop <job>
 #
 # Environment: REGION (us-east-1), TYPE (ml.g6e.xlarge), MAX_HOURS (8), GROUP (name of the saved directory in the
@@ -109,10 +110,34 @@ PY
     aws s3 sync --quiet "s3://$BUCKET/saved/$GROUP/" "$DEST/" --exclude "feats/*" --exclude "*.pt" --exclude "*/bench/*"
     echo "pulled into $DEST"
     ;;
+  cost)
+    # Seconds billed so far for every job of the study, priced at the us-east-1 on-demand training rates.
+    aws sagemaker list-training-jobs --name-contains "bridge" --max-results 100 --query 'TrainingJobSummaries[].TrainingJobName' --output text \
+      | tr '\t' '\n' | while read -r job; do
+          aws sagemaker describe-training-job --training-job-name "$job" \
+            --query '[TrainingJobName,ResourceConfig.InstanceType,TrainingJobStatus,TrainingStartTime,TrainingEndTime,BillableTimeInSeconds]' --output text
+        done | python3 -c '
+import sys, datetime
+price = {"ml.g6e.xlarge": 2.61, "ml.g6e.2xlarge": 2.80, "ml.g6e.4xlarge": 3.76, "ml.g6e.8xlarge": 5.66, "ml.g6e.12xlarge": 13.12,
+         "ml.g7e.2xlarge": 4.2039, "ml.g7e.4xlarge": 4.9977, "ml.m5.2xlarge": 0.461}
+total = 0.0
+now = datetime.datetime.now(datetime.timezone.utc)
+for line in sorted(sys.stdin):
+    job, itype, status, start, end, billed = line.rstrip("\n").split("\t")
+    if billed == "None":                                  # still running: time since the instance started
+        seconds = 0 if start == "None" else (now - datetime.datetime.fromisoformat(start)).total_seconds()
+    else:
+        seconds = float(billed)
+    cost = seconds / 3600 * price[itype]
+    total += cost
+    print(f"{job:28s} {itype:16s} {status:11s} {seconds:7.0f} s  ${cost:6.2f}")
+print(f"total ${total:.2f}")
+'
+    ;;
   stop)
     aws sagemaker stop-training-job --training-job-name "${2:?job name}"
     ;;
   *)
-    sed -n '2,15p' "$0"; exit 1
+    sed -n '2,16p' "$0"; exit 1
     ;;
 esac
