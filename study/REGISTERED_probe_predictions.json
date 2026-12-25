@@ -59,12 +59,20 @@
   "beit22k_hidden": 90.98539045285864,
   "convnext_hidden": 89.87815234211999,
   "resnet101_hidden": 89.83030790510087,
-  "siglip2_hidden": 91.17620695624917
+  "siglip2_hidden": 91.17620695624917,
+  "in21k_hidden_l6": 73.37639445295963,
+  "in21k_hidden_l9": 82.32476960471067,
+  "nsfw_hidden_l6": 70.63821345023705,
+  "nsfw_hidden_l9": 78.08576985792315
  },
  "added_with_the_same_curve": [
   "beit22k_hidden",
   "convnext_hidden",
   "resnet101_hidden",
-  "siglip2_hidden"
+  "siglip2_hidden",
+  "in21k_hidden_l6",
+  "in21k_hidden_l9",
+  "nsfw_hidden_l6",
+  "nsfw_hidden_l9"
  ]
 }
