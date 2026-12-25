@@ -29,6 +29,9 @@ from .extract import NETS, pick_device, preprocess
 from .model import BridgedLM, Conditioner
 
 
+DTYPES = {"auto": None, "float32": torch.float32, "bfloat16": torch.bfloat16}
+
+
 @dataclass
 class SplitData:
     images: list[Image]
@@ -195,7 +198,7 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
             return json.load(f)
     os.makedirs(run_dir, exist_ok=True)
     device = pick_device(args.device)
-    lm = lm or BridgedLM(args.lm, device, lora_rank=args.lora)
+    lm = lm or BridgedLM(args.lm, device, dtype=DTYPES[args.dtype], lora_rank=args.lora)
     if bool(args.lora) != bool(len(lm.lora)):
         raise ValueError("the language model's adapters do not match --lora")
     log_file = open(os.path.join(run_dir, "log.txt"), "a")
@@ -266,7 +269,7 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         return None
 
     result = {"arm": args.arm + ("_lora" if args.lora else ""), "lm": args.lm, "seed": args.seed, "commit": os.environ.get("STUDY_COMMIT", ""),
-              "settings": {k: getattr(args, k) for k in ("epochs", "bs", "lr", "m", "hidden", "clip", "limit_train", "max_new_tokens", "lora", "lora_lr", "enc_lr")},
+              "settings": {k: getattr(args, k) for k in ("epochs", "bs", "lr", "m", "hidden", "clip", "limit_train", "max_new_tokens", "lora", "lora_lr", "enc_lr", "dtype")},
               "train_images": len(train), "steps": total, "trained_parameters": sum(p.numel() for p in params),
               "train_seconds": seen_s, "loss_curve": curve, "torch": torch.__version__,
               "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else str(device), "eval": {}}
@@ -315,6 +318,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--bench", type=int, default=0, help="run this many training steps, report speed and memory, write nothing")
     ap.add_argument("--force", action="store_true", help="ignore an existing result or checkpoint")
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--dtype", default="auto", choices=list(DTYPES), help="precision of the language model (auto: bfloat16 on CUDA, float32 elsewhere)")
     return ap
 
 

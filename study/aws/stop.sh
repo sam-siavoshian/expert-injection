@@ -8,9 +8,10 @@ set -euo pipefail
 
 REGION="${REGION:-us-east-1}"
 NAME="bridge-study"
+TAG="${TAG:-$NAME}"                      # which of the study's instances
 aws() { command aws --region "$REGION" --output text "$@"; }
 
-ID="$(aws ec2 describe-instances --filters Name=tag:study,Values="$NAME" Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId')"
+ID="$(aws ec2 describe-instances --filters Name=tag:study,Values="$TAG" Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId')"
 [ -n "$ID" ] || { echo "no study instance exists"; exit 0; }
 
 case "${1:-stop}" in

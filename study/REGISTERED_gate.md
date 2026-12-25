@@ -146,3 +146,13 @@ than `none` but does not change when its input is swapped, so that gain is capac
 shuffled and grid arms were run for a few steps each on the same model to check that they execute (the full
 smoke runs of those arms stalled when the laptop ran out of memory and were stopped).  No caption score was
 computed, and the test split was not touched.
+
+## Addendum, 25 Dec 2026, written before the pilot below was started and before any 4B run
+
+The account had no GPU quota and the request went to a support case.  While waiting, the same protocol is run at
+small scale on a CPU instance (`study/aws/run_pilot_cpu.sh`): Qwen3-0.6B, all eleven arms above, the full training
+set, the same settings, **scored on the 5,000 validation images only**.  The test split is not extracted on that
+machine and no test image is given to any model.  Nothing in the rule, the arms, the settings or the predictions
+above is changed after seeing the pilot; if the pilot suggests a change, it is made in the study that follows a
+pass and is reported as made after the pilot.  The pilot's numbers will be reported as a third model size, with
+the statement that they were seen before the 4B test.

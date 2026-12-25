@@ -282,7 +282,7 @@ def test_prefix_init_and_caption_truncation(lm):
 def _args(feats, out, arm, **kw):
     base = dict(arm=arm, lm=LM, feats=str(feats), out=str(out), seed=0, epochs=3.0, bs=4, lr=1e-3, m=4, hidden=32, clip=1.0,
                 limit_train=None, eval=["val"], eval_bs=4, eval_shuffled=False, max_new_tokens=6, log_every=2, ckpt_every=3,
-                bench=0, force=False, device="cpu", lora=0, lora_lr=1e-3, images=None, enc_lr=1e-4)
+                bench=0, force=False, device="cpu", lora=0, lora_lr=1e-3, images=None, enc_lr=1e-4, dtype="auto")
     base.update(kw)
     return argparse.Namespace(**base)
 

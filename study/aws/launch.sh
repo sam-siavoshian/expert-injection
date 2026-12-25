@@ -3,11 +3,13 @@
 #
 #   study/aws/launch.sh            start; creates the key, the firewall rule and the instance when missing
 #   MAX_HOURS=14 study/aws/launch.sh
+#   TAG=bridge-study-cpu TYPE=c8i.24xlarge AMI_PARAM=<ssm parameter of a plain Ubuntu image> study/aws/launch.sh
+#                                  a second, CPU-only instance (no GPU quota needed) under its own tag
 #
 # Cost controls built in:
 #   * the instance powers itself off MAX_HOURS after every boot, whatever is running (a dead-man switch);
 #   * powering off STOPS the instance (the disk with results is kept, GPU billing ends);
-#   * only one instance with the study's tag can exist; a second launch reuses it.
+#   * only one instance per tag can exist; a second launch with the same tag reuses it.
 # Inbound access is SSH from the caller's current public address only.
 set -euo pipefail
 
@@ -15,9 +17,11 @@ REGION="${REGION:-us-east-1}"
 TYPE="${TYPE:-g6e.xlarge}"
 MAX_HOURS="${MAX_HOURS:-14}"
 DISK_GB="${DISK_GB:-150}"
-NAME="bridge-study"
+NAME="bridge-study"                      # key pair and firewall group, shared by all the study's instances
+TAG="${TAG:-$NAME}"                      # one instance per tag
 KEY="$HOME/.ssh/$NAME.pem"
-AMI_PARAM="/aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-ubuntu-22.04/latest/ami-id"
+AMI_PARAM="${AMI_PARAM:-/aws/service/deeplearning/ami/x86_64/base-oss-nvidia-driver-gpu-ubuntu-22.04/latest/ami-id}"
+case "$TAG" in *[!A-Za-z0-9_-]*|'') echo "bad TAG" >&2; exit 2;; esac
 aws() { command aws --region "$REGION" --output text "$@"; }
 
 case "$MAX_HOURS" in ''|*[!0-9]*) echo "MAX_HOURS must be a whole number" >&2; exit 2;; esac
@@ -60,19 +64,20 @@ Content-Type: text/x-shellscript; charset="us-ascii"
 shutdown -h +$((MAX_HOURS * 60)) "study dead-man switch"
 DEV=\$(lsblk -dno NAME,MODEL | awk '/Instance Storage/ {print "/dev/"\$1; exit}')
 if [ -n "\$DEV" ] && ! mountpoint -q /scratch; then
-  mkfs.ext4 -q -F "\$DEV" && mkdir -p /scratch && mount "\$DEV" /scratch && chown ubuntu:ubuntu /scratch
+  mkfs.ext4 -q -F "\$DEV" && mkdir -p /scratch && mount "\$DEV" /scratch
 fi
+mkdir -p /scratch && chown ubuntu:ubuntu /scratch          # no instance disk: scratch lives on the root volume
 --//--
 EOF
 
-ID="$(aws ec2 describe-instances --filters Name=tag:study,Values="$NAME" Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId')"
+ID="$(aws ec2 describe-instances --filters Name=tag:study,Values="$TAG" Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId')"
 if [ -z "$ID" ]; then
   AMI="$(aws ssm get-parameter --name "$AMI_PARAM" --query Parameter.Value)"
   ID="$(aws ec2 run-instances --image-id "$AMI" --instance-type "$TYPE" --key-name "$NAME" --security-group-ids "$SG" \
         --instance-initiated-shutdown-behavior stop --user-data "file://$USERDATA" \
         --metadata-options HttpTokens=required,HttpEndpoint=enabled \
         --block-device-mappings "DeviceName=/dev/sda1,Ebs={VolumeSize=$DISK_GB,VolumeType=gp3,DeleteOnTermination=true,Encrypted=true}" \
-        --tag-specifications "ResourceType=instance,Tags=[{Key=study,Value=$NAME},{Key=Name,Value=$NAME}]" "ResourceType=volume,Tags=[{Key=study,Value=$NAME}]" \
+        --tag-specifications "ResourceType=instance,Tags=[{Key=study,Value=$TAG},{Key=Name,Value=$TAG}]" "ResourceType=volume,Tags=[{Key=study,Value=$TAG}]" \
         --query 'Instances[0].InstanceId')"
   echo "launched $ID ($TYPE, $AMI)"
 else
@@ -89,4 +94,4 @@ fi
 aws ec2 wait instance-running --instance-ids "$ID"
 IP="$(aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].PublicIpAddress')"
 echo "instance $ID  address $IP  powers off by itself after $MAX_HOURS h"
-echo "ssh -i $KEY ubuntu@$IP"
+echo "ssh -i $KEY ubuntu@$IP    (TAG=$TAG for remote.sh and stop.sh)"

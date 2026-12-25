@@ -10,9 +10,10 @@ set -euo pipefail
 
 REGION="${REGION:-us-east-1}"
 NAME="bridge-study"
+TAG="${TAG:-$NAME}"                      # which of the study's instances
 KEY="$HOME/.ssh/$NAME.pem"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-IP="$(aws --region "$REGION" --output text ec2 describe-instances --filters Name=tag:study,Values="$NAME" Name=instance-state-name,Values=running --query 'Reservations[].Instances[].PublicIpAddress')"
+IP="$(aws --region "$REGION" --output text ec2 describe-instances --filters Name=tag:study,Values="$TAG" Name=instance-state-name,Values=running --query 'Reservations[].Instances[].PublicIpAddress')"
 [ -n "$IP" ] || { echo "the study instance is not running" >&2; exit 1; }
 SSH=(ssh -i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$HOME/.ssh/known_hosts_$NAME" -o ConnectTimeout=15 "ubuntu@$IP")
 RSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$HOME/.ssh/known_hosts_$NAME"
@@ -27,7 +28,7 @@ case "${1:-}" in
     push
     commit="$(git -C "$ROOT" rev-parse HEAD)"
     "${SSH[@]}" "pgrep -f 'study/aws/run_' >/dev/null && { echo 'a job is already running'; exit 1; }; STUDY_COMMIT=$commit nohup bash work/study/aws/$script > \$HOME/${script%.sh}.log 2>&1 < /dev/null & echo started $script" ;;
-  tail) "${SSH[@]}" "tail -n ${2:-25} \$HOME/run_*.log; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader; uptime" ;;
+  tail) "${SSH[@]}" "tail -n ${2:-25} \$HOME/run_*.log; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader 2>/dev/null; uptime" ;;
   pull)
     dest="${2:-$ROOT/results/gpu}"; mkdir -p "$dest"
     rsync -az -e "$RSH" --include '*/' --include '*.json' --include '*.log' --include 'log.txt' --exclude '*' "ubuntu@$IP:runs/" "$dest/"
