@@ -31,7 +31,7 @@ Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: 
 
 \begin{table}[h]
 \centering\small
-\input{generated/bridge_table_lineage.tex}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/bridge_table_lineage.tex}}
 \caption{Each expert against the checkpoint its model card names as its starting point: distance between all shared weight tensors (output heads excluded) relative to the parent's norm, and their cosine.
 Unrelated networks of one architecture are at a relative distance near 1.4 and a cosine near 0.}
 \label{tab:lineage}

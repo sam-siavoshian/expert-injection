@@ -21,9 +21,8 @@ The lead is \cdiff{nsfw_hidden}{none} points [\cci{nsfw_hidden}{none}]: the test
 The hidden arm describes the image it is given: with another image's hidden state at test time it falls to \cid{nsfw_hidden@shuffled_at_test}, below the arm given nothing, and \obj{P}{nsfw_hidden}\% of the objects it names are in the image (a human reference: \obj{P}{human_first_reference}\%).
 The expert's two logits carry nothing the bridge can use, as a vector (\cid{nsfw_outputs}) or as text (\cid{nsfw_text}); the arm given nothing (\cid{none}) writes one caption for \fact{none_same_caption}\% of the test images.
 
-Passing was expected and is not a finding about bridges: a trained projection into a frozen language model is a known construction (Section~\ref{sec:related}), and 768 numbers against 2 is not a fair fight.
-The rest of the paper takes the comparison apart.
-Two reference rows already say where the hidden arm's content comes from.
+Passing was expected: a trained projection into a frozen language model is a known construction (Section~\ref{sec:related}), and 768 numbers against 2 is not a fair fight.
+The rest of the paper takes the comparison apart, and two reference rows already say where the hidden arm's content comes from.
 The encoder the expert was fine-tuned from scores \cid{in21k_hidden}, which is \cdiff{in21k_hidden}{nsfw_hidden} above the expert [\cci{in21k_hidden}{nsfw_hidden}]: what the bridge reads is what pretraining left in the expert, less what the moderation fine-tune removed.
 The same architecture with fresh weights scores \cid{untrained_hidden}: random features pass a little about the image (the score falls to \cid{untrained_hidden@shuffled_at_test} with another image's features) and not much.
 
@@ -116,14 +115,8 @@ The ranking of the experts is therefore the ranking of their parents less these 
 
 \subsection{Outputs as text and outputs as a vector}\label{sec:text}
 
-\begin{table}[t]
-\centering\small
-\input{generated/bridge_table_text.tex}
-\caption{The 1,000-class expert's outputs in different forms (test CIDEr-D, seed 0). ``With LoRA'': rank-16 adapters on the language model trained together with the conditioner.}
-\label{tab:text}
-\end{table}
 
-Table~\ref{tab:text} takes the 1,000-class expert's outputs and changes only their form.
+Take the 1,000-class expert's outputs and change only their form.
 As text, five labels with probabilities give \cid{in1k_text}.
 That is \cdiff{in1k_outputs}{in1k_text} points below all 1,000 logits as a vector, and it is above ten logits as a vector (\cid{in1k_outputs_k10}): the five labels are the five most probable of a thousand, chosen per image, and their names are words the language model already knows, so a short text can carry more than a short vector.
 Twenty labels with four decimals add little (\cid{in1k_text_top20}).
@@ -183,12 +176,11 @@ Table~\ref{tab:core} runs the six core arms under every change we registered.
 With a pooled vector and 8 tokens the interface is the bottleneck, not the reader.
 Only the text arm moves with the size of the reader: \cmean{in1k_text[0.6b]}, \cmean{in1k_text} and \cid{in1k_text[8b]}.
 
-\emph{Learning rate.} % CHECK against prediction 12
-At $3\cdot10^{-4}$ and $3\cdot10^{-3}$ the arms keep their order.
+\emph{Learning rate.} With each arm at the best of three rates on the validation images ($3\cdot10^{-3}$ for every arm that is given something), the order of the arms is the order at $10^{-3}$, and the scores move little: \cid{nsfw_hidden[lr3e-3]}, \cid{in1k_text[lr3e-3]}, \cid{in1k_outputs[lr3e-3]} and \cid{in1k_hidden[lr3e-3]}.
 
 \emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points (we had predicted less than 5) and leaves the order of the arms as it was.
 
-\emph{A trained reader.} With LoRA on the language model the order of the arms is unchanged (Table~\ref{tab:text}).
+\emph{A trained reader.} With LoRA on the language model the order of the arms is unchanged, and only the text arm gains much (Section~\ref{sec:text}).
 
 \emph{Another architecture.} A ResNet-50 trained on ImageNet-1k repeats the wide expert: its 1,000 logits give \cid{resnet50_outputs} and its pooled features \cid{resnet50_hidden} (Appendix~\ref{app:reference}).
 

@@ -7,7 +7,7 @@ Whether $k$ outputs behave like $k$ random directions for experts on audio, mole
 \paragraph{A small bridge and a simple task.}
 The conditioner writes 8 tokens from one pooled vector.
 Captioning and question answering on COCO reward naming common objects, which a 1,000-class head is well placed to pass; a task that needs counts, positions or text in the image would stress the interface differently, and our failed prediction on token grids (Section~\ref{sec:predictions}) shows that this bridge and budget do not use more tokens well.
-The absolute scores are far below captioning systems and should not be read as what a frozen language model can do with these encoders.
+The scores are far below captioning systems that feed a language model hundreds of image tokens; the arms differ only in the interface, and the question was what each interface lets through.
 
 \paragraph{Width is not information.}
 We count values, not bits.
@@ -18,13 +18,10 @@ We have no result that bounds what a bridge can extract from a given interface.
 Labels with probabilities in one fixed sentence format, read by a frozen model with trained soft tokens or by a model with LoRA.
 Other formats, in-context examples or a fully fine-tuned reader could narrow the gap to the vector arms.
 
-\paragraph{Seeds and tuning.}
-Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points, which is small beside the effects we report and not small beside differences of two or three points, which we do not interpret.
-Learning rates were compared for five arms, not for all.
-
-\paragraph{Public experts.}
-The narrow experts are community checkpoints with short model cards.
-We verified each stated parent on the weights, but we did not verify their training data or accuracy on their own tasks.
+\paragraph{Seeds, tuning, and public experts.}
+Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points, small beside the effects we report and not beside differences of two or three points, which we do not interpret.
+Learning rates were compared for five arms.
+The narrow experts are community checkpoints: we verified each stated parent on the weights, and not their training data or their accuracy on their own tasks.
 
 \paragraph{Additions after registration.}
 The parents of four experts, the random directions for the narrow experts, the DINOv2 parent read at the leaf expert's place, the probe and predictions 17 to 19 were added after the first results were seen.

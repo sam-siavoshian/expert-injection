@@ -399,18 +399,6 @@ def table_gate(D: Data) -> str:
     return tabular("llrrrr", ["arm", "given to the language model", "values", "CIDEr-D", "other image", "objects P / R"], rows)
 
 
-def table_width(D: Data) -> str:
-    rows = []
-    for k in WIDTHS:
-        rows.append([str(k), f1(D.sc(f"in1k_outputs_k{k}")), f1(D.sc(f"in1k_hidden_rand{k}")), f1(D.sc(f"in1k_hidden_pca{k}")),
-                     signed((D.cmp(f"in1k_outputs_k{k}", f"in1k_hidden_rand{k}") or {}).get("diff")),
-                     signed((D.cmp(f"in1k_hidden_pca{k}", f"in1k_outputs_k{k}") or {}).get("diff"))])
-    rows.append(["all", f1(D.sc("in1k_outputs")), r"\multicolumn{2}{c}{" + f1(D.sc("in1k_hidden")) + "}",
-                 "", signed((D.cmp("in1k_hidden", "in1k_outputs") or {}).get("diff"))])
-    return tabular("rrrrrr", ["$k$", "$k$ logits", "$k$ random directions", "$k$ principal components",
-                              "logits $-$ random", "components $-$ logits"], rows)
-
-
 def table_experts(D: Data) -> str:
     rows = []
     for name, task, arch, k, parent in EXPERTS:
@@ -439,16 +427,6 @@ def table_core(D: Data) -> str:
     for a in CORE:
         rows.append([arm(a)] + [cell(a + v) if a in planned.get(v, CORE) else "--" for _, v in cols] + [f1(D.sc(a, "vqa"))])
     return tabular("l" + "r" * (len(cols) + 1), ["arm"] + [c for c, _ in cols] + ["VQA"], rows)
-
-
-def table_text(D: Data) -> str:
-    rows = [[r"five labels, two decimals", arm("in1k_text"), f1(D.sc("in1k_text")), f1(D.sc("in1k_text[lora]"))],
-            [r"twenty labels, four decimals", arm("in1k_text_top20"), f1(D.sc("in1k_text_top20")), "--"],
-            [r"ten logits, as a vector", arm("in1k_outputs_k10"), f1(D.sc("in1k_outputs_k10")), "--"],
-            [r"all 1,000 logits, as a vector", arm("in1k_outputs"), f1(D.sc("in1k_outputs")), f1(D.sc("in1k_outputs[lora]"))],
-            [r"pooled hidden state", arm("in1k_hidden"), f1(D.sc("in1k_hidden")), f1(D.sc("in1k_hidden[lora]"))],
-            [r"nothing", arm("none"), f1(D.sc("none")), f1(D.sc("none[lora]"))]]
-    return tabular("llrr", ["what is passed", "arm", "frozen model", "with LoRA"], rows)
 
 
 def table_reference(D: Data) -> str:
@@ -732,7 +710,7 @@ def table_examples(D: Data) -> str:
     escape = lambda t: t.replace("\\", "").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("$", "\\$")
     rows = [[a if " " in a else arm(a)] + [escape(c) for c in ex["captions"][a]]
             for a in ["a human reference"] + EXAMPLE_ARMS if a in ex["captions"]]
-    width = "p{%.2f\\textwidth}" % (0.78 / max(1, len(ex["images"])))
+    width = "p{%.3f\\textwidth}" % (0.66 / max(1, len(ex["images"])))
     return tabular("l" + width * len(ex["images"]), ["arm"] + [f"image {i}" for i in ex["images"]], rows or [["n/a"]])
 
 
@@ -769,8 +747,8 @@ def build(data: dict) -> None:
     os.makedirs(GEN, exist_ok=True)
     os.makedirs(FIG, exist_ok=True)
     write("bridge_numbers.tex", numbers(D))
-    for name, fn in [("gate", table_gate), ("width", table_width), ("experts", table_experts), ("core", table_core),
-                     ("text", table_text), ("reference", table_reference), ("seeds", table_seeds), ("lineage", table_lineage),
+    for name, fn in [("gate", table_gate), ("experts", table_experts), ("core", table_core),
+                     ("reference", table_reference), ("seeds", table_seeds), ("lineage", table_lineage),
                      ("predictions", table_predictions), ("examples", table_examples), ("repos", table_repos)]:
         write(f"bridge_table_{name}.tex", fn(D))
     figure_width(D)

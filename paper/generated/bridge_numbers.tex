@@ -230,6 +230,8 @@
 \expandafter\def\csname br@mean@\detokenize{in1k_text[8b]}\endcsname{54.9}
 \expandafter\def\csname br@sc@\detokenize{in1k_text[lora]}\endcsname{69.7}
 \expandafter\def\csname br@mean@\detokenize{in1k_text[lora]}\endcsname{69.7}
+\expandafter\def\csname br@sc@\detokenize{in1k_text[lr3e-3]}\endcsname{54.8}
+\expandafter\def\csname br@mean@\detokenize{in1k_text[lr3e-3]}\endcsname{54.8}
 \expandafter\def\csname br@sc@\detokenize{in1k_text[lr3e-4]}\endcsname{46.9}
 \expandafter\def\csname br@mean@\detokenize{in1k_text[lr3e-4]}\endcsname{46.9}
 \expandafter\def\csname br@sc@\detokenize{in1k_text_top20}\endcsname{54.6}
@@ -512,6 +514,8 @@
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs[lora] - in1k_text[lora]}\endcsname{18.1 to 21.4}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs[lr3e-3] - in1k_outputs}\endcsname{0.3}
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs[lr3e-3] - in1k_outputs}\endcsname{$-$0.7 to 1.4}
+\expandafter\def\csname br@diff@\detokenize{in1k_outputs[lr3e-3] - in1k_text[lr3e-3]}\endcsname{34.8}
+\expandafter\def\csname br@ci@\detokenize{in1k_outputs[lr3e-3] - in1k_text[lr3e-3]}\endcsname{32.9 to 36.6}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs[lr3e-4] - in1k_outputs}\endcsname{$-$1.8}
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs[lr3e-4] - in1k_outputs}\endcsname{$-$3.0 to $-$0.7}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs[lr3e-4] - in1k_text[lr3e-4]}\endcsname{40.5}
@@ -536,6 +540,10 @@
 \expandafter\def\csname br@ci@\detokenize{in1k_text[lora] - in1k_text}\endcsname{15.6 to 18.6}
 \expandafter\def\csname br@diff@\detokenize{in1k_text[lora] - none[lora]}\endcsname{64.7}
 \expandafter\def\csname br@ci@\detokenize{in1k_text[lora] - none[lora]}\endcsname{63.0 to 66.3}
+\expandafter\def\csname br@diff@\detokenize{in1k_text[lr3e-3] - in1k_text}\endcsname{2.2}
+\expandafter\def\csname br@ci@\detokenize{in1k_text[lr3e-3] - in1k_text}\endcsname{1.1 to 3.2}
+\expandafter\def\csname br@diff@\detokenize{in1k_text[lr3e-3] - none[lr3e-3]}\endcsname{49.6}
+\expandafter\def\csname br@ci@\detokenize{in1k_text[lr3e-3] - none[lr3e-3]}\endcsname{48.2 to 51.1}
 \expandafter\def\csname br@diff@\detokenize{in1k_text[lr3e-4] - in1k_text}\endcsname{$-$5.7}
 \expandafter\def\csname br@ci@\detokenize{in1k_text[lr3e-4] - in1k_text}\endcsname{$-$6.8 to $-$4.7}
 \expandafter\def\csname br@diff@\detokenize{in1k_text[lr3e-4] - none[lr3e-4]}\endcsname{39.8}
@@ -703,7 +711,7 @@
 \expandafter\def\csname br@objP@\detokenize{untrained_hidden}\endcsname{32.6}
 \expandafter\def\csname br@objR@\detokenize{untrained_hidden}\endcsname{22.3}
 \expandafter\def\csname br@objF@\detokenize{untrained_hidden}\endcsname{26.5}
-\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{134}
+\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{135}
 \expandafter\def\csname br@fact@\detokenize{logit_rand_max}\endcsname{3.3}
 \expandafter\def\csname br@fact@\detokenize{none_same_caption}\endcsname{99.8}
 \expandafter\def\csname br@fact@\detokenize{probe_calibration_arms}\endcsname{18}
@@ -747,9 +755,9 @@
 \expandafter\def\csname br@fact@\detokenize{named_pair_leaf}\endcsname{0.05}
 \expandafter\def\csname br@fact@\detokenize{named_pair_in1k}\endcsname{0.14}
 \expandafter\def\csname br@fact@\detokenize{pred_parts}\endcsname{32}
-\expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{24}
+\expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{25}
 \expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{6}
-\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{2}
+\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{1}
 \expandafter\def\csname br@fact@\detokenize{kept_nsfw}\endcsname{86}
 \expandafter\def\csname br@fact@\detokenize{lost_nsfw}\endcsname{13.3}
 \expandafter\def\csname br@fact@\detokenize{kept_gender}\endcsname{96}

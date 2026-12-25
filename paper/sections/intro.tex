@@ -11,7 +11,7 @@ This paper separates them.
 
 We freeze a text-only language model and an image classifier, train only a 23-million-parameter conditioner between them, and change one thing between runs: what the conditioner is given.
 The task is to caption an image the language model never sees.
-The design, the analysis and nineteen predictions with numeric thresholds were written down before the runs they concern, in files committed to the repository; \fact{runs} training runs cover eight experts on six architectures, three sizes of language model, and a second task.
+The design, the analysis and nineteen predictions with numeric thresholds (\fact{pred_parts} clauses) were written down before the runs they concern, in files committed to the repository; \fact{runs} training runs cover eight experts on six architectures, three sizes of language model, and a second task.
 The findings:
 
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -31,7 +31,7 @@ The mean average precision of a ridge probe for object presence, computed from t
 
 \noindent
 The orderings hold at 0.6, 4 and 8 billion parameters, at three learning rates, over seeds, with LoRA on the language model, and on visual question answering (Section~\ref{sec:robust}).
-\fact{pred_failed} of the \fact{pred_parts} registered claims failed; they are listed with the rest in Section~\ref{sec:predictions}.
+\fact{pred_failed} of the \fact{pred_parts} clauses of the predictions failed; they are listed with the rest in Section~\ref{sec:predictions}.
 
 We do not propose an architecture, and the trained projection is not ours.
 The practical reading is a short checklist for anyone about to wire an expert into a language model: if its head is wide, its outputs through a projection are nearly as good as its hidden state; if its head is narrow, access to its hidden state buys back its parent encoder, at a discount, and the parent itself is the better source; and a probe that runs in seconds says in advance which case applies.
