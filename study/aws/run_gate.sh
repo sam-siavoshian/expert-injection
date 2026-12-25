@@ -6,9 +6,9 @@
 #   STUDY_COMMIT=<sha> nohup bash ~/work/study/aws/run_gate.sh > ~/run_gate.log 2>&1 &
 set -euo pipefail
 
-WORK="$HOME/work"
-FEATS="$HOME/feats"
-RUNS="$HOME/runs/gate"
+export WORK="${WORK:-$HOME/work}" SCRATCH="${SCRATCH:-/scratch}"
+FEATS="${FEATS:-$HOME/feats}"
+RUNS="${RUNS:-$HOME/runs/gate}"
 LM="Qwen/Qwen3-4B"
 PY="$WORK/.venv/bin/python"
 TRAIN_IMAGES=113287
@@ -30,7 +30,7 @@ cd "$WORK"
 mkdir -p "$RUNS"
 
 if [ ! -f "$FEATS/.done" ]; then
-  "$PY" -m study.extract --images /scratch/coco --feats "$FEATS" --grid nsfw --batch 256 --workers 4
+  "$PY" -m study.extract --images "$SCRATCH/coco" --feats "$FEATS" --grid nsfw --batch 256 --workers 4
   touch "$FEATS/.done"
 fi
 
