@@ -12,6 +12,7 @@ export HOME="${HOME:-/root}" KEEP_ON=1
 export WORK=/opt/ml/work
 export SCRATCH="${SCRATCH:-/tmp/scratch}"
 export SAVED=/opt/ml/checkpoints
+chmod 1777 /tmp                                    # the job's scratch disk is mounted there, closed to the user apt runs as
 mkdir -p "$SCRATCH" "$SAVED"
 if [ -f /opt/ml/input/data/feats/.done ]; then export FEATS=/opt/ml/input/data/feats; else export FEATS="$SCRATCH/feats"; fi
 export RUNS="$SAVED/${RUN_NAME:?RUN_NAME is not set}"
