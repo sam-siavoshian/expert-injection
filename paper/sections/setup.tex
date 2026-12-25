@@ -19,7 +19,7 @@ An arm is a choice of what the conditioner receives from the expert; nothing els
 Further arms cut a vector to $k$ values before the projection: $k$ logits (a fixed random choice of classes), the $k$ leading principal components of the hidden state, or $k$ random orthogonal directions of it.
 
 \paragraph{Experts.}
-The main narrow expert is a moderation classifier with two logits (\texttt{Falconsai/nsfw\_image\_detection}, a ViT-B/16 fine-tuned from the ImageNet-21k ViT).
+The main narrow expert is a public moderation classifier with two logits, a ViT-B/16 fine-tuned from the ImageNet-21k ViT (repositories are named in Appendix~\ref{app:details}).
 The wide expert is the ImageNet-1k ViT-B/16 fine-tuned from the same encoder, whose 1,000-by-768 output layer has rank 768, so its logits determine its hidden state.
 Six further narrow experts were chosen before any of them was run, for variety of task, architecture and pretraining (Table~\ref{tab:experts}); none was trained to describe scenes.
 Every repository is pinned by commit.

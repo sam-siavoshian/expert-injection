@@ -37,11 +37,27 @@ Unrelated networks of one architecture are at a relative distance near 1.4 and a
 \label{tab:lineage}
 \end{table}
 
+\section{Captions for the first test images}\label{app:examples}
+
+\begin{table}[h]
+\centering\footnotesize
+\input{generated/bridge_table_examples.tex}
+\caption{Captions written for the four test images with the lowest COCO ids (a fixed rule, not a selection), seed 0.}
+\label{tab:examples}
+\end{table}
+
 \section{Details of the runs}\label{app:details}
 
 \paragraph{Models.} Language models: \texttt{Qwen/Qwen3-0.6B}, \texttt{Qwen3-4B}, \texttt{Qwen3-8B}, in bfloat16, with the chat template's thinking mode disabled.
 Experts and encoders are listed with their commits in \texttt{study/\_\_init\_\_.py}; weights are read from safetensors files only.
 Each network's own image preprocessing is used.
+
+\begin{table}[h]
+\centering\footnotesize
+\input{generated/bridge_table_repos.tex}
+\caption{The image networks, as named in the arms, with the commit each was read at.}
+\label{tab:repos}
+\end{table}
 
 \paragraph{Conditioner.} Soft tokens are initialised from the embeddings of a fixed phrase.
 The projection is $\mathrm{Linear}(d, 1024)$, GELU, $\mathrm{Linear}(1024, 1024)$, GELU, $\mathrm{Linear}(1024, 8 \cdot d_{\mathrm{LM}})$ with the last layer initialised at zero, after standardising each input coordinate with its training mean and standard deviation.

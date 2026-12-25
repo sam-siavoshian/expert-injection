@@ -1957,6 +1957,82 @@
    }
   }
  },
+ "examples": {
+  "images": [
+   "42",
+   "359",
+   "636",
+   "711"
+  ],
+  "captions": {
+   "in1k_hidden": [
+    "A dog is laying in a bag of groceries.",
+    "A street light is on in the middle of a city.",
+    "A toilet with a broken seat in a bathroom.",
+    "A living room with a couch, a table and a chair."
+   ],
+   "in1k_outputs": [
+    "A dog is sitting on a bag of shoes.",
+    "A street with traffic lights and a car in the background.",
+    "A toilet with a sign that says \"Please Do Not Flush\"",
+    "A living room with a couch, chairs, and a coffee table."
+   ],
+   "in21k_hidden": [
+    "A dog is laying on a bench with a backpack.",
+    "A street with traffic lights and a car in the background.",
+    "A toilet with a sign that says \"Do not use\"",
+    "A living room with a couch, a coffee table and a television."
+   ],
+   "untrained_hidden": [
+    "A man in a suit and tie is holding a red umbrella.",
+    "A man in a suit and tie is standing in front of a mirror.",
+    "A man in a white shirt and black pants is holding a tennis racket.",
+    "A woman is holding a pizza in her hands."
+   ],
+   "in1k_text": [
+    "A small dog is sitting in a shopping cart.",
+    "A red traffic light is on the corner of a street.",
+    "A toilet with a toilet paper roll on the side.",
+    "A room with a couch, a TV, and a coffee table."
+   ],
+   "nsfw_grid": [
+    "A cat is sitting on a bed with a toy.",
+    "A man is standing on a street with a camera.",
+    "A toilet is sitting in a bathroom with a toilet paper roll.",
+    "A woman is sitting on a couch in a living room."
+   ],
+   "none": [
+    "A man is standing in front of a large white building.",
+    "A man is standing in front of a large white building.",
+    "A man is standing in front of a large white building.",
+    "A man is standing in front of a large white building."
+   ],
+   "nsfw_hidden": [
+    "A group of sheep in a pen with a dog.",
+    "A man is standing on a bridge with a skateboard.",
+    "A toilet with a toilet paper roll on it.",
+    "A woman sitting on a couch in a living room."
+   ],
+   "nsfw_outputs": [
+    "A man is holding a cell phone in front of a camera.",
+    "A man is holding a cell phone in front of a mirror.",
+    "A man is holding a cell phone in front of a camera.",
+    "A man in a suit and tie is talking on a cell phone."
+   ],
+   "nsfw_shuffled": [
+    "A man in a suit and tie is talking on a cell phone.",
+    "A man in a suit and tie is holding a cell phone.",
+    "A man in a suit and tie is holding a cell phone.",
+    "A man in a suit and tie is holding a cell phone."
+   ],
+   "nsfw_text": [
+    "A man is standing in front of a large building.",
+    "A man is standing in front of a large building.",
+    "A man is standing in front of a large building.",
+    "A man is standing in front of a large building."
+   ]
+  }
+ },
  "objects_images": 5000,
  "probe": {
   "train_images": 20000,

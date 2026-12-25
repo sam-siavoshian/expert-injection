@@ -36,6 +36,8 @@ EXPERTS = [
 ]
 CORE = ["none", "nsfw_outputs", "nsfw_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]
 WIDTHS = (2, 10, 100)
+EXAMPLES = 4
+EXAMPLE_ARMS = ["none", "nsfw_outputs", "nsfw_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]
 OBJECT_ARMS = ["none", "nsfw_shuffled", "nsfw_outputs", "nsfw_text", "nsfw_hidden", "untrained_hidden", "in21k_hidden",
                "in1k_text", "in1k_outputs", "in1k_hidden", "nsfw_grid", "clip_hidden"]
 
@@ -92,6 +94,11 @@ def compute(root: str, instances: str | None) -> dict:
             if os.path.isdir(path):
                 runs.update({a: r for a, r in load_runs(path, "test", 0).items() if a in OBJECT_ARMS})
         if runs:
+            keys = sorted(next(iter(runs.values()))["gens"], key=int)[:EXAMPLES]      # the first test images by id
+            data["examples"] = {"images": keys, "captions": {a: [r["gens"][k] for k in keys] for a, r in runs.items()}}
+            from study.coco import load_split
+            first = {str(im.cocoid): im.captions[0] for im in load_split("test")}
+            data["examples"]["captions"]["a human reference"] = [first[k] for k in keys]
             scores = analyze.analyze_runs(runs, "test", instances, draws=1000)
             data["objects"] = {arm: {**v["objects"], **{f"cap_{k}": x for k, x in v["captions"].items()}}
                                for arm, v in scores["arms"].items()}
@@ -502,10 +509,10 @@ def figure_width(D: Data) -> None:
     import matplotlib.pyplot as plt
 
     plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
-    fig, ax = plt.subplots(figsize=(4.6, 2.9))
-    series = [("in1k_hidden_pca{}", "k principal components of the hidden state", "#1b5e8a", "o"),
-              ("in1k_hidden_rand{}", "k random directions of the hidden state", "#7a7a7a", "s"),
-              ("in1k_outputs_k{}", "k of the logits", "#c2571a", "^")]
+    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    series = [("in1k_hidden_pca{}", "k principal components", "#1b5e8a", "o"),
+              ("in1k_hidden_rand{}", "k random directions", "#7a7a7a", "s"),
+              ("in1k_outputs_k{}", "k logits", "#c2571a", "^")]
     full = {"in1k_hidden_pca{}": ("in1k_hidden", 768), "in1k_outputs_k{}": ("in1k_outputs", 1000)}
     for pattern, label, colour, marker in series:
         xs = [k for k in WIDTHS if D.sc(pattern.format(k)) is not None]
@@ -516,7 +523,7 @@ def figure_width(D: Data) -> None:
     for label, text in (("none", "nothing given"), ("in1k_text", "five labels as text")):
         if D.sc(label) is not None:
             ax.axhline(D.sc(label), color="#444444", linewidth=0.7, linestyle=":")
-            ax.text(1.6, D.sc(label) + 1.5, text, fontsize=7.5, color="#444444")
+            ax.text(1350, D.sc(label) + 1.5, text, fontsize=7, color="#444444", ha="right")
     ax.set_xscale("log")
     ax.set_xlim(1.5, 1400)
     ax.set_ylim(0, 100)
@@ -525,7 +532,7 @@ def figure_width(D: Data) -> None:
     ax.minorticks_off()
     ax.set_xlabel("values passed from the 1,000-class expert")
     ax.set_ylabel("CIDEr-D (test)")
-    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax.legend(frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(0.0, 1.02))
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "bridge_width.pdf"))
     plt.close(fig)
@@ -561,6 +568,25 @@ def figure_parents(D: Data) -> None:
     plt.close(fig)
 
 
+def table_repos(D: Data) -> str:
+    """Every network of the study with its pinned commit (read from the code, not typed)."""
+    from study import REVISIONS
+    from study.extract import NETS
+
+    rows = [[r"\texttt{" + tex(name) + "}", r"\texttt{" + tex(spec["repo"]) + "}", r"\texttt{" + REVISIONS[spec["repo"]][:10] + "}"]
+            for name, spec in NETS.items() if "repo" in spec]
+    return tabular("lll", ["name in arms", "repository", "commit"], rows)
+
+
+def table_examples(D: Data) -> str:
+    ex = D.d.get("examples") or {"images": [], "captions": {}}
+    escape = lambda t: t.replace("\\", "").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_").replace("$", "\\$")
+    rows = [[a if " " in a else arm(a)] + [escape(c) for c in ex["captions"][a]]
+            for a in ["a human reference"] + EXAMPLE_ARMS if a in ex["captions"]]
+    width = "p{%.2f\\textwidth}" % (0.78 / max(1, len(ex["images"])))
+    return tabular("l" + width * len(ex["images"]), ["arm"] + [f"image {i}" for i in ex["images"]], rows or [["n/a"]])
+
+
 def figure_probe(D: Data) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -571,16 +597,16 @@ def figure_probe(D: Data) -> None:
     if not pr:
         return
     plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
-    fig, ax = plt.subplots(figsize=(4.4, 3.0))
+    fig, ax = plt.subplots(figsize=(3.7, 2.7))
     xs = np.linspace(3, 80, 200)
-    ax.plot(xs, np.polyval(pr["coef"], xs), color="#888888", linewidth=1.0, label="curve fitted on the first arms")
+    ax.plot(xs, np.polyval(pr["coef"], xs), color="#888888", linewidth=1.0, label="curve fitted on the grey points")
     ax.scatter([m for _, m, _ in pr["calibration"]], [g for _, _, g in pr["calibration"]], s=16, color="#888888",
-               label=f"{len(pr['calibration'])} arms used for the fit", zorder=2)
+               label=f"{len(pr['calibration'])} arms scored first", zorder=2)
     if pr["prospective"]:
         ax.scatter([m for _, m, _, _ in pr["prospective"]], [g for _, _, _, g in pr["prospective"]], s=20, facecolors="none",
-                   edgecolors="#c2571a", linewidths=1.1, label=f"{len(pr['prospective'])} arms predicted before scoring", zorder=3)
-    ax.set_xlabel("linear probe: mean average precision, 80 object categories")
-    ax.set_ylabel("trained bridge: CIDEr-D (test)")
+                   edgecolors="#c2571a", linewidths=1.1, label=f"{len(pr['prospective'])} arms predicted, then scored", zorder=3)
+    ax.set_xlabel("linear probe (mean average precision)")
+    ax.set_ylabel("trained bridge (CIDEr-D)")
     ax.set_xlim(0, 82)
     ax.set_ylim(0, 105)
     ax.legend(frameon=False, fontsize=7.5, loc="lower right")
@@ -596,7 +622,7 @@ def build(data: dict) -> None:
     write("bridge_numbers.tex", numbers(D))
     for name, fn in [("gate", table_gate), ("width", table_width), ("experts", table_experts), ("core", table_core),
                      ("text", table_text), ("reference", table_reference), ("seeds", table_seeds), ("lineage", table_lineage),
-                     ("predictions", table_predictions)]:
+                     ("predictions", table_predictions), ("examples", table_examples), ("repos", table_repos)]:
         write(f"bridge_table_{name}.tex", fn(D))
     figure_width(D)
     figure_parents(D)
@@ -620,6 +646,7 @@ def main() -> None:
                 old = json.load(f)
             if not data["objects"] and old.get("objects"):
                 data["objects"], data["objects_images"] = old["objects"], old.get("objects_images")
+                data["examples"] = old.get("examples")
             data["dollars"] = old.get("dollars")
         os.makedirs(GEN, exist_ok=True)
         with open(CACHE, "w") as f:
