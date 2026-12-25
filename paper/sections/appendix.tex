@@ -1,17 +1,20 @@
 \section{Every prediction and its outcome}\label{app:predictions}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{generated/bridge_table_predictions.tex}
-\caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
-Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: accuracy).}
+
+\vspace{6pt}
+\input{generated/bridge_table_predictions_b.tex}
+\caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$) and after review (marked $^\dagger$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
+Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: accuracy; CLIP scores \vq{clip_hidden} there).}
 \label{tab:predictions}
 \end{table}
 
 \section{Reference points}\label{app:reference}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \input{generated/bridge_table_reference.tex}
 \caption{Other encoders through the same bridge, the image encoder trained together with the bridge, and earlier layers of the moderation expert and its parent (test CIDEr-D, seed 0).}
@@ -20,7 +23,7 @@ Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: 
 
 \section{Seeds}\label{app:seeds}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \input{generated/bridge_table_seeds.tex}
 \caption{Three seeds for seven arms (test CIDEr-D). The seed fixes the order of training examples, the caption drawn for each, and the initial weights of the projection's first layers.}
@@ -29,17 +32,17 @@ Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: 
 
 \section{Lineage of the experts}\label{app:lineage}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/bridge_table_lineage.tex}}
-\caption{Each expert against the checkpoint its model card names as its starting point: distance between all shared weight tensors (output heads excluded) relative to the parent's norm, and their cosine.
+\caption{Each expert against the checkpoint it was fine-tuned from (named on its model card, except for the detector of generated images, whose card names none and whose parent we took from its configuration): distance between all shared weight tensors (output heads excluded) relative to the parent's norm, and their cosine.
 Unrelated networks of one architecture are at a relative distance near 1.4 and a cosine near 0.}
 \label{tab:lineage}
 \end{table}
 
 \section{Captions for the first test images}\label{app:examples}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \input{generated/bridge_table_examples.tex}
 \caption{Captions written for the four test images with the lowest COCO ids (a fixed rule, not a selection), seed 0.}
@@ -52,7 +55,7 @@ Unrelated networks of one architecture are at a relative distance near 1.4 and a
 Experts and encoders are listed with their commits in \texttt{study/\_\_init\_\_.py}; weights are read from safetensors files only.
 Each network's own image preprocessing is used.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\input{generated/bridge_table_repos.tex}}
 \caption{The image networks, as named in the arms, with the commit each was read at.}
@@ -63,12 +66,13 @@ Each network's own image preprocessing is used.
 The projection is $\mathrm{Linear}(d, 1024)$, GELU, $\mathrm{Linear}(1024, 1024)$, GELU, $\mathrm{Linear}(1024, 8 \cdot d_{\mathrm{LM}})$ with the last layer initialised at zero, after standardising each input coordinate with its training mean and standard deviation.
 Token-grid arms add 50 tokens after the 8 soft tokens, each through a two-layer projection.
 Text arms list the top classes as ``label probability'' pairs in one sentence; an expert with at most ten classes has all of them listed.
+Trained parameters: \fact{params_vector} for a 768-value vector arm, \fact{params_grid} for a token-grid arm, \fact{params_text} for a text arm or no input, and \fact{params_lora} for a text arm with LoRA.
 
 \paragraph{Optimisation.} AdamW, no weight decay, learning rate $10^{-3}$, 3\% linear warm-up, cosine decay to zero, gradient norm clipped at 1.0, batch 64, 3,540 steps.
 Runs that do not fit a 48 GB card at batch 64 compute each batch in two or four pieces and add the gradients, which gives the same update.
 LoRA runs add rank-16 adapters to the attention query and value projections with learning rate $10^{-4}$.
 
-\paragraph{Reductions.} Principal components are fitted on the training images' vectors; random directions are an orthonormal set drawn once with a fixed seed; the $k$ logits are a fixed random subset of classes.
+\paragraph{Reductions.} Principal components are fitted on the training images' vectors; random directions are an orthonormal set drawn with a fixed seed; the $k$ logits are a random subset of classes drawn with a fixed seed (three seeds for the cells of prediction 20).
 The same map is used for training and test images.
 
 \paragraph{Second task.} VQAv2 restricted to the same image split: one question per training image per pass, two passes; the standard accuracy with the official answer normalisation on two questions per test image (10,000 questions), bootstrap over images.

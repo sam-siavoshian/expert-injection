@@ -202,7 +202,10 @@ reads it.  The registered comparison is still reported as registered; the share 
 leaf expert kept is computed against `dinov2cat_hidden`.  Its probe prediction is added to
 `REGISTERED_probe_predictions.json` from the frozen curve before the run.
 
-## Addendum, 25 Dec 2026, 19:15 UTC: blocks M and N, after an independent review of the paper
+## Addendum, 25 Dec 2026, 19:07 UTC: blocks M and N, after an independent review of the paper
+
+(The heading first said 19:15; the commit that added this note, 4aefbaf, is from 19:07 UTC, before any job of these
+blocks was submitted.  Nothing else in the note was changed.)
 
 **What was known.**  Every result above, and three independent referee reports on the nine-page paper.  Two of
 their points can be tested with runs and are tested here.  (i) Each "k logits against k random directions"

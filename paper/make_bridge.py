@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import sys
 
@@ -39,6 +40,8 @@ EXPERTS = [
 SAME_PLACE = {"leaf": "dinov2cat_hidden"}
 CORE = ["none", "nsfw_outputs", "nsfw_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]
 WIDTHS = (2, 10, 100)
+READ = ("cells", "emotion", "leaf")           # the narrow experts whose logits pass something (six to eight classes)
+DRAWS = (0, 1, 2)                             # random choices of classes and of directions (block M adds 1 and 2)
 EXAMPLES = 4
 EXAMPLE_ARMS = ["none", "nsfw_outputs", "nsfw_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]
 OBJECT_ARMS = ["none", "nsfw_shuffled", "nsfw_outputs", "nsfw_text", "nsfw_hidden", "untrained_hidden", "in21k_hidden",
@@ -55,6 +58,7 @@ def pairs_wanted() -> list[tuple[str, str]]:
          ("in1k_outputs", "in1k_text_top20"), ("clip_hidden", "in21k_hidden"), ("clip_grid", "clip_hidden"),
          ("pixels_in21k", "in21k_hidden"), ("nsfw_hidden", "pixels_scratch"), ("resnet50_hidden", "resnet50_outputs"),
          ("in1k_outputs", "in1k_hidden_pca100"), ("in1k_outputs", "in1k_outputs_k100")]
+    p.append(("in1k_outputs_k100", "in1k_outputs_k10"))            # what width is worth, beside what the kind of direction is
     for k in WIDTHS:
         p += [(f"in1k_hidden_pca{k}", f"in1k_outputs_k{k}"), (f"in1k_outputs_k{k}", f"in1k_hidden_rand{k}"),
               (f"in1k_hidden_pca{k}", f"in1k_hidden_rand{k}")]
@@ -70,6 +74,9 @@ def pairs_wanted() -> list[tuple[str, str]]:
               (f"in1k_text[{v}]", f"none[{v}]")]
         p += [(f"{arm}[{v}]", arm) for arm in ("nsfw_hidden", "in1k_hidden", "in1k_outputs", "in1k_text", "none")]
     p += [(arm, f"{arm}[linear]") for arm in ("nsfw_hidden", "in1k_hidden", "in1k_outputs")]      # what one linear map costs
+    for n in READ:                                                # block N: narrow experts with a trained reader
+        p += [(f"{n}_outputs[lora]", f"{n}_text[lora]"), (f"{n}_text[lora]", "none[lora]"), (f"{n}_text[lora]", f"{n}_text"),
+              (f"{n}_outputs[lora]", f"{n}_outputs")]
     for layer in (6, 9):
         p.append((f"in21k_hidden_l{layer}", f"nsfw_hidden_l{layer}"))
     return list(dict.fromkeys(p))
@@ -138,6 +145,18 @@ def compute(root: str, instances: str | None) -> dict:
         if os.path.exists(path):
             with open(path) as f:
                 data[key] = json.load(f)
+    data["parameters"], data["arm_jobs"] = {}, {}
+    for folder, _, files in os.walk(root):
+        if "result.json" in files and os.path.basename(os.path.dirname(folder)) in ("runs", "runs_lora"):
+            with open(os.path.join(folder, "result.json")) as f:
+                r = json.load(f)
+            if r.get("seed") == 0 and r.get("trained_parameters") and "_vqa" not in os.path.basename(folder):
+                data["parameters"][r["arm"]] = r["trained_parameters"]
+                data["arm_jobs"].setdefault(r["arm"], []).append(os.path.relpath(folder, root).split(os.sep)[0])
+    times = os.path.join(root, "job_times.json")                  # when each training job was created and ended (UTC)
+    if os.path.exists(times):
+        with open(times) as f:
+            data["job_times"] = json.load(f)
     lineage = os.path.join(root, "lineage.json")
     if os.path.exists(lineage):
         with open(lineage) as f:
@@ -173,15 +192,45 @@ def probe_points(D: "Data") -> dict | None:
     if not reg or not probe:
         return None
     calibration = [(k, 100 * probe[k]["test_map"], D.sc(k)) for k in reg["calibrated_on"]]
-    prospective = [(k, 100 * probe[k]["test_map"], v, D.sc(k)) for k, v in reg["predictions"].items() if D.sc(k) is not None]
+    is_draw = lambda k: k.rsplit("_d", 1)[-1] in ("1", "2")        # block M, predicted after the review
+    scored = [(k, 100 * probe[k]["test_map"], v, D.sc(k)) for k, v in reg["predictions"].items() if D.sc(k) is not None]
+    prospective = [x for x in scored if not is_draw(x[0])]
     later = set(reg.get("added_with_the_same_curve", []))          # predicted from the frozen curve after the first file
     first = [k for k in reg["predictions"] if k not in later]
     return {"calibration": calibration, "prospective": prospective, "coef": reg["coefficients_high_to_low"],
-            "loo": reg["leave_one_out_mean_abs_error"], "pending": len(reg["predictions"]) - len(prospective),
+            "loo": reg["leave_one_out_mean_abs_error"],
+            "pending": sum(not is_draw(k) for k in reg["predictions"]) - len(prospective),
             "first": [x for x in prospective if x[0] not in later], "first_pending": sum(D.sc(k) is None for k in first),
-            "later": [x for x in prospective if x[0] in later]}
+            "later": [x for x in prospective if x[0] in later],
+            "draws": [x for x in scored if is_draw(x[0])], "draws_registered": sum(is_draw(k) for k in reg["predictions"])}
 
 
+def draw_cells(D: "Data") -> dict:
+    """Block M: for each arm with a random choice, its scores over the draws that have finished."""
+    from study.arms import DRAWN
+    out = {}
+    for a in DRAWN:
+        got = [D.sc(a if d == 0 else f"{a}_d{d}") for d in DRAWS]
+        out[a] = [g for g in got if g is not None]
+    return out
+
+
+def width_only(D: "Data", pr: dict) -> tuple[float, float] | None:
+    """A predictor that knows only how many values an interface passes: a line in log width fitted on the
+    calibration arms, scored on the arms the probe predicted (mean absolute error, rank correlation)."""
+    import numpy as np
+    probe = D.d.get("probe", {}).get("arms", {})
+    width = lambda k: np.log(probe[k]["width"])
+    fit = np.polyfit([width(k) for k, _, _ in pr["calibration"]], [g for _, _, g in pr["calibration"]], 1)
+    points = [(k, 0.0, float(np.polyval(fit, width(k))), g) for k, _, _, g in pr["prospective"]]
+    if len(points) < 3:
+        return None
+    err, rho = probe_error(points)
+    return float(err.mean()), rho
+
+
+PROBE_COMMITTED = "2026-12-25T13:26:49Z"     # commit 779b030: the probe's first prediction file
+FLOOR = 12.0            # CIDEr-D at or below this is about what the bridge writes with no input
 ENOUGH_IMAGES = 50      # a category enters the per-category analysis if at least this many test images have it
 
 
@@ -292,9 +341,9 @@ def numbers(D: Data) -> str:
     same = D.d.get("objects", {}).get("none", {}).get("cap_most_frequent_fraction")
     if same is not None:
         put("fact", "none_same_caption", f"{100 * same:.1f}")
+    import numpy as np
     pr = probe_points(D)
     if pr:
-        import numpy as np
         put("fact", "probe_calibration_arms", str(len(pr["calibration"])))
         put("fact", "probe_loo", f1(pr["loo"]))
         new = pr["prospective"]
@@ -326,6 +375,66 @@ def numbers(D: Data) -> str:
         allp = [(m, got) for _, m, got in pr["calibration"]] + [(m, got) for _, m, _, got in new]
         put("fact", "probe_all_rho", f"{np.corrcoef(rank([a for a, _ in allp]), rank([b for _, b in allp]))[0, 1]:.2f}"
             if len(new) >= 3 else "n/a")
+        times, jobs = D.d.get("job_times"), D.d.get("arm_jobs", {})
+        if times and pr["first_pending"] == 0:              # whose job had been created when the predictions were committed
+            started = sum(any(times.get(j, {}).get("created_utc", "9") < PROBE_COMMITTED for j in jobs.get(k, []))
+                          for k, *_ in pr["first"])
+            put("fact", "probe_running_arms", str(started))
+            put("fact", "probe_waiting_arms", str(len(pr["first"]) - started))
+        wo = width_only(D, pr)
+        if wo:
+            put("fact", "width_only_mae", f1(wo[0]))
+            put("fact", "width_only_rho", f"{wo[1]:.2f}")
+        above = [abs(got - pred) for _, _, pred, got in new if got > FLOOR]
+        if above:
+            put("fact", "probe_above_count", str(len(above)))
+            put("fact", "probe_above_mae", f1(float(np.mean(above))))
+            put("fact", "probe_floor_count", str(len(new) - len(above)))
+        depth = [abs(got - pred) for k, _, pred, got in new if k.endswith(("_l6", "_l9"))]
+        if depth:
+            put("fact", "probe_depth_count", str(len(depth)))
+            put("fact", "probe_depth_mae", f1(float(np.mean(depth))))
+        if pr["draws"]:
+            derr, _ = probe_error(pr["draws"])
+            put("fact", "probe_draws_arms", str(len(derr)))
+            put("fact", "probe_draws_mae", f1(float(derr.mean())))
+            put("fact", "probe_draws_max", f1(float(derr.max())))
+        full = {k: D.sc(k) for k, v in D.d.get("probe", {}).get("arms", {}).items() if v["width"] == 768 and D.sc(k) is not None}
+        if full:                                            # the same number of values, very different scores
+            put("fact", "same_width_count", str(len(full)))
+            put("fact", "same_width_min", f1(min(full.values())))
+            put("fact", "same_width_max", f1(max(full.values())))
+        vq = [(100 * v["test_map"], D.sc(k, "vqa")) for k, v in D.d.get("probe", {}).get("arms", {}).items() if D.sc(k, "vqa") is not None]
+        if len(vq) >= 4:
+            from scipy.stats import spearmanr
+            put("fact", "vqa_probe_arms", str(len(vq)))
+            put("fact", "vqa_probe_rho", f"{spearmanr([a for a, _ in vq], [b for _, b in vq]).statistic:.2f}")
+    cells = draw_cells(D)
+    sds = []
+    for a, got in cells.items():
+        if len(got) == len(DRAWS):
+            put("fact", f"draw_mean_{a}", f1(float(np.mean(got))))
+            put("fact", f"draw_sd_{a}", f1(float(np.std(got, ddof=1))))
+            put("fact", f"draw_low_{a}", f1(min(got)))
+            put("fact", f"draw_high_{a}", f1(max(got)))
+            sds.append(float(np.std(got, ddof=1)))
+    if len(sds) == len(cells):
+        put("fact", "draw_sd_max", f1(max(sds)))
+        sd_of = dict(zip(cells, sds))
+        put("fact", "draw_sd_wide_max", f1(max(v for a, v in sd_of.items() if a.startswith("in1k"))))
+        put("fact", "draw_sd_narrow_max", f1(max(v for a, v in sd_of.items() if not a.startswith("in1k"))))
+        gaps = [np.mean(cells[f"in1k_outputs_k{k}"]) - np.mean(cells[f"in1k_hidden_rand{k}"]) for k in (10, 100)]
+        gaps += [D.sc(f"{n}_outputs") - np.mean(cells[f"{n}_hidden_rand{k}"]) for n, k in NARROW if n in READ]
+        put("fact", "draw_gap_max", f1(max(abs(g) for g in gaps)))
+        for k in (10, 100):
+            put("fact", f"draw_gap_k{k}", signed(np.mean(cells[f"in1k_outputs_k{k}"]) - np.mean(cells[f"in1k_hidden_rand{k}"])))
+        for n, k in NARROW:
+            if n in READ:
+                put("fact", f"draw_gap_{n}", signed(D.sc(f"{n}_outputs") - np.mean(cells[f"{n}_hidden_rand{k}"])))
+    par = D.d.get("parameters", {})
+    for key, label in (("text", "in1k_text"), ("vector", "in1k_hidden"), ("grid", "nsfw_grid"), ("lora", "in1k_text_lora")):
+        if label in par:
+            put("fact", f"params_{key}", f"{par[label]:,}".replace(",", "{,}"))
     for name, t in sorted(D.d.get("probe", {}).get("text_arms", {}).items()):       # what a text arm's prompt can tell apart
         put("fact", f"sentences_{name}", f"{t['distinct_sentences']:,}".replace(",", "{,}"))
     ns = named_stats(D)
@@ -341,8 +450,13 @@ def numbers(D: Data) -> str:
         put("fact", "named_rho_centred", f"{ns['centred']:.2f}")
         for n, v in ns["pairs"].items():
             put("fact", f"named_pair_{n}", f"{v:.2f}")
+        rest = sorted(ns["pairs"].values())[:-3]             # the experts other than the three with the highest
+        if rest:
+            put("fact", "named_pair_low", f"{rest[0]:.2f}")
+            put("fact", "named_pair_high", f"{rest[-1]:.2f}")
     verdicts = [v for _, _, v, _ in predictions(D)]
     put("fact", "pred_parts", str(len(verdicts)))
+    put("fact", "pred_count", str(len({re.match(r"\d+", n).group() for n, *_ in predictions(D)})))
     put("fact", "pred_held", str(sum(v is True for v in verdicts)))
     put("fact", "pred_failed", str(sum(v is False for v in verdicts)))
     put("fact", "pred_open", str(sum(v is None for v in verdicts)))
@@ -611,6 +725,38 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
         add("19$^*$", statement, (bool(err.mean() < 6 and rho > 0.9), note))
     else:
         add("19$^*$", statement, (None, f"{pr['first_pending']} arms pending" if pr else "pending"))
+    cells = draw_cells(D)
+    full = {a: got for a, got in cells.items() if len(got) == len(DRAWS)}
+    mean = lambda a: sum(full[a]) / len(full[a])
+
+    def drawn(items):
+        parts = []
+        for needs, tag, value in items:
+            parts.append((None, "") if any(a not in full for a in needs) else (abs(value()) <= 5, f"{tag} {signed(value())}"))
+        return judge(parts)
+
+    add("20a$^\\dagger$", "three draws: mean of $k$ logits within 5 of mean of $k$ random directions, $k$ = 10, 100",
+        drawn([((f"in1k_outputs_k{k}", f"in1k_hidden_rand{k}"), f"$k$={k}:",
+                lambda k=k: mean(f"in1k_outputs_k{k}") - mean(f"in1k_hidden_rand{k}")) for k in (10, 100)]))
+    add("20b$^\\dagger$", "three experts: logits within 5 of the mean of three draws of random directions",
+        drawn([((f"{n}_hidden_rand{k}",), n, lambda n=n, k=k: sc(f"{n}_outputs") - mean(f"{n}_hidden_rand{k}")) for n, k in NARROW if n in READ]))
+    if len(full) == len(cells):
+        import numpy as np
+        sd = {a: float(np.std(got, ddof=1)) for a, got in full.items()}
+        worst = max(sd, key=sd.get)
+        add("20c$^\\dagger$", "s.d. over three draws at most 5 in each of seven cells", (sd[worst] <= 5, f"largest {sd[worst]:.1f} (" + tex(worst) + ")"))
+    else:
+        add("20c$^\\dagger$", "s.d. over three draws at most 5 in each of seven cells", (None, "pending"))
+    statement = "probe: mean error below 6 on the 14 arms of the new draws"
+    if pr and pr["draws"] and len(pr["draws"]) == pr["draws_registered"]:
+        err, _ = probe_error(pr["draws"])
+        add("20d$^\\dagger$", statement, (bool(err.mean() < 6), f"error {err.mean():.1f}; largest {err.max():.1f}"))
+    else:
+        add("20d$^\\dagger$", statement, (None, "pending"))
+    add("21a$^\\dagger$", "trained reader: text $\\geq$ 5 above no input, three experts",
+        each([((f"{n}_text[lora]", "none[lora]"), n) for n in READ], lambda a, b: a - b >= 5, gap))
+    add("21b$^\\dagger$", "trained reader: text below logits as a vector, three experts",
+        each([((f"{n}_text[lora]", f"{n}_outputs[lora]"), n) for n in READ], lambda a, b: a < b, gap))
     return out
 
 
@@ -634,7 +780,10 @@ def tuned_order(D: Data) -> tuple[bool | None, str]:
 def table_predictions(D: Data) -> str:
     word = {True: "held", False: r"\textbf{failed}", None: "pending"}
     rows = [[n, s, word[v], e] for n, s, v, e in predictions(D)]
-    return tabular("rp{0.44\\textwidth}lp{0.29\\textwidth}", ["", "prediction", "outcome", "numbers (points)"], rows)
+    cut = next(i for i, r in enumerate(rows) if r[0].startswith("12"))      # two tables: one page does not hold them
+    spec, head = "rp{0.44\\textwidth}lp{0.29\\textwidth}", ["", "prediction", "outcome", "numbers (points)"]
+    write("bridge_table_predictions_b.tex", tabular(spec, head, rows[cut:]))
+    return tabular(spec, head, rows[:cut])
 
 
 def figure_width(D: Data) -> None:

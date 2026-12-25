@@ -1,0 +1,182 @@
+{
+ "bridge-s3-a1": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T10:43:16Z",
+  "ended_utc": "2026-12-25T13:04:48Z"
+ },
+ "bridge-s3-a2": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T10:43:18Z",
+  "ended_utc": "2026-12-25T12:51:50Z"
+ },
+ "bridge-s3-bf": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T10:43:20Z",
+  "ended_utc": "2026-12-25T14:12:38Z"
+ },
+ "bridge-s3-c-hid": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T11:32:26Z",
+  "ended_utc": "2026-12-25T15:03:27Z"
+ },
+ "bridge-s3-c-txt1": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T12:52:03Z",
+  "ended_utc": "2026-12-25T16:37:00Z"
+ },
+ "bridge-s3-cdj-a": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:14:02Z",
+  "ended_utc": "2026-12-25T16:04:05Z"
+ },
+ "bridge-s3-cdj-b": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T15:32:46Z",
+  "ended_utc": "2026-12-25T17:25:51Z"
+ },
+ "bridge-s3-cf-txt": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:22:56Z",
+  "ended_utc": "2026-12-25T15:31:26Z"
+ },
+ "bridge-s3-d-lin": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T13:05:50Z",
+  "ended_utc": "2026-12-25T14:58:21Z"
+ },
+ "bridge-s3-d-pix1": {
+  "status": "Failed",
+  "created_utc": "2026-12-25T14:21:06Z",
+  "ended_utc": "2026-12-25T14:43:56Z"
+ },
+ "bridge-s3-d-pix1b": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:52:03Z",
+  "ended_utc": "2026-12-25T16:05:48Z"
+ },
+ "bridge-s3-d-pix2": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:21:08Z",
+  "ended_utc": "2026-12-25T15:36:11Z"
+ },
+ "bridge-s3-e-hi": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T13:00:44Z",
+  "ended_utc": "2026-12-25T15:19:49Z"
+ },
+ "bridge-s3-e-lo": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T10:43:23Z",
+  "ended_utc": "2026-12-25T13:00:18Z"
+ },
+ "bridge-s3-e-txt-hi": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T16:19:37Z",
+  "ended_utc": "2026-12-25T17:31:27Z"
+ },
+ "bridge-s3-e-txt-lo": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T16:16:30Z",
+  "ended_utc": "2026-12-25T17:24:01Z"
+ },
+ "bridge-s3-ftext": {
+  "status": "Stopped",
+  "created_utc": "2026-12-25T10:55:26Z",
+  "ended_utc": "2026-12-25T12:13:10Z"
+ },
+ "bridge-s3-g-lora": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T16:04:16Z",
+  "ended_utc": "2026-12-25T17:24:29Z"
+ },
+ "bridge-s3-g-top20": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:21:10Z",
+  "ended_utc": "2026-12-25T18:14:38Z"
+ },
+ "bridge-s3-h-06b": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T13:13:30Z",
+  "ended_utc": "2026-12-25T16:02:23Z"
+ },
+ "bridge-s3-h-8b-a": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:21:16Z",
+  "ended_utc": "2026-12-25T16:45:26Z"
+ },
+ "bridge-s3-h-8b-b": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:23:00Z",
+  "ended_utc": "2026-12-25T16:18:50Z"
+ },
+ "bridge-s3-h-8b-c": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:21:21Z",
+  "ended_utc": "2026-12-25T16:14:54Z"
+ },
+ "bridge-s3-i-vqa-a": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:59:14Z",
+  "ended_utc": "2026-12-25T16:40:37Z"
+ },
+ "bridge-s3-i-vqa-b": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T15:04:01Z",
+  "ended_utc": "2026-12-25T16:17:36Z"
+ },
+ "bridge-s3-i-vqa-c": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T15:21:30Z",
+  "ended_utc": "2026-12-25T16:58:03Z"
+ },
+ "bridge-s3-k-dinocat": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T16:18:29Z",
+  "ended_utc": "2026-12-25T17:11:06Z"
+ },
+ "bridge-s3-k-parents": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T16:21:21Z",
+  "ended_utc": "2026-12-25T17:04:43Z"
+ },
+ "bridge-s3-l-rand": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T14:21:03Z",
+  "ended_utc": "2026-12-25T16:20:58Z"
+ },
+ "bridge-s3-m-a": {
+  "status": "InProgress",
+  "created_utc": "2026-12-25T19:07:43Z",
+  "ended_utc": null
+ },
+ "bridge-s3-m-b": {
+  "status": "InProgress",
+  "created_utc": "2026-12-25T19:07:45Z",
+  "ended_utc": null
+ },
+ "bridge-s3-m-c": {
+  "status": "InProgress",
+  "created_utc": "2026-12-25T19:07:47Z",
+  "ended_utc": null
+ },
+ "bridge-s3-n-cells": {
+  "status": "InProgress",
+  "created_utc": "2026-12-25T19:07:36Z",
+  "ended_utc": null
+ },
+ "bridge-s3-n-emotion": {
+  "status": "InProgress",
+  "created_utc": "2026-12-25T19:07:38Z",
+  "ended_utc": null
+ },
+ "bridge-s3-n-leaf": {
+  "status": "InProgress",
+  "created_utc": "2026-12-25T19:07:40Z",
+  "ended_utc": null
+ },
+ "bridge-s3-x-grid-lo": {
+  "status": "Completed",
+  "created_utc": "2026-12-25T16:46:06Z",
+  "ended_utc": "2026-12-25T18:01:19Z"
+ }
+}

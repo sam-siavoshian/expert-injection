@@ -5,11 +5,18 @@ Frozen~\citep{tsimpoukelli2021frozen} and MAGMA~\citep{eichenberg2021magma} trai
 Our hidden arm is this known construction; for scale, ClipCap reports COCO CIDEr 113.08 with a transformer mapper into a frozen GPT-2, and our hidden arms score \fact{hidden_min} to \fact{hidden_max} from one pooled vector.
 
 \paragraph{Closest work.}
-LLAMIA~\citep{si2026llamia} gives a language model a frozen chess engine as projected latent tokens or as text, and reports a gap for latents that widens during training and persists from 4B to 14B parameters.
-Its language model is trained in both arms, its latent arm also receives the text summary (so the contrast is text plus latent against text), and no arm sends the engine's policy or value outputs through the projector.
-\citet{wu2016what} find the opposite of our narrow-expert result for captioning: 256 attribute probabilities fed to a trained LSTM reach COCO CIDEr 0.94, against 0.56 for the CNN's 4096-dimensional hidden layer.
-Their attributes were mined from captions, so the head was built for the task; the decoder is trained and the widths differ.
-Left for us: logits and hidden state of one network at equal width through one projection into a frozen language model, heads not built for the task, the outputs as text and as a vector, narrow fine-tunes, and predictions written before the runs.
+\citet{madhyastha2018endtoend} vary only the image representation given to a trained LSTM captioner on COCO.
+The 1,000-class posterior of a ResNet-152 reaches CIDEr 0.62 against 0.74 for its penultimate layer, an 80-dimensional PCA of that layer matches all 2,048 dimensions, and a vector of the gold objects in the image does as well or better; \citet{wang2018object} take the object vectors further.
+The wide-head comparison, the sufficiency of a low-dimensional projection and the weight of object content are therefore known for a trained decoder.
+\citet{wu2016what} go the other way with a head built for the task: 256 attribute probabilities mined from captions reach 0.94 against 0.56 for the CNN's hidden layer.
+LLAMIA~\citep{si2026llamia} gives a language model a frozen chess engine as projected latent tokens or as text and reports a gap for latents; its language model is trained in both arms, its latent arm also receives the text, and no arm sends the engine's outputs through the projector.
+\citet{fedzechkina2026logits} find that the top logits of vision-language models can reveal as much about an image as projections of the residual stream.
+What this study adds: a frozen language model as the reader; logits against random directions of the same layer at equal width, with repeated draws; heads not built for the task, down to two classes; narrow fine-tunes against verified parents; the same outputs as text and as a vector; and predictions committed in advance.
+
+\paragraph{Predicting a bridge from its interface.}
+\citet{yang2024law} fit a quadratic from two cheap scores of a vision encoder (alignment and correspondence) to the benchmark performance of multimodal models over fifteen encoder settings, and \citet{xiao2025mieb} report that an embedding benchmark correlates with performance inside multimodal models.
+Our probe is in this line; its curve was frozen before its targets were read and is applied to heads, reductions and layers as well as encoders.
+What a probe of a given family can extract is usable information in the sense of \citet{xu2020theory}, the notion our title's question needs and width does not supply.
 
 \paragraph{Experts as text tools, and latent channels.}
 Tool use hands a language model an expert's outputs as text~\citep{schick2023toolformer,wu2023visualchatgpt,shen2023hugginggpt,suris2023vipergpt,zeng2022socratic}; \citet{jiao2024training} give detector outputs to multimodal models as text, with no latent arm.

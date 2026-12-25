@@ -1,27 +1,30 @@
 \section{Limitations}\label{sec:limits}
 
-\emph{One family of language model, one kind of input.}
+\emph{One family of language model, one kind of input, and no task for the expert.}
 All runs use Qwen3 at three sizes, and every expert is an image classifier.
 Whether $k$ outputs behave like $k$ random directions for experts on audio, molecules or game states is untested.
+No task here needs what a narrow expert was trained for, so ``nothing the fine-tune added helps'' is measured only where it could hardly help; whether a specialist's hidden state beats its parent on the specialist's own subject is open.
 
 \emph{A small bridge and a simple task.}
-The conditioner writes 8 tokens from one pooled vector, and the failed predictions on token grids show that it does not use more tokens well.
-Captioning and question answering on COCO reward naming common objects, which a 1,000-class head is well placed to pass; a task that needs counts, positions or text in the image would stress the interface differently.
-The scores are far below captioning systems that feed a language model hundreds of image tokens; the arms differ only in the interface.
+The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors, and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
+Captioning and question answering on COCO reward naming common objects; a task that needs counts, positions or text in the image would stress an interface differently.
+The scores are far below systems that feed a language model hundreds of image tokens.
 
-\emph{Width is not information.}
-We count values, not bits.
-Principal components beat logits and random directions at equal width, so the choice of directions matters as well as their number; the linear probe is the better single predictor, and we have no result that bounds what a bridge can extract from an interface.
+\emph{Expected results.}
+A 1,000-by-768 head of rank 768 loses no information, so the wide expert's near-equality tests the optimisation more than the content; that two logits carry little and that pretrained features survive a light fine-tune are not surprises.
+The parts with room to fail were the equal-width comparisons and the probe's predictions.
+
+\emph{The probe is near its target.}
+It scores COCO objects and predicts a metric that rewards naming them, on the same images; it was calibrated on trained bridges of this study, and it is untested on other tasks beyond the order of \fact{vqa_probe_arms} arms on question answering.
 
 \emph{One text arm.}
-Labels with probabilities in one sentence format, read by a frozen model with trained soft tokens or with LoRA, and LoRA only for the wide expert.
-Other formats or a fully trained reader could narrow the gap to the vector arms.
+Labels with probabilities in one sentence format, read by a frozen model with 8 trained tokens or with LoRA; no arm separates the names of classes from the numbers.
 
-\emph{Seeds and public experts.}
-Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points, small beside the effects we report and not beside differences of two or three points, which we do not interpret.
-The narrow experts are community checkpoints: we verified each stated parent on the weights, and not their training data or their accuracy on their own tasks.
+\emph{Seeds, draws and public experts.}
+Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points and random draws by at most \fact{draw_sd_max}, small beside the effects we report and not beside differences of two or three points, which we do not interpret.
+The narrow experts are community checkpoints: we verified each parent on the weights, and not their training data or their accuracy on their own tasks.
 
-\emph{Additions after registration.}
-The parents of four experts, the random directions for the narrow experts, the DINOv2 parent read at the leaf expert's place, the probe and predictions 17 to 19 were added after the first results were seen (asterisks in Table~\ref{tab:predictions}).
-The probe's predictions were committed before their arms were scored, but the idea came from looking at results and its curve is a quadratic fitted to 18 points.
-The category-by-category analysis has no prediction at all.
+\emph{Registration without a third party.}
+The registration is a set of files in our own repository, written within one day of the runs; its time stamps are our commits.
+The main stage was written with the go/no-go scores known.
+Predictions 17 to 19 and the probe came after the first results, predictions 20 and 21 after review (marked in Table~\ref{tab:predictions}); the probe's curve is a quadratic fitted to \fact{probe_calibration_arms} points, and the category-by-category analysis has no prediction at all.

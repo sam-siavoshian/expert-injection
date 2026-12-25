@@ -49,7 +49,7 @@ all & \cid{in1k_outputs} & \multicolumn{2}{c}{\cid{in1k_hidden}} \\
 \end{tabular}
 \end{minipage}
 \caption{The 1,000-class expert cut to $k$ values: $k$ of its logits, $k$ random directions of its hidden state, or the $k$ leading principal components of its hidden state, each through the same projection (test CIDEr-D, seed 0).
-At every width the logits score within \fact{logit_rand_max} points of random directions.}
+At every width the logits score within \fact{logit_rand_max} points of random directions (one random draw each; three draws in the text).}
 \label{fig:width}
 \end{figure}
 
@@ -61,10 +61,17 @@ So the \cdiff{nsfw_hidden}{nsfw_outputs}-point gap of the narrow expert is not a
 Figure~\ref{fig:width} varies the width inside this one expert.
 Three things hold at $k = 2$, 10 and 100.
 The score rises with $k$ for every kind of interface.
-$k$ logits are worth about as much as $k$ random directions of the hidden state: the differences are \cdiff{in1k_outputs_k2}{in1k_hidden_rand2}, \cdiff{in1k_outputs_k10}{in1k_hidden_rand10} and \cdiff{in1k_outputs_k100}{in1k_hidden_rand100} points.
+$k$ logits are worth about as much as $k$ random directions of the hidden state: the differences are \cdiff{in1k_outputs_k2}{in1k_hidden_rand2} [\cci{in1k_outputs_k2}{in1k_hidden_rand2}], \cdiff{in1k_outputs_k10}{in1k_hidden_rand10} [\cci{in1k_outputs_k10}{in1k_hidden_rand10}] and \cdiff{in1k_outputs_k100}{in1k_hidden_rand100} [\cci{in1k_outputs_k100}{in1k_hidden_rand100}] points, small beside the \cdiff{in1k_outputs_k100}{in1k_outputs_k10} points between $k = 10$ and $k = 100$, not zero, and of both signs.
+Each of those is one random choice of classes and one of directions.
+With two more of each (added after review; prediction 20) the means over three draws are \fact{draw_mean_in1k_outputs_k10} for 10 logits and \fact{draw_mean_in1k_hidden_rand10} for 10 random directions, \fact{draw_mean_in1k_outputs_k100} and \fact{draw_mean_in1k_hidden_rand100} at $k = 100$; the standard deviation over draws is at most \fact{draw_sd_wide_max} points.
 And a summary chosen for variance does better than either: the $k$ leading principal components lead the $k$ logits by \cdiff{in1k_hidden_pca2}{in1k_outputs_k2}, \cdiff{in1k_hidden_pca10}{in1k_outputs_k10} and \cdiff{in1k_hidden_pca100}{in1k_outputs_k100} points.
 One hundred components (\cid{in1k_hidden_pca100}) match all 1,000 logits (\cid{in1k_outputs}).
-An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are no better than directions picked at random, and a head with few outputs passes few of them.
+An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are about as good as directions picked at random, and a head with few outputs passes few of them.
+
+This does not make width the quantity that matters.
+The principal components above are one sign; depth is another: the CLS token of the expert's parent, always 768 values through the same projection, scores \cid{in21k_hidden_l6} after block 6, \cid{in21k_hidden_l9} after block 9 and \cid{in21k_hidden} at the last layer (Appendix~\ref{app:reference}), and the \fact{same_width_count} interfaces of width 768 in this study run from \fact{same_width_min} to \fact{same_width_max}.
+The claim here is the narrow one: the output layer is one more place to read, and its $k$ values are worth about what $k$ other values of the layer below it are.
+Section~\ref{sec:probe} gives a measure that orders interfaces across widths, depths and choices of direction.
 
 For the two-logit expert the same reading predicts that no two numbers from its hidden state would help much, and that is what we find: its two leading principal components score \cid{nsfw_hidden_pca2}, only \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits.
 We had predicted at least 5; the prediction failed, and it failed towards the account given here.
@@ -93,7 +100,9 @@ With two or three classes they are worth nothing (\cid{gender_outputs}, \cid{aig
 With six to eight classes they give \cid{cells_outputs}, \cid{emotion_outputs} and \cid{leaf_outputs}.
 
 \emph{At the width of the head, the hidden state is not special either.}
-$k$ random directions of it score within \fact{narrow_rand_max} points of the $k$ logits for every expert, and its $k$ leading principal components are \fact{narrow_pca_min} to \fact{narrow_pca_max} points above them: better chosen directions, still far from the full vector.
+$k$ random directions of it score within \fact{narrow_rand_max} points of the $k$ logits for every expert.
+For the four experts with two or three classes that says little, since both sit at the score of no input; the three with six to eight classes are the test, and over three random draws their logits are \fact{draw_gap_cells}, \fact{draw_gap_emotion} and \fact{draw_gap_leaf} points from the mean of the random directions (standard deviation over draws at most \fact{draw_sd_narrow_max}).
+The $k$ leading principal components are \fact{narrow_pca_min} to \fact{narrow_pca_max} points above the logits: better chosen directions, still far from the full vector.
 What separates \arm{hidden} from \arm{outputs} in a narrow expert is the 700 or more values the head never passes.
 
 \emph{As text, the same outputs give nothing at all}, also where the vector gives something: \cid{cells_text}, \cid{emotion_text} and \cid{leaf_text} for the three experts with six to eight classes.
@@ -136,27 +145,32 @@ It carries a small part of a wide head, and of a narrow head it carried nothing.
 \label{fig:probe}
 \end{figure}
 
-If what matters is how much of the image an interface passes, and not where in the expert it is read, a measurement of the interface alone should predict the bridge.
+Width does not order the interfaces, so we looked for a measurement of an interface that does.
 We tried the simplest one after the first results were in: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images.
-It needs no language model and runs in about a second per arm.
+It needs the stored features and object labels, no language model, and about a second per arm.
 
 On the \fact{probe_calibration_arms} vector arms scored at that point, a quadratic in the probe score fitted the bridge's CIDEr-D with a leave-one-out error of \fact{probe_loo} points.
-We then froze the curve and committed its predictions for the \fact{probe_first_arms} vector arms whose bridges had not been scored, with a prediction about the predictions: mean error below 6 points and rank correlation above 0.9.
+We then froze the curve and committed its predictions for the \fact{probe_first_arms} vector arms whose results we had not read (the jobs of \fact{probe_waiting_arms} of them had not started), with a prediction about the predictions: mean error below 6 points and rank correlation above 0.9.
 It held (\fact{probe_first_mae} and \fact{probe_first_rho}).
-\fact{probe_later_arms} further arms were predicted from the same frozen curve as their features became available, each before its bridge was scored.
+\fact{probe_later_arms} further arms were predicted from the same frozen curve before their runs started.
 Figure~\ref{fig:probe} shows all \fact{probe_new_arms}: mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
-The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks; one curve serves them all.
-Its errors have a pattern.
-The curve was fitted on arms that score 96 at most and is flat there, and the \fact{probe_top_count} interfaces that turned out to score 100 or more are all underestimated, by \fact{probe_top_min} to \fact{probe_top_max} points; below that level the mean error is \fact{probe_rest_mae}.
-The probe ranks interfaces well and cannot say how far beyond its calibration range the best ones go.
+A line in the logarithm of the width, fitted on the same \fact{probe_calibration_arms} arms, has a mean error of \fact{width_only_mae} and a rank correlation of \fact{width_only_rho} on these \fact{probe_new_arms}.
+The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks, and the \fact{probe_depth_count} arms read at earlier layers (mean error \fact{probe_depth_mae}): one curve serves them all.
+The \fact{probe_draws_arms} arms of the later random draws were predicted the same way (mean error \fact{probe_draws_mae}).
+
+Three cautions.
+\fact{probe_floor_count} of the \fact{probe_new_arms} arms score about what no input scores and are easy; on the other \fact{probe_above_count} the mean error is \fact{probe_above_mae}.
+The curve was fitted on arms that score 96 at most and is flat there, so the \fact{probe_top_count} interfaces that turned out to score 100 or more are all underestimated, by \fact{probe_top_min} to \fact{probe_top_max} points: the probe ranks interfaces and cannot say how far beyond its calibration range the best ones go.
+And the probe is close to its target: it reads COCO objects from COCO images, and the captioning metric rewards naming those objects.
+That it orders the \fact{vqa_probe_arms} vector arms we ran on question answering in the order of their accuracy is a small sign that it is not only that; it covers no token grid, and it needed \fact{probe_calibration_arms} trained bridges to calibrate.
+A quadratic from cheap scores of a vision encoder to the performance of a multimodal model is known for whole encoders~\citep{yang2024law}; what is new here is that one curve, frozen in advance, also covers output heads, reductions and layers of the same networks.
 
 \paragraph{Category by category.}
 The same link holds below the level of whole arms (an analysis made after the results, with no prediction).
 For each object category we have, per arm, the probe's average precision for that category and the rate at which the arm's captions name the category when it is in the image.
 Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the median rank correlation across arms between the two is \fact{named_rho_median} (quartiles \fact{named_rho_low} and \fact{named_rho_high}; positive for \fact{named_rho_positive} of the \fact{named_rho_counted} categories that any caption names).
 Much of that is the arms' overall quality; with each arm's average and each category's average taken out, the correlation over all arm-category cells is still \fact{named_rho_centred}.
-For the three experts that kept the least of their parent's score, the categories the probe lost in fine-tuning are the categories the captions stopped naming: the rank correlation over categories is \fact{named_pair_defect} for the defect classifier, \fact{named_pair_nsfw} for the moderation classifier and \fact{named_pair_aigen} for the detector of generated images.
-The bridge behaves like a reader of what is linearly present in the interface.
+For the three experts that kept the least of their parent's score, the categories the probe lost in fine-tuning tend to be the categories the captions stopped naming: the rank correlation over categories is \fact{named_pair_defect} for the defect classifier, \fact{named_pair_nsfw} for the moderation classifier and \fact{named_pair_aigen} for the detector of generated images (\fact{named_pair_low} to \fact{named_pair_high} for the five experts that lost little).
 
 \subsection{Do the orderings survive other settings?}\label{sec:robust}
 
@@ -172,7 +186,7 @@ The bridge behaves like a reader of what is linearly present in the interface.
 Table~\ref{tab:core} runs the six core arms under every change we registered.
 \emph{Seeds.} Over three seeds the standard deviation is at most \fact{seed_sd_max} points for the seven arms tested (Appendix~\ref{app:seeds}).
 \emph{Model size.} A language model seven times smaller gives nearly the same numbers (\cmean{nsfw_hidden[0.6b]} against \cmean{nsfw_hidden} for the moderation expert's hidden state, \cmean{in1k_hidden[0.6b]} against \cmean{in1k_hidden} for the wide expert's), and so does one twice as large (\cid{nsfw_hidden[8b]} and \cid{in1k_hidden[8b]}).
-The interface is the bottleneck, not the reader; only the text arm moves with the reader's size (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
+For the vector arms the interface is the bottleneck, not the reader; the text arm moves with the reader's size (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
 \emph{Learning rate.} With each arm at the best of three rates on the validation images ($3\cdot10^{-3}$ for every arm that is given something), the order of the arms is the order at $10^{-3}$, and the scores move little.
 \emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points (we had predicted less than 5) and leaves the order of the arms as it was.
 \emph{A trained reader.} With LoRA on the language model the order of the arms is unchanged, and only the text arm gains much (Section~\ref{sec:text}).
