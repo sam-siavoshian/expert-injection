@@ -56,10 +56,10 @@ case "${1:-}" in
     JOB="${2:?job name}"; SCRIPT="run_${3:?script (extract, gate, ...)}.sh"; shift 3
     [ -f "$ROOT/study/aws/$SCRIPT" ] || { echo "no such script: $SCRIPT" >&2; exit 1; }
     GROUP="${GROUP:-$JOB}"
-    [ -z "$(git -C "$ROOT" status --porcelain -- study)" ] || { echo "commit the changes under study/ first: the job records the commit it ran" >&2; exit 1; }
+    [ -z "$(git -C "$ROOT" status --porcelain -- study paper)" ] || { echo "commit the changes under study/ and paper/ first: the job records the commit it ran" >&2; exit 1; }
     COMMIT="$(git -C "$ROOT" rev-parse HEAD)"
     TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-    git -C "$ROOT" archive --format=tar.gz -o "$TMP/study.tar.gz" HEAD study
+    git -C "$ROOT" archive --format=tar.gz -o "$TMP/study.tar.gz" HEAD study paper
     aws s3 cp --quiet "$TMP/study.tar.gz" "s3://$BUCKET/code/$JOB/study.tar.gz"
     python3 - "$JOB" "$SCRIPT" "$GROUP" "$COMMIT" "$BUCKET" "$ROLE_ARN" "$IMAGE" "$TYPE" "$MAX_HOURS" "${FEATS_FROM:-}" "${HF_FROM:-}" "$NAME" "$@" > "$TMP/job.json" <<'PY'
 import json, sys
@@ -107,7 +107,7 @@ PY
   pull)
     GROUP="${2:?group}"; DEST="${3:-$ROOT/results/study/$GROUP}"
     mkdir -p "$DEST"
-    aws s3 sync --quiet "s3://$BUCKET/saved/$GROUP/" "$DEST/" --exclude "feats/*" --exclude "*.pt" --exclude "*/bench/*"
+    aws s3 sync --quiet "s3://$BUCKET/saved/$GROUP/" "$DEST/" --exclude "feats/*" --exclude "hf/*" --exclude "*.pt" --exclude "*/bench/*"
     echo "pulled into $DEST"
     ;;
   cost)
