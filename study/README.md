@@ -76,6 +76,7 @@ study/aws/sm.sh pull <job> results/study/<job>                 # once per job
 python -m study.report --root results/study                    # one table over jobs, settings and seeds
 python -m study.probe --feats FEATS --instances ANN --out results/study/probe.json       # linear probe per interface
 python paper/make_bridge.py --root results/study --instances ANN   # numbers, tables, figures, prediction verdicts
+python paper/check_macros.py                                   # numbers the text asks for that no run has given yet
 GROUP=paper TYPE=ml.m5.2xlarge MAX_HOURS=1 study/aws/sm.sh submit paper-1 paper SCRATCH=/opt/ml/scratch   # PDF without a local TeX
 ```
 

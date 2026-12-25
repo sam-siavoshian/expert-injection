@@ -405,9 +405,11 @@ def table_core(D: Data) -> str:
 
     cols = [("4B", ""), ("0.6B", "[0.6b]"), ("8B", "[8b]"), (r"$3\!\cdot\!10^{-4}$", "[lr3e-4]"), (r"$3\!\cdot\!10^{-3}$", "[lr3e-3]"),
             ("linear", "[linear]"), ("LoRA", "[lora]")]
+    planned = {"[lr3e-4]": set(CORE) - {"nsfw_outputs"}, "[lr3e-3]": set(CORE) - {"nsfw_outputs"},      # blocks E, D and G
+               "[linear]": {"nsfw_hidden", "in1k_hidden", "in1k_outputs"}, "[lora]": set(CORE) - {"nsfw_outputs", "nsfw_hidden"}}
     rows = []
     for a in CORE:
-        rows.append([arm(a)] + [cell(a + v) for _, v in cols] + [f1(D.sc(a, "vqa"))])
+        rows.append([arm(a)] + [cell(a + v) if a in planned.get(v, CORE) else "--" for _, v in cols] + [f1(D.sc(a, "vqa"))])
     return tabular("l" + "r" * (len(cols) + 1), ["arm"] + [c for c, _ in cols] + ["VQA"], rows)
 
 
@@ -615,7 +617,7 @@ def tuned_order(D: Data) -> tuple[bool | None, str]:
 def table_predictions(D: Data) -> str:
     word = {True: "held", False: r"\textbf{failed}", None: "pending"}
     rows = [[n, s, word[v], e] for n, s, v, e in predictions(D)]
-    return tabular("rp{0.47\\textwidth}lp{0.30\\textwidth}", ["", "prediction", "outcome", "numbers (points)"], rows)
+    return tabular("rp{0.44\\textwidth}lp{0.29\\textwidth}", ["", "prediction", "outcome", "numbers (points)"], rows)
 
 
 def figure_width(D: Data) -> None:
