@@ -177,7 +177,7 @@ holds for narrow heads.
 18. **Prediction.**  For each of the seven narrow experts, `outputs` is within 8 points of `hidden_rand<k>` (the
     tolerance of prediction 8).  No direction is predicted.
 
-## Addendum, 25 Dec 2026, 13:30 UTC: a probe's predictions for arms not yet scored
+## Addendum, 25 Dec 2026, 13:27 UTC: a probe's predictions for arms not yet scored
 
 Added after results, as an analysis; it starts no training run.  `study/probe.py` fits, for every arm that passes
 a vector, a ridge regression from that vector to the presence of the 80 COCO object categories (20,000 training
