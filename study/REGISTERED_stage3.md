@@ -1,0 +1,141 @@
+# Stage 3: what a language model gets from a frozen expert, by interface
+
+Written 25 Dec 2026, about 10:00 UTC, and committed before any run listed here was started.  It is carried out
+only if the go/no-go test (`study/REGISTERED_gate.md`) returns PASS.
+
+## What was known when this was written
+
+* Two of the five gate arms had finished and were scored on the test split: `nsfw_hidden` 79.2 CIDEr-D,
+  `nsfw_outputs` 6.4 (difference 72.9, interval 71.1 to 74.7).  The other three (`nsfw_shuffled`, `none`,
+  `nsfw_text`) were still training; the verdict did not exist yet.
+* No arm of this file had been run at any model size.  The six arms of block A have predictions written in the
+  gate file; they are not changed here.
+* A sceptical reading of the design was done by a separate agent before the gate finished.  Its main points, which
+  this stage is built to answer, were: (1) a trained projection into a frozen language model is known (Frozen,
+  ClipCap, LiMBeR), so the hidden arm alone is not new; (2) a hidden layer beating two logits is forced by the
+  amount of information, and the moderation logits are nearly constant on these images; (3) if the general
+  encoder does as well as the expert, the expert plays no part; (4) the text arm is weak (five labels, two
+  decimals, frozen model); (5) one task, one metric, one seed, one untuned learning rate.
+
+## Questions
+
+1. **Width.**  At an equal number of values passed, does it matter whether they are the expert's outputs or a
+   summary of its hidden layer?  (Blocks B, C.)
+2. **Real narrow experts.**  Does the gate result hold for narrow experts whose outputs do vary on these images,
+   with other architectures and other pretraining?  (Block C.)
+3. **What narrow training costs.**  How much of the general encoder's usefulness for description is left in an
+   expert fine-tuned from it, and where in depth is it lost?  (Blocks A, C, J.)
+4. **Text against vectors.**  How much of the gap between the outputs as a vector and the outputs as text is the
+   text's fault: fewer classes listed, rounding, a frozen reader?  (Block G.)
+5. **Where the numbers stand.**  The same bridge on a language-supervised encoder, on a self-supervised one, and
+   with the image encoder trained on the captions.  (Block D.)
+6. **Do the orderings survive** a learning rate chosen per arm, other seeds, two other model sizes, a second task
+   and a second metric?  (Blocks E, F, H, I, and the stored-caption analysis.)
+
+## Settings
+
+Unless a block says otherwise, every run uses the gate's settings: Qwen3-4B frozen, seed 0, two passes over the
+113,287 training images, batch 64, AdamW, learning rate 1e-3 with 3% warm-up and cosine decay, gradient norm
+clipped at 1.0, 8 soft tokens, projection with two hidden layers of 1,024, greedy decoding of at most 30 new
+tokens, evaluation on 1,000 validation images and the 5,000 test images, and a second evaluation with another
+image's features.  Runs whose prompts or model do not fit a 48 GB card at batch 64 use `--accum` (the batch is
+computed in pieces and the gradients added: the same gradient).  Features come from one extraction per network
+(`study/extract.py`); every repository is pinned by commit in `study/__init__.py`.
+
+Scores: CIDEr-D x100 on the test split with the PTB tokenizer, paired bootstrap over images (10,000 draws, seed
+0) for every difference quoted.  Where a block has three seeds, the mean and the standard deviation over seeds
+are given beside the per-seed intervals.  A choice between settings (block E) is made on the 1,000 validation
+images only.  Object-mention precision and recall against the COCO instance labels (`study/analyze.py`) are
+computed for every arm from the stored captions and reported beside CIDEr.
+
+## Blocks
+
+**A. Reference arms and the wide expert (6 runs; predictions 1 to 7 of the gate file).**
+`in21k_hidden`, `untrained_hidden`, `in1k_hidden`, `in1k_outputs`, `in1k_text`, `nsfw_grid`.
+
+**B. Width within one expert (10 runs).**  The 1,000-class expert cut to k values, k = 2, 10, 100:
+`in1k_outputs_k{k}` (k of its logits, a fixed random choice of classes), `in1k_hidden_pca{k}` (the k leading
+principal components of its hidden layer), `in1k_hidden_rand{k}` (k random directions); and `nsfw_hidden_pca2`.
+
+**C. Six further narrow experts (24 runs).**  Public classifiers, chosen before any of them was run, for variety of
+task, architecture and pretraining; none was trained to describe scenes.
+
+| name | repository | architecture | classes | fine-tuned from |
+| --- | --- | --- | --- | --- |
+| `emotion` | dima806/facial_emotions_image_detection | ViT-B/16 | 7 | ImageNet-21k ViT |
+| `gender` | NTQAI/pedestrian_gender_recognition | BEiT-B/16 | 2 | BEiT (22k) |
+| `leaf` | cvmil/dinov2-base_rice-leaf-disease-augmented_fft | DINOv2 ViT-B/14 | 8 | DINOv2 |
+| `aigen` | Ateeqq/ai-vs-human-image-detector | SigLIP ViT-B/16 | 2 | SigLIP (language-supervised) |
+| `cells` | rukundob451/convnext-tiny-224-finetuned-papsmear | ConvNeXt-T | 6 | ConvNeXt-T (ImageNet) |
+| `defect` | varcoder/resnet-101-CivilEng11k_3Classes | ResNet-101 | 3 | ResNet-101 (ImageNet) |
+
+For each: `<name>_hidden` (the input of its final linear layer), `<name>_outputs` (its logits), `<name>_text`
+(every class with its probability, two decimals), `<name>_hidden_pca<k>` with k = its number of classes.
+
+**D. Reference points (10 runs).**  `clip_hidden`, `clip_grid` (CLIP ViT-B/16 image tower, pooled and 50 tokens),
+`dinov2_hidden`, `resnet50_hidden`, `resnet50_outputs` (a 1,000-class convolutional classifier),
+`pixels_in21k`, `pixels_scratch` (the image encoder trained with the bridge on the same captions, from the public
+encoder and from fresh weights), and `nsfw_hidden`, `in1k_hidden`, `in1k_outputs` with a single linear layer as
+projection (`--hidden 0`).
+
+**E. Learning rate per arm (10 runs).**  `none`, `nsfw_hidden`, `in1k_hidden`, `in1k_outputs`, `in1k_text` at 3e-4
+and at 3e-3.  For each arm the rate with the best validation CIDEr among 3e-4, 1e-3, 3e-3 is its tuned setting.
+
+**F. Seeds (14 runs).**  Seeds 1 and 2 for `none`, `nsfw_hidden`, `nsfw_outputs`, `in21k_hidden`, `in1k_hidden`,
+`in1k_outputs`, `in1k_text`.
+
+**G. A stronger text interface (5 runs).**  `in1k_text_top20` (20 classes, four decimals); and with LoRA on the
+language model (rank 16 on the attention query and value projections, its learning rate 1e-4): `none`,
+`in1k_text`, `in1k_outputs`, `in1k_hidden`.
+
+**H. Model size (24 runs).**  `none`, `nsfw_hidden`, `nsfw_outputs`, `in1k_hidden`, `in1k_outputs`, `in1k_text` on
+Qwen3-0.6B with seeds 0, 1, 2 and on Qwen3-8B with seed 0.
+
+**I. A second task (7 runs).**  Visual question answering on VQAv2 restricted to the same image split
+(`--task vqa`): one question per training image per pass, two passes, answers scored with the standard accuracy
+on a fixed sample of 10,000 test questions, bootstrap over images.  Arms: `none`, `nsfw_hidden`, `nsfw_outputs`,
+`in1k_hidden`, `in1k_outputs`, `in1k_text`, `clip_hidden`.
+
+**J. Depth (4 runs).**  The CLS token after blocks 6 and 9 of the expert and of the encoder it was fine-tuned from:
+`nsfw_hidden_l6`, `nsfw_hidden_l9`, `in21k_hidden_l6`, `in21k_hidden_l9`.
+
+## Predictions (CIDEr points unless stated)
+
+8. **Width, one expert.**  For k = 10 and 100, `in1k_hidden_pca{k}` is at least 5 above `in1k_outputs_k{k}`; for
+   every k, `in1k_outputs_k{k}` is within 8 of `in1k_hidden_rand{k}`.  All three rise with k.  `nsfw_hidden_pca2`
+   is at least 5 above `nsfw_outputs`.
+9. **Further experts.**  For each of the six, `hidden` is at least 20 above `outputs`.  For the experts with 2 or
+   3 classes, `outputs` is less than 10 above `none`.  For each, `hidden_pca<k>` is at or above `outputs`.
+   `outputs` is within 5 of `text` for each (with every class listed, the text carries the same numbers).
+10. **Cost of narrow training.**  `in21k_hidden` is at or above `emotion_hidden` and `nsfw_hidden`;
+    `dinov2_hidden` is at or above `leaf_hidden`.  The gap `in21k` minus `nsfw` is smaller at block 9 than at the
+    last layer.
+11. **Reference points.**  `clip_hidden` is at least 10 above `in21k_hidden`; `clip_grid` is above `clip_hidden`;
+    `pixels_in21k` is above `in21k_hidden`; `pixels_scratch` is at least 20 below `nsfw_hidden`.  The linear
+    projection is within 5 of the three-layer one for the two hidden arms and more than 5 below it for
+    `in1k_outputs`.
+12. **Learning rate.**  The order of the five arms at their tuned rates is the order at 1e-3.
+13. **Seeds.**  The standard deviation over three seeds is below 2 for each of the seven arms.
+14. **Text.**  `in1k_text_top20` is above `in1k_text` and at least 10 below `in1k_outputs`.  With LoRA,
+    `in1k_outputs` stays above `in1k_text` (no size predicted) and `in1k_hidden` stays within 5 of `in1k_outputs`.
+15. **Size.**  At 0.6B and at 8B: `nsfw_hidden` is at least 20 above `nsfw_outputs`; `in1k_outputs` is above
+    `in1k_text`; `in1k_hidden` and `in1k_outputs` are within 5 of each other.
+16. **Second task (accuracy points).**  `nsfw_outputs` is within 1 of `none`; `nsfw_hidden` is at least 3 above
+    `none`; `in1k_outputs` is above `in1k_text`; `clip_hidden` is the highest.
+
+A prediction that fails is reported as failed, in the paper's main text if it concerns questions 1 to 4.
+
+## What would change the paper's claim
+
+* If outputs and hidden summaries score the same at equal width (prediction 8's first part fails, the second
+  holds), the claim is that the interface's width, not its being "latent", decides what the model gets.
+* If the full 1,000 logits stay clearly below the hidden layer after tuning (gate prediction 3 fails and block E
+  does not close it), the claim is that interfaces carrying the same information are not equally usable.
+* If `in21k_hidden` is not above the narrow experts' hidden layers, narrow training costs nothing for description
+  and the expert is, for this purpose, its encoder.
+
+## Cost and order
+
+About 114 runs, roughly 65 GPU-hours on L40S cards at about $3.2 per GPU-hour with job overheads: about $210.
+Spent before this stage: about $20.  Order: A, C, B, D, F, E, H, G, I, J.  If the total spent reaches $400 the
+remaining blocks are dropped and listed as not run.
