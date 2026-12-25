@@ -165,3 +165,19 @@ script did not show up in `git status`.  They are tracked from commit f1fa9de.  
 run are the ones written above; the commit history cannot show that for the time before f1fa9de, so it is stated
 here.  The pilot script picks one pass or two by its own speed rule (one pass if two would take more than 180
 minutes for one arm); the choice it makes is reported with the pilot's numbers.
+
+## Note 2, 25 Dec 2026, 08:30 UTC (before any 4B run; no score of any kind exists yet)
+
+* **The CPU pilot was cancelled.**  It was stopped while it was still extracting features, before any arm was
+  trained, and its machine was terminated at 08:21 UTC.  No pilot score exists, so nothing was seen before the
+  4B test.  The 0.6B model will be run later as a further model size, on the same footing as the others.
+* **The test runs as SageMaker training jobs, not on a rented machine.**  The account's EC2 GPU quota is still
+  zero; training jobs on `ml.g6e.xlarge` (one L40S with 48 GB, the GPU named above) were accepted.  One job
+  extracts the features for all three splits (`study/aws/run_extract.sh`).  One job on `ml.g6e.xlarge` measures
+  training speed and applies the registered rule once (two passes unless two would take more than 75 minutes),
+  and that choice is used for every arm.  The five arms are then trained and evaluated by
+  `study/aws/run_arms.sh` in three jobs that run at the same time on `ml.g6e.xlarge`, `ml.g6e.2xlarge` and
+  `ml.g6e.4xlarge`; each has one L40S and they differ only in CPU count.  The generated captions are copied to
+  the laptop and scored there with the same command, `python -m study.score --split test --gate`, with the
+  PTB tokenizer.  `study/aws/run_gate.sh`, the one-machine version, is kept but is not what runs.
+* The rule, the arms, the settings and the predictions above are unchanged.
