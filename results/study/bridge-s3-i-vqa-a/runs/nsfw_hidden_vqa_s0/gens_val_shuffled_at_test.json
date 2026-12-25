@@ -1,0 +1,12002 @@
+[
+ {
+  "question_id": 139001,
+  "image_id": 139,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 139002,
+  "image_id": 139,
+  "answer": "brown",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 285000,
+  "image_id": 285,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 285002,
+  "image_id": 285,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 474000,
+  "image_id": 474,
+  "answer": "glove",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 474001,
+  "image_id": 474,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 661001,
+  "image_id": 661,
+  "answer": "mustard",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 661002,
+  "image_id": 661,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 939002,
+  "image_id": 939,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 939004,
+  "image_id": 939,
+  "answer": "tennis court",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 985006,
+  "image_id": 985,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 985020,
+  "image_id": 985,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1153003,
+  "image_id": 1153,
+  "answer": "3",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1153012,
+  "image_id": 1153,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1340001,
+  "image_id": 1340,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1340002,
+  "image_id": 1340,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1347002,
+  "image_id": 1347,
+  "answer": "gray",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 1347003,
+  "image_id": 1347,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1369002,
+  "image_id": 1369,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 1369004,
+  "image_id": 1369,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1464001,
+  "image_id": 1464,
+  "answer": "snowboarding",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1464002,
+  "image_id": 1464,
+  "answer": "skiing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1503002,
+  "image_id": 1503,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1503003,
+  "image_id": 1503,
+  "answer": "circle",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1532001,
+  "image_id": 1532,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 1532003,
+  "image_id": 1532,
+  "answer": "123",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1554001,
+  "image_id": 1554,
+  "answer": "eating",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1554002,
+  "image_id": 1554,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1647001,
+  "image_id": 1647,
+  "answer": "mario kart",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1647002,
+  "image_id": 1647,
+  "answer": "knife",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1668000,
+  "image_id": 1668,
+  "answer": "browns",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1668002,
+  "image_id": 1668,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1799000,
+  "image_id": 1799,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1799001,
+  "image_id": 1799,
+  "answer": "dhl",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2006001,
+  "image_id": 2006,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2006005,
+  "image_id": 2006,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2212003,
+  "image_id": 2212,
+  "answer": "trees",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2212004,
+  "image_id": 2212,
+  "answer": "pine",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 2255003,
+  "image_id": 2255,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2255005,
+  "image_id": 2255,
+  "answer": "2010",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2495000,
+  "image_id": 2495,
+  "answer": "elephant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2495002,
+  "image_id": 2495,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2532000,
+  "image_id": 2532,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2532002,
+  "image_id": 2532,
+  "answer": "cold",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 2587001,
+  "image_id": 2587,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2587002,
+  "image_id": 2587,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2985002,
+  "image_id": 2985,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2985003,
+  "image_id": 2985,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3067000,
+  "image_id": 3067,
+  "answer": "black",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3067002,
+  "image_id": 3067,
+  "answer": "on ground",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3310000,
+  "image_id": 3310,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3310004,
+  "image_id": 3310,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 3690000,
+  "image_id": 3690,
+  "answer": "flour",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3690001,
+  "image_id": 3690,
+  "answer": "0",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3761000,
+  "image_id": 3761,
+  "answer": "cold",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3761002,
+  "image_id": 3761,
+  "answer": "canada",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3865000,
+  "image_id": 3865,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3865002,
+  "image_id": 3865,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4011000,
+  "image_id": 4011,
+  "answer": "cat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4011001,
+  "image_id": 4011,
+  "answer": "sunglasses",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4092001,
+  "image_id": 4092,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4092002,
+  "image_id": 4092,
+  "answer": "usa",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4108002,
+  "image_id": 4108,
+  "answer": "cat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4108003,
+  "image_id": 4108,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4157002,
+  "image_id": 4157,
+  "answer": "nothings",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4157003,
+  "image_id": 4157,
+  "answer": "heineken",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4283000,
+  "image_id": 4283,
+  "answer": "0",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4283001,
+  "image_id": 4283,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4375002,
+  "image_id": 4375,
+  "answer": "to get warm",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4375003,
+  "image_id": 4375,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4438000,
+  "image_id": 4438,
+  "answer": "playing wii",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4438001,
+  "image_id": 4438,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4576003,
+  "image_id": 4576,
+  "answer": "daytime",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4576010,
+  "image_id": 4576,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4678000,
+  "image_id": 4678,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4678002,
+  "image_id": 4678,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 4764007,
+  "image_id": 4764,
+  "answer": "face",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4764009,
+  "image_id": 4764,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4840000,
+  "image_id": 4840,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4840002,
+  "image_id": 4840,
+  "answer": "elephant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5032000,
+  "image_id": 5032,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5032002,
+  "image_id": 5032,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5124000,
+  "image_id": 5124,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5124002,
+  "image_id": 5124,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5225000,
+  "image_id": 5225,
+  "answer": "man",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5225002,
+  "image_id": 5225,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5278000,
+  "image_id": 5278,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5278002,
+  "image_id": 5278,
+  "answer": "car",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5282000,
+  "image_id": 5282,
+  "answer": "fish",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5282001,
+  "image_id": 5282,
+  "answer": "mirror",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5477000,
+  "image_id": 5477,
+  "answer": "usa",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 5477002,
+  "image_id": 5477,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5635000,
+  "image_id": 5635,
+  "answer": "circle",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5635001,
+  "image_id": 5635,
+  "answer": "james brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5652000,
+  "image_id": 5652,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5652001,
+  "image_id": 5652,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 5724000,
+  "image_id": 5724,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5724001,
+  "image_id": 5724,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5728000,
+  "image_id": 5728,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5728003,
+  "image_id": 5728,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5754013,
+  "image_id": 5754,
+  "answer": "snow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5754028,
+  "image_id": 5754,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5820001,
+  "image_id": 5820,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5820002,
+  "image_id": 5820,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6012000,
+  "image_id": 6012,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6012001,
+  "image_id": 6012,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6019000,
+  "image_id": 6019,
+  "answer": "chair",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6019003,
+  "image_id": 6019,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6306001,
+  "image_id": 6306,
+  "answer": "irregularly",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 6306008,
+  "image_id": 6306,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6527002,
+  "image_id": 6527,
+  "answer": "12:00",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6527006,
+  "image_id": 6527,
+  "answer": "dim",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 6658000,
+  "image_id": 6658,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6658001,
+  "image_id": 6658,
+  "answer": "the lion in the desert",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6688000,
+  "image_id": 6688,
+  "answer": "gray",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6688002,
+  "image_id": 6688,
+  "answer": "sidewalk",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6701001,
+  "image_id": 6701,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6701002,
+  "image_id": 6701,
+  "answer": "no running",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6810000,
+  "image_id": 6810,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6810002,
+  "image_id": 6810,
+  "answer": "12:00",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6954000,
+  "image_id": 6954,
+  "answer": "3",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6954001,
+  "image_id": 6954,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7107002,
+  "image_id": 7107,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7107004,
+  "image_id": 7107,
+  "answer": "donut stand",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7207002,
+  "image_id": 7207,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7207003,
+  "image_id": 7207,
+  "answer": "1",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 7320001,
+  "image_id": 7320,
+  "answer": "tv",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 7320002,
+  "image_id": 7320,
+  "answer": "counter",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7355000,
+  "image_id": 7355,
+  "answer": "fridge",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7355005,
+  "image_id": 7355,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7386001,
+  "image_id": 7386,
+  "answer": "bus",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7386002,
+  "image_id": 7386,
+  "answer": "on sidewalk",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7444000,
+  "image_id": 7444,
+  "answer": "estates",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7444001,
+  "image_id": 7444,
+  "answer": "1900",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7690000,
+  "image_id": 7690,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7690003,
+  "image_id": 7690,
+  "answer": "left",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8583001,
+  "image_id": 8583,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 8583003,
+  "image_id": 8583,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8787000,
+  "image_id": 8787,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8787001,
+  "image_id": 8787,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9007001,
+  "image_id": 9007,
+  "answer": "polo",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9007005,
+  "image_id": 9007,
+  "answer": "striped",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 9077000,
+  "image_id": 9077,
+  "answer": "frisbee",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9077003,
+  "image_id": 9077,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9175000,
+  "image_id": 9175,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9175002,
+  "image_id": 9175,
+  "answer": "bird",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9186000,
+  "image_id": 9186,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9186002,
+  "image_id": 9186,
+  "answer": "sweatbands",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9262022,
+  "image_id": 9262,
+  "answer": "black",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 9262023,
+  "image_id": 9262,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9426001,
+  "image_id": 9426,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9426002,
+  "image_id": 9426,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9759001,
+  "image_id": 9759,
+  "answer": "main street",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9759002,
+  "image_id": 9759,
+  "answer": "chips",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9800001,
+  "image_id": 9800,
+  "answer": "mask",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9800004,
+  "image_id": 9800,
+  "answer": "food",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9891000,
+  "image_id": 9891,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9891003,
+  "image_id": 9891,
+  "answer": "on face",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9908000,
+  "image_id": 9908,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9908002,
+  "image_id": 9908,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10012000,
+  "image_id": 10012,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10012003,
+  "image_id": 10012,
+  "answer": "black and white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10205004,
+  "image_id": 10205,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10205007,
+  "image_id": 10205,
+  "answer": "phone",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10386003,
+  "image_id": 10386,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10386004,
+  "image_id": 10386,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 10432000,
+  "image_id": 10432,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10432001,
+  "image_id": 10432,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10440002,
+  "image_id": 10440,
+  "answer": "clouds",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10440006,
+  "image_id": 10440,
+  "answer": "snow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10681002,
+  "image_id": 10681,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10681003,
+  "image_id": 10681,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10693000,
+  "image_id": 10693,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 10693001,
+  "image_id": 10693,
+  "answer": "man",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10954000,
+  "image_id": 10954,
+  "answer": "stone",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10954001,
+  "image_id": 10954,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11169002,
+  "image_id": 11169,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 11169004,
+  "image_id": 11169,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 11320003,
+  "image_id": 11320,
+  "answer": "electricity",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 11320004,
+  "image_id": 11320,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 11360001,
+  "image_id": 11360,
+  "answer": "water",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 11360002,
+  "image_id": 11360,
+  "answer": "sandwich",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11511001,
+  "image_id": 11511,
+  "answer": "man",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11511002,
+  "image_id": 11511,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11727005,
+  "image_id": 11727,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 11727009,
+  "image_id": 11727,
+  "answer": "glove",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11760001,
+  "image_id": 11760,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 11760006,
+  "image_id": 11760,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 11788000,
+  "image_id": 11788,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 11788005,
+  "image_id": 11788,
+  "answer": "white",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 11887001,
+  "image_id": 11887,
+  "answer": "truck",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11887002,
+  "image_id": 11887,
+  "answer": "truck",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11925000,
+  "image_id": 11925,
+  "answer": "side by side",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 11925002,
+  "image_id": 11925,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 12236000,
+  "image_id": 12236,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 12236001,
+  "image_id": 12236,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 12370002,
+  "image_id": 12370,
+  "answer": "www.royalcanin.com",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 12370007,
+  "image_id": 12370,
+  "answer": "black",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 12551000,
+  "image_id": 12551,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 12551002,
+  "image_id": 12551,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 12670001,
+  "image_id": 12670,
+  "answer": "1",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 12670005,
+  "image_id": 12670,
+  "answer": "old",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 12959001,
+  "image_id": 12959,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 12959004,
+  "image_id": 12959,
+  "answer": "standing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13004001,
+  "image_id": 13004,
+  "answer": "left",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 13004003,
+  "image_id": 13004,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 13031000,
+  "image_id": 13031,
+  "answer": "standing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13031004,
+  "image_id": 13031,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 13296000,
+  "image_id": 13296,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13296001,
+  "image_id": 13296,
+  "answer": "on wall",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13300001,
+  "image_id": 13300,
+  "answer": "white",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 13300002,
+  "image_id": 13300,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 13473000,
+  "image_id": 13473,
+  "answer": "12:00",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13473001,
+  "image_id": 13473,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 13597000,
+  "image_id": 13597,
+  "answer": "ketchup",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13597001,
+  "image_id": 13597,
+  "answer": "breakfast",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13774001,
+  "image_id": 13774,
+  "answer": "1 hour",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 13774002,
+  "image_id": 13774,
+  "answer": "up",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 13867004,
+  "image_id": 13867,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 13867005,
+  "image_id": 13867,
+  "answer": "reading",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14167000,
+  "image_id": 14167,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14167002,
+  "image_id": 14167,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14248022,
+  "image_id": 14248,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14248029,
+  "image_id": 14248,
+  "answer": "on ground",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14562001,
+  "image_id": 14562,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 14562002,
+  "image_id": 14562,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 14820000,
+  "image_id": 14820,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 14820002,
+  "image_id": 14820,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14821000,
+  "image_id": 14821,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14821002,
+  "image_id": 14821,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 14941000,
+  "image_id": 14941,
+  "answer": "giraffe",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14941002,
+  "image_id": 14941,
+  "answer": "horizontal",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 14961001,
+  "image_id": 14961,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 14961003,
+  "image_id": 14961,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 14975000,
+  "image_id": 14975,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 14975001,
+  "image_id": 14975,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 15032000,
+  "image_id": 15032,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 15032002,
+  "image_id": 15032,
+  "answer": "safe",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 15067001,
+  "image_id": 15067,
+  "answer": "he's doing tricks",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15067004,
+  "image_id": 15067,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 15070000,
+  "image_id": 15070,
+  "answer": "watching plane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15070001,
+  "image_id": 15070,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15113000,
+  "image_id": 15113,
+  "answer": "leaves",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15113001,
+  "image_id": 15113,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15148001,
+  "image_id": 15148,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15148002,
+  "image_id": 15148,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 15303002,
+  "image_id": 15303,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 15303003,
+  "image_id": 15303,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 15338001,
+  "image_id": 15338,
+  "answer": "rainy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15338003,
+  "image_id": 15338,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15542000,
+  "image_id": 15542,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 15542001,
+  "image_id": 15542,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 15581001,
+  "image_id": 15581,
+  "answer": "usa",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15581002,
+  "image_id": 15581,
+  "answer": "happy",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 15862001,
+  "image_id": 15862,
+  "answer": "stop sign",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15862002,
+  "image_id": 15862,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15947001,
+  "image_id": 15947,
+  "answer": "no",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 15947003,
+  "image_id": 15947,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16046001,
+  "image_id": 16046,
+  "answer": "zoo",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16046003,
+  "image_id": 16046,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16076000,
+  "image_id": 16076,
+  "answer": "standing",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 16076002,
+  "image_id": 16076,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16161000,
+  "image_id": 16161,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16161002,
+  "image_id": 16161,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16193002,
+  "image_id": 16193,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16193003,
+  "image_id": 16193,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16238001,
+  "image_id": 16238,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16238002,
+  "image_id": 16238,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16382001,
+  "image_id": 16382,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16382003,
+  "image_id": 16382,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16546001,
+  "image_id": 16546,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16546003,
+  "image_id": 16546,
+  "answer": "summer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16744000,
+  "image_id": 16744,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16744001,
+  "image_id": 16744,
+  "answer": "10 feet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16897000,
+  "image_id": 16897,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 16897001,
+  "image_id": 16897,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16903000,
+  "image_id": 16903,
+  "answer": "square",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 16903003,
+  "image_id": 16903,
+  "answer": "no sign",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17244000,
+  "image_id": 17244,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17244002,
+  "image_id": 17244,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17282001,
+  "image_id": 17282,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17282004,
+  "image_id": 17282,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17328001,
+  "image_id": 17328,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17328002,
+  "image_id": 17328,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17425000,
+  "image_id": 17425,
+  "answer": "nintendo",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17425002,
+  "image_id": 17425,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17484006,
+  "image_id": 17484,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17484007,
+  "image_id": 17484,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17655000,
+  "image_id": 17655,
+  "answer": "chair",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17655001,
+  "image_id": 17655,
+  "answer": "poodle",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 17867001,
+  "image_id": 17867,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17867002,
+  "image_id": 17867,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17882000,
+  "image_id": 17882,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17882002,
+  "image_id": 17882,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17921001,
+  "image_id": 17921,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17921002,
+  "image_id": 17921,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 17959005,
+  "image_id": 17959,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 17959008,
+  "image_id": 17959,
+  "answer": "map",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18046000,
+  "image_id": 18046,
+  "answer": "logo",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18046002,
+  "image_id": 18046,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18073002,
+  "image_id": 18073,
+  "answer": "evening",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18073004,
+  "image_id": 18073,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18193003,
+  "image_id": 18193,
+  "answer": "checked",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18193004,
+  "image_id": 18193,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 18224003,
+  "image_id": 18224,
+  "answer": "frisbee",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18224009,
+  "image_id": 18224,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 18462000,
+  "image_id": 18462,
+  "answer": "yellow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18462002,
+  "image_id": 18462,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 18737002,
+  "image_id": 18737,
+  "answer": "snow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18737006,
+  "image_id": 18737,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18783001,
+  "image_id": 18783,
+  "answer": "eating",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18783002,
+  "image_id": 18783,
+  "answer": "old",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 18928002,
+  "image_id": 18928,
+  "answer": "cutting vegetables",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18928004,
+  "image_id": 18928,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18982001,
+  "image_id": 18982,
+  "answer": "papered",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 18982004,
+  "image_id": 18982,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 19102001,
+  "image_id": 19102,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 19102003,
+  "image_id": 19102,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 19109000,
+  "image_id": 19109,
+  "answer": "car",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 19109001,
+  "image_id": 19109,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 19306000,
+  "image_id": 19306,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 19306004,
+  "image_id": 19306,
+  "answer": "stop",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 19559001,
+  "image_id": 19559,
+  "answer": "cup",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 19559003,
+  "image_id": 19559,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 19592000,
+  "image_id": 19592,
+  "answer": "nike",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 19592002,
+  "image_id": 19592,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 19881000,
+  "image_id": 19881,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 19881002,
+  "image_id": 19881,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 19916001,
+  "image_id": 19916,
+  "answer": "orange",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 19916004,
+  "image_id": 19916,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20147001,
+  "image_id": 20147,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20147003,
+  "image_id": 20147,
+  "answer": "she has baby",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20247000,
+  "image_id": 20247,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20247002,
+  "image_id": 20247,
+  "answer": "polar",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 20438001,
+  "image_id": 20438,
+  "answer": "sheep",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20438002,
+  "image_id": 20438,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20459000,
+  "image_id": 20459,
+  "answer": "right",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 20459007,
+  "image_id": 20459,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 20912000,
+  "image_id": 20912,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 20912001,
+  "image_id": 20912,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20965000,
+  "image_id": 20965,
+  "answer": "phone",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 20965001,
+  "image_id": 20965,
+  "answer": "bus",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21232001,
+  "image_id": 21232,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21232002,
+  "image_id": 21232,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 21338000,
+  "image_id": 21338,
+  "answer": "elephant",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 21338003,
+  "image_id": 21338,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 21400006,
+  "image_id": 21400,
+  "answer": "snow shovel",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21400007,
+  "image_id": 21400,
+  "answer": "mountain",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21452000,
+  "image_id": 21452,
+  "answer": "license plate",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21452001,
+  "image_id": 21452,
+  "answer": "2010",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 21592002,
+  "image_id": 21592,
+  "answer": "playing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21592004,
+  "image_id": 21592,
+  "answer": "toothbrush",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21645000,
+  "image_id": 21645,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21645002,
+  "image_id": 21645,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21764000,
+  "image_id": 21764,
+  "answer": "towel",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21764001,
+  "image_id": 21764,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 21889001,
+  "image_id": 21889,
+  "answer": "walking",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 21889003,
+  "image_id": 21889,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21919001,
+  "image_id": 21919,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 21919002,
+  "image_id": 21919,
+  "answer": "hat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 21993003,
+  "image_id": 21993,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 21993030,
+  "image_id": 21993,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 22002001,
+  "image_id": 22002,
+  "answer": "10 feet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22002003,
+  "image_id": 22002,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22004001,
+  "image_id": 22004,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22004003,
+  "image_id": 22004,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 22112000,
+  "image_id": 22112,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 22112002,
+  "image_id": 22112,
+  "answer": "baseball",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22168001,
+  "image_id": 22168,
+  "answer": "brown",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 22168002,
+  "image_id": 22168,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 22191000,
+  "image_id": 22191,
+  "answer": "zoo",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22191002,
+  "image_id": 22191,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22208001,
+  "image_id": 22208,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22208005,
+  "image_id": 22208,
+  "answer": "samsung",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 22236000,
+  "image_id": 22236,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22236003,
+  "image_id": 22236,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 22420001,
+  "image_id": 22420,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 22420002,
+  "image_id": 22420,
+  "answer": "tennis",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22446001,
+  "image_id": 22446,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 22446002,
+  "image_id": 22446,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23019001,
+  "image_id": 23019,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 23019002,
+  "image_id": 23019,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23126000,
+  "image_id": 23126,
+  "answer": "moving",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 23126003,
+  "image_id": 23126,
+  "answer": "glasses",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23369000,
+  "image_id": 23369,
+  "answer": "on wall",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23369002,
+  "image_id": 23369,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 23584002,
+  "image_id": 23584,
+  "answer": "up",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23584003,
+  "image_id": 23584,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23623000,
+  "image_id": 23623,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 23623004,
+  "image_id": 23623,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23660000,
+  "image_id": 23660,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 23660001,
+  "image_id": 23660,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23709000,
+  "image_id": 23709,
+  "answer": "wii remote",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23709001,
+  "image_id": 23709,
+  "answer": "no",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 23751003,
+  "image_id": 23751,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 23751005,
+  "image_id": 23751,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23774000,
+  "image_id": 23774,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23774001,
+  "image_id": 23774,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23879014,
+  "image_id": 23879,
+  "answer": "no one",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23879018,
+  "image_id": 23879,
+  "answer": "black",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 24021001,
+  "image_id": 24021,
+  "answer": "1999",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24021004,
+  "image_id": 24021,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24097000,
+  "image_id": 24097,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24097002,
+  "image_id": 24097,
+  "answer": "bed",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24144001,
+  "image_id": 24144,
+  "answer": "cheddar",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 24144002,
+  "image_id": 24144,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24499000,
+  "image_id": 24499,
+  "answer": "up",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24499001,
+  "image_id": 24499,
+  "answer": "10",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24609000,
+  "image_id": 24609,
+  "answer": "1",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 24609001,
+  "image_id": 24609,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 24744000,
+  "image_id": 24744,
+  "answer": "12:00",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 24744001,
+  "image_id": 24744,
+  "answer": "sunny",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 24755001,
+  "image_id": 24755,
+  "answer": "mcdonald's",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24755002,
+  "image_id": 24755,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 24851001,
+  "image_id": 24851,
+  "answer": "0",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 24851003,
+  "image_id": 24851,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 25005001,
+  "image_id": 25005,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 25005002,
+  "image_id": 25005,
+  "answer": "table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25057000,
+  "image_id": 25057,
+  "answer": "kite",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25057002,
+  "image_id": 25057,
+  "answer": "kite",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25096001,
+  "image_id": 25096,
+  "answer": "toothbrush",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25096002,
+  "image_id": 25096,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 25138001,
+  "image_id": 25138,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25138002,
+  "image_id": 25138,
+  "answer": "kitten",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 25228000,
+  "image_id": 25228,
+  "answer": "left",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25228002,
+  "image_id": 25228,
+  "answer": "baseball player",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25433000,
+  "image_id": 25433,
+  "answer": "10",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25433003,
+  "image_id": 25433,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 25453000,
+  "image_id": 25453,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 25453003,
+  "image_id": 25453,
+  "answer": "2000",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 25551001,
+  "image_id": 25551,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25551002,
+  "image_id": 25551,
+  "answer": "surfboard",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25807000,
+  "image_id": 25807,
+  "answer": "no one",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 25807002,
+  "image_id": 25807,
+  "answer": "knife",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26024002,
+  "image_id": 26024,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 26024004,
+  "image_id": 26024,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26174001,
+  "image_id": 26174,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26174004,
+  "image_id": 26174,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26348002,
+  "image_id": 26348,
+  "answer": "white",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 26348005,
+  "image_id": 26348,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26363003,
+  "image_id": 26363,
+  "answer": "girl",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26363005,
+  "image_id": 26363,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26507000,
+  "image_id": 26507,
+  "answer": "frisbee",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 26507001,
+  "image_id": 26507,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26611001,
+  "image_id": 26611,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26611002,
+  "image_id": 26611,
+  "answer": "clock",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26622000,
+  "image_id": 26622,
+  "answer": "eating",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26622001,
+  "image_id": 26622,
+  "answer": "red and blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26630000,
+  "image_id": 26630,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 26630002,
+  "image_id": 26630,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 26907000,
+  "image_id": 26907,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 26907001,
+  "image_id": 26907,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 26946001,
+  "image_id": 26946,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 26946002,
+  "image_id": 26946,
+  "answer": "10 feet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26992001,
+  "image_id": 26992,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 26992002,
+  "image_id": 26992,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27390000,
+  "image_id": 27390,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 27390002,
+  "image_id": 27390,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 27433001,
+  "image_id": 27433,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 27433002,
+  "image_id": 27433,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27438001,
+  "image_id": 27438,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27438002,
+  "image_id": 27438,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27517001,
+  "image_id": 27517,
+  "answer": "water",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 27517002,
+  "image_id": 27517,
+  "answer": "iphone",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27696000,
+  "image_id": 27696,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 27696002,
+  "image_id": 27696,
+  "answer": "green",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27789000,
+  "image_id": 27789,
+  "answer": "brick",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 27789001,
+  "image_id": 27789,
+  "answer": "jeans",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 27805001,
+  "image_id": 27805,
+  "answer": "toothbrush",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 27805002,
+  "image_id": 27805,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27982000,
+  "image_id": 27982,
+  "answer": "toilet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 27982002,
+  "image_id": 27982,
+  "answer": "up",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 28239000,
+  "image_id": 28239,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 28239005,
+  "image_id": 28239,
+  "answer": "display",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 28359000,
+  "image_id": 28359,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 28359001,
+  "image_id": 28359,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 28850001,
+  "image_id": 28850,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 28850003,
+  "image_id": 28850,
+  "answer": "bicycles",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 28864001,
+  "image_id": 28864,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 28864005,
+  "image_id": 28864,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29020000,
+  "image_id": 29020,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29020003,
+  "image_id": 29020,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29151004,
+  "image_id": 29151,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29151006,
+  "image_id": 29151,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29306002,
+  "image_id": 29306,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29306003,
+  "image_id": 29306,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29358001,
+  "image_id": 29358,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29358002,
+  "image_id": 29358,
+  "answer": "donut",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29430000,
+  "image_id": 29430,
+  "answer": "to make it look like it's in",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29430001,
+  "image_id": 29430,
+  "answer": "100 grams",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29444002,
+  "image_id": 29444,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29444006,
+  "image_id": 29444,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29504000,
+  "image_id": 29504,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 29504002,
+  "image_id": 29504,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29524000,
+  "image_id": 29524,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29524001,
+  "image_id": 29524,
+  "answer": "wii",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29573001,
+  "image_id": 29573,
+  "answer": "hospital",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29573002,
+  "image_id": 29573,
+  "answer": "on left",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29594000,
+  "image_id": 29594,
+  "answer": "stop",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29594002,
+  "image_id": 29594,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 29675000,
+  "image_id": 29675,
+  "answer": "mustard",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 29675002,
+  "image_id": 29675,
+  "answer": "1",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 29697000,
+  "image_id": 29697,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 29697002,
+  "image_id": 29697,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 29776005,
+  "image_id": 29776,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29776010,
+  "image_id": 29776,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29833001,
+  "image_id": 29833,
+  "answer": "plane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29833003,
+  "image_id": 29833,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29913000,
+  "image_id": 29913,
+  "answer": "sidewalk",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29913001,
+  "image_id": 29913,
+  "answer": "bus",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30012001,
+  "image_id": 30012,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30012003,
+  "image_id": 30012,
+  "answer": "cheese",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 30222001,
+  "image_id": 30222,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30222003,
+  "image_id": 30222,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 30347001,
+  "image_id": 30347,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30347004,
+  "image_id": 30347,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30383003,
+  "image_id": 30383,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 30383006,
+  "image_id": 30383,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30423001,
+  "image_id": 30423,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30423002,
+  "image_id": 30423,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 30432000,
+  "image_id": 30432,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 30432005,
+  "image_id": 30432,
+  "answer": "up",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30494000,
+  "image_id": 30494,
+  "answer": "horse",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30494002,
+  "image_id": 30494,
+  "answer": "north",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 30504004,
+  "image_id": 30504,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 30504007,
+  "image_id": 30504,
+  "answer": "knife",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30645000,
+  "image_id": 30645,
+  "answer": "cat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30645001,
+  "image_id": 30645,
+  "answer": "table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30706001,
+  "image_id": 30706,
+  "answer": "gloves",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30706002,
+  "image_id": 30706,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30719006,
+  "image_id": 30719,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30719009,
+  "image_id": 30719,
+  "answer": "low",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 30851000,
+  "image_id": 30851,
+  "answer": "curly",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 30851002,
+  "image_id": 30851,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 30931001,
+  "image_id": 30931,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30931002,
+  "image_id": 30931,
+  "answer": "field",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 30958000,
+  "image_id": 30958,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 30958001,
+  "image_id": 30958,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31043000,
+  "image_id": 31043,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31043005,
+  "image_id": 31043,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 31093000,
+  "image_id": 31093,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31093002,
+  "image_id": 31093,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31113001,
+  "image_id": 31113,
+  "answer": "phone",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 31113002,
+  "image_id": 31113,
+  "answer": "flowers",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31118000,
+  "image_id": 31118,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 31118001,
+  "image_id": 31118,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 31240000,
+  "image_id": 31240,
+  "answer": "bowl",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31240003,
+  "image_id": 31240,
+  "answer": "to the moon",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31333000,
+  "image_id": 31333,
+  "answer": "photographer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31333001,
+  "image_id": 31333,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 31566000,
+  "image_id": 31566,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 31566002,
+  "image_id": 31566,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 31735000,
+  "image_id": 31735,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 31735002,
+  "image_id": 31735,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31736000,
+  "image_id": 31736,
+  "answer": "separating people",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31736003,
+  "image_id": 31736,
+  "answer": "cats",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31748000,
+  "image_id": 31748,
+  "answer": "yellow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31748002,
+  "image_id": 31748,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 31749001,
+  "image_id": 31749,
+  "answer": "night",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 31749002,
+  "image_id": 31749,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 31878020,
+  "image_id": 31878,
+  "answer": "bathroom",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31878035,
+  "image_id": 31878,
+  "answer": "black",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 32001000,
+  "image_id": 32001,
+  "answer": "cooking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32001021,
+  "image_id": 32001,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 32258000,
+  "image_id": 32258,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 32258001,
+  "image_id": 32258,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 32391000,
+  "image_id": 32391,
+  "answer": "open",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 32391002,
+  "image_id": 32391,
+  "answer": "wood",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32645003,
+  "image_id": 32645,
+  "answer": "wood",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32645006,
+  "image_id": 32645,
+  "answer": "on train",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32708000,
+  "image_id": 32708,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32708001,
+  "image_id": 32708,
+  "answer": "fruit",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32861000,
+  "image_id": 32861,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 32861002,
+  "image_id": 32861,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 32887000,
+  "image_id": 32887,
+  "answer": "skyscraper",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32887003,
+  "image_id": 32887,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32944000,
+  "image_id": 32944,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 32944001,
+  "image_id": 32944,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 33066001,
+  "image_id": 33066,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 33066002,
+  "image_id": 33066,
+  "answer": "wood",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 33270001,
+  "image_id": 33270,
+  "answer": "yellow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33270002,
+  "image_id": 33270,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33325002,
+  "image_id": 33325,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 33325003,
+  "image_id": 33325,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33377003,
+  "image_id": 33377,
+  "answer": "1",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 33377004,
+  "image_id": 33377,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33683006,
+  "image_id": 33683,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33683009,
+  "image_id": 33683,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 33697000,
+  "image_id": 33697,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 33697002,
+  "image_id": 33697,
+  "answer": "1",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 33882002,
+  "image_id": 33882,
+  "answer": "red",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 33882003,
+  "image_id": 33882,
+  "answer": "ski poles",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33924001,
+  "image_id": 33924,
+  "answer": "to go home",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33924002,
+  "image_id": 33924,
+  "answer": "suitcase",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 33979001,
+  "image_id": 33979,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 33979002,
+  "image_id": 33979,
+  "answer": "tiger",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 34167000,
+  "image_id": 34167,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34167004,
+  "image_id": 34167,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34471000,
+  "image_id": 34471,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34471002,
+  "image_id": 34471,
+  "answer": "guitar",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34500000,
+  "image_id": 34500,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34500002,
+  "image_id": 34500,
+  "answer": "baseball",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34522000,
+  "image_id": 34522,
+  "answer": "parrot",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34522001,
+  "image_id": 34522,
+  "answer": "chickens",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34869000,
+  "image_id": 34869,
+  "answer": "dinner",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 34869002,
+  "image_id": 34869,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 35266000,
+  "image_id": 35266,
+  "answer": "glass",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 35266001,
+  "image_id": 35266,
+  "answer": "indoor",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 35767001,
+  "image_id": 35767,
+  "answer": "river",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 35767002,
+  "image_id": 35767,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 35826005,
+  "image_id": 35826,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 35826008,
+  "image_id": 35826,
+  "answer": "red",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 36032005,
+  "image_id": 36032,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 36032008,
+  "image_id": 36032,
+  "answer": "10 feet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36049000,
+  "image_id": 36049,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36049001,
+  "image_id": 36049,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36051000,
+  "image_id": 36051,
+  "answer": "fast",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 36051001,
+  "image_id": 36051,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36230000,
+  "image_id": 36230,
+  "answer": "black",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 36230002,
+  "image_id": 36230,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 36414000,
+  "image_id": 36414,
+  "answer": "car",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36414002,
+  "image_id": 36414,
+  "answer": "10 years",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36450000,
+  "image_id": 36450,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36450002,
+  "image_id": 36450,
+  "answer": "thanksgiving",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36481002,
+  "image_id": 36481,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36481007,
+  "image_id": 36481,
+  "answer": "0",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 36487007,
+  "image_id": 36487,
+  "answer": "ponytail",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 36487008,
+  "image_id": 36487,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 36494000,
+  "image_id": 36494,
+  "answer": "rectangle",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36494001,
+  "image_id": 36494,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36528000,
+  "image_id": 36528,
+  "answer": "no pilot",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36528001,
+  "image_id": 36528,
+  "answer": "to airport",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36561000,
+  "image_id": 36561,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36561003,
+  "image_id": 36561,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36607004,
+  "image_id": 36607,
+  "answer": "remote",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36607007,
+  "image_id": 36607,
+  "answer": "blackberry",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36765002,
+  "image_id": 36765,
+  "answer": "10",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36765003,
+  "image_id": 36765,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36768000,
+  "image_id": 36768,
+  "answer": "tiles",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 36768001,
+  "image_id": 36768,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37119000,
+  "image_id": 37119,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37119001,
+  "image_id": 37119,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37209000,
+  "image_id": 37209,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37209001,
+  "image_id": 37209,
+  "answer": "motorcycle",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37322000,
+  "image_id": 37322,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37322002,
+  "image_id": 37322,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37354001,
+  "image_id": 37354,
+  "answer": "miami",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37354004,
+  "image_id": 37354,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37403001,
+  "image_id": 37403,
+  "answer": "fall",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37403002,
+  "image_id": 37403,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37549004,
+  "image_id": 37549,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37549008,
+  "image_id": 37549,
+  "answer": "usa",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37629011,
+  "image_id": 37629,
+  "answer": "2",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 37629014,
+  "image_id": 37629,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37655000,
+  "image_id": 37655,
+  "answer": "beer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37655002,
+  "image_id": 37655,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37670001,
+  "image_id": 37670,
+  "answer": "pink",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37670011,
+  "image_id": 37670,
+  "answer": "teddy bear",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37740001,
+  "image_id": 37740,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37740002,
+  "image_id": 37740,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 37945002,
+  "image_id": 37945,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 37945005,
+  "image_id": 37945,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38259000,
+  "image_id": 38259,
+  "answer": "rainy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38259001,
+  "image_id": 38259,
+  "answer": "indoor",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38276002,
+  "image_id": 38276,
+  "answer": "brown",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 38276020,
+  "image_id": 38276,
+  "answer": "books",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38294001,
+  "image_id": 38294,
+  "answer": "human",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38294002,
+  "image_id": 38294,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 38449000,
+  "image_id": 38449,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38449002,
+  "image_id": 38449,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 38531002,
+  "image_id": 38531,
+  "answer": "yes",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 38531005,
+  "image_id": 38531,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38709002,
+  "image_id": 38709,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38709004,
+  "image_id": 38709,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 38753001,
+  "image_id": 38753,
+  "answer": "hot dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38753002,
+  "image_id": 38753,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 38772001,
+  "image_id": 38772,
+  "answer": "trees",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38772002,
+  "image_id": 38772,
+  "answer": "wood",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 38825000,
+  "image_id": 38825,
+  "answer": "eating",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 38825002,
+  "image_id": 38825,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 38837001,
+  "image_id": 38837,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38837002,
+  "image_id": 38837,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 38892002,
+  "image_id": 38892,
+  "answer": "coloring",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 38892014,
+  "image_id": 38892,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 38963002,
+  "image_id": 38963,
+  "answer": "on counter",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 38963003,
+  "image_id": 38963,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39499000,
+  "image_id": 39499,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39499002,
+  "image_id": 39499,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39513001,
+  "image_id": 39513,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39513002,
+  "image_id": 39513,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 39630000,
+  "image_id": 39630,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 39630002,
+  "image_id": 39630,
+  "answer": "wilson",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39670000,
+  "image_id": 39670,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39670002,
+  "image_id": 39670,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39790000,
+  "image_id": 39790,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 39790002,
+  "image_id": 39790,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 39956008,
+  "image_id": 39956,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 39956009,
+  "image_id": 39956,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 40102000,
+  "image_id": 40102,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40102006,
+  "image_id": 40102,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40275000,
+  "image_id": 40275,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40275002,
+  "image_id": 40275,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40361000,
+  "image_id": 40361,
+  "answer": "10",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 40361001,
+  "image_id": 40361,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 40557000,
+  "image_id": 40557,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40557002,
+  "image_id": 40557,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 40813000,
+  "image_id": 40813,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40813002,
+  "image_id": 40813,
+  "answer": "sandals",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40821003,
+  "image_id": 40821,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 40821005,
+  "image_id": 40821,
+  "answer": "playing",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 40886001,
+  "image_id": 40886,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 40886003,
+  "image_id": 40886,
+  "answer": "sitting",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40989000,
+  "image_id": 40989,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 40989002,
+  "image_id": 40989,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 41200002,
+  "image_id": 41200,
+  "answer": "2",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 41200005,
+  "image_id": 41200,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41247001,
+  "image_id": 41247,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 41247002,
+  "image_id": 41247,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 41257000,
+  "image_id": 41257,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41257001,
+  "image_id": 41257,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41279001,
+  "image_id": 41279,
+  "answer": "coffee",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41279004,
+  "image_id": 41279,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 41300001,
+  "image_id": 41300,
+  "answer": "in background",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41300003,
+  "image_id": 41300,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 41369001,
+  "image_id": 41369,
+  "answer": "monday",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41369002,
+  "image_id": 41369,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41373000,
+  "image_id": 41373,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41373002,
+  "image_id": 41373,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41671001,
+  "image_id": 41671,
+  "answer": "on cake",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 41671002,
+  "image_id": 41671,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 42135000,
+  "image_id": 42135,
+  "answer": "afternoon",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 42135001,
+  "image_id": 42135,
+  "answer": "bird",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 42501000,
+  "image_id": 42501,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 42501002,
+  "image_id": 42501,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 42737002,
+  "image_id": 42737,
+  "answer": "wind",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 42737003,
+  "image_id": 42737,
+  "answer": "skateboarding",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 42757000,
+  "image_id": 42757,
+  "answer": "wood",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 42757002,
+  "image_id": 42757,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 42790000,
+  "image_id": 42790,
+  "answer": "keyboard",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 42790001,
+  "image_id": 42790,
+  "answer": "jake",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 42834000,
+  "image_id": 42834,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 42834002,
+  "image_id": 42834,
+  "answer": "sandwiches",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 43218003,
+  "image_id": 43218,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 43218005,
+  "image_id": 43218,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 43448002,
+  "image_id": 43448,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 43448003,
+  "image_id": 43448,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 43561000,
+  "image_id": 43561,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 43561008,
+  "image_id": 43561,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 43693001,
+  "image_id": 43693,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 43693002,
+  "image_id": 43693,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 43882000,
+  "image_id": 43882,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 43882001,
+  "image_id": 43882,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 43939001,
+  "image_id": 43939,
+  "answer": "brown",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 43939005,
+  "image_id": 43939,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 43997011,
+  "image_id": 43997,
+  "answer": "street",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 43997019,
+  "image_id": 43997,
+  "answer": "no",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 44022000,
+  "image_id": 44022,
+  "answer": "collar",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44022002,
+  "image_id": 44022,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44068000,
+  "image_id": 44068,
+  "answer": "brown",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44068001,
+  "image_id": 44068,
+  "answer": "leather",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44171000,
+  "image_id": 44171,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44171002,
+  "image_id": 44171,
+  "answer": "medium",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44250001,
+  "image_id": 44250,
+  "answer": "swimming",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44250002,
+  "image_id": 44250,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 44263000,
+  "image_id": 44263,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44263001,
+  "image_id": 44263,
+  "answer": "food",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44269000,
+  "image_id": 44269,
+  "answer": "100",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44269001,
+  "image_id": 44269,
+  "answer": "day",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44621000,
+  "image_id": 44621,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44621002,
+  "image_id": 44621,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44652002,
+  "image_id": 44652,
+  "answer": "stars",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44652003,
+  "image_id": 44652,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 44699001,
+  "image_id": 44699,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44699002,
+  "image_id": 44699,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44767000,
+  "image_id": 44767,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 44767001,
+  "image_id": 44767,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 45040004,
+  "image_id": 45040,
+  "answer": "sagittarius",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 45040006,
+  "image_id": 45040,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 45175000,
+  "image_id": 45175,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 45175003,
+  "image_id": 45175,
+  "answer": "dog",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 45435000,
+  "image_id": 45435,
+  "answer": "no one",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 45435001,
+  "image_id": 45435,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 45882000,
+  "image_id": 45882,
+  "answer": "to sleep",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 45882002,
+  "image_id": 45882,
+  "answer": "bench",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 45962000,
+  "image_id": 45962,
+  "answer": "large",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 45962001,
+  "image_id": 45962,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 46101004,
+  "image_id": 46101,
+  "answer": "golf",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46101005,
+  "image_id": 46101,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46345000,
+  "image_id": 46345,
+  "answer": "bed",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46345001,
+  "image_id": 46345,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 46405001,
+  "image_id": 46405,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46405002,
+  "image_id": 46405,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46616000,
+  "image_id": 46616,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 46616002,
+  "image_id": 46616,
+  "answer": "wine glasses",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46869000,
+  "image_id": 46869,
+  "answer": "sleeping",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46869005,
+  "image_id": 46869,
+  "answer": "brown",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 46870001,
+  "image_id": 46870,
+  "answer": "no motorcycle",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46870002,
+  "image_id": 46870,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46872001,
+  "image_id": 46872,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 46872002,
+  "image_id": 46872,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 46898002,
+  "image_id": 46898,
+  "answer": "trees",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 46898004,
+  "image_id": 46898,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 47010001,
+  "image_id": 47010,
+  "answer": "chicken",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47010004,
+  "image_id": 47010,
+  "answer": "1 inch",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47191000,
+  "image_id": 47191,
+  "answer": "skiing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47191003,
+  "image_id": 47191,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47263002,
+  "image_id": 47263,
+  "answer": "rabbit",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47263003,
+  "image_id": 47263,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47425003,
+  "image_id": 47425,
+  "answer": "towel",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47425004,
+  "image_id": 47425,
+  "answer": "tabby",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 47570001,
+  "image_id": 47570,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47570002,
+  "image_id": 47570,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47624003,
+  "image_id": 47624,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 47624006,
+  "image_id": 47624,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47718000,
+  "image_id": 47718,
+  "answer": "2010",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47718001,
+  "image_id": 47718,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 47724000,
+  "image_id": 47724,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 47724003,
+  "image_id": 47724,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 47916000,
+  "image_id": 47916,
+  "answer": "1",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 47916001,
+  "image_id": 47916,
+  "answer": "zoo",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 48153001,
+  "image_id": 48153,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 48153002,
+  "image_id": 48153,
+  "answer": "jeans",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 48281000,
+  "image_id": 48281,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 48281002,
+  "image_id": 48281,
+  "answer": "in hand",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 48554000,
+  "image_id": 48554,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 48554002,
+  "image_id": 48554,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 48850000,
+  "image_id": 48850,
+  "answer": "paper",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 48850002,
+  "image_id": 48850,
+  "answer": "toys",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 48917000,
+  "image_id": 48917,
+  "answer": "storm",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 48917001,
+  "image_id": 48917,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 49327000,
+  "image_id": 49327,
+  "answer": "concrete",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 49327002,
+  "image_id": 49327,
+  "answer": "car",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 49473004,
+  "image_id": 49473,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 49473005,
+  "image_id": 49473,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 49567001,
+  "image_id": 49567,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 49567002,
+  "image_id": 49567,
+  "answer": "1",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 49667001,
+  "image_id": 49667,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 49667002,
+  "image_id": 49667,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 49682000,
+  "image_id": 49682,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 49682001,
+  "image_id": 49682,
+  "answer": "shelter",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 49891000,
+  "image_id": 49891,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 49891001,
+  "image_id": 49891,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 49942000,
+  "image_id": 49942,
+  "answer": "umbrella",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 49942002,
+  "image_id": 49942,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50054000,
+  "image_id": 50054,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50054002,
+  "image_id": 50054,
+  "answer": "office",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50124017,
+  "image_id": 50124,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50124021,
+  "image_id": 50124,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 50165000,
+  "image_id": 50165,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50165003,
+  "image_id": 50165,
+  "answer": "storage",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50352000,
+  "image_id": 50352,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50352001,
+  "image_id": 50352,
+  "answer": "pink",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50407000,
+  "image_id": 50407,
+  "answer": "cooking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50407002,
+  "image_id": 50407,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50422001,
+  "image_id": 50422,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 50422003,
+  "image_id": 50422,
+  "answer": "fork",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50496001,
+  "image_id": 50496,
+  "answer": "summer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50496002,
+  "image_id": 50496,
+  "answer": "yellow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50627000,
+  "image_id": 50627,
+  "answer": "jason",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50627003,
+  "image_id": 50627,
+  "answer": "on plane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 50753000,
+  "image_id": 50753,
+  "answer": "kitchen",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50753002,
+  "image_id": 50753,
+  "answer": "10",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 50962000,
+  "image_id": 50962,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 50962003,
+  "image_id": 50962,
+  "answer": "engine",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 51174000,
+  "image_id": 51174,
+  "answer": "grass",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51174001,
+  "image_id": 51174,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51181001,
+  "image_id": 51181,
+  "answer": "yellow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51181002,
+  "image_id": 51181,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 51277000,
+  "image_id": 51277,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51277001,
+  "image_id": 51277,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51326000,
+  "image_id": 51326,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51326001,
+  "image_id": 51326,
+  "answer": "face",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51339001,
+  "image_id": 51339,
+  "answer": "up",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 51339003,
+  "image_id": 51339,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 51495001,
+  "image_id": 51495,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51495003,
+  "image_id": 51495,
+  "answer": "mountain",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 51984000,
+  "image_id": 51984,
+  "answer": "left",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 51984001,
+  "image_id": 51984,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52147000,
+  "image_id": 52147,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52147001,
+  "image_id": 52147,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52435006,
+  "image_id": 52435,
+  "answer": "dirty",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 52435007,
+  "image_id": 52435,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 52575000,
+  "image_id": 52575,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52575003,
+  "image_id": 52575,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52624000,
+  "image_id": 52624,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52624001,
+  "image_id": 52624,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 52759001,
+  "image_id": 52759,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 52759002,
+  "image_id": 52759,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52790001,
+  "image_id": 52790,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52790002,
+  "image_id": 52790,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 52871001,
+  "image_id": 52871,
+  "answer": "0",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 52871003,
+  "image_id": 52871,
+  "answer": "concrete",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52936000,
+  "image_id": 52936,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52936003,
+  "image_id": 52936,
+  "answer": "tennis racket",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52949001,
+  "image_id": 52949,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 52949002,
+  "image_id": 52949,
+  "answer": "4",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 52982000,
+  "image_id": 52982,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 52982001,
+  "image_id": 52982,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 53016000,
+  "image_id": 53016,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 53016003,
+  "image_id": 53016,
+  "answer": "pine",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53364001,
+  "image_id": 53364,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53364002,
+  "image_id": 53364,
+  "answer": "beijing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53420000,
+  "image_id": 53420,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 53420005,
+  "image_id": 53420,
+  "answer": "blue",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 53450002,
+  "image_id": 53450,
+  "answer": "house",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53450004,
+  "image_id": 53450,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53484000,
+  "image_id": 53484,
+  "answer": "gray",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53484002,
+  "image_id": 53484,
+  "answer": "pitching",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53626000,
+  "image_id": 53626,
+  "answer": "goggles",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 53626002,
+  "image_id": 53626,
+  "answer": "man",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53952007,
+  "image_id": 53952,
+  "answer": "200",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 53952021,
+  "image_id": 53952,
+  "answer": "hot dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 53958001,
+  "image_id": 53958,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 53958002,
+  "image_id": 53958,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54092004,
+  "image_id": 54092,
+  "answer": "banana",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54092011,
+  "image_id": 54092,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54164001,
+  "image_id": 54164,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54164003,
+  "image_id": 54164,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54204004,
+  "image_id": 54204,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54204005,
+  "image_id": 54204,
+  "answer": "transport",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54277001,
+  "image_id": 54277,
+  "answer": "table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54277003,
+  "image_id": 54277,
+  "answer": "summer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54337002,
+  "image_id": 54337,
+  "answer": "none",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 54337003,
+  "image_id": 54337,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54485000,
+  "image_id": 54485,
+  "answer": "poster",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54485001,
+  "image_id": 54485,
+  "answer": "beach",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54527001,
+  "image_id": 54527,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54527002,
+  "image_id": 54527,
+  "answer": "i love you",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54605000,
+  "image_id": 54605,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54605002,
+  "image_id": 54605,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54618001,
+  "image_id": 54618,
+  "answer": "no",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 54618002,
+  "image_id": 54618,
+  "answer": "right",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 54627003,
+  "image_id": 54627,
+  "answer": "cat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54627021,
+  "image_id": 54627,
+  "answer": "dogs",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54671006,
+  "image_id": 54671,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54671008,
+  "image_id": 54671,
+  "answer": "airplane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54683000,
+  "image_id": 54683,
+  "answer": "pizza",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54683001,
+  "image_id": 54683,
+  "answer": "pizza",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54712000,
+  "image_id": 54712,
+  "answer": "sunny",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 54712002,
+  "image_id": 54712,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 54955000,
+  "image_id": 54955,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 54955001,
+  "image_id": 54955,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 55167000,
+  "image_id": 55167,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 55167001,
+  "image_id": 55167,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 55375001,
+  "image_id": 55375,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 55375002,
+  "image_id": 55375,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 55524000,
+  "image_id": 55524,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 55524002,
+  "image_id": 55524,
+  "answer": "wood",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 55950001,
+  "image_id": 55950,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 55950002,
+  "image_id": 55950,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56091005,
+  "image_id": 56091,
+  "answer": "building",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56091007,
+  "image_id": 56091,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 56129000,
+  "image_id": 56129,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56129003,
+  "image_id": 56129,
+  "answer": "brown",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56160000,
+  "image_id": 56160,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56160003,
+  "image_id": 56160,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56187002,
+  "image_id": 56187,
+  "answer": "flying plane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56187005,
+  "image_id": 56187,
+  "answer": "0",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 56288001,
+  "image_id": 56288,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56288007,
+  "image_id": 56288,
+  "answer": "carrots",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56302002,
+  "image_id": 56302,
+  "answer": "boston red sox",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56302004,
+  "image_id": 56302,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56433001,
+  "image_id": 56433,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56433002,
+  "image_id": 56433,
+  "answer": "laughing",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56455000,
+  "image_id": 56455,
+  "answer": "stripes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56455002,
+  "image_id": 56455,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 56541000,
+  "image_id": 56541,
+  "answer": "it's a costume",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56541002,
+  "image_id": 56541,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56865000,
+  "image_id": 56865,
+  "answer": "mask",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56865001,
+  "image_id": 56865,
+  "answer": "girl",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56988000,
+  "image_id": 56988,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 56988002,
+  "image_id": 56988,
+  "answer": "portable",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57072000,
+  "image_id": 57072,
+  "answer": "chef's",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57072002,
+  "image_id": 57072,
+  "answer": "table",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 57194000,
+  "image_id": 57194,
+  "answer": "onion",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57194002,
+  "image_id": 57194,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57232000,
+  "image_id": 57232,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57232001,
+  "image_id": 57232,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 57265002,
+  "image_id": 57265,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 57265003,
+  "image_id": 57265,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 57460001,
+  "image_id": 57460,
+  "answer": "none",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 57460002,
+  "image_id": 57460,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57495000,
+  "image_id": 57495,
+  "answer": "stone",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57495001,
+  "image_id": 57495,
+  "answer": "snow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57542001,
+  "image_id": 57542,
+  "answer": "knife",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57542004,
+  "image_id": 57542,
+  "answer": "table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57760000,
+  "image_id": 57760,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 57760001,
+  "image_id": 57760,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 57812000,
+  "image_id": 57812,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 57812004,
+  "image_id": 57812,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 57878001,
+  "image_id": 57878,
+  "answer": "from store",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57878008,
+  "image_id": 57878,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57879001,
+  "image_id": 57879,
+  "answer": "yellow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57879002,
+  "image_id": 57879,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 57936000,
+  "image_id": 57936,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 57936002,
+  "image_id": 57936,
+  "answer": "brick",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 58006007,
+  "image_id": 58006,
+  "answer": "plane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58006008,
+  "image_id": 58006,
+  "answer": "florida",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58070000,
+  "image_id": 58070,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58070003,
+  "image_id": 58070,
+  "answer": "eating",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58079000,
+  "image_id": 58079,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 58079001,
+  "image_id": 58079,
+  "answer": "sink",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 58174000,
+  "image_id": 58174,
+  "answer": "english",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 58174002,
+  "image_id": 58174,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58194006,
+  "image_id": 58194,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58194013,
+  "image_id": 58194,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58225001,
+  "image_id": 58225,
+  "answer": "zoo",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58225002,
+  "image_id": 58225,
+  "answer": "grass",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58254000,
+  "image_id": 58254,
+  "answer": "toilet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58254002,
+  "image_id": 58254,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 58350000,
+  "image_id": 58350,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 58350001,
+  "image_id": 58350,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58462006,
+  "image_id": 58462,
+  "answer": "beer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58462008,
+  "image_id": 58462,
+  "answer": "beer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58651000,
+  "image_id": 58651,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 58651001,
+  "image_id": 58651,
+  "answer": "power",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 59000000,
+  "image_id": 59000,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 59000001,
+  "image_id": 59000,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 59152000,
+  "image_id": 59152,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 59152002,
+  "image_id": 59152,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 59393000,
+  "image_id": 59393,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 59393001,
+  "image_id": 59393,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 59532001,
+  "image_id": 59532,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 59532002,
+  "image_id": 59532,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 60069002,
+  "image_id": 60069,
+  "answer": "walking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60069003,
+  "image_id": 60069,
+  "answer": "phone",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60213000,
+  "image_id": 60213,
+  "answer": "flowers",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 60213001,
+  "image_id": 60213,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60467001,
+  "image_id": 60467,
+  "answer": "pepper",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60467002,
+  "image_id": 60467,
+  "answer": "ham",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60596003,
+  "image_id": 60596,
+  "answer": "beer",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 60596014,
+  "image_id": 60596,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 60704001,
+  "image_id": 60704,
+  "answer": "1000",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60704002,
+  "image_id": 60704,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60856001,
+  "image_id": 60856,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 60856002,
+  "image_id": 60856,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60886001,
+  "image_id": 60886,
+  "answer": "green",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 60886004,
+  "image_id": 60886,
+  "answer": "ski resort",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60992001,
+  "image_id": 60992,
+  "answer": "dole",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 60992003,
+  "image_id": 60992,
+  "answer": "broadway",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61025000,
+  "image_id": 61025,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61025002,
+  "image_id": 61025,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 61315001,
+  "image_id": 61315,
+  "answer": "kite",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61315002,
+  "image_id": 61315,
+  "answer": "ladder",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61503001,
+  "image_id": 61503,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 61503002,
+  "image_id": 61503,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61603000,
+  "image_id": 61603,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61603002,
+  "image_id": 61603,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61720001,
+  "image_id": 61720,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 61720004,
+  "image_id": 61720,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61773006,
+  "image_id": 61773,
+  "answer": "old",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 61773007,
+  "image_id": 61773,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 61897000,
+  "image_id": 61897,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 61897001,
+  "image_id": 61897,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 61997000,
+  "image_id": 61997,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 61997001,
+  "image_id": 61997,
+  "answer": "playing tennis",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 62060000,
+  "image_id": 62060,
+  "answer": "10",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 62060001,
+  "image_id": 62060,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 62151000,
+  "image_id": 62151,
+  "answer": "1",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 62151002,
+  "image_id": 62151,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 62554000,
+  "image_id": 62554,
+  "answer": "left",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 62554002,
+  "image_id": 62554,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 62889000,
+  "image_id": 62889,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 62889002,
+  "image_id": 62889,
+  "answer": "trees",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 63549000,
+  "image_id": 63549,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 63549001,
+  "image_id": 63549,
+  "answer": "winter",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 63740004,
+  "image_id": 63740,
+  "answer": "desktop",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 63740005,
+  "image_id": 63740,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 63934000,
+  "image_id": 63934,
+  "answer": "horse",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 63934002,
+  "image_id": 63934,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 64121001,
+  "image_id": 64121,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64121002,
+  "image_id": 64121,
+  "answer": "store",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64136004,
+  "image_id": 64136,
+  "answer": "yellow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64136005,
+  "image_id": 64136,
+  "answer": "0",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 64150000,
+  "image_id": 64150,
+  "answer": "time",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64150002,
+  "image_id": 64150,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 64157000,
+  "image_id": 64157,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64157004,
+  "image_id": 64157,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 64399000,
+  "image_id": 64399,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64399001,
+  "image_id": 64399,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64409001,
+  "image_id": 64409,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64409003,
+  "image_id": 64409,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 64574000,
+  "image_id": 64574,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64574001,
+  "image_id": 64574,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64629001,
+  "image_id": 64629,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64629002,
+  "image_id": 64629,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64736000,
+  "image_id": 64736,
+  "answer": "lemon",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64736001,
+  "image_id": 64736,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64779000,
+  "image_id": 64779,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 64779002,
+  "image_id": 64779,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 64822000,
+  "image_id": 64822,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 64822001,
+  "image_id": 64822,
+  "answer": "chair",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 65024001,
+  "image_id": 65024,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 65024002,
+  "image_id": 65024,
+  "answer": "bamboo",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 65267003,
+  "image_id": 65267,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 65267004,
+  "image_id": 65267,
+  "answer": "oak",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 65306000,
+  "image_id": 65306,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 65306001,
+  "image_id": 65306,
+  "answer": "123",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 66046000,
+  "image_id": 66046,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 66046002,
+  "image_id": 66046,
+  "answer": "black",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 66135002,
+  "image_id": 66135,
+  "answer": "100",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 66135006,
+  "image_id": 66135,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 66263000,
+  "image_id": 66263,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 66263001,
+  "image_id": 66263,
+  "answer": "rocky",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 66485001,
+  "image_id": 66485,
+  "answer": "woman",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 66485002,
+  "image_id": 66485,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 66675001,
+  "image_id": 66675,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 66675004,
+  "image_id": 66675,
+  "answer": "stripes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 66717000,
+  "image_id": 66717,
+  "answer": "opened",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 66717002,
+  "image_id": 66717,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 67042000,
+  "image_id": 67042,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67042001,
+  "image_id": 67042,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 67156002,
+  "image_id": 67156,
+  "answer": "food",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67156004,
+  "image_id": 67156,
+  "answer": "cooking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67178000,
+  "image_id": 67178,
+  "answer": "12",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67178001,
+  "image_id": 67178,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67208000,
+  "image_id": 67208,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67208002,
+  "image_id": 67208,
+  "answer": "cat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67412000,
+  "image_id": 67412,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67412004,
+  "image_id": 67412,
+  "answer": "backpack",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 67616000,
+  "image_id": 67616,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67616008,
+  "image_id": 67616,
+  "answer": "usa and canada",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67660000,
+  "image_id": 67660,
+  "answer": "guitar",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67660001,
+  "image_id": 67660,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 67886014,
+  "image_id": 67886,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 67886019,
+  "image_id": 67886,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68005019,
+  "image_id": 68005,
+  "answer": "poodle",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68005027,
+  "image_id": 68005,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 68128000,
+  "image_id": 68128,
+  "answer": "behind giraffe",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68128002,
+  "image_id": 68128,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68205001,
+  "image_id": 68205,
+  "answer": "indoor",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 68205002,
+  "image_id": 68205,
+  "answer": "20",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 68217000,
+  "image_id": 68217,
+  "answer": "blue and white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68217001,
+  "image_id": 68217,
+  "answer": "passengers",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 68257000,
+  "image_id": 68257,
+  "answer": "skateboarding",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68257002,
+  "image_id": 68257,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68396000,
+  "image_id": 68396,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68396001,
+  "image_id": 68396,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68409000,
+  "image_id": 68409,
+  "answer": "right",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68409002,
+  "image_id": 68409,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68525003,
+  "image_id": 68525,
+  "answer": "cushions",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68525004,
+  "image_id": 68525,
+  "answer": "skiing",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 68771000,
+  "image_id": 68771,
+  "answer": "brown",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 68771002,
+  "image_id": 68771,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68933000,
+  "image_id": 68933,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 68933001,
+  "image_id": 68933,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68950000,
+  "image_id": 68950,
+  "answer": "wind",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 68950001,
+  "image_id": 68950,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 68993000,
+  "image_id": 68993,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 68993001,
+  "image_id": 68993,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 69213000,
+  "image_id": 69213,
+  "answer": "plane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 69213001,
+  "image_id": 69213,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 69223000,
+  "image_id": 69223,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 69223002,
+  "image_id": 69223,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 69356000,
+  "image_id": 69356,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 69356003,
+  "image_id": 69356,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 69494001,
+  "image_id": 69494,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 69494002,
+  "image_id": 69494,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 69906002,
+  "image_id": 69906,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 69906003,
+  "image_id": 69906,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 69969001,
+  "image_id": 69969,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 69969002,
+  "image_id": 69969,
+  "answer": "chairs",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70187001,
+  "image_id": 70187,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 70187007,
+  "image_id": 70187,
+  "answer": "hay",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70334001,
+  "image_id": 70334,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 70334002,
+  "image_id": 70334,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70460000,
+  "image_id": 70460,
+  "answer": "10",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70460002,
+  "image_id": 70460,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70471000,
+  "image_id": 70471,
+  "answer": "eating",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70471003,
+  "image_id": 70471,
+  "answer": "brown",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 70657000,
+  "image_id": 70657,
+  "answer": "cheese",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70657007,
+  "image_id": 70657,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 70685001,
+  "image_id": 70685,
+  "answer": "dogs",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70685002,
+  "image_id": 70685,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70865000,
+  "image_id": 70865,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 70865004,
+  "image_id": 70865,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 70896003,
+  "image_id": 70896,
+  "answer": "walking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70896004,
+  "image_id": 70896,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70945002,
+  "image_id": 70945,
+  "answer": "surfer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70945004,
+  "image_id": 70945,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 70987001,
+  "image_id": 70987,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 70987003,
+  "image_id": 70987,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71027000,
+  "image_id": 71027,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71027004,
+  "image_id": 71027,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71136002,
+  "image_id": 71136,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71136007,
+  "image_id": 71136,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71145000,
+  "image_id": 71145,
+  "answer": "sitting",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71145002,
+  "image_id": 71145,
+  "answer": "bathroom",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71239000,
+  "image_id": 71239,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71239001,
+  "image_id": 71239,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71283000,
+  "image_id": 71283,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71283002,
+  "image_id": 71283,
+  "answer": "roof",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71357000,
+  "image_id": 71357,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71357001,
+  "image_id": 71357,
+  "answer": "between people",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71618003,
+  "image_id": 71618,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71618005,
+  "image_id": 71618,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71673000,
+  "image_id": 71673,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71673001,
+  "image_id": 71673,
+  "answer": "green",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 71815002,
+  "image_id": 71815,
+  "answer": "airplane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71815004,
+  "image_id": 71815,
+  "answer": "www.royalairways.com",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71826001,
+  "image_id": 71826,
+  "answer": "milk",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71826003,
+  "image_id": 71826,
+  "answer": "coffee",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71877000,
+  "image_id": 71877,
+  "answer": "herding",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 71877001,
+  "image_id": 71877,
+  "answer": "grass",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 72004001,
+  "image_id": 72004,
+  "answer": "cake",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 72004002,
+  "image_id": 72004,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 72020000,
+  "image_id": 72020,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 72020002,
+  "image_id": 72020,
+  "answer": "on sink",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 72024001,
+  "image_id": 72024,
+  "answer": "shallow",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 72024002,
+  "image_id": 72024,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 72776001,
+  "image_id": 72776,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 72776003,
+  "image_id": 72776,
+  "answer": "outside",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 72811000,
+  "image_id": 72811,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 72811002,
+  "image_id": 72811,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 73045000,
+  "image_id": 73045,
+  "answer": "euros",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73045004,
+  "image_id": 73045,
+  "answer": "banana",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73153000,
+  "image_id": 73153,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73153001,
+  "image_id": 73153,
+  "answer": "people",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73182000,
+  "image_id": 73182,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 73182003,
+  "image_id": 73182,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 73278000,
+  "image_id": 73278,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73278004,
+  "image_id": 73278,
+  "answer": "female",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73453000,
+  "image_id": 73453,
+  "answer": "on table",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 73453001,
+  "image_id": 73453,
+  "answer": "stripes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73533000,
+  "image_id": 73533,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73533001,
+  "image_id": 73533,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73622000,
+  "image_id": 73622,
+  "answer": "work",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73622003,
+  "image_id": 73622,
+  "answer": "baseball",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73668000,
+  "image_id": 73668,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73668001,
+  "image_id": 73668,
+  "answer": "eating",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73830002,
+  "image_id": 73830,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 73830003,
+  "image_id": 73830,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 73927001,
+  "image_id": 73927,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 73927002,
+  "image_id": 73927,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 74058001,
+  "image_id": 74058,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 74058002,
+  "image_id": 74058,
+  "answer": "boots",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 74268001,
+  "image_id": 74268,
+  "answer": "table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 74268002,
+  "image_id": 74268,
+  "answer": "on table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 74331000,
+  "image_id": 74331,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 74331002,
+  "image_id": 74331,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 74430000,
+  "image_id": 74430,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 74430002,
+  "image_id": 74430,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 74591000,
+  "image_id": 74591,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 74591001,
+  "image_id": 74591,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 75412000,
+  "image_id": 75412,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 75412001,
+  "image_id": 75412,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 75456001,
+  "image_id": 75456,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 75456002,
+  "image_id": 75456,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 75636002,
+  "image_id": 75636,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 75636004,
+  "image_id": 75636,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 75673001,
+  "image_id": 75673,
+  "answer": "forest",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 75673004,
+  "image_id": 75673,
+  "answer": "eating",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 75719001,
+  "image_id": 75719,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 75719002,
+  "image_id": 75719,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 76384011,
+  "image_id": 76384,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76384019,
+  "image_id": 76384,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 76454001,
+  "image_id": 76454,
+  "answer": "mexico",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76454002,
+  "image_id": 76454,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 76525000,
+  "image_id": 76525,
+  "answer": "not hot",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76525001,
+  "image_id": 76525,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76588000,
+  "image_id": 76588,
+  "answer": "sitting",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 76588002,
+  "image_id": 76588,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76619001,
+  "image_id": 76619,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76619002,
+  "image_id": 76619,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 76657000,
+  "image_id": 76657,
+  "answer": "on wall",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76657001,
+  "image_id": 76657,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76822002,
+  "image_id": 76822,
+  "answer": "skateboarding",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76822003,
+  "image_id": 76822,
+  "answer": "skateboard",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76916000,
+  "image_id": 76916,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76916002,
+  "image_id": 76916,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 77050000,
+  "image_id": 77050,
+  "answer": "stripes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 77050002,
+  "image_id": 77050,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 77473001,
+  "image_id": 77473,
+  "answer": "bus",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 77473002,
+  "image_id": 77473,
+  "answer": "safety",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 77595001,
+  "image_id": 77595,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 77595002,
+  "image_id": 77595,
+  "answer": "striped",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 77792003,
+  "image_id": 77792,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 77792005,
+  "image_id": 77792,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 77951000,
+  "image_id": 77951,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 77951002,
+  "image_id": 77951,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 78061002,
+  "image_id": 78061,
+  "answer": "a",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78061003,
+  "image_id": 78061,
+  "answer": "skiing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78176000,
+  "image_id": 78176,
+  "answer": "12:00",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78176004,
+  "image_id": 78176,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78194004,
+  "image_id": 78194,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 78194005,
+  "image_id": 78194,
+  "answer": "right",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78313000,
+  "image_id": 78313,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78313001,
+  "image_id": 78313,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 78371000,
+  "image_id": 78371,
+  "answer": "silver",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 78371003,
+  "image_id": 78371,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78488001,
+  "image_id": 78488,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78488002,
+  "image_id": 78488,
+  "answer": "tree",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78638001,
+  "image_id": 78638,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78638003,
+  "image_id": 78638,
+  "answer": "on table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78703000,
+  "image_id": 78703,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78703001,
+  "image_id": 78703,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78741000,
+  "image_id": 78741,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78741002,
+  "image_id": 78741,
+  "answer": "tv",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78771000,
+  "image_id": 78771,
+  "answer": "green",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 78771001,
+  "image_id": 78771,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78823001,
+  "image_id": 78823,
+  "answer": "collar",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78823002,
+  "image_id": 78823,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78858003,
+  "image_id": 78858,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78858008,
+  "image_id": 78858,
+  "answer": "cheese",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78941000,
+  "image_id": 78941,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 78941001,
+  "image_id": 78941,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 79031000,
+  "image_id": 79031,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 79031002,
+  "image_id": 79031,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 79229014,
+  "image_id": 79229,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 79229030,
+  "image_id": 79229,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 79331000,
+  "image_id": 79331,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 79331001,
+  "image_id": 79331,
+  "answer": "12345678",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 79408001,
+  "image_id": 79408,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 79408002,
+  "image_id": 79408,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 79446001,
+  "image_id": 79446,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 79446002,
+  "image_id": 79446,
+  "answer": "toilet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 79565000,
+  "image_id": 79565,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 79565001,
+  "image_id": 79565,
+  "answer": "left",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 79689001,
+  "image_id": 79689,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 79689005,
+  "image_id": 79689,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 80163000,
+  "image_id": 80163,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 80163002,
+  "image_id": 80163,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 80757000,
+  "image_id": 80757,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 80757003,
+  "image_id": 80757,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 80895000,
+  "image_id": 80895,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 80895002,
+  "image_id": 80895,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81054000,
+  "image_id": 81054,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 81054001,
+  "image_id": 81054,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81070001,
+  "image_id": 81070,
+  "answer": "birthday",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81070002,
+  "image_id": 81070,
+  "answer": "apples",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81248000,
+  "image_id": 81248,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81248005,
+  "image_id": 81248,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81394000,
+  "image_id": 81394,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 81394002,
+  "image_id": 81394,
+  "answer": "up",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81505000,
+  "image_id": 81505,
+  "answer": "sunny",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 81505003,
+  "image_id": 81505,
+  "answer": "pacific",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 81782001,
+  "image_id": 81782,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 81782003,
+  "image_id": 81782,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 81943000,
+  "image_id": 81943,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 81943001,
+  "image_id": 81943,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 82021001,
+  "image_id": 82021,
+  "answer": "gull",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82021002,
+  "image_id": 82021,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 82061001,
+  "image_id": 82061,
+  "answer": "on",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82061002,
+  "image_id": 82061,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82174000,
+  "image_id": 82174,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 82174001,
+  "image_id": 82174,
+  "answer": "on wall",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82396000,
+  "image_id": 82396,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 82396001,
+  "image_id": 82396,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82449001,
+  "image_id": 82449,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 82449002,
+  "image_id": 82449,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 82465002,
+  "image_id": 82465,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 82465003,
+  "image_id": 82465,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82468002,
+  "image_id": 82468,
+  "answer": "boat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82468004,
+  "image_id": 82468,
+  "answer": "sandwiches",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82815001,
+  "image_id": 82815,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82815002,
+  "image_id": 82815,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 82940000,
+  "image_id": 82940,
+  "answer": "hats",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82940004,
+  "image_id": 82940,
+  "answer": "elephant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82986004,
+  "image_id": 82986,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 82986006,
+  "image_id": 82986,
+  "answer": "kitchen",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 82994000,
+  "image_id": 82994,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 82994001,
+  "image_id": 82994,
+  "answer": "airbus",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83049000,
+  "image_id": 83049,
+  "answer": "hat",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 83049005,
+  "image_id": 83049,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83113000,
+  "image_id": 83113,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83113002,
+  "image_id": 83113,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83142002,
+  "image_id": 83142,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 83142003,
+  "image_id": 83142,
+  "answer": "crossing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83161000,
+  "image_id": 83161,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83161001,
+  "image_id": 83161,
+  "answer": "lettuce",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83172001,
+  "image_id": 83172,
+  "answer": "ford",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83172002,
+  "image_id": 83172,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 83364001,
+  "image_id": 83364,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 83364002,
+  "image_id": 83364,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83510002,
+  "image_id": 83510,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 83510003,
+  "image_id": 83510,
+  "answer": "buddy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83573000,
+  "image_id": 83573,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 83573002,
+  "image_id": 83573,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 83602000,
+  "image_id": 83602,
+  "answer": "no train",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83602003,
+  "image_id": 83602,
+  "answer": "no train",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83925000,
+  "image_id": 83925,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 83925001,
+  "image_id": 83925,
+  "answer": "10",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 84168000,
+  "image_id": 84168,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 84168001,
+  "image_id": 84168,
+  "answer": "street",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 84431001,
+  "image_id": 84431,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 84431002,
+  "image_id": 84431,
+  "answer": "pepperoni",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 84492002,
+  "image_id": 84492,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 84492003,
+  "image_id": 84492,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 84530001,
+  "image_id": 84530,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 84530005,
+  "image_id": 84530,
+  "answer": "tree",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 84870002,
+  "image_id": 84870,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 84870006,
+  "image_id": 84870,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85029001,
+  "image_id": 85029,
+  "answer": "banana",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 85029002,
+  "image_id": 85029,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85101000,
+  "image_id": 85101,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 85101008,
+  "image_id": 85101,
+  "answer": "1",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 85157000,
+  "image_id": 85157,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85157001,
+  "image_id": 85157,
+  "answer": "wood",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 85162004,
+  "image_id": 85162,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 85162006,
+  "image_id": 85162,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85328001,
+  "image_id": 85328,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85328002,
+  "image_id": 85328,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 85338000,
+  "image_id": 85338,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 85338003,
+  "image_id": 85338,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85543001,
+  "image_id": 85543,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 85543003,
+  "image_id": 85543,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85629001,
+  "image_id": 85629,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85629002,
+  "image_id": 85629,
+  "answer": "plane",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 85674001,
+  "image_id": 85674,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85674002,
+  "image_id": 85674,
+  "answer": "tennis balls",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 85826003,
+  "image_id": 85826,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 85826007,
+  "image_id": 85826,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85944000,
+  "image_id": 85944,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 85944002,
+  "image_id": 85944,
+  "answer": "pouring beer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 86125001,
+  "image_id": 86125,
+  "answer": "elephant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 86125002,
+  "image_id": 86125,
+  "answer": "no",
+  "accuracy": 0.8999999999999998
+ },
+ {
+  "question_id": 86220000,
+  "image_id": 86220,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 86220003,
+  "image_id": 86220,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 86323000,
+  "image_id": 86323,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 86323004,
+  "image_id": 86323,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 86602001,
+  "image_id": 86602,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 86602002,
+  "image_id": 86602,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 86625000,
+  "image_id": 86625,
+  "answer": "man",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 86625002,
+  "image_id": 86625,
+  "answer": "window",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 86840000,
+  "image_id": 86840,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 86840001,
+  "image_id": 86840,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 87144000,
+  "image_id": 87144,
+  "answer": "car",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 87144002,
+  "image_id": 87144,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 87156001,
+  "image_id": 87156,
+  "answer": "pink",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 87156003,
+  "image_id": 87156,
+  "answer": "summer",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 87356001,
+  "image_id": 87356,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 87356003,
+  "image_id": 87356,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 87364000,
+  "image_id": 87364,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 87364001,
+  "image_id": 87364,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 87581000,
+  "image_id": 87581,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 87581005,
+  "image_id": 87581,
+  "answer": "surfboard",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 87811002,
+  "image_id": 87811,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 87811003,
+  "image_id": 87811,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 87998001,
+  "image_id": 87998,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 87998003,
+  "image_id": 87998,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 88102000,
+  "image_id": 88102,
+  "answer": "black and white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 88102002,
+  "image_id": 88102,
+  "answer": "horseback riding",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88183004,
+  "image_id": 88183,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 88183006,
+  "image_id": 88183,
+  "answer": "wood",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88244000,
+  "image_id": 88244,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88244002,
+  "image_id": 88244,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 88436000,
+  "image_id": 88436,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88436002,
+  "image_id": 88436,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88634000,
+  "image_id": 88634,
+  "answer": "kitchen",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 88634002,
+  "image_id": 88634,
+  "answer": "white",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 88640000,
+  "image_id": 88640,
+  "answer": "knife",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88640001,
+  "image_id": 88640,
+  "answer": "nike and adi",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88815000,
+  "image_id": 88815,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88815001,
+  "image_id": 88815,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 88846003,
+  "image_id": 88846,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 88846005,
+  "image_id": 88846,
+  "answer": "people",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89062000,
+  "image_id": 89062,
+  "answer": "kite",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89062003,
+  "image_id": 89062,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 89071002,
+  "image_id": 89071,
+  "answer": "red",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89071005,
+  "image_id": 89071,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89109001,
+  "image_id": 89109,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89109005,
+  "image_id": 89109,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89405000,
+  "image_id": 89405,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89405004,
+  "image_id": 89405,
+  "answer": "pink",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89503000,
+  "image_id": 89503,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89503003,
+  "image_id": 89503,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89541000,
+  "image_id": 89541,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89541003,
+  "image_id": 89541,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89668001,
+  "image_id": 89668,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89668002,
+  "image_id": 89668,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89670000,
+  "image_id": 89670,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89670001,
+  "image_id": 89670,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89765001,
+  "image_id": 89765,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89765003,
+  "image_id": 89765,
+  "answer": "gas",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89884000,
+  "image_id": 89884,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 89884002,
+  "image_id": 89884,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 90020002,
+  "image_id": 90020,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 90020009,
+  "image_id": 90020,
+  "answer": "usa",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 90040001,
+  "image_id": 90040,
+  "answer": "motorcycle shop",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 90040010,
+  "image_id": 90040,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 90138003,
+  "image_id": 90138,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 90138004,
+  "image_id": 90138,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 90367000,
+  "image_id": 90367,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 90367002,
+  "image_id": 90367,
+  "answer": "books",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 90373012,
+  "image_id": 90373,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 90373015,
+  "image_id": 90373,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 90560000,
+  "image_id": 90560,
+  "answer": "gray",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 90560001,
+  "image_id": 90560,
+  "answer": "left",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 90793002,
+  "image_id": 90793,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 90793005,
+  "image_id": 90793,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 90802001,
+  "image_id": 90802,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 90802003,
+  "image_id": 90802,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 91105001,
+  "image_id": 91105,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91105002,
+  "image_id": 91105,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 91236007,
+  "image_id": 91236,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91236011,
+  "image_id": 91236,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91267001,
+  "image_id": 91267,
+  "answer": "park",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91267002,
+  "image_id": 91267,
+  "answer": "concrete",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91500002,
+  "image_id": 91500,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 91500006,
+  "image_id": 91500,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91615002,
+  "image_id": 91615,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91615003,
+  "image_id": 91615,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91654001,
+  "image_id": 91654,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 91654002,
+  "image_id": 91654,
+  "answer": "southern",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91719000,
+  "image_id": 91719,
+  "answer": "chickens",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91719002,
+  "image_id": 91719,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91849001,
+  "image_id": 91849,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91849002,
+  "image_id": 91849,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 91954000,
+  "image_id": 91954,
+  "answer": "wood",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 91954001,
+  "image_id": 91954,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92020001,
+  "image_id": 92020,
+  "answer": "poodle",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92020002,
+  "image_id": 92020,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92059000,
+  "image_id": 92059,
+  "answer": "knife",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92059002,
+  "image_id": 92059,
+  "answer": "orange",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92107001,
+  "image_id": 92107,
+  "answer": "carrots",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92107002,
+  "image_id": 92107,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92202002,
+  "image_id": 92202,
+  "answer": "bench",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92202007,
+  "image_id": 92202,
+  "answer": "bird",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92514001,
+  "image_id": 92514,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92514002,
+  "image_id": 92514,
+  "answer": "microwave",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92554001,
+  "image_id": 92554,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92554004,
+  "image_id": 92554,
+  "answer": "english",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92602000,
+  "image_id": 92602,
+  "answer": "3",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 92602002,
+  "image_id": 92602,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92604001,
+  "image_id": 92604,
+  "answer": "no sign",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92604002,
+  "image_id": 92604,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 92624001,
+  "image_id": 92624,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92624002,
+  "image_id": 92624,
+  "answer": "yes",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 92679001,
+  "image_id": 92679,
+  "answer": "microwave",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92679002,
+  "image_id": 92679,
+  "answer": "apple",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92771000,
+  "image_id": 92771,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92771001,
+  "image_id": 92771,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 92804000,
+  "image_id": 92804,
+  "answer": "summer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 92804002,
+  "image_id": 92804,
+  "answer": "skateboarding",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93116001,
+  "image_id": 93116,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 93116010,
+  "image_id": 93116,
+  "answer": "white",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 93276000,
+  "image_id": 93276,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 93276001,
+  "image_id": 93276,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93393007,
+  "image_id": 93393,
+  "answer": "road",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 93393008,
+  "image_id": 93393,
+  "answer": "elephant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93476000,
+  "image_id": 93476,
+  "answer": "morning",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 93476001,
+  "image_id": 93476,
+  "answer": "12:00",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93611001,
+  "image_id": 93611,
+  "answer": "rainy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 93611002,
+  "image_id": 93611,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 93686000,
+  "image_id": 93686,
+  "answer": "food",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93686001,
+  "image_id": 93686,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 93725002,
+  "image_id": 93725,
+  "answer": "bears",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93725003,
+  "image_id": 93725,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93887000,
+  "image_id": 93887,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93887001,
+  "image_id": 93887,
+  "answer": "run",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 93965004,
+  "image_id": 93965,
+  "answer": "zebra",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 93965005,
+  "image_id": 93965,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 94002001,
+  "image_id": 94002,
+  "answer": "green",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94002008,
+  "image_id": 94002,
+  "answer": "frisbee",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94317000,
+  "image_id": 94317,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 94317001,
+  "image_id": 94317,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94319001,
+  "image_id": 94319,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94319002,
+  "image_id": 94319,
+  "answer": "red and white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 94326001,
+  "image_id": 94326,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 94326002,
+  "image_id": 94326,
+  "answer": "skateboard",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94379000,
+  "image_id": 94379,
+  "answer": "ch\u00e2teau",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94379001,
+  "image_id": 94379,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94405001,
+  "image_id": 94405,
+  "answer": "skiing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94405002,
+  "image_id": 94405,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 94607001,
+  "image_id": 94607,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94607002,
+  "image_id": 94607,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94610000,
+  "image_id": 94610,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 94610001,
+  "image_id": 94610,
+  "answer": "table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94678000,
+  "image_id": 94678,
+  "answer": "mrs m",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94678001,
+  "image_id": 94678,
+  "answer": "apple",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94746000,
+  "image_id": 94746,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94746001,
+  "image_id": 94746,
+  "answer": "food",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94751001,
+  "image_id": 94751,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 94751002,
+  "image_id": 94751,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 94865000,
+  "image_id": 94865,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 94865001,
+  "image_id": 94865,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94926000,
+  "image_id": 94926,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 94926002,
+  "image_id": 94926,
+  "answer": "polar",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 95022000,
+  "image_id": 95022,
+  "answer": "baseball",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95022001,
+  "image_id": 95022,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95078000,
+  "image_id": 95078,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95078001,
+  "image_id": 95078,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 95283001,
+  "image_id": 95283,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95283002,
+  "image_id": 95283,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95371003,
+  "image_id": 95371,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 95371005,
+  "image_id": 95371,
+  "answer": "123456",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95375002,
+  "image_id": 95375,
+  "answer": "stairs",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95375003,
+  "image_id": 95375,
+  "answer": "end",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95383001,
+  "image_id": 95383,
+  "answer": "behind man",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95383002,
+  "image_id": 95383,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 95516001,
+  "image_id": 95516,
+  "answer": "couch",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95516002,
+  "image_id": 95516,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 95677001,
+  "image_id": 95677,
+  "answer": "rain",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 95677002,
+  "image_id": 95677,
+  "answer": "skateboard",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95692000,
+  "image_id": 95692,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 95692001,
+  "image_id": 95692,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 95959001,
+  "image_id": 95959,
+  "answer": "baseball",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 95959003,
+  "image_id": 95959,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96097000,
+  "image_id": 96097,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 96097002,
+  "image_id": 96097,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96107003,
+  "image_id": 96107,
+  "answer": "organized",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 96107007,
+  "image_id": 96107,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 96473000,
+  "image_id": 96473,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 96473002,
+  "image_id": 96473,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96493001,
+  "image_id": 96493,
+  "answer": "kite",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96493003,
+  "image_id": 96493,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96514000,
+  "image_id": 96514,
+  "answer": "toilet paper",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96514005,
+  "image_id": 96514,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 96549000,
+  "image_id": 96549,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 96549002,
+  "image_id": 96549,
+  "answer": "air force",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96566000,
+  "image_id": 96566,
+  "answer": "full",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 96566003,
+  "image_id": 96566,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96923001,
+  "image_id": 96923,
+  "answer": "graffiti",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 96923002,
+  "image_id": 96923,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 97080001,
+  "image_id": 97080,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97080002,
+  "image_id": 97080,
+  "answer": "diesel",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97315000,
+  "image_id": 97315,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 97315002,
+  "image_id": 97315,
+  "answer": "on sink",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97334001,
+  "image_id": 97334,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 97334003,
+  "image_id": 97334,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97337000,
+  "image_id": 97337,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97337001,
+  "image_id": 97337,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97465000,
+  "image_id": 97465,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97465002,
+  "image_id": 97465,
+  "answer": "taking picture",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 97479000,
+  "image_id": 97479,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97479002,
+  "image_id": 97479,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97585001,
+  "image_id": 97585,
+  "answer": "1",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 97585002,
+  "image_id": 97585,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 97659001,
+  "image_id": 97659,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 97659002,
+  "image_id": 97659,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97748000,
+  "image_id": 97748,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97748003,
+  "image_id": 97748,
+  "answer": "giraffe",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97868001,
+  "image_id": 97868,
+  "answer": "it's a hydrant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97868002,
+  "image_id": 97868,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 97946000,
+  "image_id": 97946,
+  "answer": "bench",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 97946002,
+  "image_id": 97946,
+  "answer": "1",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 97967000,
+  "image_id": 97967,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 97967002,
+  "image_id": 97967,
+  "answer": "open",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 98054007,
+  "image_id": 98054,
+  "answer": "fork",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 98054008,
+  "image_id": 98054,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 98431008,
+  "image_id": 98431,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98431012,
+  "image_id": 98431,
+  "answer": "red and white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98523003,
+  "image_id": 98523,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 98523004,
+  "image_id": 98523,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 98658000,
+  "image_id": 98658,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98658002,
+  "image_id": 98658,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98801000,
+  "image_id": 98801,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98801001,
+  "image_id": 98801,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98871001,
+  "image_id": 98871,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98871003,
+  "image_id": 98871,
+  "answer": "gray",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98895003,
+  "image_id": 98895,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 98895005,
+  "image_id": 98895,
+  "answer": "park",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98979000,
+  "image_id": 98979,
+  "answer": "philips",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 98979002,
+  "image_id": 98979,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 99026003,
+  "image_id": 99026,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 99026009,
+  "image_id": 99026,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99114001,
+  "image_id": 99114,
+  "answer": "concrete",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99114006,
+  "image_id": 99114,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 99242005,
+  "image_id": 99242,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99242007,
+  "image_id": 99242,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 99410000,
+  "image_id": 99410,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 99410002,
+  "image_id": 99410,
+  "answer": "man",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99425000,
+  "image_id": 99425,
+  "answer": "bus",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99425001,
+  "image_id": 99425,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 99798001,
+  "image_id": 99798,
+  "answer": "checkers",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99798002,
+  "image_id": 99798,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99937000,
+  "image_id": 99937,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99937001,
+  "image_id": 99937,
+  "answer": "ladder",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100008001,
+  "image_id": 100008,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 100008003,
+  "image_id": 100008,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100196002,
+  "image_id": 100196,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100196003,
+  "image_id": 100196,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 100510001,
+  "image_id": 100510,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100510002,
+  "image_id": 100510,
+  "answer": "12345678",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100582000,
+  "image_id": 100582,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 100582001,
+  "image_id": 100582,
+  "answer": "peppers",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100624000,
+  "image_id": 100624,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 100624002,
+  "image_id": 100624,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100801000,
+  "image_id": 100801,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100801001,
+  "image_id": 100801,
+  "answer": "beer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 100811001,
+  "image_id": 100811,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 100811002,
+  "image_id": 100811,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101053011,
+  "image_id": 101053,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101053028,
+  "image_id": 101053,
+  "answer": "hat",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 101068000,
+  "image_id": 101068,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 101068004,
+  "image_id": 101068,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 101270002,
+  "image_id": 101270,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101270003,
+  "image_id": 101270,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101280000,
+  "image_id": 101280,
+  "answer": "elephant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101280001,
+  "image_id": 101280,
+  "answer": "water",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 101660000,
+  "image_id": 101660,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 101660002,
+  "image_id": 101660,
+  "answer": "bathroom",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101828005,
+  "image_id": 101828,
+  "answer": "table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101828006,
+  "image_id": 101828,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 101933000,
+  "image_id": 101933,
+  "answer": "jeep",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 101933001,
+  "image_id": 101933,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 102159000,
+  "image_id": 102159,
+  "answer": "bull",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 102159001,
+  "image_id": 102159,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 102439000,
+  "image_id": 102439,
+  "answer": "remote",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 102439003,
+  "image_id": 102439,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 102577000,
+  "image_id": 102577,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 102577002,
+  "image_id": 102577,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 102637005,
+  "image_id": 102637,
+  "answer": "bird",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 102637008,
+  "image_id": 102637,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 102912001,
+  "image_id": 102912,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 102912002,
+  "image_id": 102912,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103017001,
+  "image_id": 103017,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103017003,
+  "image_id": 103017,
+  "answer": "no ceiling",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103499001,
+  "image_id": 103499,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103499002,
+  "image_id": 103499,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 103579000,
+  "image_id": 103579,
+  "answer": "kitchen",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103579004,
+  "image_id": 103579,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103603000,
+  "image_id": 103603,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103603001,
+  "image_id": 103603,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103723000,
+  "image_id": 103723,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103723002,
+  "image_id": 103723,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103757000,
+  "image_id": 103757,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103757001,
+  "image_id": 103757,
+  "answer": "pet",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103851000,
+  "image_id": 103851,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103851011,
+  "image_id": 103851,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103856004,
+  "image_id": 103856,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103856006,
+  "image_id": 103856,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103870002,
+  "image_id": 103870,
+  "answer": "pizza",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 103870003,
+  "image_id": 103870,
+  "answer": "turning it on",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 104025004,
+  "image_id": 104025,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 104025008,
+  "image_id": 104025,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 104112002,
+  "image_id": 104112,
+  "answer": "living room",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 104112007,
+  "image_id": 104112,
+  "answer": "living room",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 104166000,
+  "image_id": 104166,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 104166001,
+  "image_id": 104166,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 104392000,
+  "image_id": 104392,
+  "answer": "parking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 104392003,
+  "image_id": 104392,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 104406001,
+  "image_id": 104406,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 104406002,
+  "image_id": 104406,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 104495001,
+  "image_id": 104495,
+  "answer": "cheddar",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 104495005,
+  "image_id": 104495,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 104691001,
+  "image_id": 104691,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 104691002,
+  "image_id": 104691,
+  "answer": "elephant",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 104965002,
+  "image_id": 104965,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 104965003,
+  "image_id": 104965,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105053003,
+  "image_id": 105053,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105053007,
+  "image_id": 105053,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105177000,
+  "image_id": 105177,
+  "answer": "banana",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105177002,
+  "image_id": 105177,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105303001,
+  "image_id": 105303,
+  "answer": "raincoat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105303003,
+  "image_id": 105303,
+  "answer": "green",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105349000,
+  "image_id": 105349,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105349001,
+  "image_id": 105349,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105537001,
+  "image_id": 105537,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105537002,
+  "image_id": 105537,
+  "answer": "to protect them",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 105623001,
+  "image_id": 105623,
+  "answer": "low",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 105623003,
+  "image_id": 105623,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105647000,
+  "image_id": 105647,
+  "answer": "0",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105647002,
+  "image_id": 105647,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105658001,
+  "image_id": 105658,
+  "answer": "beer",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105658002,
+  "image_id": 105658,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105737000,
+  "image_id": 105737,
+  "answer": "hat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105737001,
+  "image_id": 105737,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105867001,
+  "image_id": 105867,
+  "answer": "beer",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105867002,
+  "image_id": 105867,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 105918000,
+  "image_id": 105918,
+  "answer": "cat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105918002,
+  "image_id": 105918,
+  "answer": "brown",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 105923000,
+  "image_id": 105923,
+  "answer": "up",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105923002,
+  "image_id": 105923,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105973000,
+  "image_id": 105973,
+  "answer": "suits",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105973001,
+  "image_id": 105973,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 105974001,
+  "image_id": 105974,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 105974004,
+  "image_id": 105974,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 106140000,
+  "image_id": 106140,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 106140003,
+  "image_id": 106140,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 106172001,
+  "image_id": 106172,
+  "answer": "man",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 106172002,
+  "image_id": 106172,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 106193001,
+  "image_id": 106193,
+  "answer": "yes",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 106193005,
+  "image_id": 106193,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 106235000,
+  "image_id": 106235,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 106235001,
+  "image_id": 106235,
+  "answer": "book",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107068000,
+  "image_id": 107068,
+  "answer": "baseball",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 107068002,
+  "image_id": 107068,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 107167003,
+  "image_id": 107167,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107167009,
+  "image_id": 107167,
+  "answer": "on plate",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107226001,
+  "image_id": 107226,
+  "answer": "hot",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107226003,
+  "image_id": 107226,
+  "answer": "counter",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107257001,
+  "image_id": 107257,
+  "answer": "i",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107257003,
+  "image_id": 107257,
+  "answer": "1000",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107306001,
+  "image_id": 107306,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 107306003,
+  "image_id": 107306,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107339000,
+  "image_id": 107339,
+  "answer": "sitting",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 107339002,
+  "image_id": 107339,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107430000,
+  "image_id": 107430,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 107430002,
+  "image_id": 107430,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 107468001,
+  "image_id": 107468,
+  "answer": "house",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107468005,
+  "image_id": 107468,
+  "answer": "books",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107839025,
+  "image_id": 107839,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 107839035,
+  "image_id": 107839,
+  "answer": "100",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 107990000,
+  "image_id": 107990,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 107990001,
+  "image_id": 107990,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 108056002,
+  "image_id": 108056,
+  "answer": "sock",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 108056004,
+  "image_id": 108056,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 108303000,
+  "image_id": 108303,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 108303007,
+  "image_id": 108303,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 108758000,
+  "image_id": 108758,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 108758001,
+  "image_id": 108758,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 109012001,
+  "image_id": 109012,
+  "answer": "12345",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109012007,
+  "image_id": 109012,
+  "answer": "red",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109055000,
+  "image_id": 109055,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109055002,
+  "image_id": 109055,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 109092001,
+  "image_id": 109092,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109092002,
+  "image_id": 109092,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109216001,
+  "image_id": 109216,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 109216002,
+  "image_id": 109216,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109265000,
+  "image_id": 109265,
+  "answer": "hot dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109265002,
+  "image_id": 109265,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109313001,
+  "image_id": 109313,
+  "answer": "brick",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109313002,
+  "image_id": 109313,
+  "answer": "wii remote",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 109319000,
+  "image_id": 109319,
+  "answer": "white",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 109319002,
+  "image_id": 109319,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 109403002,
+  "image_id": 109403,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109403003,
+  "image_id": 109403,
+  "answer": "green",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109486000,
+  "image_id": 109486,
+  "answer": "skateboarding",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109486002,
+  "image_id": 109486,
+  "answer": "skateboard park",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109503001,
+  "image_id": 109503,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 109503002,
+  "image_id": 109503,
+  "answer": "nike",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 109653006,
+  "image_id": 109653,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 109653007,
+  "image_id": 109653,
+  "answer": "train",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109679000,
+  "image_id": 109679,
+  "answer": "white and gray",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 109679002,
+  "image_id": 109679,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109824000,
+  "image_id": 109824,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109824001,
+  "image_id": 109824,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 109860000,
+  "image_id": 109860,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 109860002,
+  "image_id": 109860,
+  "answer": "tile",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 110048001,
+  "image_id": 110048,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 110048002,
+  "image_id": 110048,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110211000,
+  "image_id": 110211,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110211003,
+  "image_id": 110211,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 110231000,
+  "image_id": 110231,
+  "answer": "surfboard",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110231002,
+  "image_id": 110231,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110265000,
+  "image_id": 110265,
+  "answer": "right",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 110265002,
+  "image_id": 110265,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110313001,
+  "image_id": 110313,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 110313002,
+  "image_id": 110313,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110359001,
+  "image_id": 110359,
+  "answer": "engine",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110359002,
+  "image_id": 110359,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110618000,
+  "image_id": 110618,
+  "answer": "chair",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110618002,
+  "image_id": 110618,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110626000,
+  "image_id": 110626,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 110626001,
+  "image_id": 110626,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110783006,
+  "image_id": 110783,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110783009,
+  "image_id": 110783,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 110881001,
+  "image_id": 110881,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110881003,
+  "image_id": 110881,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 110997002,
+  "image_id": 110997,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 110997004,
+  "image_id": 110997,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111062001,
+  "image_id": 111062,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111062002,
+  "image_id": 111062,
+  "answer": "football",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111376000,
+  "image_id": 111376,
+  "answer": "cat",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111376001,
+  "image_id": 111376,
+  "answer": "yes",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 111416004,
+  "image_id": 111416,
+  "answer": "suitcases",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111416005,
+  "image_id": 111416,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 111825000,
+  "image_id": 111825,
+  "answer": "tie",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111825001,
+  "image_id": 111825,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 111909002,
+  "image_id": 111909,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 111909003,
+  "image_id": 111909,
+  "answer": "right",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111951000,
+  "image_id": 111951,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111951001,
+  "image_id": 111951,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 112298009,
+  "image_id": 112298,
+  "answer": "umbrella",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112298014,
+  "image_id": 112298,
+  "answer": "winter",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112349000,
+  "image_id": 112349,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112349001,
+  "image_id": 112349,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112608000,
+  "image_id": 112608,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112608001,
+  "image_id": 112608,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112664000,
+  "image_id": 112664,
+  "answer": "on building",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 112664007,
+  "image_id": 112664,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 112820001,
+  "image_id": 112820,
+  "answer": "urban",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 112820002,
+  "image_id": 112820,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112928001,
+  "image_id": 112928,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 112928002,
+  "image_id": 112928,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113113004,
+  "image_id": 113113,
+  "answer": "lettuce",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113113006,
+  "image_id": 113113,
+  "answer": "artificial",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113126000,
+  "image_id": 113126,
+  "answer": "phone",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113126001,
+  "image_id": 113126,
+  "answer": "tree",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113173002,
+  "image_id": 113173,
+  "answer": "leaves",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113173003,
+  "image_id": 113173,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113235001,
+  "image_id": 113235,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113235002,
+  "image_id": 113235,
+  "answer": "cage",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113251002,
+  "image_id": 113251,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113251009,
+  "image_id": 113251,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113271001,
+  "image_id": 113271,
+  "answer": "toothbrush",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113271002,
+  "image_id": 113271,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113369001,
+  "image_id": 113369,
+  "answer": "1",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113369002,
+  "image_id": 113369,
+  "answer": "pepperoni",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113403000,
+  "image_id": 113403,
+  "answer": "0",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113403002,
+  "image_id": 113403,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113473001,
+  "image_id": 113473,
+  "answer": "eating",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113473002,
+  "image_id": 113473,
+  "answer": "green",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 113590000,
+  "image_id": 113590,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 113590002,
+  "image_id": 113590,
+  "answer": "right",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 113606004,
+  "image_id": 113606,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 113606005,
+  "image_id": 113606,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114313001,
+  "image_id": 114313,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 114313002,
+  "image_id": 114313,
+  "answer": "brushing teeth",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114327001,
+  "image_id": 114327,
+  "answer": "black",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114327003,
+  "image_id": 114327,
+  "answer": "no",
+  "accuracy": 0.9
+ },
+ {
+  "question_id": 114389000,
+  "image_id": 114389,
+  "answer": "snow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114389001,
+  "image_id": 114389,
+  "answer": "man",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114401000,
+  "image_id": 114401,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 114401004,
+  "image_id": 114401,
+  "answer": "water",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114453000,
+  "image_id": 114453,
+  "answer": "blue",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 114453002,
+  "image_id": 114453,
+  "answer": "phone",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 114726000,
+  "image_id": 114726,
+  "answer": "on table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114726003,
+  "image_id": 114726,
+  "answer": "on table",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114871001,
+  "image_id": 114871,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 114871003,
+  "image_id": 114871,
+  "answer": "apple",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114920000,
+  "image_id": 114920,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114920004,
+  "image_id": 114920,
+  "answer": "together",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 114972001,
+  "image_id": 114972,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 114972003,
+  "image_id": 114972,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115006001,
+  "image_id": 115006,
+  "answer": "100",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115006002,
+  "image_id": 115006,
+  "answer": "right",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 115069000,
+  "image_id": 115069,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 115069002,
+  "image_id": 115069,
+  "answer": "horse",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115266002,
+  "image_id": 115266,
+  "answer": "green",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 115266004,
+  "image_id": 115266,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 115300000,
+  "image_id": 115300,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115300002,
+  "image_id": 115300,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 115636000,
+  "image_id": 115636,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 115636002,
+  "image_id": 115636,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115776001,
+  "image_id": 115776,
+  "answer": "napkin",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115776002,
+  "image_id": 115776,
+  "answer": "bench",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115793001,
+  "image_id": 115793,
+  "answer": "2",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 115793004,
+  "image_id": 115793,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115870000,
+  "image_id": 115870,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 115870001,
+  "image_id": 115870,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 116061000,
+  "image_id": 116061,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 116061002,
+  "image_id": 116061,
+  "answer": "english",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 116202000,
+  "image_id": 116202,
+  "answer": "baseball",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 116202002,
+  "image_id": 116202,
+  "answer": "kraft",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 116279001,
+  "image_id": 116279,
+  "answer": "blue",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 116279002,
+  "image_id": 116279,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 116696001,
+  "image_id": 116696,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 116696002,
+  "image_id": 116696,
+  "answer": "kites",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 116750000,
+  "image_id": 116750,
+  "answer": "don't touch",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 116750002,
+  "image_id": 116750,
+  "answer": "houses",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117014000,
+  "image_id": 117014,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117014001,
+  "image_id": 117014,
+  "answer": "ball",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117064001,
+  "image_id": 117064,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117064002,
+  "image_id": 117064,
+  "answer": "white",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117170000,
+  "image_id": 117170,
+  "answer": "2",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117170002,
+  "image_id": 117170,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117407002,
+  "image_id": 117407,
+  "answer": "dog",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117407003,
+  "image_id": 117407,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117471000,
+  "image_id": 117471,
+  "answer": "pink",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117471002,
+  "image_id": 117471,
+  "answer": "behind",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117492000,
+  "image_id": 117492,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117492001,
+  "image_id": 117492,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117530002,
+  "image_id": 117530,
+  "answer": "to type",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117530003,
+  "image_id": 117530,
+  "answer": "violin",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117535000,
+  "image_id": 117535,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117535001,
+  "image_id": 117535,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117563000,
+  "image_id": 117563,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117563002,
+  "image_id": 117563,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 117676000,
+  "image_id": 117676,
+  "answer": "park",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117676002,
+  "image_id": 117676,
+  "answer": "1",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117718000,
+  "image_id": 117718,
+  "answer": "stable",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117718002,
+  "image_id": 117718,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117759001,
+  "image_id": 117759,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117759002,
+  "image_id": 117759,
+  "answer": "walking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117869002,
+  "image_id": 117869,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 117869003,
+  "image_id": 117869,
+  "answer": "2",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118034001,
+  "image_id": 118034,
+  "answer": "no",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 118034002,
+  "image_id": 118034,
+  "answer": "white",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 118065001,
+  "image_id": 118065,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118065002,
+  "image_id": 118065,
+  "answer": "cow",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118109000,
+  "image_id": 118109,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118109001,
+  "image_id": 118109,
+  "answer": "none",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118124002,
+  "image_id": 118124,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118124005,
+  "image_id": 118124,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118181001,
+  "image_id": 118181,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118181003,
+  "image_id": 118181,
+  "answer": "sandals",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118237000,
+  "image_id": 118237,
+  "answer": "nothing",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118237001,
+  "image_id": 118237,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118246002,
+  "image_id": 118246,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118246004,
+  "image_id": 118246,
+  "answer": "broccoli",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118343000,
+  "image_id": 118343,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118343002,
+  "image_id": 118343,
+  "answer": "no",
+  "accuracy": 0.3
+ },
+ {
+  "question_id": 118363002,
+  "image_id": 118363,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118363003,
+  "image_id": 118363,
+  "answer": "brown",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118405000,
+  "image_id": 118405,
+  "answer": "mcdonald's",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118405001,
+  "image_id": 118405,
+  "answer": "white",
+  "accuracy": 0.6
+ },
+ {
+  "question_id": 118607002,
+  "image_id": 118607,
+  "answer": "train",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118607004,
+  "image_id": 118607,
+  "answer": "yes",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118679000,
+  "image_id": 118679,
+  "answer": "no",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118679002,
+  "image_id": 118679,
+  "answer": "knife",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118740000,
+  "image_id": 118740,
+  "answer": "yes",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118740002,
+  "image_id": 118740,
+  "answer": "cooking",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118839001,
+  "image_id": 118839,
+  "answer": "floor",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 118839002,
+  "image_id": 118839,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118911001,
+  "image_id": 118911,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 118911002,
+  "image_id": 118911,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 119233000,
+  "image_id": 119233,
+  "answer": "no",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 119233001,
+  "image_id": 119233,
+  "answer": "no",
+  "accuracy": 1.0
+ }
+]

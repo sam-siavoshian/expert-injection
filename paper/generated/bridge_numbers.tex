@@ -50,6 +50,10 @@
 \expandafter\def\csname br@mean@\detokenize{cells_outputs@shuffled_at_test}\endcsname{5.3}
 \expandafter\def\csname br@sc@\detokenize{cells_text}\endcsname{4.3}
 \expandafter\def\csname br@mean@\detokenize{cells_text}\endcsname{4.3}
+\expandafter\def\csname br@sc@\detokenize{clip_grid}\endcsname{96.5}
+\expandafter\def\csname br@mean@\detokenize{clip_grid}\endcsname{96.5}
+\expandafter\def\csname br@sc@\detokenize{clip_grid@shuffled_at_test}\endcsname{4.0}
+\expandafter\def\csname br@mean@\detokenize{clip_grid@shuffled_at_test}\endcsname{4.0}
 \expandafter\def\csname br@sc@\detokenize{clip_hidden}\endcsname{105.9}
 \expandafter\def\csname br@mean@\detokenize{clip_hidden}\endcsname{105.9}
 \expandafter\def\csname br@sc@\detokenize{clip_hidden@shuffled_at_test}\endcsname{3.9}
@@ -286,6 +290,10 @@
 \expandafter\def\csname br@mean@\detokenize{nsfw_grid}\endcsname{55.3}
 \expandafter\def\csname br@sc@\detokenize{nsfw_grid@shuffled_at_test}\endcsname{4.5}
 \expandafter\def\csname br@mean@\detokenize{nsfw_grid@shuffled_at_test}\endcsname{4.5}
+\expandafter\def\csname br@sc@\detokenize{nsfw_grid[lr3e-4]}\endcsname{54.9}
+\expandafter\def\csname br@mean@\detokenize{nsfw_grid[lr3e-4]}\endcsname{54.9}
+\expandafter\def\csname br@sc@\detokenize{nsfw_grid[lr3e-4]@shuffled_at_test}\endcsname{4.6}
+\expandafter\def\csname br@mean@\detokenize{nsfw_grid[lr3e-4]@shuffled_at_test}\endcsname{4.6}
 \expandafter\def\csname br@sc@\detokenize{nsfw_hidden}\endcsname{79.2}
 \expandafter\def\csname br@mean@\detokenize{nsfw_hidden}\endcsname{79.3}
 \expandafter\def\csname br@sd@\detokenize{nsfw_hidden}\endcsname{0.18}
@@ -400,6 +408,8 @@
 \expandafter\def\csname br@ci@\detokenize{cells_outputs - none}\endcsname{9.9 to 12.1}
 \expandafter\def\csname br@diff@\detokenize{cells_text - none}\endcsname{$-$4.7}
 \expandafter\def\csname br@ci@\detokenize{cells_text - none}\endcsname{$-$5.0 to $-$4.4}
+\expandafter\def\csname br@diff@\detokenize{clip_grid - clip_hidden}\endcsname{$-$9.4}
+\expandafter\def\csname br@ci@\detokenize{clip_grid - clip_hidden}\endcsname{$-$10.8 to $-$7.9}
 \expandafter\def\csname br@diff@\detokenize{clip_hidden - in21k_hidden}\endcsname{13.3}
 \expandafter\def\csname br@ci@\detokenize{clip_hidden - in21k_hidden}\endcsname{11.7 to 14.9}
 \expandafter\def\csname br@diff@\detokenize{convnext_hidden - cells_hidden}\endcsname{1.2}
@@ -711,13 +721,17 @@
 \expandafter\def\csname br@objP@\detokenize{untrained_hidden}\endcsname{32.6}
 \expandafter\def\csname br@objR@\detokenize{untrained_hidden}\endcsname{22.3}
 \expandafter\def\csname br@objF@\detokenize{untrained_hidden}\endcsname{26.5}
-\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{135}
+\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{132}
 \expandafter\def\csname br@fact@\detokenize{logit_rand_max}\endcsname{3.3}
 \expandafter\def\csname br@fact@\detokenize{none_same_caption}\endcsname{99.8}
 \expandafter\def\csname br@fact@\detokenize{probe_calibration_arms}\endcsname{18}
 \expandafter\def\csname br@fact@\detokenize{probe_loo}\endcsname{3.5}
 \expandafter\def\csname br@fact@\detokenize{probe_new_arms}\endcsname{36}
 \expandafter\def\csname br@fact@\detokenize{probe_pending_arms}\endcsname{0}
+\expandafter\def\csname br@fact@\detokenize{probe_first_arms}\endcsname{27}
+\expandafter\def\csname br@fact@\detokenize{probe_later_arms}\endcsname{9}
+\expandafter\def\csname br@fact@\detokenize{probe_first_mae}\endcsname{4.7}
+\expandafter\def\csname br@fact@\detokenize{probe_first_rho}\endcsname{0.97}
 \expandafter\def\csname br@fact@\detokenize{probe_new_mae}\endcsname{4.9}
 \expandafter\def\csname br@fact@\detokenize{probe_new_max}\endcsname{14.8}
 \expandafter\def\csname br@fact@\detokenize{probe_new_worst}\endcsname{clip\_hidden}
@@ -756,8 +770,8 @@
 \expandafter\def\csname br@fact@\detokenize{named_pair_in1k}\endcsname{0.14}
 \expandafter\def\csname br@fact@\detokenize{pred_parts}\endcsname{32}
 \expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{25}
-\expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{6}
-\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{1}
+\expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{7}
+\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{0}
 \expandafter\def\csname br@fact@\detokenize{kept_nsfw}\endcsname{86}
 \expandafter\def\csname br@fact@\detokenize{lost_nsfw}\endcsname{13.3}
 \expandafter\def\csname br@fact@\detokenize{kept_gender}\endcsname{96}
@@ -786,4 +800,5 @@
 \expandafter\def\csname br@fact@\detokenize{kept_max}\endcsname{99}
 \expandafter\def\csname br@fact@\detokenize{kept_count}\endcsname{7}
 \expandafter\def\csname br@fact@\detokenize{seed_sd_max}\endcsname{0.8}
+\expandafter\def\csname br@fact@\detokenize{dollars}\endcsname{334}
 \makeatother

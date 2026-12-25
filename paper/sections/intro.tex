@@ -21,7 +21,7 @@ For a 1,000-class classifier of the same architecture the logits give \cid{in1k_
 Cut to $k$ values, $k$ logits score within \fact{logit_rand_max} points of $k$ random directions of the hidden state at every $k$ tested, and the same holds for the heads of seven narrow experts (Sections~\ref{sec:width} and~\ref{sec:experts}).
 An output head is a handful of directions of the hidden state, worth no more and no less than other directions.
 \item \textbf{A narrow expert passes what its parent left in it.}
-Across seven narrow experts on six architectures the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint it was fine-tuned from; what the fine-tune added does not help, and what it removed is missing from the captions category by category (Sections~\ref{sec:experts} and~\ref{sec:probe}).
+Across seven narrow experts on six architectures the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint it was fine-tuned from; what the fine-tune added does not help, and for the experts that lost most, what it removed is missing from the captions category by category (Sections~\ref{sec:experts} and~\ref{sec:probe}).
 \item \textbf{Text passed names, not numbers.}
 Five labels with probabilities, as text, score \cid{in1k_text} for the 1,000-class expert: above ten logits as a vector (\cid{in1k_outputs_k10}) and far below all thousand (\cid{in1k_outputs}).
 For the narrow experts the same kind of sentence scores no better than nothing, also where the logits as a vector score \cid{cells_outputs} to \cid{leaf_outputs} (Section~\ref{sec:text}).

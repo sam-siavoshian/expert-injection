@@ -14,10 +14,9 @@ We predicted that one linear map would stay within 5 points of the MLP for hidde
 It lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points for the moderation expert and \cdiff{in1k_hidden}{in1k_hidden[linear]} for the wide one, and \cdiff{in1k_outputs}{in1k_outputs[linear]} for the 1,000 logits, where we had predicted the larger loss.
 The probe of Section~\ref{sec:probe} is linear and still tracks the bridge; a bridge needs more than a linear map to use what a linear probe finds.
 
-\paragraph{Token grids did not beat the pooled vector (7).}
-We predicted that 50 tokens of the expert's last layer would beat its pooled state.
-They scored \cid{nsfw_grid} against \cid{nsfw_hidden}.
-% CHECK clip_grid, and the grid at a lower rate
+\paragraph{Token grids did not beat the pooled vector (7, 11b).}
+We predicted that 50 tokens of the last layer would beat the pooled state.
+They scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP; a lower learning rate did not help (\cid{nsfw_grid[lr3e-4]}).
 With this bridge and budget more tokens were not used well; we do not claim that the pooled state is the better interface in general.
 
 \paragraph{Two principal components of the narrow expert (8d).}

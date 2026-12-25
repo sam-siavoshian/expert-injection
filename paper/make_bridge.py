@@ -285,7 +285,7 @@ def numbers(D: Data) -> str:
                 put(f"obj{short}", label, f1(100 * o[name]))
     rows = D.d.get("caption", {}).get("rows", {})
     put("fact", "runs", str(sum(len(r["seeds"]) for k, r in rows.items() if "@" not in k)
-                            + sum(len(r["seeds"]) for r in D.d.get("vqa", {}).get("rows", {}).values())))
+                            + sum(len(r["seeds"]) for k, r in D.d.get("vqa", {}).get("rows", {}).items() if "@" not in k)))
     gaps = [abs(c["diff"]) for k in WIDTHS if (c := D.cmp(f"in1k_outputs_k{k}", f"in1k_hidden_rand{k}"))]
     if gaps:
         put("fact", "logit_rand_max", f1(max(gaps)))
@@ -300,6 +300,12 @@ def numbers(D: Data) -> str:
         new = pr["prospective"]
         put("fact", "probe_new_arms", str(len(new)))
         put("fact", "probe_pending_arms", str(pr["pending"]))
+        put("fact", "probe_first_arms", str(len(pr["first"]) + pr["first_pending"]))
+        put("fact", "probe_later_arms", str(len(pr["later"])))
+        if len(pr["first"]) >= 3 and pr["first_pending"] == 0:
+            first_err, first_rho = probe_error(pr["first"])
+            put("fact", "probe_first_mae", f1(float(first_err.mean())))
+            put("fact", "probe_first_rho", f"{first_rho:.2f}")
         if len(new) >= 3:
             err = np.array([abs(pred - got) for _, _, pred, got in new])
             rank = lambda v: np.argsort(np.argsort(v)).astype(float)

@@ -141,8 +141,10 @@ We tried the simplest one after the first results were in: a ridge regression fr
 It needs no language model and runs in about a second per arm.
 
 On the \fact{probe_calibration_arms} vector arms scored at that point, a quadratic in the probe score fitted the bridge's CIDEr-D with a leave-one-out error of \fact{probe_loo} points.
-We then froze the curve and committed its predictions for the vector arms whose bridges had not been scored.
-Figure~\ref{fig:probe} shows the outcome for the \fact{probe_new_arms} of them that have been scored since: mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
+We then froze the curve and committed its predictions for the \fact{probe_first_arms} vector arms whose bridges had not been scored, with a prediction about the predictions: mean error below 6 points and rank correlation above 0.9.
+It held (\fact{probe_first_mae} and \fact{probe_first_rho}).
+\fact{probe_later_arms} further arms were predicted from the same frozen curve as their features became available, each before its bridge was scored.
+Figure~\ref{fig:probe} shows all \fact{probe_new_arms}: mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
 The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks; one curve serves them all.
 Its errors have a pattern.
 The curve was fitted on arms that score 96 at most and is flat there, and the \fact{probe_top_count} interfaces that turned out to score 100 or more are all underestimated, by \fact{probe_top_min} to \fact{probe_top_max} points; below that level the mean error is \fact{probe_rest_mae}.
