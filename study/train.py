@@ -120,7 +120,10 @@ def make_encoder(kind: str):
     if kind == "scratch":
         return ViTModel(ViTConfig.from_pretrained(repo, revision=revision(repo)), add_pooling_layer=False)
     if kind == "in21k":
-        return ViTModel.from_pretrained(repo, revision=revision(repo), use_safetensors=True, add_pooling_layer=False)
+        # Plain PyTorch layers, as in the encoder built from fresh weights: the hub's training kernels would need a
+        # download, and the jobs run offline.  Older transformers have no such option.
+        plain = {"use_kernels": False} if hasattr(ViTModel, "set_use_kernels") else {}
+        return ViTModel.from_pretrained(repo, revision=revision(repo), use_safetensors=True, add_pooling_layer=False, **plain)
     raise ValueError(f"unknown encoder {kind!r}")
 
 
