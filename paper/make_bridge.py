@@ -803,6 +803,12 @@ def figure_width(D: Data) -> None:
         if pattern in full and D.sc(full[pattern][0]) is not None:
             xs, ys = xs + [full[pattern][1]], ys + [D.sc(full[pattern][0])]
         ax.plot(xs, ys, marker=marker, color=colour, label=label, linewidth=1.3, markersize=4.5)
+        for k in xs:                                          # the other random draws of block M, as small open marks
+            for d in DRAWS[1:]:
+                other = D.sc(f"{pattern.format(k)}_d{d}")
+                if other is not None:
+                    ax.plot([k], [other], marker=marker, markersize=3.2, markerfacecolor="none", markeredgecolor=colour,
+                            markeredgewidth=0.7, linestyle="none", zorder=3)
     for label, text in (("none", "nothing given"), ("in1k_text", "five labels as text")):
         if D.sc(label) is not None:
             ax.axhline(D.sc(label), color="#444444", linewidth=0.7, linestyle=":")

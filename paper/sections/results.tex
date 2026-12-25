@@ -49,7 +49,7 @@ all & \cid{in1k_outputs} & \multicolumn{2}{c}{\cid{in1k_hidden}} \\
 \end{tabular}
 \end{minipage}
 \caption{The 1,000-class expert cut to $k$ values: $k$ of its logits, $k$ random directions of its hidden state, or the $k$ leading principal components of its hidden state, each through the same projection (test CIDEr-D, seed 0).
-At every width the logits score within \fact{logit_rand_max} points of random directions (one random draw each; three draws in the text).}
+Filled marks and the table: the registered random draw, where the logits score within \fact{logit_rand_max} points of random directions at every width. Open marks at $k = 10$ and 100: two further draws.}
 \label{fig:width}
 \end{figure}
 
