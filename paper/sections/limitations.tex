@@ -2,7 +2,7 @@
 
 \emph{One family of language model, one kind of input.}
 All runs use Qwen3 at three sizes, and every expert is an image classifier.
-Whether $k$ outputs behave like $k$ random directions for experts on audio, molecules or game states is not tested.
+Whether $k$ outputs behave like $k$ random directions for experts on audio, molecules or game states is untested.
 
 \emph{A small bridge and a simple task.}
 The conditioner writes 8 tokens from one pooled vector, and the failed predictions on token grids show that it does not use more tokens well.
@@ -19,7 +19,6 @@ Other formats, in-context examples or a fully trained reader could narrow the ga
 
 \emph{Seeds, tuning, public experts.}
 Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points, small beside the effects we report and not beside differences of two or three points, which we do not interpret.
-Learning rates were compared for five arms.
 The narrow experts are community checkpoints: we verified each stated parent on the weights, and not their training data or their accuracy on their own tasks.
 
 \emph{Additions after registration.}

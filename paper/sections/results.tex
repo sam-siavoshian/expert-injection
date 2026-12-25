@@ -30,7 +30,7 @@ The same architecture with fresh weights scores \cid{untrained_hidden}: random f
 
 \begin{figure}[t]
 \centering
-\begin{minipage}{0.52\textwidth}
+\begin{minipage}{0.45\textwidth}
 \centering
 \includegraphics[width=\linewidth]{figures/bridge_width.pdf}
 \end{minipage}\hfill
@@ -77,8 +77,8 @@ We had predicted at least 5; the prediction failed, and it failed towards the ac
 \input{generated/bridge_table_experts.tex}
 \caption{Eight experts through the same bridge (test CIDEr-D, seed 0; \arm{none} scores \cid{none}).
 ``Text'': every class with its probability in the prompt (five labels for ImageNet-1k).
-``$k$ comp.''\ and ``$k$ rand.'': the $k$ leading principal components and $k$ random directions of the hidden state, with $k$ the number of classes.
-``Parent'': the hidden state of the checkpoint the expert was fine-tuned from; ``kept'' is hidden over parent.
+``$k$ rand.''\ and ``$k$ comp.'': $k$ random directions and the $k$ leading principal components of the hidden state, $k$ the number of classes.
+``Parent'': the hidden state of the checkpoint the expert was fine-tuned from; ``kept'': hidden over parent.
 $^\dagger$The leaf expert's head reads the CLS token joined to the mean patch token, so its parent is read the same way; the registered parent arm, the CLS token alone, scores \cid{dinov2_hidden}.}
 \label{tab:experts}
 \end{table}
@@ -131,7 +131,7 @@ It carries a small part of a wide head, and of a narrow head it carried nothing.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.46\linewidth]{figures/bridge_probe.pdf}
+\includegraphics[width=0.41\linewidth]{figures/bridge_probe.pdf}
 \caption{Each point is one vector interface. Horizontal: mean average precision of a ridge probe for the 80 COCO object categories, computed from the values the interface passes. Vertical: test CIDEr-D of the bridge trained on that interface.}
 \label{fig:probe}
 \end{figure}
