@@ -15,11 +15,24 @@ ml.g6e.4xlarge 3.76, ml.g6e.8xlarge 5.66, ml.g6e.12xlarge 13.12, ml.m5.2xlarge 0
 | --- | --- | --- |
 | 07:58 to 08:50 | three extraction attempts (two failed early), model store | 1.91 |
 | 09:00 to 10:39 | the registered gate: speed job, five arms in four jobs (one out-of-memory failure) | 10.34 |
-| 10:43 onward | stage 3, see `sm.sh cost` | running |
+| 10:43 onward | stage 3 and its addenda, feature extraction for 17 networks, ten paper builds | rest of the totals below |
 
-Total at 11:05 UTC: EC2 4.50 + training jobs 21.00 = $25.50.
+Final totals, all jobs finished (25 Dec 2026, `REGION=<region> study/aws/sm.sh cost`):
 
-Storage: the bucket holds features and models (about 45 GB, $0.03 per day).  No EC2 volume remains.
+| where | $ |
+| --- | --- |
+| SageMaker training jobs, us-east-1 | 208.28 |
+| SageMaker training jobs, us-east-2 | 68.75 |
+| SageMaker training jobs, us-west-2 | 47.92 |
+| EC2 CPU pilot | 4.50 |
+| S3 storage and transfer between regions (estimate) | 4 |
+| **all** | **about 334** |
 
-EC2 GPU quota: zero in every region; requests for 8 G-family vCPUs in us-east-1 and us-west-2 are still open and
-are no longer needed for the study.
+The registered stop rule was $400 and the cap $500.  Nothing is running in any of the three regions.
+
+What still costs money: three buckets, `bridge-study-731461375428-us-east-1`, `-us-east-2` and `-us-west-2`
+(about 76, 71 and 71 GB of features, models and job outputs), about $0.17 per day together.  The copies in
+us-east-2 and us-west-2 are not needed any more.  Deleting the buckets, the role `bridge-study-sagemaker` and
+its inline policies ends all cost; every result the paper uses is committed under `results/study/`.
+
+EC2 GPU quota: zero in every region; the requests for G-family vCPUs were never needed.
