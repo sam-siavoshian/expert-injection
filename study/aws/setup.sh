@@ -24,6 +24,15 @@ if [ ! -d "$WORK/.venv" ]; then
   uv venv --python 3.12 "$WORK/.venv"
 fi
 uv pip install -q --python "$WORK/.venv/bin/python" -r "$WORK/study/requirements.txt"
+# Fail here, before any long download, if the GPU libraries do not load.
+"$WORK/.venv/bin/python" - <<'PYEOF'
+import torch
+if torch.cuda.is_available():
+    x = torch.randn(2, 3, 32, 32, device="cuda")
+    y = torch.nn.Conv2d(3, 4, 3).cuda()(x)
+    z = (torch.randn(64, 64, device="cuda", dtype=torch.bfloat16) @ torch.randn(64, 64, device="cuda", dtype=torch.bfloat16)).float().sum().item()
+    print("GPU self-test passed:", torch.cuda.get_device_name(0), tuple(y.shape))
+PYEOF
 if ! command -v java >/dev/null || ! command -v unzip >/dev/null || ! command -v wget >/dev/null; then
   $SUDO apt-get update -qq
   DEBIAN_FRONTEND=noninteractive $SUDO apt-get install -y -qq default-jre-headless unzip wget >/dev/null
