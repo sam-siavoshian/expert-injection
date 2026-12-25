@@ -5,6 +5,9 @@
 For every arm found under ``--runs``: CIDEr-D (x100) on the split, the likelihood of the reference captions, and a
 paired bootstrap over images for differences between arms.  ``--gate`` evaluates the rule of
 ``study/REGISTERED_gate.md``; the rule lives in ``gate_verdict`` below and nowhere else.
+
+``--task vqa`` scores the question-answering runs instead: VQA accuracy (x100) from the per-question accuracies
+stored with the answers, and the same bootstrap with all questions of an image resampled together.
 """
 from __future__ import annotations
 
@@ -24,16 +27,28 @@ GATE_CI_FLOOR = 10.0          # the 95% interval of that lead must lie above thi
 BOOTSTRAP_DRAWS = 10_000
 
 
-def paired_bootstrap(a: np.ndarray, b: np.ndarray, draws: int = BOOTSTRAP_DRAWS, seed: int = 0) -> dict:
-    """Mean of a - b over images and its 95% percentile interval (images resampled with replacement)."""
+def paired_bootstrap(a: np.ndarray, b: np.ndarray, draws: int = BOOTSTRAP_DRAWS, seed: int = 0, groups: np.ndarray | None = None) -> dict:
+    """Mean of a - b over images and its 95% percentile interval (images resampled with replacement).
+
+    ``groups`` gives the image of every item when an image has several (questions): whole images are resampled.
+    """
     d = np.asarray(a, dtype=np.float64) - np.asarray(b, dtype=np.float64)
     rs = np.random.RandomState(seed)
-    means = np.array([d[rs.randint(0, len(d), len(d))].mean() for _ in range(draws)])
+    if groups is None:
+        means = np.array([d[rs.randint(0, len(d), len(d))].mean() for _ in range(draws)])
+    else:
+        if len(groups) != len(d):
+            raise ValueError("one group per item is needed")
+        _, member, sizes = np.unique(groups, return_inverse=True, return_counts=True)
+        sums = np.bincount(member, weights=d)
+        picks = (rs.randint(0, len(sums), len(sums)) for _ in range(draws))
+        means = np.array([sums[pick].sum() / sizes[pick].sum() for pick in picks])
     return {"diff": float(d.mean()), "ci95": [float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))]}
 
 
-def load_runs(runs: str, split: str, seed: int) -> dict[str, dict]:
-    """Finished runs of a seed: arm -> {'result': ..., 'gens': {cocoid: caption}}."""
+def load_runs(runs: str, split: str, seed: int, task: str = "caption") -> dict[str, dict]:
+    """Finished runs of a seed and task: arm -> {'result': ..., 'gens': {cocoid: caption}} (for questions, 'gens' is
+    the list of answers as ``study.train`` wrote it)."""
     out = {}
     for name in sorted(os.listdir(runs)):
         result_path = os.path.join(runs, name, "result.json")
@@ -42,6 +57,8 @@ def load_runs(runs: str, split: str, seed: int) -> dict[str, dict]:
             continue
         with open(result_path) as f:
             result = json.load(f)
+        if result.get("task", "caption") != task:
+            continue
         with open(gens_path) as f:
             gens = json.load(f)
         out[result["arm"]] = {"result": result, "gens": gens}
@@ -80,6 +97,26 @@ def score_runs(runs: dict[str, dict], split: str, tokenizer: str) -> dict:
     return out
 
 
+def score_vqa(runs: dict[str, dict], split: str) -> dict:
+    """Per arm: VQA accuracy x100 (mean over questions, and per question in a fixed order) and answer likelihood."""
+    if not runs:
+        raise ValueError("no finished runs found")
+    keys = [(g["question_id"], g["image_id"]) for g in next(iter(runs.values()))["gens"]]
+    if len({q for q, _ in keys}) != len(keys):
+        raise ValueError("a question was answered twice")
+    out = {"split": split, "images": len({i for _, i in keys}), "questions": len(keys), "arms": {}, "_per_question": {},
+           "_image": np.array([i for _, i in keys])}
+    for arm, r in runs.items():
+        if [(g["question_id"], g["image_id"]) for g in r["gens"]] != keys:
+            raise ValueError(f"{arm} was evaluated on different questions")
+        vec = 100.0 * np.array([g["accuracy"] for g in r["gens"]])
+        ev = r["result"]["eval"][r.get("eval_key", split)]
+        out["arms"][arm] = {"accuracy": float(vec.mean()), "nll_per_answer": ev["nll_per_answer"], "nll_per_token": ev["nll_per_token"],
+                            "distinct_answers": len({g["answer"] for g in r["gens"]})}
+        out["_per_question"][arm] = {"accuracy": vec, "nll": np.array(ev["nll_per_answer_by_question"])}
+    return out
+
+
 def gate_verdict(scores: dict) -> dict:
     """The registered rule.  PASS needs the hidden arm to lead the best non-hidden arm by the margin, with the
     whole 95% interval of the lead above the floor."""
@@ -100,22 +137,32 @@ def main() -> None:
     ap.add_argument("--runs", required=True)
     ap.add_argument("--split", default="test")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--task", choices=["caption", "vqa"], default="caption")
     ap.add_argument("--tokenizer", choices=["ptb", "simple"], default="ptb")
     ap.add_argument("--gate", action="store_true", help="apply the registered go/no-go rule")
     ap.add_argument("--compare", nargs=2, action="append", default=[], metavar=("ARM_A", "ARM_B"), help="paired difference A - B")
     ap.add_argument("--out", default=None, help="write the scores as JSON")
     args = ap.parse_args()
-    scores = score_runs(load_runs(args.runs, args.split, args.seed), args.split, args.tokenizer)
+    if args.task == "vqa":
+        if args.gate:
+            ap.error("--gate is the registered rule of the caption task")
+        scores = score_vqa(load_runs(args.runs, args.split, args.seed, "vqa"), args.split)
+        per, groups, compared = scores["_per_question"], scores["_image"], {"accuracy": "accuracy", "nll_per_answer": "nll"}
+        print(f"{args.split}: {scores['questions']} questions about {scores['images']} images")
+        print(f"{'arm':34s} {'accuracy':>8s} {'nll/answer':>12s} {'nll/token':>10s} {'distinct':>9s}")
+        for arm, s in sorted(scores["arms"].items(), key=lambda kv: -kv[1]["accuracy"]):
+            print(f"{arm:34s} {s['accuracy']:8.2f} {s['nll_per_answer']:12.3f} {s['nll_per_token']:10.4f} {s['distinct_answers']:9d}")
+    else:
+        scores = score_runs(load_runs(args.runs, args.split, args.seed), args.split, args.tokenizer)
+        per, groups, compared = scores["_per_image"], None, {"cider": "cider", "nll_per_caption": "nll"}
+        print(f"{args.split}: {scores['images']} images, tokenizer {args.tokenizer}")
+        print(f"{'arm':34s} {'CIDEr-D':>8s} {'nll/caption':>12s} {'nll/token':>10s} {'distinct':>9s} {'words':>6s}")
+        for arm, s in sorted(scores["arms"].items(), key=lambda kv: -kv[1]["cider"]):
+            print(f"{arm:34s} {s['cider']:8.2f} {s['nll_per_caption']:12.3f} {s['nll_per_token']:10.4f} {s['distinct_captions']:9d} {s['mean_words']:6.1f}")
     report = {k: v for k, v in scores.items() if not k.startswith("_")}
-    print(f"{args.split}: {scores['images']} images, tokenizer {args.tokenizer}")
-    print(f"{'arm':34s} {'CIDEr-D':>8s} {'nll/caption':>12s} {'nll/token':>10s} {'distinct':>9s} {'words':>6s}")
-    for arm, s in sorted(scores["arms"].items(), key=lambda kv: -kv[1]["cider"]):
-        print(f"{arm:34s} {s['cider']:8.2f} {s['nll_per_caption']:12.3f} {s['nll_per_token']:10.4f} {s['distinct_captions']:9d} {s['mean_words']:6.1f}")
     report["comparisons"] = {}
     for a, b in args.compare:
-        per = scores["_per_image"]
-        report["comparisons"][f"{a} - {b}"] = {"cider": paired_bootstrap(per[a]["cider"], per[b]["cider"]),
-                                               "nll_per_caption": paired_bootstrap(per[a]["nll"], per[b]["nll"])}
+        report["comparisons"][f"{a} - {b}"] = {name: paired_bootstrap(per[a][key], per[b][key], groups=groups) for name, key in compared.items()}
         print(f"{a} - {b}: {json.dumps(report['comparisons'][f'{a} - {b}'])}")
     if args.gate:
         report["gate"] = gate_verdict(scores)

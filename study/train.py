@@ -5,6 +5,10 @@
 The order of training examples depends only on the seed, so all arms of a seed see the same images and captions
 in the same order.  Writes ``<out>/<arm>_s<seed>/result.json`` (scores, settings, loss curve) and
 ``gens_<split>.json`` (one greedy caption per image).  A run that is interrupted resumes from its last checkpoint.
+
+With ``--task vqa --vqa <dir>`` the same arm answers VQAv2 questions instead: every pass visits each training image
+once with one of its questions, the run goes to ``<out>/<arm>_vqa_s<seed>/`` and ``gens_<split>.json`` holds one
+greedy answer per evaluation question with its VQA accuracy.
 """
 from __future__ import annotations
 
@@ -27,28 +31,36 @@ from PIL import Image as PILImage
 from . import revision
 from .extract import NETS, pick_device, preprocess
 from .model import BridgedLM, Conditioner
+from .vqa import EVAL_PER_IMAGE, Question, accuracy, instruction, load_vqa
 
 
 DTYPES = {"auto": None, "float32": torch.float32, "bfloat16": torch.bfloat16}
+MAX_NEW_TOKENS = {"caption": 30, "vqa": 8}     # longest greedy reply of each task unless --max_new_tokens is given
 
 
 @dataclass
 class SplitData:
     images: list[Image]
-    cap_ids: list[list[list[int]]]            # per image, per caption, token ids
+    cap_ids: list[list[list[int]]]            # per image, per caption (or per answer to a question), token ids
     vector: torch.Tensor | None                # (N, width) on the device
     grid: np.ndarray | None                    # (N, tokens, width), memory-mapped
-    post: list[list[int]]                      # per image, token ids after the soft tokens
+    post: list[list[int]] | None               # per image, token ids after the soft tokens (None with questions)
     source: np.ndarray                         # image i reads the expert's state of image source[i]
     images_root: str | None = None             # set in arms whose encoder reads the pixels
+    questions: list[list[Question]] | None = None   # question answering: per image, its questions
+    facts: list[str] | None = None             # per image, the expert's outputs as text ('' in arms that give none)
 
     def __len__(self) -> int:
         return len(self.images)
 
 
 def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None, seed: int, shuffled: bool | None = None,
-              images_root: str | None = None) -> SplitData:
-    """Captions and expert features of a split, aligned by image id."""
+              images_root: str | None = None, vqa_root: str | None = None) -> SplitData:
+    """Captions and expert features of a split, aligned by image id.
+
+    With ``vqa_root`` the replies are answers to questions about the images instead of captions: all questions of
+    the training images, and of the other splits ``EVAL_PER_IMAGE`` per image (the same ones whatever the seed).
+    """
     with open(os.path.join(feats, f"{split}_ids.json")) as f:
         ids = json.load(f)
     by_id = {im.cocoid: im for im in load_split(split)}
@@ -56,11 +68,20 @@ def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None
         raise ValueError(f"{split}: stored features are for images that are not in the split")
     n = len(ids) if limit is None else min(limit, len(ids))
     images = [by_id[i] for i in ids[:n]]
-    flat = lm.caption_ids([c for im in images for c in im.captions])
+    questions = None
+    if vqa_root is not None:
+        asked: dict[int, list[Question]] = {}
+        for q in load_vqa(split, vqa_root, per_image=None if split == "train" else EVAL_PER_IMAGE):
+            asked.setdefault(q.image_id, []).append(q)
+        if any(i not in asked for i in ids[:n]):
+            raise ValueError(f"{split}: stored features are for images without a question")
+        questions = [asked[i] for i in ids[:n]]
+    replies = [im.captions for im in images] if questions is None else [[q.answer for q in qs] for qs in questions]
+    flat = lm.caption_ids([r for rs in replies for r in rs])
     cap_ids, k = [], 0
-    for im in images:
-        cap_ids.append(flat[k:k + len(im.captions)])
-        k += len(im.captions)
+    for rs in replies:
+        cap_ids.append(flat[k:k + len(rs)])
+        k += len(rs)
 
     def feature(net: str, kind: str, mmap: bool = False) -> np.ndarray:
         arr = np.load(os.path.join(feats, net, f"{split}_{kind}.npy"), mmap_mode="r")
@@ -77,17 +98,18 @@ def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None
         vector = torch.from_numpy(values).to(lm.device)
     if arm.grid is not None:
         grid = feature(arm.grid, "grid", mmap=True)
+    facts = [""] * n
     if arm.text is not None:
         with open(os.path.join(feats, arm.text, "meta.json")) as f:
             id2label = {int(key): v for key, v in json.load(f)["head"]["id2label"].items()}
-        post = [lm.post_ids(facts_text(z, id2label, arm.text_top_k, arm.text_digits)) for z in feature(arm.text, "z")]
-    else:
-        post = [lm.post_ids()] * n
+        facts = [facts_text(z, id2label, arm.text_top_k, arm.text_digits) for z in feature(arm.text, "z")]
+    post = [lm.post_ids(f) for f in facts] if questions is None else None    # a question's prompt is built per batch
     use_shuffle = arm.shuffle if shuffled is None else shuffled
     source = derangement(n, seed) if use_shuffle else np.arange(n)
     if arm.pixels is not None and not images_root:
         raise ValueError("this arm reads the pixels: pass --images")
-    return SplitData(images, cap_ids, vector, grid, post, source, images_root if arm.pixels is not None else None)
+    return SplitData(images, cap_ids, vector, grid, post, source, images_root if arm.pixels is not None else None,
+                     questions, facts)
 
 
 def make_encoder(kind: str):
@@ -121,6 +143,13 @@ def soft_tokens(cond: Conditioner, data: SplitData, idx: np.ndarray, device: tor
     grid = torch.from_numpy(np.asarray(data.grid[src], dtype=np.float32)).to(device) if data.grid is not None else None
     pixels = load_pixels([data.images[i] for i in src], data.images_root).to(device) if data.images_root else None
     return cond(len(idx), x=x, grid=grid, pixels=pixels)
+
+
+def prompts(lm: BridgedLM, data: SplitData, idx, picks) -> list[list[int]]:
+    """Token ids after the soft tokens for a batch: image ``idx[j]`` with its reply number ``picks[j]``."""
+    if data.questions is None:
+        return [data.post[i] for i in idx]
+    return [lm.post_ids(data.facts[i], instruction(data.questions[i][c].question)) for i, c in zip(idx, picks)]
 
 
 _DECODERS = ThreadPoolExecutor(8)
@@ -173,6 +202,29 @@ def evaluate(lm: BridgedLM, cond: Conditioner, data: SplitData, batch: int, max_
     return scores, gens
 
 
+@torch.no_grad()
+def evaluate_vqa(lm: BridgedLM, cond: Conditioner, data: SplitData, batch: int, max_new_tokens: int) -> tuple[dict, list[dict]]:
+    """Likelihood of the most common answer to every question, and one greedy answer per question with its accuracy."""
+    cond.eval()
+    pairs = [(i, c) for i in range(len(data)) for c in range(len(data.questions[i]))]
+    nll_all, tok_sum, gens = [], 0, []
+    for k in range(0, len(pairs), batch):
+        chunk = pairs[k:k + batch]
+        idx, picks = np.array([i for i, _ in chunk]), [c for _, c in chunk]
+        soft, post = soft_tokens(cond, data, idx, lm.device), prompts(lm, data, idx, picks)
+        nll, ntok = lm.nll(soft, post, [data.cap_ids[i][c] for i, c in chunk])
+        nll_all.extend(nll.cpu().double().tolist())               # to the CPU first: Apple GPUs have no float64
+        tok_sum += int(ntok.sum())
+        for (i, c), text in zip(chunk, lm.generate(soft, post, max_new_tokens)):
+            q = data.questions[i][c]
+            gens.append({"question_id": q.question_id, "image_id": q.image_id, "answer": text, "accuracy": accuracy(text, q.answers)})
+    scores = {"images": len(data), "questions": len(pairs), "tokens": tok_sum,
+              "accuracy": 100.0 * float(np.mean([g["accuracy"] for g in gens])),
+              "nll_per_answer": float(np.sum(nll_all) / len(pairs)), "nll_per_token": float(np.sum(nll_all) / tok_sum),
+              "nll_per_answer_by_question": nll_all}
+    return scores, gens
+
+
 def atomic_json(obj, path: str) -> None:
     with open(path + ".tmp", "w") as f:
         json.dump(obj, f, indent=1)
@@ -190,7 +242,14 @@ def parse_eval(spec: list[str]) -> list[tuple[str, int | None]]:
 def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
     """Train and evaluate one arm.  Returns the result (None for a throughput benchmark)."""
     arm = ARMS[args.arm]
-    run_dir = os.path.join(args.out, f"{args.arm}{'_lora' if args.lora else ''}_s{args.seed}")
+    task = getattr(args, "task", "caption")                       # argument sets from before the second task have none
+    if task not in MAX_NEW_TOKENS:
+        raise ValueError(f"unknown task {task!r}; expected one of {sorted(MAX_NEW_TOKENS)}")
+    vqa_root = args.vqa if task == "vqa" else None
+    if task == "vqa" and not vqa_root:
+        raise ValueError("question answering reads the VQAv2 files: pass --vqa")
+    max_new_tokens = MAX_NEW_TOKENS[task] if args.max_new_tokens is None else args.max_new_tokens
+    run_dir = os.path.join(args.out, f"{args.arm}{'_lora' if args.lora else ''}{'_vqa' if task == 'vqa' else ''}_s{args.seed}")
     result_path = os.path.join(run_dir, "result.json")
     if os.path.exists(result_path) and not args.force and not args.bench:
         with open(result_path) as f:
@@ -209,7 +268,7 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         log_file.write(line + "\n")
         log_file.flush()
 
-    train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed, images_root=args.images)
+    train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed, images_root=args.images, vqa_root=vqa_root)
     cond = make_conditioner(arm, lm, train, args.m, args.hidden, args.seed)
     params = [p for p in cond.parameters() if p.requires_grad] + list(lm.lora)
     encoder_params = list(cond.encoder.parameters()) if cond.encoder is not None else []
@@ -239,10 +298,11 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         if epoch != epoch_now:
             order, epoch_now = epoch_order(len(train), args.seed, epoch), epoch
         idx = order[0][k * args.bs:(k + 1) * args.bs]
-        caps = [train.cap_ids[i][order[1][i] % len(train.cap_ids[i])] for i in idx]
+        picks = [order[1][i] % len(train.cap_ids[i]) for i in idx]
+        caps = [train.cap_ids[i][c] for i, c in zip(idx, picks)]
         for group in opt.param_groups:
             group["lr"] = lr_at(step, total, group["base"])
-        nll, ntok = lm.nll(soft_tokens(cond, train, idx, device), [train.post[i] for i in idx], caps)
+        nll, ntok = lm.nll(soft_tokens(cond, train, idx, device), prompts(lm, train, idx, picks), caps)
         loss = nll.sum() / ntok.sum()
         if not torch.isfinite(loss):
             raise RuntimeError(f"loss is not finite at step {step}")
@@ -273,14 +333,23 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
               "train_images": len(train), "steps": total, "trained_parameters": sum(p.numel() for p in params),
               "train_seconds": seen_s, "loss_curve": curve, "torch": torch.__version__,
               "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else str(device), "eval": {}}
+    result["settings"]["max_new_tokens"] = max_new_tokens
+    if task != "caption":                                         # a caption result keeps the layout it always had
+        result["task"] = task
     variants = [("", None)] + ([("_shuffled_at_test", True)] if args.eval_shuffled and (arm.vector or arm.grid) and not arm.shuffle else [])
     for split, limit in parse_eval(args.eval):
         for suffix, shuffled in variants:
-            data = load_data(arm, lm, args.feats, split, limit, args.seed, shuffled, images_root=args.images)
-            scores, gens = evaluate(lm, cond, data, args.eval_bs, args.max_new_tokens)
+            data = load_data(arm, lm, args.feats, split, limit, args.seed, shuffled, images_root=args.images, vqa_root=vqa_root)
+            if task == "vqa":
+                scores, gens = evaluate_vqa(lm, cond, data, args.eval_bs, max_new_tokens)
+                summary = f"{scores['questions']} questions, accuracy {scores['accuracy']:.2f}, nll per answer {scores['nll_per_answer']:.3f}"
+            else:
+                scores, captions = evaluate(lm, cond, data, args.eval_bs, max_new_tokens)
+                gens = {str(k): v for k, v in captions.items()}
+                summary = f"{scores['images']} images, nll per caption {scores['nll_per_caption']:.3f}, per token {scores['nll_per_token']:.4f}"
             result["eval"][split + suffix] = scores
-            atomic_json({str(k): v for k, v in gens.items()}, os.path.join(run_dir, f"gens_{split}{suffix}.json"))
-            log(f"{split}{suffix}: {scores['images']} images, nll per caption {scores['nll_per_caption']:.3f}, per token {scores['nll_per_token']:.4f}")
+            atomic_json(gens, os.path.join(run_dir, f"gens_{split}{suffix}.json"))
+            log(f"{split}{suffix}: {summary}")
     torch.save(cond.state_dict(), os.path.join(run_dir, "cond.pt"))
     if len(lm.lora):
         torch.save(lm.lora.state_dict(), os.path.join(run_dir, "lora.pt"))
@@ -297,8 +366,10 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--lm", required=True)
     ap.add_argument("--feats", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--task", default="caption", choices=list(MAX_NEW_TOKENS), help="what the model is trained to write: a caption, or the answer to a question")
+    ap.add_argument("--vqa", default=None, help="directory with the VQAv2 question and annotation files (see study/vqa.py)")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--epochs", type=float, default=2.0, help="passes over the training images (one caption per image per pass)")
+    ap.add_argument("--epochs", type=float, default=2.0, help="passes over the training images (one caption, or one question, per image per pass)")
     ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--m", type=int, default=8, help="soft tokens produced by the prefix and the vector projection")
@@ -312,7 +383,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--eval", nargs="*", default=["val:1000", "test"], help="splits to evaluate, optionally name:images")
     ap.add_argument("--eval_bs", type=int, default=128)
     ap.add_argument("--eval_shuffled", action="store_true", help="also evaluate with the expert's state taken from another image")
-    ap.add_argument("--max_new_tokens", type=int, default=30)
+    ap.add_argument("--max_new_tokens", type=int, default=None, help="longest greedy reply (default: 30 tokens for a caption, 8 for an answer)")
     ap.add_argument("--log_every", type=int, default=50)
     ap.add_argument("--ckpt_every", type=int, default=500)
     ap.add_argument("--bench", type=int, default=0, help="run this many training steps, report speed and memory, write nothing")
