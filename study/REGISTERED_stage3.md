@@ -140,7 +140,7 @@ About 114 runs, roughly 65 GPU-hours on L40S cards at about $3.2 per GPU-hour wi
 Spent before this stage: about $20.  Order: A, C, B, D, F, E, H, G, I, J.  If the total spent reaches $400 the
 remaining blocks are dropped and listed as not run.
 
-## Addendum, 25 Dec 2026, 13:30 UTC: block K (added after results; not part of the registration above)
+## Addendum, 25 Dec 2026, about 13:10 UTC: block K (added after results; not part of the registration above)
 
 **What was known when this was added.**  Blocks A and B were scored on the test split, with part of C and E:
 `gender_hidden` 96.0, `in1k_hidden` 92.8, `in21k_hidden` 92.6, `in1k_outputs` 89.2, `emotion_hidden` 87.7,
@@ -163,7 +163,7 @@ apart as unrelated networks is reported as unverified and left out of the compar
 
 Results from this block are marked in the paper as added after the first results were seen.
 
-## Addendum, 25 Dec 2026, 13:35 UTC: block L (added after results; not part of the registration above)
+## Addendum, 25 Dec 2026, 13:20 UTC: block L (added after results; not part of the registration above)
 
 **What was known.**  As for block K, plus the width block: for the 1,000-class expert, k of its logits scored within
 3.3 points of k random directions of its hidden state at k = 2, 10 and 100, and the k leading principal components
