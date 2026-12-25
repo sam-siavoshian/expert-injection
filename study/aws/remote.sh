@@ -27,7 +27,7 @@ case "${1:-}" in
     case "$script" in *[!A-Za-z0-9_.-]*) echo "bad script name" >&2; exit 2;; esac
     push
     commit="$(git -C "$ROOT" rev-parse HEAD)"
-    "${SSH[@]}" "pgrep -f 'study/aws/run_' >/dev/null && { echo 'a job is already running'; exit 1; }; STUDY_COMMIT=$commit nohup bash work/study/aws/$script > \$HOME/${script%.sh}.log 2>&1 < /dev/null & echo started $script" ;;
+    "${SSH[@]}" "pgrep -f '^bash work/study/aws/run_' >/dev/null && { echo 'a job is already running'; exit 1; }; STUDY_COMMIT=$commit nohup bash work/study/aws/$script > \$HOME/${script%.sh}.log 2>&1 < /dev/null & echo started $script" ;;
   tail) "${SSH[@]}" "tail -n ${2:-25} \$HOME/run_*.log; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader 2>/dev/null; uptime" ;;
   pull)
     dest="${2:-$ROOT/results/gpu}"; mkdir -p "$dest"
