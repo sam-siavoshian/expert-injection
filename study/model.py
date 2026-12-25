@@ -37,8 +37,11 @@ class Conditioner(nn.Module):
         self.prefix = nn.Parameter(prefix_init.detach().clone().float())
         self.mlp = self.grid = None
         if in_dim is not None:
-            self.mlp = nn.Sequential(nn.Linear(in_dim, hidden), nn.GELU(), nn.Linear(hidden, hidden), nn.GELU(),
-                                     nn.Linear(hidden, self.m * d_lm))
+            if hidden == 0:                                       # a single linear map, as in linear-probe style bridges
+                self.mlp = nn.Sequential(nn.Linear(in_dim, self.m * d_lm))
+            else:
+                self.mlp = nn.Sequential(nn.Linear(in_dim, hidden), nn.GELU(), nn.Linear(hidden, hidden), nn.GELU(),
+                                         nn.Linear(hidden, self.m * d_lm))
             nn.init.zeros_(self.mlp[-1].weight)
             nn.init.zeros_(self.mlp[-1].bias)
             self.register_buffer("in_mean", torch.zeros(in_dim) if in_mean is None else in_mean.detach().clone().float())

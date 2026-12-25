@@ -521,3 +521,10 @@ def test_a_batch_computed_in_pieces_gives_the_same_training(feats, tmp_path, lm)
     assert abs(whole["loss_curve"][-1][1] - pieces["loss_curve"][-1][1]) < 1e-3
     with pytest.raises(ValueError, match="accum"):
         T.run(_args(feats, tmp_path / "bad", "nsfw_hidden", eval=[], accum=9), lm)
+
+
+def test_linear_projection_is_one_layer_and_trains(feats, tmp_path, lm):
+    result = T.run(_args(feats, tmp_path, "nsfw_hidden", eval=[], hidden=0), lm)
+    state = torch.load(tmp_path / "nsfw_hidden_s0" / "cond.pt", weights_only=True)
+    assert [k for k in state if k.startswith("mlp.")] == ["mlp.0.weight", "mlp.0.bias"]
+    assert float(state["mlp.0.weight"].abs().max()) > 0 and result["settings"]["hidden"] == 0

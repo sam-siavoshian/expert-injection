@@ -392,7 +392,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--m", type=int, default=8, help="soft tokens produced by the prefix and the vector projection")
-    ap.add_argument("--hidden", type=int, default=1024)
+    ap.add_argument("--hidden", type=int, default=1024, help="width of the projection's two hidden layers; 0 for a single linear map")
     ap.add_argument("--clip", type=float, default=1.0)
     ap.add_argument("--accum", type=int, default=1, help="compute each batch in this many pieces (same gradient, less GPU memory)")
     ap.add_argument("--lora", type=int, default=0, help="rank of low-rank adapters on the language model's attention (0: frozen model)")
