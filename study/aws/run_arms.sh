@@ -17,12 +17,14 @@ bash "$WORK/study/aws/setup.sh"
 cd "$WORK"
 mkdir -p "$RUNS" "$KEEP"
 [ -f "$FEATS/.done" ] || { echo "no stored features in $FEATS" >&2; exit 1; }
-( cd "$FEATS" && sha256sum -c --quiet sha256.txt ) && echo "stored features match their checksums"
-if [ -n "${HF_HUB_OFFLINE:-}" ] && [ -f "$HF_HOME/sha256.txt" ]; then
-  ( cd "$HF_HOME" && sha256sum -c --quiet sha256.txt ) && echo "stored models match their checksums"
+cd "$FEATS"; sha256sum -c --quiet sha256.txt; cd "$WORK"          # a mismatch stops the job here
+echo "stored features match their checksums"
+if [ -n "${HF_HUB_OFFLINE:-}" ]; then
+  cd "$HF_HOME"; sha256sum -c --quiet sha256.txt; cd "$WORK"
+  echo "stored models match their checksums"
 fi
 for d in "$KEEP"/*/; do                               # a restarted job: finished arms come back from the bucket
-  [ -d "$d" ] && [ ! -e "$RUNS/$(basename "$d")" ] && cp -r "$d" "$RUNS/$(basename "$d")"
+  if [ -d "$d" ] && [ ! -e "$RUNS/$(basename "$d")" ]; then cp -r "$d" "$RUNS/$(basename "$d")"; fi
 done
 keep() {                                              # copy each finished arm to the saved directory exactly once
   for d in "$RUNS"/*/; do
