@@ -345,6 +345,12 @@ def numbers(D: Data) -> str:
     if pca:
         put("fact", "narrow_pca_min", f1(min(pca)))
         put("fact", "narrow_pca_max", f1(max(pca)))
+    moved = {key.split("<-")[0]: v["relative_distance"] for key, v in D.d.get("lineage", {}).items()}
+    both = [(moved[n], h / p) for n, h, p in kept if h is not None and p is not None and moved.get(n) is not None]
+    if len(both) >= 5:                                  # do the experts whose weights moved further keep less?
+        from scipy.stats import spearmanr
+        put("fact", "moved_kept_rho", f"{spearmanr([a for a, _ in both], [b for _, b in both]).statistic:.2f}".replace("-", "$-$"))
+        put("fact", "moved_kept_count", str(len(both)))
     hidden = [h for _, h, _ in kept if h is not None]
     if hidden:
         put("fact", "hidden_min", f"{min(hidden):.0f}")
@@ -466,8 +472,12 @@ def table_lineage(D: Data) -> str:
         expert, parent = key.split("<-")
         dist = "n/a" if v["relative_distance"] is None else f"{v['relative_distance']:.3f}"
         cos = "n/a" if v["cosine"] is None else f"{v['cosine']:.4f}"
-        rows.append([arm(expert), r"\texttt{" + tex(v["parent"]) + "}", f"{v['shared_values'] / 1e6:.1f}M", dist, cos])
-    return tabular("llrrr", ["expert", "stated parent", "shared weights", "relative distance", "cosine"], rows or [["n/a"] * 5])
+        parent = {n: SAME_PLACE.get(n, p) for n, _, _, _, p in EXPERTS}.get(expert)
+        h, p = D.sc(f"{expert}_hidden"), D.sc(parent) if parent else None
+        kept = "n/a" if h is None or p is None else f"{100 * h / p:.0f}\\%"
+        rows.append([arm(expert), r"\texttt{" + tex(v["parent"]) + "}", f"{v['shared_values'] / 1e6:.1f}M", dist, cos, kept])
+    return tabular("llrrrr", ["expert", "stated parent", "shared weights", "relative distance", "cosine", "score kept"],
+                   rows or [["n/a"] * 6])
 
 
 NARROW = [(n, k) for n, _, _, k, _ in EXPERTS if n != "in1k"]

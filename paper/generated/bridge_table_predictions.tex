@@ -15,8 +15,8 @@
 8d & moderation expert: 2 components $\geq$ 5 above its 2 logits & \textbf{failed} & $+$3.1 \\
 9a & six experts: hidden $\geq$ 20 above logits & held & gender $+$86.9; aigen $+$71.5; defect $+$43.0; cells $+$69.1; emotion $+$65.1; leaf $+$73.7 \\
 9b & experts with 2 or 3 classes: logits $<$ 10 above nothing & held & gender $+$0.1; aigen $-$1.2; defect $-$3.2 \\
-9c & six experts: $k$ components at or above the $k$ logits & pending & gender $+$11.6; aigen $+$0.1; cells $+$25.5; emotion $+$21.7; leaf $+$29.5; 1 of 6 parts pending \\
-9d & six experts: logits within 5 of the same outputs as text & \textbf{failed} & gender $+$1.8; defect $-$1.5; cells $+$15.7; emotion $+$14.9; leaf $+$19.2; 1 of 6 parts pending \\
+9c & six experts: $k$ components at or above the $k$ logits & held & gender $+$11.6; aigen $+$0.1; defect $+$1.8; cells $+$25.5; emotion $+$21.7; leaf $+$29.5 \\
+9d & six experts: logits within 5 of the same outputs as text & \textbf{failed} & gender $+$1.8; aigen $+$3.0; defect $-$1.5; cells $+$15.7; emotion $+$14.9; leaf $+$19.2 \\
 10a & parent at or above expert: moderation, emotion, leaf & held & moderation $+$13.3; emotion $+$4.8; leaf $+$0.1 \\
 10b & parent minus expert is smaller after block 9 than at the last layer & pending & pending \\
 11a & CLIP $\geq$ 10 above the ImageNet-21k encoder & held & $+$13.3 \\
@@ -29,10 +29,10 @@
 14a & twenty labels above five; $\geq$ 10 below 1,000 logits & pending & 2 of 2 parts pending \\
 14b & with LoRA: logits above text; hidden within 5 of logits & pending & 2 of 2 parts pending \\
 15a & 0.6B model: narrow gap $\geq$ 20; logits above text; hidden within 5 of logits & held & $+$69.2; $+$42.7; $+$3.9 \\
-15b & 8B model: narrow gap $\geq$ 20; logits above text; hidden within 5 of logits & pending & $+$3.9; 2 of 3 parts pending \\
+15b & 8B model: narrow gap $\geq$ 20; logits above text; hidden within 5 of logits & pending & $+$69.0; $+$3.9; 1 of 3 parts pending \\
 16 & second task: two logits within 1 of nothing; hidden $\geq$ 3 above; 1,000 logits above text; CLIP highest & pending & pending \\
 17$^*$ & four further parents at or above their experts & pending & 4 of 4 parts pending \\
-18$^*$ & seven narrow experts: logits within 8 of $k$ random directions & pending & nsfw $-$0.8; gender $+$1.9; aigen $-$1.5; defect $-$2.3; 3 of 7 parts pending \\
-19$^*$ & probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring & pending & 6 arms pending \\
+18$^*$ & seven narrow experts: logits within 8 of $k$ random directions & held & nsfw $-$0.8; gender $+$1.9; aigen $-$1.5; defect $-$2.3; cells $+$2.1; emotion $+$0.4; leaf $-$1.2 \\
+19$^*$ & probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring & pending & 2 arms pending \\
 \bottomrule
 \end{tabular}

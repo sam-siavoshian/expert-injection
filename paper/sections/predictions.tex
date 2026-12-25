@@ -1,19 +1,29 @@
 \section{Predictions and failures}\label{sec:predictions}
 
-Every prediction was written with a threshold before its runs; Table~\ref{tab:predictions} in the appendix gives all \fact{pred_parts} clauses with the numbers.
+Every prediction was written with a threshold before its runs; Table~\ref{tab:predictions} in the appendix gives all \fact{pred_parts} clauses with their numbers.
 \fact{pred_held} held and \fact{pred_failed} failed.
-The failures, in the order of what they cost our account:
+The failures, in the order of what they cost the account above:
 
-\paragraph{Token grids did not beat the pooled vector.}
+\paragraph{Text did not match the vector for narrow experts (9d).}
+We predicted that the outputs of a narrow expert would score within 5 points as text and as a vector.
+For the three experts with six to eight classes the vector is \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better.
+The prediction assumed that a sentence holding the numbers passes the numbers; it did not (Sections~\ref{sec:experts} and~\ref{sec:text}).
+
+\paragraph{A linear projection is not enough (11e).}
+We predicted that one linear map would stay within 5 points of the MLP for hidden states.
+It lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points for the moderation expert and \cdiff{in1k_hidden}{in1k_hidden[linear]} for the wide one, and \cdiff{in1k_outputs}{in1k_outputs[linear]} for the 1,000 logits, where we had predicted the larger loss.
+The probe of Section~\ref{sec:probe} is linear and still tracks the bridge; a bridge needs more than a linear map to use what a linear probe finds.
+
+\paragraph{Token grids did not beat the pooled vector (7).}
 We predicted that 50 tokens of the expert's last layer would beat its pooled state.
 They scored \cid{nsfw_grid} against \cid{nsfw_hidden}.
-% CHECK clip_grid and grid at lower rate
-With this bridge and budget, more tokens were not used well; we do not claim the pooled state is the better interface in general.
+% CHECK clip_grid, and the grid at a lower rate
+With this bridge and budget more tokens were not used well; we do not claim that the pooled state is the better interface in general.
 
-\paragraph{A linear projection is not enough.}
-We predicted that one linear map would stay within 5 points of the MLP for hidden states.
-It lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points for the moderation expert and \cdiff{in1k_hidden}{in1k_hidden[linear]} for the wide one.
-
-\paragraph{Two principal components of the narrow expert.}
+\paragraph{Two principal components of the narrow expert (8d).}
 Predicted at least 5 points above its two logits; measured \cdiff{nsfw_hidden_pca2}{nsfw_outputs}.
 The failure goes the way of the account in Section~\ref{sec:width}: no two numbers do much.
+
+\paragraph{What held and could have failed.}
+The predictions the account rests on were the ones with the most room to fail: that 1,000 logits would come within 5 points of the hidden state (prediction 3: \cdiff{in1k_hidden}{in1k_outputs}), that $k$ logits would stay within 8 points of $k$ random directions at every width (8b, and 18 for seven narrow heads: at most \fact{narrow_rand_max}), that every narrow expert's hidden state would lead its logits by 20 points or more (9a), and that no narrow expert would beat its parent (1, 10a, 17).
+One of these held by a hair: the leaf expert scores \cid{leaf_hidden} and the CLS token of its parent \cid{dinov2_hidden}.
