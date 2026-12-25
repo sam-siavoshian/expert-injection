@@ -742,7 +742,7 @@ def figure_probe(D: Data) -> None:
     ax.set_xlabel("linear probe (mean average precision)")
     ax.set_ylabel("trained bridge (CIDEr-D)")
     ax.set_xlim(0, 82)
-    ax.set_ylim(0, 105)
+    ax.set_ylim(0, 110)
     ax.legend(frameon=False, fontsize=7.5, loc="lower right")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "bridge_probe.pdf"))

@@ -153,7 +153,7 @@ The probe ranks interfaces well and cannot say how far beyond its calibration ra
 \paragraph{Category by category.}
 The same link holds below the level of whole arms (an analysis made after the results, with no prediction).
 For each object category we have, per arm, the probe's average precision for that category and the rate at which the arm's captions name the category when it is in the image.
-Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the median rank correlation across arms between the two is \fact{named_rho_median} (quartiles \fact{named_rho_low} and \fact{named_rho_high}; positive for \fact{named_rho_positive} of \fact{named_rho_counted} categories).
+Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the median rank correlation across arms between the two is \fact{named_rho_median} (quartiles \fact{named_rho_low} and \fact{named_rho_high}; positive for \fact{named_rho_positive} of the \fact{named_rho_counted} categories that any caption names).
 Much of that is the arms' overall quality; with each arm's average and each category's average taken out, the correlation over all arm-category cells is still \fact{named_rho_centred}.
 For the three experts that kept the least of their parent's score, the categories the probe lost in fine-tuning are the categories the captions stopped naming: the rank correlation over categories is \fact{named_pair_defect} for the defect classifier, \fact{named_pair_nsfw} for the moderation classifier and \fact{named_pair_aigen} for the detector of generated images.
 The bridge behaves like a reader of what is linearly present in the interface.
