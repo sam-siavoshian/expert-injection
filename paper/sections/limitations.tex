@@ -27,5 +27,6 @@ The narrow experts are community checkpoints with short model cards.
 We verified each stated parent on the weights, but we did not verify their training data or accuracy on their own tasks.
 
 \paragraph{Additions after registration.}
-Blocks K and L, predictions 17 to 19 and the probe analysis were added after the first results were seen.
-They are marked with an asterisk in Table~\ref{tab:predictions}; the probe's predictions for unscored arms were committed before those arms were scored, but the idea of the probe came from looking at results.
+The parents of four experts, the random directions for the narrow experts, the DINOv2 parent read at the leaf expert's place, the probe and predictions 17 to 19 were added after the first results were seen.
+They are marked with an asterisk in Table~\ref{tab:predictions}; the probe's predictions for unscored arms were committed before those arms were scored, but the idea of the probe came from looking at results, and its curve is a quadratic fitted to 18 points.
+The category-by-category analysis of Section~\ref{sec:probe} has no prediction at all.

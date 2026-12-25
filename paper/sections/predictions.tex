@@ -24,6 +24,12 @@ With this bridge and budget more tokens were not used well; we do not claim that
 Predicted at least 5 points above its two logits; measured \cdiff{nsfw_hidden_pca2}{nsfw_outputs}.
 The failure goes the way of the account in Section~\ref{sec:width}: no two numbers do much.
 
+\paragraph{Two clauses missed by small margins (14b, 16).}
+With LoRA on the language model the hidden state leads the 1,000 logits by \cdiff{in1k_hidden[lora]}{in1k_outputs[lora]} points [\cci{in1k_hidden[lora]}{in1k_outputs[lora]}]; we had predicted at most 5.
+On the second task the two logits are \vqdiff{nsfw_outputs}{none} points of accuracy above nothing, where we had predicted at most 1; with another image's logits the run still scores \vq{nsfw_outputs@shuffled_at_test}, so most of that margin is not about the image.
+The other clauses of both predictions held.
+
 \paragraph{What held and could have failed.}
 The predictions the account rests on were the ones with the most room to fail: that 1,000 logits would come within 5 points of the hidden state (prediction 3: \cdiff{in1k_hidden}{in1k_outputs}), that $k$ logits would stay within 8 points of $k$ random directions at every width (8b, and 18 for seven narrow heads: at most \fact{narrow_rand_max}), that every narrow expert's hidden state would lead its logits by 20 points or more (9a), and that no narrow expert would beat its parent (1, 10a, 17).
 One of these held by a hair: the leaf expert scores \cid{leaf_hidden} and the CLS token of its parent \cid{dinov2_hidden}.
+Read where the expert's head reads it, the parent scores \cid{dinov2cat_hidden}.

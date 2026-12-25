@@ -79,7 +79,8 @@ We had predicted at least 5; the prediction failed, and it failed towards the ac
 \caption{Eight experts through the same bridge (test CIDEr-D, seed 0; \arm{none} scores \cid{none}).
 ``Text'': every class with its probability in the prompt (five labels for ImageNet-1k).
 ``$k$ comp.''\ and ``$k$ rand.'': the $k$ leading principal components and $k$ random directions of the hidden state, with $k$ the number of classes.
-``Parent'': the hidden state of the checkpoint the expert was fine-tuned from; ``kept'' is hidden over parent.}
+``Parent'': the hidden state of the checkpoint the expert was fine-tuned from; ``kept'' is hidden over parent.
+$^\dagger$The leaf expert's head reads the CLS token joined to the mean patch token, so its parent is read the same way; the registered parent arm, the CLS token alone, scores \cid{dinov2_hidden}.}
 \label{tab:experts}
 \end{table}
 
@@ -109,6 +110,7 @@ No narrow expert beats its parent.
 The cell, gender, leaf and emotion classifiers keep \fact{kept_cells}, \fact{kept_gender}, \fact{kept_leaf} and \fact{kept_emotion}\% of the parent's score, the moderation classifier \fact{kept_nsfw}\%, the detector of generated images \fact{kept_aigen}\% and the defect classifier \fact{kept_defect}\%.
 Nothing a narrow fine-tune adds helps to describe a scene, and some of what the parent knew is gone.
 How much is gone is not ordered by how far the weights moved (rank correlation \fact{moved_kept_rho} over the eight experts).
+For the moderation expert the loss sits in the last layers: read after block 6 it is \cdiff{in21k_hidden_l6}{nsfw_hidden_l6} points below its parent read at the same place, after block 9 \cdiff{in21k_hidden_l9}{nsfw_hidden_l9}, and at the head's input \cdiff{in21k_hidden}{nsfw_hidden} (Appendix~\ref{app:reference}).
 The 1,000-class fine-tune, which is on-task for naming objects, loses nothing (\cid{in1k_hidden} against \cid{in21k_hidden}).
 The ranking of the experts is therefore the ranking of their parents less these losses, and has nothing to do with their tasks: the two highest hidden states belong to a rice-leaf disease classifier and a pedestrian gender classifier, whose parents are DINOv2 and BEiT.
 

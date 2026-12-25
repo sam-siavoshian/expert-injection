@@ -18,7 +18,7 @@
 9c & six experts: $k$ components at or above the $k$ logits & held & gender $+$11.6; aigen $+$0.1; defect $+$1.8; cells $+$25.5; emotion $+$21.7; leaf $+$29.5 \\
 9d & six experts: logits within 5 of the same outputs as text & \textbf{failed} & gender $+$1.8; aigen $+$3.0; defect $-$1.5; cells $+$15.7; emotion $+$14.9; leaf $+$19.2 \\
 10a & parent at or above expert: moderation, emotion, leaf & held & moderation $+$13.3; emotion $+$4.8; leaf $+$0.1 \\
-10b & parent minus expert is smaller after block 9 than at the last layer & pending & pending \\
+10b & parent minus expert is smaller after block 9 than at the last layer & held & $+$7.5 against $+$13.3 \\
 11a & CLIP $\geq$ 10 above the ImageNet-21k encoder & held & $+$13.3 \\
 11b & CLIP token grid above CLIP pooled & pending & pending \\
 11c & encoder trained with the bridge above the frozen encoder & held & $+$3.3 \\
@@ -33,6 +33,6 @@
 16 & second task: two logits within 1 of nothing; hidden $\geq$ 3 above; 1,000 logits above text; CLIP highest & \textbf{failed} & $+$3.4; $+$10.8; $+$5.6; highest: clip\_hidden \\
 17$^*$ & four further parents at or above their experts & held & gender $+$4.0; aigen $+$26.1; defect $+$42.4; cells $+$1.2 \\
 18$^*$ & seven narrow experts: logits within 8 of $k$ random directions & held & nsfw $-$0.8; gender $+$1.9; aigen $-$1.5; defect $-$2.3; cells $+$2.1; emotion $+$0.4; leaf $-$1.2 \\
-19$^*$ & probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring & held & error 4.7; correlation 0.97; 27 arms (with 8 arms predicted later: 5.0; 0.99) \\
+19$^*$ & probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring & held & error 4.7; correlation 0.97; 27 arms (with 9 arms predicted later: 4.9; 0.99) \\
 \bottomrule
 \end{tabular}
