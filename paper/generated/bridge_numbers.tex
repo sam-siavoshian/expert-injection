@@ -10,18 +10,30 @@
 \newcommand{\vqci}[2]{\br@get{vqci}{#1 - #2}}
 \newcommand{\obj}[2]{\br@get{obj#1}{#2}}
 \newcommand{\fact}[1]{\br@get{fact}{#1}}
+\expandafter\def\csname br@sc@\detokenize{aigen_hidden}\endcsname{79.4}
+\expandafter\def\csname br@mean@\detokenize{aigen_hidden}\endcsname{79.4}
+\expandafter\def\csname br@sc@\detokenize{aigen_hidden@shuffled_at_test}\endcsname{4.4}
+\expandafter\def\csname br@mean@\detokenize{aigen_hidden@shuffled_at_test}\endcsname{4.4}
 \expandafter\def\csname br@sc@\detokenize{emotion_hidden}\endcsname{87.7}
 \expandafter\def\csname br@mean@\detokenize{emotion_hidden}\endcsname{87.7}
 \expandafter\def\csname br@sc@\detokenize{emotion_hidden@shuffled_at_test}\endcsname{4.1}
 \expandafter\def\csname br@mean@\detokenize{emotion_hidden@shuffled_at_test}\endcsname{4.1}
+\expandafter\def\csname br@sc@\detokenize{emotion_text}\endcsname{7.7}
+\expandafter\def\csname br@mean@\detokenize{emotion_text}\endcsname{7.7}
 \expandafter\def\csname br@sc@\detokenize{gender_hidden}\endcsname{96.0}
 \expandafter\def\csname br@mean@\detokenize{gender_hidden}\endcsname{96.0}
 \expandafter\def\csname br@sc@\detokenize{gender_hidden@shuffled_at_test}\endcsname{4.2}
 \expandafter\def\csname br@mean@\detokenize{gender_hidden@shuffled_at_test}\endcsname{4.2}
 \expandafter\def\csname br@sc@\detokenize{in1k_hidden}\endcsname{92.8}
-\expandafter\def\csname br@mean@\detokenize{in1k_hidden}\endcsname{92.8}
+\expandafter\def\csname br@mean@\detokenize{in1k_hidden}\endcsname{93.7}
+\expandafter\def\csname br@sd@\detokenize{in1k_hidden}\endcsname{0.83}
 \expandafter\def\csname br@sc@\detokenize{in1k_hidden@shuffled_at_test}\endcsname{4.2}
-\expandafter\def\csname br@mean@\detokenize{in1k_hidden@shuffled_at_test}\endcsname{4.2}
+\expandafter\def\csname br@mean@\detokenize{in1k_hidden@shuffled_at_test}\endcsname{4.1}
+\expandafter\def\csname br@sd@\detokenize{in1k_hidden@shuffled_at_test}\endcsname{0.07}
+\expandafter\def\csname br@sc@\detokenize{in1k_hidden[0.6b]}\endcsname{92.4}
+\expandafter\def\csname br@mean@\detokenize{in1k_hidden[0.6b]}\endcsname{92.4}
+\expandafter\def\csname br@sc@\detokenize{in1k_hidden[0.6b]@shuffled_at_test}\endcsname{4.1}
+\expandafter\def\csname br@mean@\detokenize{in1k_hidden[0.6b]@shuffled_at_test}\endcsname{4.1}
 \expandafter\def\csname br@sc@\detokenize{in1k_hidden[lr3e-4]}\endcsname{89.1}
 \expandafter\def\csname br@mean@\detokenize{in1k_hidden[lr3e-4]}\endcsname{89.1}
 \expandafter\def\csname br@sc@\detokenize{in1k_hidden[lr3e-4]@shuffled_at_test}\endcsname{4.2}
@@ -51,9 +63,15 @@
 \expandafter\def\csname br@sc@\detokenize{in1k_hidden_rand2@shuffled_at_test}\endcsname{5.8}
 \expandafter\def\csname br@mean@\detokenize{in1k_hidden_rand2@shuffled_at_test}\endcsname{5.8}
 \expandafter\def\csname br@sc@\detokenize{in1k_outputs}\endcsname{89.2}
-\expandafter\def\csname br@mean@\detokenize{in1k_outputs}\endcsname{89.2}
+\expandafter\def\csname br@mean@\detokenize{in1k_outputs}\endcsname{89.5}
+\expandafter\def\csname br@sd@\detokenize{in1k_outputs}\endcsname{0.70}
 \expandafter\def\csname br@sc@\detokenize{in1k_outputs@shuffled_at_test}\endcsname{4.3}
-\expandafter\def\csname br@mean@\detokenize{in1k_outputs@shuffled_at_test}\endcsname{4.3}
+\expandafter\def\csname br@mean@\detokenize{in1k_outputs@shuffled_at_test}\endcsname{4.2}
+\expandafter\def\csname br@sd@\detokenize{in1k_outputs@shuffled_at_test}\endcsname{0.09}
+\expandafter\def\csname br@sc@\detokenize{in1k_outputs[0.6b]}\endcsname{88.5}
+\expandafter\def\csname br@mean@\detokenize{in1k_outputs[0.6b]}\endcsname{88.5}
+\expandafter\def\csname br@sc@\detokenize{in1k_outputs[0.6b]@shuffled_at_test}\endcsname{4.4}
+\expandafter\def\csname br@mean@\detokenize{in1k_outputs[0.6b]@shuffled_at_test}\endcsname{4.4}
 \expandafter\def\csname br@sc@\detokenize{in1k_outputs[lr3e-4]}\endcsname{87.4}
 \expandafter\def\csname br@mean@\detokenize{in1k_outputs[lr3e-4]}\endcsname{87.4}
 \expandafter\def\csname br@sc@\detokenize{in1k_outputs[lr3e-4]@shuffled_at_test}\endcsname{4.2}
@@ -73,9 +91,11 @@
 \expandafter\def\csname br@sc@\detokenize{in1k_text}\endcsname{52.6}
 \expandafter\def\csname br@mean@\detokenize{in1k_text}\endcsname{52.6}
 \expandafter\def\csname br@sc@\detokenize{in21k_hidden}\endcsname{92.6}
-\expandafter\def\csname br@mean@\detokenize{in21k_hidden}\endcsname{92.6}
+\expandafter\def\csname br@mean@\detokenize{in21k_hidden}\endcsname{93.0}
+\expandafter\def\csname br@sd@\detokenize{in21k_hidden}\endcsname{0.40}
 \expandafter\def\csname br@sc@\detokenize{in21k_hidden@shuffled_at_test}\endcsname{4.4}
-\expandafter\def\csname br@mean@\detokenize{in21k_hidden@shuffled_at_test}\endcsname{4.4}
+\expandafter\def\csname br@mean@\detokenize{in21k_hidden@shuffled_at_test}\endcsname{4.2}
+\expandafter\def\csname br@sd@\detokenize{in21k_hidden@shuffled_at_test}\endcsname{0.19}
 \expandafter\def\csname br@sc@\detokenize{leaf_hidden}\endcsname{100.3}
 \expandafter\def\csname br@mean@\detokenize{leaf_hidden}\endcsname{100.3}
 \expandafter\def\csname br@sc@\detokenize{leaf_hidden@shuffled_at_test}\endcsname{4.0}
@@ -83,6 +103,11 @@
 \expandafter\def\csname br@sc@\detokenize{none}\endcsname{9.0}
 \expandafter\def\csname br@mean@\detokenize{none}\endcsname{8.6}
 \expandafter\def\csname br@sd@\detokenize{none}\endcsname{0.66}
+\expandafter\def\csname br@sc@\detokenize{none[0.6b]}\endcsname{7.7}
+\expandafter\def\csname br@mean@\detokenize{none[0.6b]}\endcsname{6.9}
+\expandafter\def\csname br@sd@\detokenize{none[0.6b]}\endcsname{1.19}
+\expandafter\def\csname br@sc@\detokenize{none[lr3e-3]}\endcsname{5.2}
+\expandafter\def\csname br@mean@\detokenize{none[lr3e-3]}\endcsname{5.2}
 \expandafter\def\csname br@sc@\detokenize{none[lr3e-4]}\endcsname{7.1}
 \expandafter\def\csname br@mean@\detokenize{none[lr3e-4]}\endcsname{7.1}
 \expandafter\def\csname br@sc@\detokenize{nsfw_grid}\endcsname{55.3}
@@ -95,6 +120,20 @@
 \expandafter\def\csname br@sc@\detokenize{nsfw_hidden@shuffled_at_test}\endcsname{4.2}
 \expandafter\def\csname br@mean@\detokenize{nsfw_hidden@shuffled_at_test}\endcsname{4.2}
 \expandafter\def\csname br@sd@\detokenize{nsfw_hidden@shuffled_at_test}\endcsname{0.09}
+\expandafter\def\csname br@sc@\detokenize{nsfw_hidden[0.6b]}\endcsname{78.3}
+\expandafter\def\csname br@mean@\detokenize{nsfw_hidden[0.6b]}\endcsname{78.1}
+\expandafter\def\csname br@sd@\detokenize{nsfw_hidden[0.6b]}\endcsname{0.31}
+\expandafter\def\csname br@sc@\detokenize{nsfw_hidden[0.6b]@shuffled_at_test}\endcsname{4.2}
+\expandafter\def\csname br@mean@\detokenize{nsfw_hidden[0.6b]@shuffled_at_test}\endcsname{4.2}
+\expandafter\def\csname br@sd@\detokenize{nsfw_hidden[0.6b]@shuffled_at_test}\endcsname{0.11}
+\expandafter\def\csname br@sc@\detokenize{nsfw_hidden[linear]}\endcsname{63.0}
+\expandafter\def\csname br@mean@\detokenize{nsfw_hidden[linear]}\endcsname{63.0}
+\expandafter\def\csname br@sc@\detokenize{nsfw_hidden[linear]@shuffled_at_test}\endcsname{4.3}
+\expandafter\def\csname br@mean@\detokenize{nsfw_hidden[linear]@shuffled_at_test}\endcsname{4.3}
+\expandafter\def\csname br@sc@\detokenize{nsfw_hidden[lr3e-3]}\endcsname{80.3}
+\expandafter\def\csname br@mean@\detokenize{nsfw_hidden[lr3e-3]}\endcsname{80.3}
+\expandafter\def\csname br@sc@\detokenize{nsfw_hidden[lr3e-3]@shuffled_at_test}\endcsname{4.1}
+\expandafter\def\csname br@mean@\detokenize{nsfw_hidden[lr3e-3]@shuffled_at_test}\endcsname{4.1}
 \expandafter\def\csname br@sc@\detokenize{nsfw_hidden[lr3e-4]}\endcsname{75.2}
 \expandafter\def\csname br@mean@\detokenize{nsfw_hidden[lr3e-4]}\endcsname{75.2}
 \expandafter\def\csname br@sc@\detokenize{nsfw_hidden[lr3e-4]@shuffled_at_test}\endcsname{4.2}
@@ -109,6 +148,10 @@
 \expandafter\def\csname br@sc@\detokenize{nsfw_outputs@shuffled_at_test}\endcsname{5.2}
 \expandafter\def\csname br@mean@\detokenize{nsfw_outputs@shuffled_at_test}\endcsname{5.6}
 \expandafter\def\csname br@sd@\detokenize{nsfw_outputs@shuffled_at_test}\endcsname{0.36}
+\expandafter\def\csname br@sc@\detokenize{nsfw_outputs[0.6b]}\endcsname{9.1}
+\expandafter\def\csname br@mean@\detokenize{nsfw_outputs[0.6b]}\endcsname{9.1}
+\expandafter\def\csname br@sc@\detokenize{nsfw_outputs[0.6b]@shuffled_at_test}\endcsname{6.5}
+\expandafter\def\csname br@mean@\detokenize{nsfw_outputs[0.6b]@shuffled_at_test}\endcsname{6.5}
 \expandafter\def\csname br@sc@\detokenize{nsfw_shuffled}\endcsname{6.0}
 \expandafter\def\csname br@mean@\detokenize{nsfw_shuffled}\endcsname{6.0}
 \expandafter\def\csname br@sc@\detokenize{nsfw_text}\endcsname{9.0}
@@ -117,10 +160,16 @@
 \expandafter\def\csname br@mean@\detokenize{untrained_hidden}\endcsname{16.4}
 \expandafter\def\csname br@sc@\detokenize{untrained_hidden@shuffled_at_test}\endcsname{5.9}
 \expandafter\def\csname br@mean@\detokenize{untrained_hidden@shuffled_at_test}\endcsname{5.9}
+\expandafter\def\csname br@diff@\detokenize{emotion_text - none}\endcsname{$-$1.3}
+\expandafter\def\csname br@ci@\detokenize{emotion_text - none}\endcsname{$-$1.7 to $-$0.9}
 \expandafter\def\csname br@diff@\detokenize{in1k_hidden - in1k_outputs}\endcsname{3.6}
 \expandafter\def\csname br@ci@\detokenize{in1k_hidden - in1k_outputs}\endcsname{2.4 to 4.8}
 \expandafter\def\csname br@diff@\detokenize{in1k_hidden - in21k_hidden}\endcsname{0.2}
 \expandafter\def\csname br@ci@\detokenize{in1k_hidden - in21k_hidden}\endcsname{$-$1.0 to 1.4}
+\expandafter\def\csname br@diff@\detokenize{in1k_hidden[0.6b] - in1k_hidden}\endcsname{$-$0.4}
+\expandafter\def\csname br@ci@\detokenize{in1k_hidden[0.6b] - in1k_hidden}\endcsname{$-$1.6 to 0.8}
+\expandafter\def\csname br@diff@\detokenize{in1k_hidden[0.6b] - in1k_outputs[0.6b]}\endcsname{3.9}
+\expandafter\def\csname br@ci@\detokenize{in1k_hidden[0.6b] - in1k_outputs[0.6b]}\endcsname{2.7 to 5.2}
 \expandafter\def\csname br@diff@\detokenize{in1k_hidden[lr3e-4] - in1k_hidden}\endcsname{$-$3.7}
 \expandafter\def\csname br@ci@\detokenize{in1k_hidden[lr3e-4] - in1k_hidden}\endcsname{$-$4.9 to $-$2.5}
 \expandafter\def\csname br@diff@\detokenize{in1k_hidden[lr3e-4] - in1k_outputs[lr3e-4]}\endcsname{1.7}
@@ -145,6 +194,8 @@
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs - in1k_text}\endcsname{34.7 to 38.4}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs - none}\endcsname{80.2}
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs - none}\endcsname{78.3 to 82.1}
+\expandafter\def\csname br@diff@\detokenize{in1k_outputs[0.6b] - in1k_outputs}\endcsname{$-$0.8}
+\expandafter\def\csname br@ci@\detokenize{in1k_outputs[0.6b] - in1k_outputs}\endcsname{$-$2.0 to 0.5}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs[lr3e-4] - in1k_outputs}\endcsname{$-$1.8}
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs[lr3e-4] - in1k_outputs}\endcsname{$-$3.0 to $-$0.7}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs_k10 - in1k_hidden_rand10}\endcsname{2.8}
@@ -161,6 +212,10 @@
 \expandafter\def\csname br@ci@\detokenize{in21k_hidden - in1k_hidden}\endcsname{$-$1.4 to 1.0}
 \expandafter\def\csname br@diff@\detokenize{in21k_hidden - nsfw_hidden}\endcsname{13.3}
 \expandafter\def\csname br@ci@\detokenize{in21k_hidden - nsfw_hidden}\endcsname{11.8 to 14.9}
+\expandafter\def\csname br@diff@\detokenize{none[0.6b] - none}\endcsname{$-$1.3}
+\expandafter\def\csname br@ci@\detokenize{none[0.6b] - none}\endcsname{$-$1.8 to $-$0.8}
+\expandafter\def\csname br@diff@\detokenize{none[lr3e-3] - none}\endcsname{$-$3.9}
+\expandafter\def\csname br@ci@\detokenize{none[lr3e-3] - none}\endcsname{$-$4.2 to $-$3.5}
 \expandafter\def\csname br@diff@\detokenize{none[lr3e-4] - none}\endcsname{$-$1.9}
 \expandafter\def\csname br@ci@\detokenize{none[lr3e-4] - none}\endcsname{$-$2.4 to $-$1.5}
 \expandafter\def\csname br@diff@\detokenize{nsfw_grid - nsfw_hidden}\endcsname{$-$23.9}
@@ -175,6 +230,18 @@
 \expandafter\def\csname br@ci@\detokenize{nsfw_hidden - nsfw_text}\endcsname{68.4 to 72.0}
 \expandafter\def\csname br@diff@\detokenize{nsfw_hidden@shuffled_at_test - none}\endcsname{$-$4.8}
 \expandafter\def\csname br@ci@\detokenize{nsfw_hidden@shuffled_at_test - none}\endcsname{$-$5.3 to $-$4.3}
+\expandafter\def\csname br@diff@\detokenize{nsfw_hidden[0.6b] - none[0.6b]}\endcsname{70.6}
+\expandafter\def\csname br@ci@\detokenize{nsfw_hidden[0.6b] - none[0.6b]}\endcsname{68.8 to 72.4}
+\expandafter\def\csname br@diff@\detokenize{nsfw_hidden[0.6b] - nsfw_hidden}\endcsname{$-$0.9}
+\expandafter\def\csname br@ci@\detokenize{nsfw_hidden[0.6b] - nsfw_hidden}\endcsname{$-$2.1 to 0.4}
+\expandafter\def\csname br@diff@\detokenize{nsfw_hidden[0.6b] - nsfw_outputs[0.6b]}\endcsname{69.2}
+\expandafter\def\csname br@ci@\detokenize{nsfw_hidden[0.6b] - nsfw_outputs[0.6b]}\endcsname{67.4 to 71.0}
+\expandafter\def\csname br@diff@\detokenize{nsfw_hidden[linear] - nsfw_hidden}\endcsname{$-$16.3}
+\expandafter\def\csname br@ci@\detokenize{nsfw_hidden[linear] - nsfw_hidden}\endcsname{$-$17.8 to $-$14.7}
+\expandafter\def\csname br@diff@\detokenize{nsfw_hidden[lr3e-3] - none[lr3e-3]}\endcsname{75.1}
+\expandafter\def\csname br@ci@\detokenize{nsfw_hidden[lr3e-3] - none[lr3e-3]}\endcsname{73.3 to 77.0}
+\expandafter\def\csname br@diff@\detokenize{nsfw_hidden[lr3e-3] - nsfw_hidden}\endcsname{1.0}
+\expandafter\def\csname br@ci@\detokenize{nsfw_hidden[lr3e-3] - nsfw_hidden}\endcsname{$-$0.1 to 2.2}
 \expandafter\def\csname br@diff@\detokenize{nsfw_hidden[lr3e-4] - none[lr3e-4]}\endcsname{68.0}
 \expandafter\def\csname br@ci@\detokenize{nsfw_hidden[lr3e-4] - none[lr3e-4]}\endcsname{66.2 to 69.9}
 \expandafter\def\csname br@diff@\detokenize{nsfw_hidden[lr3e-4] - nsfw_hidden}\endcsname{$-$4.1}
@@ -229,13 +296,13 @@
 \expandafter\def\csname br@objP@\detokenize{untrained_hidden}\endcsname{32.6}
 \expandafter\def\csname br@objR@\detokenize{untrained_hidden}\endcsname{22.3}
 \expandafter\def\csname br@objF@\detokenize{untrained_hidden}\endcsname{26.5}
-\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{34}
+\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{52}
 \expandafter\def\csname br@fact@\detokenize{logit_rand_max}\endcsname{3.3}
 \expandafter\def\csname br@fact@\detokenize{none_same_caption}\endcsname{99.8}
 \expandafter\def\csname br@fact@\detokenize{probe_calibration_arms}\endcsname{18}
 \expandafter\def\csname br@fact@\detokenize{probe_loo}\endcsname{3.5}
-\expandafter\def\csname br@fact@\detokenize{probe_new_arms}\endcsname{1}
-\expandafter\def\csname br@fact@\detokenize{probe_pending_arms}\endcsname{26}
+\expandafter\def\csname br@fact@\detokenize{probe_new_arms}\endcsname{2}
+\expandafter\def\csname br@fact@\detokenize{probe_pending_arms}\endcsname{29}
 \expandafter\def\csname br@fact@\detokenize{probe_all_rho}\endcsname{n/a}
 \expandafter\def\csname br@fact@\detokenize{pred_parts}\endcsname{32}
 \expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{9}
@@ -250,5 +317,5 @@
 \expandafter\def\csname br@fact@\detokenize{kept_min}\endcsname{86}
 \expandafter\def\csname br@fact@\detokenize{kept_max}\endcsname{95}
 \expandafter\def\csname br@fact@\detokenize{kept_count}\endcsname{2}
-\expandafter\def\csname br@fact@\detokenize{seed_sd_max}\endcsname{0.7}
+\expandafter\def\csname br@fact@\detokenize{seed_sd_max}\endcsname{0.8}
 \makeatother
