@@ -4919,5 +4919,57 @@
     0.9595003091612221
    ]
   }
+ },
+ "text_arms": {
+  "nsfw_text": {
+   "classes": 2,
+   "images": 5000,
+   "distinct_sentences": 8
+  },
+  "in1k_text": {
+   "classes": 1000,
+   "images": 5000,
+   "distinct_sentences": 4977
+  },
+  "emotion_text": {
+   "classes": 7,
+   "images": 5000,
+   "distinct_sentences": 5000
+  },
+  "gender_text": {
+   "classes": 2,
+   "images": 5000,
+   "distinct_sentences": 101
+  },
+  "leaf_text": {
+   "classes": 8,
+   "images": 5000,
+   "distinct_sentences": 4993
+  },
+  "aigen_text": {
+   "classes": 2,
+   "images": 5000,
+   "distinct_sentences": 66
+  },
+  "cells_text": {
+   "classes": 6,
+   "images": 5000,
+   "distinct_sentences": 4930
+  },
+  "defect_text": {
+   "classes": 3,
+   "images": 5000,
+   "distinct_sentences": 618
+  },
+  "resnet50_text": {
+   "classes": 1000,
+   "images": 5000,
+   "distinct_sentences": 4992
+  },
+  "in1k_text_top20": {
+   "classes": 1000,
+   "images": 5000,
+   "distinct_sentences": 5000
+  }
  }
 }

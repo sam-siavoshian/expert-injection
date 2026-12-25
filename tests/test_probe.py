@@ -54,3 +54,14 @@ def test_named_by_category_counts_only_images_that_have_the_category():
     out = named_by_category(["a dog on a couch", "a cat", "two dogs"], [{"dog", "couch"}, {"dog"}, {"dog"}])
     assert out[names.index("dog")] == 2 / 3 and out[names.index("couch")] == 1.0
     assert np.isnan(out[names.index("cat")])                       # named once, annotated never: no image to count
+
+
+def test_text_prompts_counts_the_different_sentences(tmp_path):
+    import json
+    from study.arms import Arm
+    from study.probe import text_prompts
+    net = tmp_path / "toy"
+    net.mkdir()
+    (net / "meta.json").write_text(json.dumps({"head": {"id2label": {"0": "a", "1": "b"}}}))
+    np.save(net / "test_z.npy", np.array([[9.0, 0.0], [9.0, 0.0], [0.0, 0.0], [0.001, 0.0]]))   # the last two round alike
+    assert text_prompts(str(tmp_path), Arm(text="toy")) == {"classes": 2, "images": 4, "distinct_sentences": 2}

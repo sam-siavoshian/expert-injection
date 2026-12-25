@@ -18,7 +18,7 @@ import os
 import numpy as np
 
 from .analyze import CATEGORIES, load_objects
-from .arms import ARMS, Arm, reducer
+from .arms import ARMS, Arm, facts_text, reducer
 from .coco import load_split
 
 TRAIN_IMAGES = 20_000                           # the first images of the training split, in its stored order
@@ -45,6 +45,16 @@ def presence(instances: str, feats: str, split: str, n: int | None = None) -> np
     objects = load_objects(instances, [by_id[i] for i in ids])
     names = sorted(CATEGORIES)
     return np.array([[name in objects[str(i)] for name in names] for i in ids], dtype=np.float64)
+
+
+def text_prompts(feats: str, arm: Arm, split: str = "test") -> dict:
+    """For an arm that writes the expert's outputs into the prompt: how many different sentences the images of a
+    split get.  One sentence for all images carries nothing; one per image carries, in principle, the image."""
+    with open(os.path.join(feats, arm.text, "meta.json")) as f:
+        id2label = {int(key): v for key, v in json.load(f)["head"]["id2label"].items()}
+    logits = np.load(os.path.join(feats, arm.text, f"{split}_z.npy"), mmap_mode="r")
+    sentences = [facts_text(z, id2label, arm.text_top_k, arm.text_digits) for z in logits]
+    return {"classes": int(logits.shape[1]), "images": len(sentences), "distinct_sentences": len(set(sentences))}
 
 
 def average_precision(scores: np.ndarray, truth: np.ndarray) -> float:
@@ -117,6 +127,12 @@ def main(argv: list[str] | None = None) -> None:
              for split, n in (("train", TRAIN_IMAGES), ("val", 1000), ("test", None))}
         report["arms"][name] = r = probe(x["train"], truth["train"], x["val"], truth["val"], x["test"], truth["test"])
         print(f"{name:28s} width {r['width']:5d}  mAP {100 * r['test_map']:5.1f}  (penalty {r['penalty']:g})", flush=True)
+    report["text_arms"] = {}
+    for name, a in ARMS.items():
+        if a.text is not None and (args.arms is None or name in args.arms) \
+                and os.path.exists(os.path.join(args.feats, a.text, "test_z.npy")):
+            report["text_arms"][name] = t = text_prompts(args.feats, a)
+            print(f"{name:28s} {t['distinct_sentences']:5d} different sentences for {t['images']} test images", flush=True)
     if args.out:
         with open(args.out, "w") as f:
             json.dump(report, f, indent=1)

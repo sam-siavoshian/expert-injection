@@ -310,6 +310,8 @@ def numbers(D: Data) -> str:
         allp = [(m, got) for _, m, got in pr["calibration"]] + [(m, got) for _, m, _, got in new]
         put("fact", "probe_all_rho", f"{np.corrcoef(rank([a for a, _ in allp]), rank([b for _, b in allp]))[0, 1]:.2f}"
             if len(new) >= 3 else "n/a")
+    for name, t in sorted(D.d.get("probe", {}).get("text_arms", {}).items()):       # what a text arm's prompt can tell apart
+        put("fact", f"sentences_{name}", f"{t['distinct_sentences']:,}".replace(",", "{,}"))
     ns = named_stats(D)
     if ns:
         import numpy as np
