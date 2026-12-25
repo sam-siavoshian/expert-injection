@@ -119,7 +119,7 @@ PY
         done | python3 -c '
 import sys, datetime
 price = {"ml.g6e.xlarge": 2.61, "ml.g6e.2xlarge": 2.80, "ml.g6e.4xlarge": 3.76, "ml.g6e.8xlarge": 5.66, "ml.g6e.12xlarge": 13.12,
-         "ml.g7e.2xlarge": 4.2039, "ml.g7e.4xlarge": 4.9977, "ml.m5.2xlarge": 0.461}
+         "ml.g5.4xlarge": 2.03, "ml.g5.12xlarge": 7.09, "ml.g7e.2xlarge": 4.2039, "ml.g7e.4xlarge": 4.9977, "ml.m5.2xlarge": 0.461}
 total = 0.0
 now = datetime.datetime.now(datetime.timezone.utc)
 for line in sorted(sys.stdin):
