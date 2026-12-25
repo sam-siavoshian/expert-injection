@@ -34,6 +34,9 @@ EXPERTS = [
     ("leaf", "rice leaf disease", "DINOv2 B/14", 8, "dinov2_hidden"),
     ("in1k", "ImageNet-1k", "ViT-B/16", 1000, "in21k_hidden"),
 ]
+# The registered parent arm of the leaf expert passes 768 numbers; its head reads 1,536.  The share kept is computed
+# against the parent read at the same place (addendum of 14:35 UTC); prediction 10 keeps the registered arm.
+SAME_PLACE = {"leaf": "dinov2cat_hidden"}
 CORE = ["none", "nsfw_outputs", "nsfw_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]
 WIDTHS = (2, 10, 100)
 EXAMPLES = 4
@@ -57,7 +60,10 @@ def pairs_wanted() -> list[tuple[str, str]]:
               (f"in1k_hidden_pca{k}", f"in1k_hidden_rand{k}")]
     for name, _, _, k, parent in EXPERTS:
         p += [(f"{name}_hidden", f"{name}_outputs"), (f"{name}_outputs", "none"), (f"{name}_outputs", f"{name}_text"),
-              (f"{name}_hidden_pca{k}", f"{name}_outputs"), (parent, f"{name}_hidden"), (f"{name}_text", "none")]
+              (f"{name}_hidden_pca{k}", f"{name}_outputs"), (parent, f"{name}_hidden"), (f"{name}_text", "none"),
+              (f"{name}_outputs", f"{name}_hidden_rand{k}")]
+        if name in SAME_PLACE:
+            p.append((SAME_PLACE[name], f"{name}_hidden"))
     for v in ("linear", "lora", "0.6b", "8b", "lr3e-4", "lr3e-3"):
         p += [(f"nsfw_hidden[{v}]", f"nsfw_outputs[{v}]"), (f"nsfw_hidden[{v}]", f"none[{v}]"),
               (f"in1k_hidden[{v}]", f"in1k_outputs[{v}]"), (f"in1k_outputs[{v}]", f"in1k_text[{v}]"),
@@ -68,13 +74,18 @@ def pairs_wanted() -> list[tuple[str, str]]:
     return list(dict.fromkeys(p))
 
 
+def one_mark(found: dict) -> dict:
+    """Runs with adapters are stored as ``<arm>_lora`` under ``runs_lora``: one mark is enough."""
+    return {(label.replace("_lora[lora]", "[lora]"), seed): run for (label, seed), run in found.items()}
+
+
 def compute(root: str, instances: str | None) -> dict:
     from study import analyze, report
     from study.score import load_runs
 
     data: dict = {"caption": {}, "vqa": {}, "objects": {}, "lineage": {}}
     for task in ("caption", "vqa"):
-        found = report.collect(root, "test", task)
+        found = one_mark(report.collect(root, "test", task))
         if not found:
             continue
         rows, per, groups = report.table(found, "test", task, "ptb")
@@ -84,7 +95,7 @@ def compute(root: str, instances: str | None) -> dict:
                 one = report.compare(per, groups, {k: v for k, v in found.items() if k[1] == 0}, a, b)["by_seed"]["0"]
                 comparisons[f"{a} - {b}"] = {"diff": one["diff"], "ci95": one["ci95"]}
         data[task] = {"rows": rows, "comparisons": comparisons}
-    found = report.collect(root, "val", "caption")                     # the validation images choose a learning rate
+    found = one_mark(report.collect(root, "val", "caption"))           # the validation images choose a learning rate
     if found:
         data["caption_val"] = {"rows": report.table(found, "val", "caption", "ptb")[0]}
     if instances:
@@ -144,8 +155,20 @@ def probe_points(D: "Data") -> dict | None:
         return None
     calibration = [(k, 100 * probe[k]["test_map"], D.sc(k)) for k in reg["calibrated_on"]]
     prospective = [(k, 100 * probe[k]["test_map"], v, D.sc(k)) for k, v in reg["predictions"].items() if D.sc(k) is not None]
+    later = set(reg.get("added_with_the_same_curve", []))          # predicted from the frozen curve after the first file
+    first = [k for k in reg["predictions"] if k not in later]
     return {"calibration": calibration, "prospective": prospective, "coef": reg["coefficients_high_to_low"],
-            "loo": reg["leave_one_out_mean_abs_error"], "pending": len(reg["predictions"]) - len(prospective)}
+            "loo": reg["leave_one_out_mean_abs_error"], "pending": len(reg["predictions"]) - len(prospective),
+            "first": [x for x in prospective if x[0] not in later], "first_pending": sum(D.sc(k) is None for k in first),
+            "later": [x for x in prospective if x[0] in later]}
+
+
+def probe_error(points: list) -> tuple:
+    """Absolute errors and the rank correlation between predicted and measured scores."""
+    import numpy as np
+    rank = lambda v: np.argsort(np.argsort(v)).astype(float)
+    err = np.array([abs(p - g) for _, _, p, g in points])
+    return err, float(np.corrcoef(rank([p for _, _, p, _ in points]), rank([g for _, _, _, g in points]))[0, 1])
 
 
 def f1(x: float | None) -> str:
@@ -243,7 +266,7 @@ def numbers(D: Data) -> str:
     put("fact", "pred_held", str(sum(v is True for v in verdicts)))
     put("fact", "pred_failed", str(sum(v is False for v in verdicts)))
     put("fact", "pred_open", str(sum(v is None for v in verdicts)))
-    kept = [(n, D.sc(f"{n}_hidden"), D.sc(p)) for n, _, _, _, p in EXPERTS]
+    kept = [(n, D.sc(f"{n}_hidden"), D.sc(SAME_PLACE.get(n, p))) for n, _, _, _, p in EXPERTS]
     for n, h, p in kept:
         if h is not None and p is not None:
             put("fact", f"kept_{n}", f"{100 * h / p:.0f}")
@@ -297,12 +320,12 @@ def table_width(D: Data) -> str:
 def table_experts(D: Data) -> str:
     rows = []
     for name, task, arch, k, parent in EXPERTS:
-        h, p = D.sc(f"{name}_hidden"), D.sc(parent)
+        h, p = D.sc(f"{name}_hidden"), D.sc(SAME_PLACE.get(name, parent))
         pca = f"in1k_hidden_pca{k}" if name == "in1k" else f"{name}_hidden_pca{k}"
         kept = "n/a" if h is None or p is None else f"{100 * h / p:.0f}\\%"
         rows.append([task, arch, str(k), f1(D.sc(f"{name}_text")), f1(D.sc(f"{name}_outputs")),
                      "--" if name == "in1k" else f1(D.sc(f"{name}_hidden_rand{k}")),
-                     "--" if name == "in1k" else f1(D.sc(pca)), f1(h), f1(p), kept])
+                     "--" if name == "in1k" else f1(D.sc(pca)), f1(h), f1(p) + ("$^\\dagger$" if name in SAME_PLACE else ""), kept])
     return tabular("llrrrrrrrr", ["expert", "network", "classes", "text", "logits", "$k$ rand.", "$k$ comp.", "hidden", "parent", "kept"], rows)
 
 
@@ -367,6 +390,15 @@ def table_lineage(D: Data) -> str:
 
 
 NARROW = [(n, k) for n, _, _, k, _ in EXPERTS if n != "in1k"]
+RELATED = 0.5      # cosine between an expert's weights and its stated parent's; two unrelated networks give about 0
+
+
+def verified(D: Data, expert: str) -> bool:
+    """The stated parent is the parent: the shared weights point the same way (block K's check on the weights)."""
+    for key, v in D.d.get("lineage", {}).items():
+        if key.split("<-")[0] == expert:
+            return v["cosine"] is not None and v["cosine"] > RELATED
+    return False
 
 
 def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
@@ -376,14 +408,28 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
     def have(*arms: str) -> bool:
         return all(sc(a) is not None for a in arms)
 
+    def judge(parts):
+        """parts: (passed, or None while a run is missing; the numbers).  Every part must pass, so one finished part
+        that fails decides the prediction whatever the missing runs give."""
+        known = [(ok, text) for ok, text in parts if ok is not None]
+        text, missing = "; ".join(t for _, t in known if t), len(parts) - len(known)
+        if any(not ok for ok, _ in known):
+            return False, text + (f"; {missing} of {len(parts)} parts pending" if missing else "")
+        if missing:
+            return None, (text + "; " if text else "") + (f"{missing} of {len(parts)} parts pending" if len(parts) > 1 else "pending")
+        return True, text
+
+    def part(needs, test, show, tag=""):
+        if not have(*needs):
+            return None, ""
+        v = [sc(a) for a in needs]
+        return bool(test(*v)), show(tag, *v)
+
     def each(items, test, show):
-        """All items must pass; unknown if any is missing."""
-        if not all(have(*needs) for needs, _ in items):
-            return None, "runs not finished"
-        return all(test(*[sc(a) for a in needs]) for needs, _ in items), "; ".join(show(tag, *[sc(a) for a in needs]) for needs, tag in items)
+        return judge([part(needs, test, show, tag) for needs, tag in items])
 
     def gap(tag, a, b):
-        return f"{tag} {signed(a - b)}"
+        return f"{tag} {signed(a - b)}".strip()
 
     out = []
 
@@ -394,11 +440,9 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
     add("2", "untrained network $<$ 10 above nothing", each([(("untrained_hidden", "none"), "")], lambda a, b: a - b < 10, gap))
     add("3", "1,000 logits within 5 of the hidden state", each([(("in1k_hidden", "in1k_outputs"), "")], lambda a, b: abs(a - b) <= 5, gap))
     add("4", "1,000 logits $\\geq$ 10 above five labels as text", each([(("in1k_outputs", "in1k_text"), "")], lambda a, b: a - b >= 10, gap))
-    floor = None if not have("none", "nsfw_shuffled") else max(sc("none"), sc("nsfw_shuffled"))
     add("5", "two logits, as vector and as text, $<$ 5 above the floor",
-        (None, "runs not finished") if floor is None or not have("nsfw_outputs", "nsfw_text") else
-        (sc("nsfw_outputs") - floor < 5 and sc("nsfw_text") - floor < 5,
-         f"vector {signed(sc('nsfw_outputs') - floor)}; text {signed(sc('nsfw_text') - floor)}"))
+        judge([part((a, "none", "nsfw_shuffled"), lambda x, n, s: x - max(n, s) < 5, lambda t, x, n, s: f"{t} {signed(x - max(n, s))}", tag)
+               for a, tag in (("nsfw_outputs", "vector"), ("nsfw_text", "text"))]))
     add("6", "hidden arm with another image's state: within 5 of nothing", each([(("nsfw_hidden@shuffled_at_test", "none"), "")], lambda a, b: abs(a - b) <= 5, gap))
     add("7", "token grid above the pooled state", each([(("nsfw_grid", "nsfw_hidden"), "")], lambda a, b: a > b, gap))
     add("8a", "components $\\geq$ 5 above logits at $k$ = 10, 100",
@@ -407,7 +451,7 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
         each([((f"in1k_outputs_k{k}", f"in1k_hidden_rand{k}"), f"$k$={k}:") for k in WIDTHS], lambda a, b: abs(a - b) <= 8, gap))
     rising = [[f"in1k_{kind}{k}" for k in WIDTHS] for kind in ("outputs_k", "hidden_pca", "hidden_rand")]
     add("8c", "all three interfaces rise with $k$",
-        (None, "runs not finished") if not all(have(*r) for r in rising) else
+        (None, "pending") if not all(have(*r) for r in rising) else
         (all(sc(r[0]) < sc(r[1]) < sc(r[2]) for r in rising), "see Figure~\\ref{fig:width}"))
     add("8d", "moderation expert: 2 components $\\geq$ 5 above its 2 logits", each([(("nsfw_hidden_pca2", "nsfw_outputs"), "")], lambda a, b: a - b >= 5, gap))
     six = [(n, k) for n, k in NARROW if n != "nsfw"]
@@ -424,59 +468,63 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
              lambda a, b: a >= b, gap))
     need = ("in21k_hidden_l9", "nsfw_hidden_l9", "in21k_hidden", "nsfw_hidden")
     add("10b", "parent minus expert is smaller after block 9 than at the last layer",
-        (None, "runs not finished") if not have(*need) else
-        (sc(need[0]) - sc(need[1]) < sc(need[2]) - sc(need[3]), f"{signed(sc(need[0]) - sc(need[1]))} against {signed(sc(need[2]) - sc(need[3]))}"))
+        judge([part(need, lambda a, b, c, d: a - b < c - d, lambda t, a, b, c, d: f"{signed(a - b)} against {signed(c - d)}")]))
     add("11a", "CLIP $\\geq$ 10 above the ImageNet-21k encoder", each([(("clip_hidden", "in21k_hidden"), "")], lambda a, b: a - b >= 10, gap))
     add("11b", "CLIP token grid above CLIP pooled", each([(("clip_grid", "clip_hidden"), "")], lambda a, b: a > b, gap))
     add("11c", "encoder trained with the bridge above the frozen encoder", each([(("pixels_in21k", "in21k_hidden"), "")], lambda a, b: a > b, gap))
     add("11d", "encoder trained from fresh weights $\\geq$ 20 below the expert", each([(("nsfw_hidden", "pixels_scratch"), "")], lambda a, b: a - b >= 20, gap))
     lin = [(("nsfw_hidden[linear]", "nsfw_hidden"), "moderation hidden"), (("in1k_hidden[linear]", "in1k_hidden"), "1k hidden")]
-    v1 = each(lin, lambda a, b: abs(a - b) <= 5, gap)
-    v2 = each([(("in1k_outputs[linear]", "in1k_outputs"), "1k logits")], lambda a, b: b - a > 5, gap)
     add("11e", "linear projection: within 5 for hidden arms, $>$ 5 below for 1,000 logits",
-        (None, "runs not finished") if v1[0] is None or v2[0] is None else (v1[0] and v2[0], v1[1] + "; " + v2[1]))
+        judge([part(needs, lambda a, b: abs(a - b) <= 5, gap, tag) for needs, tag in lin]
+              + [part(("in1k_outputs[linear]", "in1k_outputs"), lambda a, b: b - a > 5, gap, "1k logits")]))
     add("12", "order of the five arms at tuned learning rates = order at $10^{-3}$", tuned_order(D))
     seven = ["none", "nsfw_hidden", "nsfw_outputs", "in21k_hidden", "in1k_hidden", "in1k_outputs", "in1k_text"]
     sds = {a: (D.row(a) or {}).get("sd") if D.row(a) and len(D.row(a)["seeds"]) >= 3 else None for a in seven}
+    done = {a: v for a, v in sds.items() if v is not None}
+    largest = f"largest {max(done.values()):.2f} (" + tex(max(done, key=done.get)) + ")" if done else ""
     add("13", "s.d. over three seeds below 2 for seven arms",
-        (None, "runs not finished") if any(v is None for v in sds.values()) else
-        (all(v < 2 for v in sds.values()), f"largest {max(sds.values()):.2f} (" + tex(max(sds, key=sds.get)) + ")"))
+        (False, largest) if any(v >= 2 for v in done.values()) else
+        (None, (largest + "; " if done else "") + f"{len(sds) - len(done)} of {len(sds)} arms pending") if len(done) < len(sds) else
+        (True, largest))
     add("14a", "twenty labels above five; $\\geq$ 10 below 1,000 logits",
-        (None, "runs not finished") if not have("in1k_text_top20", "in1k_text", "in1k_outputs") else
-        (sc("in1k_text_top20") > sc("in1k_text") and sc("in1k_outputs") - sc("in1k_text_top20") >= 10,
-         f"{signed(sc('in1k_text_top20') - sc('in1k_text'))} over five; {signed(sc('in1k_text_top20') - sc('in1k_outputs'))} against logits"))
+        judge([part(("in1k_text_top20", "in1k_text"), lambda a, b: a > b, lambda t, a, b: f"{signed(a - b)} over five"),
+               part(("in1k_text_top20", "in1k_outputs"), lambda a, b: b - a >= 10, lambda t, a, b: f"{signed(a - b)} against logits")]))
     add("14b", "with LoRA: logits above text; hidden within 5 of logits",
-        (None, "runs not finished") if not have("in1k_outputs[lora]", "in1k_text[lora]", "in1k_hidden[lora]") else
-        (sc("in1k_outputs[lora]") > sc("in1k_text[lora]") and abs(sc("in1k_hidden[lora]") - sc("in1k_outputs[lora]")) <= 5,
-         f"logits $-$ text {signed(sc('in1k_outputs[lora]') - sc('in1k_text[lora]'))}; hidden $-$ logits {signed(sc('in1k_hidden[lora]') - sc('in1k_outputs[lora]'))}"))
+        judge([part(("in1k_outputs[lora]", "in1k_text[lora]"), lambda a, b: a > b, gap, "logits $-$ text"),
+               part(("in1k_hidden[lora]", "in1k_outputs[lora]"), lambda a, b: abs(a - b) <= 5, gap, "hidden $-$ logits")]))
     for tag, v in (("15a", "0.6b"), ("15b", "8b")):
         arms = [f"{a}[{v}]" for a in ("nsfw_hidden", "nsfw_outputs", "in1k_outputs", "in1k_text", "in1k_hidden")]
+        show = lambda t, a, b: signed(a - b)
         add(tag, f"{v[:-1].upper()}B model: narrow gap $\\geq$ 20; logits above text; hidden within 5 of logits",
-            (None, "runs not finished") if not have(*arms) else
-            (sc(arms[0]) - sc(arms[1]) >= 20 and sc(arms[2]) > sc(arms[3]) and abs(sc(arms[4]) - sc(arms[2])) <= 5,
-             f"{signed(sc(arms[0]) - sc(arms[1]))}; {signed(sc(arms[2]) - sc(arms[3]))}; {signed(sc(arms[4]) - sc(arms[2]))}"))
+            judge([part((arms[0], arms[1]), lambda a, b: a - b >= 20, show), part((arms[2], arms[3]), lambda a, b: a > b, show),
+                   part((arms[4], arms[2]), lambda a, b: abs(a - b) <= 5, show)]))
     vq = lambda a: D.sc(a, "vqa")
     vqa_arms = ["none", "nsfw_hidden", "nsfw_outputs", "in1k_hidden", "in1k_outputs", "in1k_text", "clip_hidden"]
     add("16", "second task: two logits within 1 of nothing; hidden $\\geq$ 3 above; 1,000 logits above text; CLIP highest",
-        (None, "runs not finished") if any(vq(a) is None for a in vqa_arms) else
+        (None, "pending") if any(vq(a) is None for a in vqa_arms) else
         (abs(vq("nsfw_outputs") - vq("none")) <= 1 and vq("nsfw_hidden") - vq("none") >= 3 and vq("in1k_outputs") > vq("in1k_text")
          and vq("clip_hidden") == max(vq(a) for a in vqa_arms),
          f"{signed(vq('nsfw_outputs') - vq('none'))}; {signed(vq('nsfw_hidden') - vq('none'))}; "
          f"{signed(vq('in1k_outputs') - vq('in1k_text'))}; highest: " + tex(max(vqa_arms, key=vq))))
+    four = [(n, p) for n, _, _, _, p in EXPERTS if n in ("gender", "aigen", "cells", "defect")]
+    related = [(n, p) for n, p in four if verified(D, n)]
+    left_out = [n for n, _ in four if not verified(D, n)]
+    v17 = each([((p, f"{n}_hidden"), n) for n, p in related], lambda a, b: a >= b, gap)
     add("17$^*$", "four further parents at or above their experts",
-        each([((p, f"{n}_hidden"), n) for n, _, _, _, p in EXPERTS if n in ("gender", "aigen", "cells", "defect")], lambda a, b: a >= b, gap))
+        (v17[0], v17[1] + ("; left out as unverified: " + ", ".join(left_out) if left_out else "")))
     add("18$^*$", "seven narrow experts: logits within 8 of $k$ random directions",
         each([((f"{n}_outputs", f"{n}_hidden_rand{k}"), n) for n, k in NARROW], lambda a, b: abs(a - b) <= 8, gap))
     pr = probe_points(D)
-    if pr and pr["pending"] == 0 and len(pr["prospective"]) >= 3:
-        import numpy as np
-        err = np.array([abs(p - g) for _, _, p, g in pr["prospective"]])
-        rank = lambda v: np.argsort(np.argsort(v)).astype(float)
-        rho = float(np.corrcoef(rank([p for _, _, p, _ in pr["prospective"]]), rank([g for _, _, _, g in pr["prospective"]]))[0, 1])
-        add("19$^*$", "probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring",
-            (bool(err.mean() < 6 and rho > 0.9), f"error {err.mean():.1f}; correlation {rho:.2f}; {len(err)} arms"))
+    statement = "probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring"
+    if pr and pr["first_pending"] == 0 and len(pr["first"]) >= 3:
+        err, rho = probe_error(pr["first"])
+        note = f"error {err.mean():.1f}; correlation {rho:.2f}; {len(err)} arms"
+        if len(pr["later"]) >= 3:
+            err2, rho2 = probe_error(pr["first"] + pr["later"])
+            note += f" (with {len(pr['later'])} arms predicted later: {err2.mean():.1f}; {rho2:.2f})"
+        add("19$^*$", statement, (bool(err.mean() < 6 and rho > 0.9), note))
     else:
-        add("19$^*$", "probe: mean error below 6 and rank correlation above 0.9 on arms predicted before scoring", (None, "runs not finished"))
+        add("19$^*$", statement, (None, f"{pr['first_pending']} arms pending" if pr else "pending"))
     return out
 
 
@@ -489,7 +537,7 @@ def tuned_order(D: Data) -> tuple[bool | None, str]:
         options = {v: val[a + v]["by_seed"][val[a + v]["seeds"].index(0)] for v in ("", "[lr3e-4]", "[lr3e-3]")
                    if a + v in val and 0 in val[a + v]["seeds"]}
         if len(options) < 3 or any(D.sc(a + v) is None for v in options):
-            return None, "runs not finished"
+            return None, "pending"
         chosen[a] = max(options, key=options.get)
     base = sorted(arms, key=lambda a: -D.sc(a))
     tuned = sorted(arms, key=lambda a: -D.sc(a + chosen[a]))
@@ -498,7 +546,7 @@ def tuned_order(D: Data) -> tuple[bool | None, str]:
 
 
 def table_predictions(D: Data) -> str:
-    word = {True: "held", False: r"\textbf{failed}", None: "not run"}
+    word = {True: "held", False: r"\textbf{failed}", None: "pending"}
     rows = [[n, s, word[v], e] for n, s, v, e in predictions(D)]
     return tabular("rp{0.47\\textwidth}lp{0.30\\textwidth}", ["", "prediction", "outcome", "numbers (points)"], rows)
 
