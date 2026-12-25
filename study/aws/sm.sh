@@ -32,7 +32,8 @@ ROLE_ARN="arn:aws:iam::$ACCOUNT:role/$NAME-sagemaker"
 case "${1:-}" in
   init)
     if ! aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
-      aws s3api create-bucket --bucket "$BUCKET" >/dev/null
+      if [ "$REGION" = "us-east-1" ]; then aws s3api create-bucket --bucket "$BUCKET" >/dev/null
+      else aws s3api create-bucket --bucket "$BUCKET" --create-bucket-configuration "LocationConstraint=$REGION" >/dev/null; fi
     fi
     aws s3api put-public-access-block --bucket "$BUCKET" --public-access-block-configuration \
       BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
