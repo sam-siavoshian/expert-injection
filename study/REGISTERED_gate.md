@@ -156,3 +156,12 @@ machine and no test image is given to any model.  Nothing in the rule, the arms,
 above is changed after seeing the pilot; if the pilot suggests a change, it is made in the study that follows a
 pass and is reported as made after the pilot.  The pilot's numbers will be reported as a third model size, with
 the statement that they were seen before the 4B test.
+
+## Note, 25 Dec 2026 (still before any 4B run and before any pilot score)
+
+The two on-instance scripts, `study/aws/run_gate.sh` and `study/aws/run_pilot_cpu.sh`, were not in the commits
+above: an old rule in `.gitignore` (`run_*.sh`) hid them, and this was noticed only when an edit to the pilot
+script did not show up in `git status`.  They are tracked from commit f1fa9de.  The rule, arms and settings they
+run are the ones written above; the commit history cannot show that for the time before f1fa9de, so it is stated
+here.  The pilot script picks one pass or two by its own speed rule (one pass if two would take more than 180
+minutes for one arm); the choice it makes is reported with the pilot's numbers.
