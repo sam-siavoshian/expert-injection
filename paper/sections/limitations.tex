@@ -1,29 +1,28 @@
 \section{Limitations}\label{sec:limits}
 
-\paragraph{One family of language model, one kind of input.}
+\emph{One family of language model, one kind of input.}
 All runs use Qwen3 at three sizes, and every expert is an image classifier.
-Whether $k$ outputs behave like $k$ random directions for experts on audio, molecules or game states is not tested here.
+Whether $k$ outputs behave like $k$ random directions for experts on audio, molecules or game states is not tested.
 
-\paragraph{A small bridge and a simple task.}
-The conditioner writes 8 tokens from one pooled vector.
-Captioning and question answering on COCO reward naming common objects, which a 1,000-class head is well placed to pass; a task that needs counts, positions or text in the image would stress the interface differently, and our failed prediction on token grids (Section~\ref{sec:predictions}) shows that this bridge and budget do not use more tokens well.
+\emph{A small bridge and a simple task.}
+The conditioner writes 8 tokens from one pooled vector, and the failed predictions on token grids show that it does not use more tokens well.
+Captioning and question answering on COCO reward naming common objects, which a 1,000-class head is well placed to pass; a task that needs counts, positions or text in the image would stress the interface differently.
 The scores are far below captioning systems that feed a language model hundreds of image tokens; the arms differ only in the interface, and the question was what each interface lets through.
 
-\paragraph{Width is not information.}
+\emph{Width is not information.}
 We count values, not bits.
-Principal components beat logits and random directions at equal width, so the choice of directions matters as well as their number, and the linear probe of Section~\ref{sec:probe} is the better single predictor.
-We have no result that bounds what a bridge can extract from a given interface.
+Principal components beat logits and random directions at equal width, so the choice of directions matters as well as their number; the linear probe is the better single predictor, and we have no result that bounds what a bridge can extract from an interface.
 
-\paragraph{The text arm is one text arm.}
-Labels with probabilities in one fixed sentence format, read by a frozen model with trained soft tokens or by a model with LoRA.
-Other formats, in-context examples or a fully fine-tuned reader could narrow the gap to the vector arms.
+\emph{One text arm.}
+Labels with probabilities in one sentence format, read by a frozen model with trained soft tokens or with LoRA, and LoRA only for the wide expert.
+Other formats, in-context examples or a fully trained reader could narrow the gap to the vector arms.
 
-\paragraph{Seeds, tuning, and public experts.}
+\emph{Seeds, tuning, public experts.}
 Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points, small beside the effects we report and not beside differences of two or three points, which we do not interpret.
 Learning rates were compared for five arms.
 The narrow experts are community checkpoints: we verified each stated parent on the weights, and not their training data or their accuracy on their own tasks.
 
-\paragraph{Additions after registration.}
-The parents of four experts, the random directions for the narrow experts, the DINOv2 parent read at the leaf expert's place, the probe and predictions 17 to 19 were added after the first results were seen.
-They are marked with an asterisk in Table~\ref{tab:predictions}; the probe's predictions for unscored arms were committed before those arms were scored, but the idea of the probe came from looking at results, and its curve is a quadratic fitted to 18 points.
-The category-by-category analysis of Section~\ref{sec:probe} has no prediction at all.
+\emph{Additions after registration.}
+The parents of four experts, the random directions for the narrow experts, the DINOv2 parent read at the leaf expert's place, the probe and predictions 17 to 19 were added after the first results were seen (asterisks in Table~\ref{tab:predictions}).
+The probe's predictions were committed before their arms were scored, but the idea came from looking at results and its curve is a quadratic fitted to 18 points.
+The category-by-category analysis has no prediction at all.

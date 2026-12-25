@@ -4,31 +4,23 @@ Every prediction was written with a threshold before its runs; Table~\ref{tab:pr
 \fact{pred_held} held and \fact{pred_failed} failed.
 The failures, in the order of what they cost the account above:
 
-\paragraph{Text did not match the vector for narrow experts (9d).}
-We predicted that the outputs of a narrow expert would score within 5 points as text and as a vector.
-For the three experts with six to eight classes the vector is \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better.
-The prediction assumed that a sentence holding the numbers passes the numbers; it did not (Sections~\ref{sec:experts} and~\ref{sec:text}).
+\emph{Text did not match the vector for narrow experts (9d).}
+We predicted that a narrow expert's outputs would score within 5 points as text and as a vector.
+For the three experts with six to eight classes the vector is \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better: a sentence that holds the numbers did not pass the numbers.
 
-\paragraph{A linear projection is not enough (11e).}
-We predicted that one linear map would stay within 5 points of the MLP for hidden states.
-It lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points for the moderation expert and \cdiff{in1k_hidden}{in1k_hidden[linear]} for the wide one, and \cdiff{in1k_outputs}{in1k_outputs[linear]} for the 1,000 logits, where we had predicted the larger loss.
-The probe of Section~\ref{sec:probe} is linear and still tracks the bridge; a bridge needs more than a linear map to use what a linear probe finds.
+\emph{A linear projection is not enough (11e).}
+Predicted within 5 points of the MLP for hidden states; it lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]}, and \cdiff{in1k_outputs}{in1k_outputs[linear]} for the 1,000 logits, where we had predicted the larger loss.
+A bridge needs more than a linear map to use what a linear probe finds.
 
-\paragraph{Token grids did not beat the pooled vector (7, 11b).}
-We predicted that 50 tokens of the last layer would beat the pooled state.
-They scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP; a lower learning rate did not help (\cid{nsfw_grid[lr3e-4]}).
+\emph{Token grids did not beat the pooled vector (7, 11b).}
+Fifty tokens of the last layer scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP; a lower learning rate did not help (\cid{nsfw_grid[lr3e-4]}).
 With this bridge and budget more tokens were not used well; we do not claim that the pooled state is the better interface in general.
 
-\paragraph{Two principal components of the narrow expert (8d).}
-Predicted at least 5 points above its two logits; measured \cdiff{nsfw_hidden_pca2}{nsfw_outputs}.
-The failure goes the way of the account in Section~\ref{sec:width}: no two numbers do much.
+\emph{Three small margins (8d, 14b, 16).}
+Two principal components of the moderation expert are \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits (predicted: at least 5).
+With LoRA the hidden state leads the 1,000 logits by \cdiff{in1k_hidden[lora]}{in1k_outputs[lora]} points [\cci{in1k_hidden[lora]}{in1k_outputs[lora]}] (predicted: at most 5).
+On the second task the two logits are \vqdiff{nsfw_outputs}{none} points above nothing (predicted: at most 1); with another image's logits the run still scores \vq{nsfw_outputs@shuffled_at_test}, so most of that margin is not about the image.
 
-\paragraph{Two clauses missed by small margins (14b, 16).}
-With LoRA on the language model the hidden state leads the 1,000 logits by \cdiff{in1k_hidden[lora]}{in1k_outputs[lora]} points [\cci{in1k_hidden[lora]}{in1k_outputs[lora]}]; we had predicted at most 5.
-On the second task the two logits are \vqdiff{nsfw_outputs}{none} points of accuracy above nothing, where we had predicted at most 1; with another image's logits the run still scores \vq{nsfw_outputs@shuffled_at_test}, so most of that margin is not about the image.
-The other clauses of both predictions held.
-
-\paragraph{What held and could have failed.}
-The predictions the account rests on were the ones with the most room to fail: that 1,000 logits would come within 5 points of the hidden state (prediction 3: \cdiff{in1k_hidden}{in1k_outputs}), that $k$ logits would stay within 8 points of $k$ random directions at every width (8b, and 18 for seven narrow heads: at most \fact{narrow_rand_max}), that every narrow expert's hidden state would lead its logits by 20 points or more (9a), and that no narrow expert would beat its parent (1, 10a, 17).
-One of these held by a hair: the leaf expert scores \cid{leaf_hidden} and the CLS token of its parent \cid{dinov2_hidden}.
-Read where the expert's head reads it, the parent scores \cid{dinov2cat_hidden}.
+\emph{What held and could have failed.}
+The account rests on the predictions with the most room to fail: that 1,000 logits would come within 5 points of the hidden state (3: \cdiff{in1k_hidden}{in1k_outputs}), that $k$ logits would stay within 8 points of $k$ random directions (8b, and 18 for seven narrow heads: at most \fact{narrow_rand_max}), that every narrow expert's hidden state would lead its logits by 20 points or more (9a), and that no narrow expert would beat its parent (1, 10a, 17).
+One held by a hair: the leaf expert scores \cid{leaf_hidden} and the CLS token of its parent \cid{dinov2_hidden} (read where the expert's head reads it, \cid{dinov2cat_hidden}).

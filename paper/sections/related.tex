@@ -10,19 +10,16 @@ For scale, ClipCap reports COCO CIDEr 113.08 with a transformer mapper into a fr
 \paragraph{Closest work.}
 LLAMIA~\citep{si2026llamia} gives a language model a frozen chess engine as projected latent tokens or as text, and reports a gap for latents that widens during training and persists from 4B to 14B parameters.
 Its language model is trained in both arms, its latent arm also receives the text summary (so the contrast is text plus latent against text), and no arm sends the engine's policy or value outputs through the projector.
-\citet{wu2016what} compare a classifier's outputs with its features for captioning and find the opposite of our narrow-expert result: 256 attribute probabilities fed to a trained LSTM reach COCO CIDEr 0.94, against 0.56 for the CNN's 4096-dimensional hidden layer and 0.73 once that CNN is fine-tuned on the attributes.
+\citet{wu2016what} find the opposite of our narrow-expert result for captioning: 256 attribute probabilities fed to a trained LSTM reach COCO CIDEr 0.94, against 0.56 for the CNN's 4096-dimensional hidden layer.
 Their attributes were mined from captions, so the head was built for the task; the decoder is trained and the widths differ.
 LiMBeR contains one before-and-after (BEiT with and without an ImageNet-22k classification fine-tune, 51.0 against 22.3) and no logit arm.
 Left for us: logits and hidden state of one network at equal width through one projection into a frozen language model, heads not built for the task, the outputs as text and as a vector, narrow fine-tunes, and predictions written before the runs.
 
 \paragraph{Experts as text tools, and latent channels.}
 Tool use hands a language model an expert's outputs as text~\citep{schick2023toolformer,wu2023visualchatgpt,shen2023hugginggpt,suris2023vipergpt,zeng2022socratic}; \citet{jiao2024training} give detector outputs to multimodal models as text, with no latent arm.
-Between language models the evidence is mixed: several papers report gains for embeddings, activations or caches over text~\citep{pham2024cipher,ramesh2025communicating,fu2025c2c,flamant2026bicameral}, while a benchmark finds no latent method above text on average, the best learned interface 11.81 points behind~\citep{tao2026latentcommbench}.
+Between language models the evidence is mixed: several papers report gains for embeddings, activations or caches over text~\citep{pham2024cipher,ramesh2025communicating,fu2025c2c,flamant2026bicameral}, while a benchmark finds no latent method above text on average~\citep{tao2026latentcommbench}.
 None of these sends an expert's output head through the projector used for its hidden layer.
 
 \paragraph{What fine-tuned features keep, and what logits carry.}
-Higher layers specialise to their training task at a cost in transfer~\citep{yosinski2014transferable}, and regularisers or class separation that raise accuracy on the original task give features that transfer worse~\citep{kornblith2019better,kornblith2021why}.
-On fine-tuning the reports disagree: \citet{mukhoti2023finetuning} find that recognition of concepts outside the new task falls, while \citet{mai2024finetuning} find the features for other classes intact and the damage in logit scales.
-We measure the loss through a bridge, for eight fine-tunes against their parents.
-On outputs, images can be partly reconstructed from ImageNet class probabilities or logits~\citep{dosovitskiy2016inverting,teterwak2021understanding}, and distillation transfers more when classes are many~\citep{muller2020subclass}.
-These concern wide heads, and our width result agrees: $k$ logits of a 1,000-class head score like $k$ random directions of its hidden state, and a two-logit head passes almost nothing.
+Features that serve their training task better can transfer worse~\citep{yosinski2014transferable,kornblith2019better,kornblith2021why}, and reports on fine-tuning disagree on whether concepts outside the new task are lost~\citep{mukhoti2023finetuning,mai2024finetuning}; we measure the loss through a bridge for eight fine-tunes against their parents.
+Images can be partly reconstructed from ImageNet logits~\citep{dosovitskiy2016inverting,teterwak2021understanding}, and distillation transfers more when classes are many~\citep{muller2020subclass}: results on wide heads, with which ours agree.

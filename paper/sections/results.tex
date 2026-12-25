@@ -10,7 +10,7 @@
 Top block: the registered go/no-go arms for the two-logit moderation expert, and its token grid.
 Middle: the same architecture with fresh weights, and the encoder the expert was fine-tuned from.
 Bottom: the 1,000-class expert.
-``Other image'': the same run given another image's features at test time.
+``Other image'': the same run given another image's features at test time (arms that pass a vector).
 ``Objects'': precision and recall (\%) of the COCO object categories a caption mentions, against the image's instance labels; a human reference caption scores \obj{P}{human_first_reference} / \obj{R}{human_first_reference}.}
 \label{tab:gate}
 \end{table}
@@ -24,7 +24,7 @@ The expert's two logits carry nothing the bridge can use, as a vector (\cid{nsfw
 Passing was expected: a trained projection into a frozen language model is a known construction (Section~\ref{sec:related}), and 768 numbers against 2 is not a fair fight.
 The rest of the paper takes the comparison apart, and two reference rows already say where the hidden arm's content comes from.
 The encoder the expert was fine-tuned from scores \cid{in21k_hidden}, which is \cdiff{in21k_hidden}{nsfw_hidden} above the expert [\cci{in21k_hidden}{nsfw_hidden}]: what the bridge reads is what pretraining left in the expert, less what the moderation fine-tune removed.
-The same architecture with fresh weights scores \cid{untrained_hidden}: random features pass a little about the image (the score falls to \cid{untrained_hidden@shuffled_at_test} with another image's features) and not much.
+The same architecture with fresh weights scores \cid{untrained_hidden}: random features pass a little about the image, and not much.
 
 \subsection{A head's outputs are directions like any others}\label{sec:width}
 
@@ -131,7 +131,7 @@ It carries a small part of a wide head, and of a narrow head it carried nothing.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.55\linewidth]{figures/bridge_probe.pdf}
+\includegraphics[width=0.46\linewidth]{figures/bridge_probe.pdf}
 \caption{Each point is one vector interface. Horizontal: mean average precision of a ridge probe for the 80 COCO object categories, computed from the values the interface passes. Vertical: test CIDEr-D of the bridge trained on that interface.}
 \label{fig:probe}
 \end{figure}
@@ -154,8 +154,7 @@ The probe ranks interfaces well and cannot say how far beyond its calibration ra
 The same link holds below the level of whole arms (an analysis made after the results, with no prediction).
 For each object category we have, per arm, the probe's average precision for that category and the rate at which the arm's captions name the category when it is in the image.
 Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the median rank correlation across arms between the two is \fact{named_rho_median} (quartiles \fact{named_rho_low} and \fact{named_rho_high}; positive for \fact{named_rho_positive} of \fact{named_rho_counted} categories).
-Much of that is the arms' overall quality.
-With each arm's average and each category's average taken out, the correlation over all arm-category cells is still \fact{named_rho_centred}: an interface in which a probe finds dogs better than its average is one whose bridge names dogs more often than its average.
+Much of that is the arms' overall quality; with each arm's average and each category's average taken out, the correlation over all arm-category cells is still \fact{named_rho_centred}.
 For the three experts that kept the least of their parent's score, the categories the probe lost in fine-tuning are the categories the captions stopped naming: the rank correlation over categories is \fact{named_pair_defect} for the defect classifier, \fact{named_pair_nsfw} for the moderation classifier and \fact{named_pair_aigen} for the detector of generated images.
 The bridge behaves like a reader of what is linearly present in the interface.
 

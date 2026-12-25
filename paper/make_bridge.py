@@ -389,7 +389,8 @@ def table_gate(D: Data) -> str:
     def row(label: str, given: str, values: str) -> list[str]:
         o = D.d.get("objects", {}).get(label, {})
         pr = "n/a" if not o else f"{100 * o['precision']:.0f} / {100 * o['recall']:.0f}"
-        return [arm(label), given, values, f1(D.sc(label)), f1(D.sc(label + "@shuffled_at_test")), pr]
+        other = D.sc(label + "@shuffled_at_test")              # not evaluated where the arm passes no vector of its image
+        return [arm(label), given, values, f1(D.sc(label)), "--" if other is None else f1(other), pr]
 
     rows = [row("none", "nothing", "0"),
             row("nsfw_shuffled", "hidden state of another image", "768"),

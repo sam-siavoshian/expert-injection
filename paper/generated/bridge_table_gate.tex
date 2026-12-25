@@ -2,17 +2,17 @@
 \toprule
 arm & given to the language model & values & CIDEr-D & other image & objects P / R \\
 \midrule
-\texttt{none} & nothing & 0 & 9.0 & n/a & 52 / 18 \\
-\texttt{nsfw\_shuffled} & hidden state of another image & 768 & 6.0 & n/a & 22 / 21 \\
+\texttt{none} & nothing & 0 & 9.0 & -- & 52 / 18 \\
+\texttt{nsfw\_shuffled} & hidden state of another image & 768 & 6.0 & -- & 22 / 21 \\
 \texttt{nsfw\_outputs} & both logits & 2 & 6.4 & 5.2 & 26 / 20 \\
-\texttt{nsfw\_text} & both probabilities, as text & 2 & 9.0 & n/a & 52 / 18 \\
+\texttt{nsfw\_text} & both probabilities, as text & 2 & 9.0 & -- & 52 / 18 \\
 \texttt{nsfw\_hidden} & pooled hidden state & 768 & 79.2 & 4.2 & 75 / 44 \\
 \texttt{nsfw\_grid} & 50 tokens of the last layer & 50$\times$768 & 55.3 & 4.5 & 64 / 37 \\
 \midrule
 \texttt{untrained\_hidden} & same network, fresh weights & 768 & 16.4 & 5.9 & 33 / 22 \\
 \texttt{in21k\_hidden} & the expert's parent encoder & 768 & 92.6 & 4.4 & 84 / 48 \\
 \midrule
-\texttt{in1k\_text} & five top labels, as text & 5 & 52.6 & n/a & 71 / 37 \\
+\texttt{in1k\_text} & five top labels, as text & 5 & 52.6 & -- & 71 / 37 \\
 \texttt{in1k\_outputs} & all logits & 1000 & 89.2 & 4.3 & 83 / 47 \\
 \texttt{in1k\_hidden} & pooled hidden state & 768 & 92.8 & 4.2 & 84 / 48 \\
 \bottomrule

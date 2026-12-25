@@ -34,4 +34,4 @@ The orderings hold at 0.6, 4 and 8 billion parameters, at three learning rates, 
 \fact{pred_failed} of the \fact{pred_parts} clauses of the predictions failed; they are listed with the rest in Section~\ref{sec:predictions}.
 
 We do not propose an architecture, and the trained projection is not ours.
-The practical reading is a short checklist for anyone about to wire an expert into a language model: if its head is wide, its outputs through a projection are nearly as good as its hidden state; if its head is narrow, access to its hidden state buys back its parent encoder, at a discount, and the parent itself is the better source; and a probe that runs in seconds says in advance which case applies.
+The practical reading, for anyone about to wire an expert into a language model: if its head is wide, its outputs through a projection are nearly as good as its hidden state; if its head is narrow, its hidden state buys back its parent encoder at a discount, and the parent itself is the better source; a probe that runs in seconds says in advance which case applies.
