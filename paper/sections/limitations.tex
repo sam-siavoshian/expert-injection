@@ -16,8 +16,8 @@ A 1,000-by-768 head of rank 768 loses no information, so the wide expert's near-
 It scores COCO objects and predicts a metric that rewards naming them, on the same images; it was calibrated on bridges of this study, and beyond captioning we have only the order of \fact{vqa_probe_arms} arms on question answering.
 
 \emph{Seeds, draws, public experts.}
-Most arms have one seed; three seeds vary by at most \fact{seed_sd_max} points and three random draws by at most \fact{draw_sd_max}, so we do not interpret differences of two or three points.
-The narrow experts are community checkpoints: we verified each parent on the weights, not their training data or their accuracy on their own tasks.
+Most arms have one seed; seeds vary by at most \fact{seed_sd_max} points and random draws by \fact{draw_sd_max}, so we do not interpret differences of two or three points.
+The narrow experts are community checkpoints; we verified their parents on the weights, not their accuracy on their own tasks.
 
 \emph{Registration without a third party.}
 The registration is files in our own repository, written within a day of the runs and stamped by our commits; the main stage was written with the go/no-go scores known.

@@ -180,6 +180,6 @@ The text arm moves with the reader's size (\cmean{in1k_text[0.6b]}, \cmean{in1k_
 \emph{Learning rate.} With each arm at the best of three rates on the validation images, the order of the arms is the order at $10^{-3}$.
 \emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points (we had predicted less than 5) and leaves the order as it was.
 \emph{A trained reader.} With LoRA on the language model the order is unchanged, and only the text arm gains much (Section~\ref{sec:text}).
-\emph{Another architecture.} A ResNet-50 trained on ImageNet-1k repeats the wide expert: 1,000 logits \cid{resnet50_outputs}, pooled features \cid{resnet50_hidden}.
+\emph{Another architecture.} An ImageNet-1k ResNet-50 repeats the wide expert: logits \cid{resnet50_outputs}, pooled features \cid{resnet50_hidden}.
 \emph{Second task.} On VQAv2 (accuracy; \vq{none} with no input) the order of the arms is the order on captioning: \vq{in1k_hidden}, \vq{in1k_outputs}, \vq{nsfw_hidden}, \vq{in1k_text}, \vq{nsfw_outputs}.
 The two logits are \vqdiff{nsfw_outputs}{none} points above nothing [\vqci{nsfw_outputs}{none}], where we had predicted at most 1; with another image's logits at test time the same run scores \vq{nsfw_outputs@shuffled_at_test}, so little of that is about the image.
