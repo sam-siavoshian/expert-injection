@@ -282,7 +282,7 @@ def test_prefix_init_and_caption_truncation(lm):
 def _args(feats, out, arm, **kw):
     base = dict(arm=arm, lm=LM, feats=str(feats), out=str(out), seed=0, epochs=3.0, bs=4, lr=1e-3, m=4, hidden=32, clip=1.0,
                 limit_train=None, eval=["val"], eval_bs=4, eval_shuffled=False, max_new_tokens=6, log_every=2, ckpt_every=3,
-                bench=0, force=False, device="cpu", lora=0, lora_lr=1e-3)
+                bench=0, force=False, device="cpu", lora=0, lora_lr=1e-3, images=None, enc_lr=1e-4)
     base.update(kw)
     return argparse.Namespace(**base)
 
@@ -366,6 +366,41 @@ def test_reduced_arm_uses_the_training_fit_for_every_split(feats, tmp_path, lm, 
     assert val.vector.shape == (3, 2) and np.allclose(val.vector.numpy(), want, atol=1e-5)
     result = T.run(_args(feats, tmp_path, "tiny_pca"), lm)
     assert np.isfinite(result["eval"]["val"]["nll_per_caption"])
+
+
+def test_arm_with_a_trained_image_encoder(feats, tmp_path, lm, monkeypatch):
+    from PIL import Image
+    from transformers import ViTConfig, ViTModel
+    root = tmp_path / "images"
+    rs = np.random.RandomState(0)
+    for im in load_split("train", 8) + load_split("val", 4):
+        os.makedirs(root / im.folder, exist_ok=True)
+        Image.fromarray(rs.randint(0, 255, (40, 60, 3), dtype=np.uint8)).save(root / im.relpath)
+    tiny = lambda kind: ViTModel(ViTConfig(hidden_size=16, num_hidden_layers=1, num_attention_heads=2, intermediate_size=32), add_pooling_layer=False)
+    monkeypatch.setattr(T, "make_encoder", tiny)
+    with pytest.raises(ValueError):
+        T.run(_args(feats, tmp_path / "no_images", "pixels_scratch"), lm)       # needs --images
+    before = None
+    real_make = T.make_conditioner
+
+    def make_and_remember(*a, **k):
+        nonlocal before
+        cond = real_make(*a, **k)
+        before = {n: p.detach().clone() for n, p in cond.encoder.named_parameters()}
+        return cond
+
+    monkeypatch.setattr(T, "make_conditioner", make_and_remember)
+    result = T.run(_args(feats, tmp_path, "pixels_scratch", images=str(root)), lm)
+    state = torch.load(tmp_path / "pixels_scratch_s0" / "cond.pt", weights_only=True)
+    moved = [n for n, p in before.items() if not torch.equal(p, state["encoder." + n])]
+    assert moved and np.isfinite(result["eval"]["val"]["nll_per_caption"])       # the encoder was trained and saved
+    assert result["trained_parameters"] > sum(p.numel() for p in before.values())
+
+
+def test_public_encoder_choices():
+    with pytest.raises(ValueError):
+        T.make_encoder("nope")
+    assert ARMS["pixels_scratch"].pixels == "scratch" and ARMS["pixels_in21k"].pixels == "in21k"
 
 
 def test_misaligned_features_are_rejected(feats, tmp_path, lm):

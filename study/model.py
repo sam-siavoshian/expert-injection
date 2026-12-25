@@ -24,12 +24,14 @@ class Conditioner(nn.Module):
 
     in_dim    width of the vector input ``x`` (the expert's pooled hidden state, or its logits); None for no vector
     grid_dim  width of each grid token; None for no grid
+    encoder   an image encoder trained together with the conditioner; its pooled state then replaces ``x``
     """
 
     def __init__(self, d_lm: int, prefix_init: torch.Tensor, emb_rms: float, in_dim: int | None = None,
                  in_mean: torch.Tensor | None = None, in_std: torch.Tensor | None = None,
-                 grid_dim: int | None = None, hidden: int = 1024):
+                 grid_dim: int | None = None, hidden: int = 1024, encoder: nn.Module | None = None):
         super().__init__()
+        self.encoder = encoder
         self.d_lm, self.m = d_lm, prefix_init.shape[0]
         self.prefix = nn.Parameter(prefix_init.detach().clone().float())
         self.mlp = self.grid = None
@@ -48,8 +50,13 @@ class Conditioner(nn.Module):
     def n_soft(self, grid_tokens: int = 0) -> int:
         return self.m + (grid_tokens if self.grid is not None else 0)
 
-    def forward(self, batch: int, x: torch.Tensor | None = None, grid: torch.Tensor | None = None) -> torch.Tensor:
+    def forward(self, batch: int, x: torch.Tensor | None = None, grid: torch.Tensor | None = None,
+                pixels: torch.Tensor | None = None) -> torch.Tensor:
         soft = self.prefix.unsqueeze(0).expand(batch, -1, -1)
+        if self.encoder is not None:
+            if pixels is None:
+                raise ValueError("this conditioner needs images")
+            x = self.encoder(pixel_values=pixels).last_hidden_state[:, 0]
         if self.mlp is not None:
             if x is None:
                 raise ValueError("this conditioner needs a vector input")

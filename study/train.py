@@ -20,7 +20,12 @@ import torch
 
 from .arms import ARMS, Arm, derangement, facts_text, reducer
 from .coco import Image, load_split
-from .extract import pick_device
+from concurrent.futures import ThreadPoolExecutor
+
+from PIL import Image as PILImage
+
+from . import revision
+from .extract import NETS, pick_device, preprocess
 from .model import BridgedLM, Conditioner
 
 
@@ -32,12 +37,14 @@ class SplitData:
     grid: np.ndarray | None                    # (N, tokens, width), memory-mapped
     post: list[list[int]]                      # per image, token ids after the soft tokens
     source: np.ndarray                         # image i reads the expert's state of image source[i]
+    images_root: str | None = None             # set in arms whose encoder reads the pixels
 
     def __len__(self) -> int:
         return len(self.images)
 
 
-def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None, seed: int, shuffled: bool | None = None) -> SplitData:
+def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None, seed: int, shuffled: bool | None = None,
+              images_root: str | None = None) -> SplitData:
     """Captions and expert features of a split, aligned by image id."""
     with open(os.path.join(feats, f"{split}_ids.json")) as f:
         ids = json.load(f)
@@ -75,12 +82,29 @@ def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None
         post = [lm.post_ids()] * n
     use_shuffle = arm.shuffle if shuffled is None else shuffled
     source = derangement(n, seed) if use_shuffle else np.arange(n)
-    return SplitData(images, cap_ids, vector, grid, post, source)
+    if arm.pixels is not None and not images_root:
+        raise ValueError("this arm reads the pixels: pass --images")
+    return SplitData(images, cap_ids, vector, grid, post, source, images_root if arm.pixels is not None else None)
+
+
+def make_encoder(kind: str):
+    """A trainable ViT-B/16 without a head: fresh weights ('scratch') or the public encoder ('in21k')."""
+    from transformers import ViTConfig, ViTModel
+
+    repo = NETS["in21k"]["repo"]
+    if kind == "scratch":
+        return ViTModel(ViTConfig.from_pretrained(repo, revision=revision(repo)), add_pooling_layer=False)
+    if kind == "in21k":
+        return ViTModel.from_pretrained(repo, revision=revision(repo), use_safetensors=True, add_pooling_layer=False)
+    raise ValueError(f"unknown encoder {kind!r}")
 
 
 def make_conditioner(arm: Arm, lm: BridgedLM, train: SplitData, m: int, hidden: int, seed: int) -> Conditioner:
     torch.manual_seed(seed)
     kw = {}
+    if arm.pixels is not None:                                    # its pooled state is already layer-normalised
+        encoder = make_encoder(arm.pixels)
+        kw.update(encoder=encoder, in_dim=encoder.config.hidden_size)
     if train.vector is not None:
         kw.update(in_dim=train.vector.shape[1], in_mean=train.vector.mean(0), in_std=train.vector.std(0))
     if train.grid is not None:
@@ -92,7 +116,19 @@ def soft_tokens(cond: Conditioner, data: SplitData, idx: np.ndarray, device: tor
     src = data.source[idx]
     x = data.vector[torch.as_tensor(src, device=device)] if data.vector is not None else None
     grid = torch.from_numpy(np.asarray(data.grid[src], dtype=np.float32)).to(device) if data.grid is not None else None
-    return cond(len(idx), x=x, grid=grid)
+    pixels = load_pixels([data.images[i] for i in src], data.images_root).to(device) if data.images_root else None
+    return cond(len(idx), x=x, grid=grid, pixels=pixels)
+
+
+_DECODERS = ThreadPoolExecutor(8)
+
+
+def load_pixels(images: list[Image], root: str) -> torch.Tensor:
+    """Decode and preprocess a batch of images (the same preprocessing as for the frozen networks)."""
+    def one(im: Image) -> torch.Tensor:
+        with PILImage.open(os.path.join(root, im.relpath)) as f:
+            return preprocess(f)
+    return torch.stack(list(_DECODERS.map(one, images)))
 
 
 def epoch_order(n: int, seed: int, epoch: int) -> tuple[np.ndarray, np.ndarray]:
@@ -170,10 +206,13 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         log_file.write(line + "\n")
         log_file.flush()
 
-    train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed)
+    train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed, images_root=args.images)
     cond = make_conditioner(arm, lm, train, args.m, args.hidden, args.seed)
     params = [p for p in cond.parameters() if p.requires_grad] + list(lm.lora)
-    opt = torch.optim.AdamW([{"params": list(cond.parameters()), "base": args.lr}, {"params": list(lm.lora), "base": args.lora_lr}], lr=args.lr, weight_decay=0.0)
+    encoder_params = list(cond.encoder.parameters()) if cond.encoder is not None else []
+    own = [p for n, p in cond.named_parameters() if not n.startswith("encoder.")]
+    opt = torch.optim.AdamW([{"params": own, "base": args.lr}, {"params": list(lm.lora), "base": args.lora_lr},
+                             {"params": encoder_params, "base": args.enc_lr}], lr=args.lr, weight_decay=0.0)
     steps_per_epoch = len(train) // args.bs
     if steps_per_epoch < 1:
         raise ValueError(f"{len(train)} training images are fewer than one batch of {args.bs}")
@@ -227,14 +266,14 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         return None
 
     result = {"arm": args.arm + ("_lora" if args.lora else ""), "lm": args.lm, "seed": args.seed, "commit": os.environ.get("STUDY_COMMIT", ""),
-              "settings": {k: getattr(args, k) for k in ("epochs", "bs", "lr", "m", "hidden", "clip", "limit_train", "max_new_tokens", "lora", "lora_lr")},
+              "settings": {k: getattr(args, k) for k in ("epochs", "bs", "lr", "m", "hidden", "clip", "limit_train", "max_new_tokens", "lora", "lora_lr", "enc_lr")},
               "train_images": len(train), "steps": total, "trained_parameters": sum(p.numel() for p in params),
               "train_seconds": seen_s, "loss_curve": curve, "torch": torch.__version__,
               "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else str(device), "eval": {}}
     variants = [("", None)] + ([("_shuffled_at_test", True)] if args.eval_shuffled and (arm.vector or arm.grid) and not arm.shuffle else [])
     for split, limit in parse_eval(args.eval):
         for suffix, shuffled in variants:
-            data = load_data(arm, lm, args.feats, split, limit, args.seed, shuffled)
+            data = load_data(arm, lm, args.feats, split, limit, args.seed, shuffled, images_root=args.images)
             scores, gens = evaluate(lm, cond, data, args.eval_bs, args.max_new_tokens)
             result["eval"][split + suffix] = scores
             atomic_json({str(k): v for k, v in gens.items()}, os.path.join(run_dir, f"gens_{split}{suffix}.json"))
@@ -264,6 +303,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--clip", type=float, default=1.0)
     ap.add_argument("--lora", type=int, default=0, help="rank of low-rank adapters on the language model's attention (0: frozen model)")
     ap.add_argument("--lora_lr", type=float, default=1e-4)
+    ap.add_argument("--images", default=None, help="directory with train2014/ and val2014/ (arms that read the pixels)")
+    ap.add_argument("--enc_lr", type=float, default=1e-4, help="learning rate of a trained image encoder")
     ap.add_argument("--limit_train", type=int, default=None)
     ap.add_argument("--eval", nargs="*", default=["val:1000", "test"], help="splits to evaluate, optionally name:images")
     ap.add_argument("--eval_bs", type=int, default=128)

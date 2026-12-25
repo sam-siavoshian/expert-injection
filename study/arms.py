@@ -4,6 +4,9 @@ vector   (net, kind) fed through the trained projection: 'a' is the pooled hidde
 grid     net whose 50-token grid is fed through a per-token projection
 text     net whose outputs are written into the prompt as text, the way a tool call would return them
 shuffle  the vector comes from a different image (at training and at test time): same parameters, no information
+pixels   the vector is the pooled state of an image encoder that is TRAINED with the conditioner on the same
+         captions: 'scratch' (the expert's architecture, fresh weights) or 'in21k' (the public encoder, fine-tuned).
+         This is the reader of the input with the same labels; it needs the images at training time.
 reduce   the vector is cut down to k numbers before the projection, to vary the width of the interface:
          ('cols', k)  k of the logits, a fixed random choice of classes (what a k-way head would expose)
          ('pca', k)   the k leading principal components of the vector (the best k numbers in the variance sense)
@@ -23,6 +26,7 @@ class Arm:
     text: str | None = None
     shuffle: bool = False
     reduce: tuple[str, int] | None = None
+    pixels: str | None = None
 
 
 ARMS: dict[str, Arm] = {
@@ -49,6 +53,9 @@ for _k in WIDTHS:
     ARMS[f"in1k_hidden_pca{_k}"] = Arm(vector=("in1k", "a"), reduce=("pca", _k))
     ARMS[f"in1k_hidden_rand{_k}"] = Arm(vector=("in1k", "a"), reduce=("rand", _k))
 ARMS["nsfw_hidden_pca2"] = Arm(vector=("nsfw", "a"), reduce=("pca", 2))        # the best two numbers, against the two logits
+
+ARMS["pixels_scratch"] = Arm(pixels="scratch")
+ARMS["pixels_in21k"] = Arm(pixels="in21k")
 
 TEXT_TOP_K = 5
 
