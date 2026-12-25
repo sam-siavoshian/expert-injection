@@ -103,11 +103,14 @@ The frozen language model, with eight trained tokens in front of the sentence, d
 Section~\ref{sec:text} returns to this: text passed what was in the labels' names and not what was in the numbers.
 
 \paragraph{What fine-tuning cost.}
-The last columns of Table~\ref{tab:experts} set each expert beside the public checkpoint it was fine-tuned from, read at the same place (the four parents outside the registration are marked in Table~\ref{tab:predictions}; each lineage is confirmed on the weights in Appendix~\ref{app:lineage}).
-The experts keep \fact{kept_min} to \fact{kept_max}\% of their parents' scores.
-No narrow expert beats its parent by more than seed noise: nothing a moderation, emotion or defect fine-tune adds helps to describe a scene, and some of what the parent knew is gone.
+The last columns of Table~\ref{tab:experts} set each expert beside the public checkpoint it was fine-tuned from, read at the same place.
+Four of the parents were added after the first results (marked in Table~\ref{tab:predictions}), and each lineage is confirmed on the weights (Appendix~\ref{app:lineage}).
+No narrow expert beats its parent.
+The cell, gender, leaf and emotion classifiers keep \fact{kept_cells}, \fact{kept_gender}, \fact{kept_leaf} and \fact{kept_emotion}\% of the parent's score, the moderation classifier \fact{kept_nsfw}\%, the detector of generated images \fact{kept_aigen}\% and the defect classifier \fact{kept_defect}\%.
+Nothing a narrow fine-tune adds helps to describe a scene, and some of what the parent knew is gone.
+How much is gone is not ordered by how far the weights moved (rank correlation \fact{moved_kept_rho} over the eight experts).
 The 1,000-class fine-tune, which is on-task for naming objects, loses nothing (\cid{in1k_hidden} against \cid{in21k_hidden}).
-The ranking of experts follows their parents, not their tasks: the two highest hidden states belong to a rice-leaf disease classifier and a pedestrian gender classifier, because their parents are DINOv2 and BEiT.
+The ranking of the experts is therefore the ranking of their parents less these losses, and has nothing to do with their tasks: the two highest hidden states belong to a rice-leaf disease classifier and a pedestrian gender classifier, whose parents are DINOv2 and BEiT.
 
 \subsection{Outputs as text and outputs as a vector}\label{sec:text}
 
@@ -121,9 +124,9 @@ The ranking of experts follows their parents, not their tasks: the two highest h
 Table~\ref{tab:text} takes the 1,000-class expert's outputs and changes only their form.
 As text, five labels with probabilities give \cid{in1k_text}.
 That is \cdiff{in1k_outputs}{in1k_text} points below all 1,000 logits as a vector, and it is above ten logits as a vector (\cid{in1k_outputs_k10}): the five labels are the five most probable of a thousand, chosen per image, and their names are words the language model already knows, so a short text can carry more than a short vector.
-% CHECK wording once top20 and LoRA are scored
-Passing twenty labels with four decimals gives \cid{in1k_text_top20}.
-With LoRA on the language model the text arm reaches \cid{in1k_text[lora]} and the vector of logits \cid{in1k_outputs[lora]}.
+Twenty labels with four decimals add little (\cid{in1k_text_top20}).
+A reader trained to read the sentence gets more from it: with LoRA on the language model the text arm reaches \cid{in1k_text[lora]}, while the vector of logits stays where it was (\cid{in1k_outputs[lora]}), still \cdiff{in1k_outputs[lora]}{in1k_text[lora]} points ahead.
+A larger frozen reader helps text as well and the vector arms not at all (Section~\ref{sec:robust}).
 
 Set beside the narrow experts of Section~\ref{sec:experts}, where text gave nothing although the sentences differed for nearly every image, this says what a text interface passed here: the names of classes, and not the numbers attached to them.
 A tool call is worth reading when the expert's classes are things the task is about.
@@ -145,8 +148,10 @@ It needs no language model and runs in about a second per arm.
 On the \fact{probe_calibration_arms} vector arms scored at that point, a quadratic in the probe score fitted the bridge's CIDEr-D with a leave-one-out error of \fact{probe_loo} points.
 We then froze the curve and committed its predictions for the vector arms whose bridges had not been scored.
 Figure~\ref{fig:probe} shows the outcome for the \fact{probe_new_arms} of them that have been scored since: mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
-The points mix hidden states, logits, principal components and random directions from eleven networks; one curve serves them all.
-The probe is biased where it should be: it scores object presence, and the arms it underestimates are the ones whose features carry more than object presence.
+The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks; one curve serves them all.
+Its errors have a pattern.
+The curve was fitted on arms that score 96 at most and is flat there, and the \fact{probe_top_count} interfaces that turned out to score 100 or more are all underestimated, by \fact{probe_top_min} to \fact{probe_top_max} points; below that level the mean error is \fact{probe_rest_mae}.
+The probe ranks interfaces well and cannot say how far beyond its calibration range the best ones go.
 
 \paragraph{Category by category.}
 The same link holds below the level of whole arms (an analysis made after the results, with no prediction).
@@ -154,7 +159,7 @@ For each object category we have, per arm, the probe's average precision for tha
 Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the median rank correlation across arms between the two is \fact{named_rho_median} (quartiles \fact{named_rho_low} and \fact{named_rho_high}; positive for \fact{named_rho_positive} of \fact{named_rho_counted} categories).
 Much of that is the arms' overall quality.
 With each arm's average and each category's average taken out, the correlation over all arm-category cells is still \fact{named_rho_centred}: an interface in which a probe finds dogs better than its average is one whose bridge names dogs more often than its average.
-For the moderation expert against its parent, the categories the probe lost in fine-tuning are the categories the captions stopped naming (rank correlation over categories \fact{named_pair_nsfw}).
+For the three experts that kept the least of their parent's score, the categories the probe lost in fine-tuning are the categories the captions stopped naming: the rank correlation over categories is \fact{named_pair_defect} for the defect classifier, \fact{named_pair_nsfw} for the moderation classifier and \fact{named_pair_aigen} for the detector of generated images.
 The bridge behaves like a reader of what is linearly present in the interface.
 
 \subsection{Do the orderings survive other settings?}\label{sec:robust}
@@ -172,14 +177,19 @@ Table~\ref{tab:core} runs the six core arms under every change we registered.
 
 \emph{Seeds.} Over three seeds the standard deviation is at most \fact{seed_sd_max} points for the seven arms tested (Appendix~\ref{app:seeds}).
 
-\emph{Model size.} A language model seven times smaller gives nearly the same numbers: \cmean{nsfw_hidden[0.6b]} against \cmean{nsfw_hidden} for the moderation expert's hidden state and \cmean{in1k_hidden[0.6b]} against \cmean{in1k_hidden} for the wide expert's.
-The 8B model gives \cid{nsfw_hidden[8b]} and \cid{in1k_hidden[8b]}.
+\emph{Model size.} A language model seven times smaller gives nearly the same numbers (\cmean{nsfw_hidden[0.6b]} against \cmean{nsfw_hidden} for the moderation expert's hidden state, \cmean{in1k_hidden[0.6b]} against \cmean{in1k_hidden} for the wide expert's), and so does one twice as large (\cid{nsfw_hidden[8b]} and \cid{in1k_hidden[8b]}).
 With a pooled vector and 8 tokens the interface is the bottleneck, not the reader.
+Only the text arm moves with the size of the reader: \cmean{in1k_text[0.6b]}, \cmean{in1k_text} and \cid{in1k_text[8b]}.
 
-\emph{Learning rate.} At $3\cdot10^{-4}$ and $3\cdot10^{-3}$ the arms keep their order.
+\emph{Learning rate.} % CHECK against prediction 12
+At $3\cdot10^{-4}$ and $3\cdot10^{-3}$ the arms keep their order.
 
-\emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points; we had predicted less than 5.
+\emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points (we had predicted less than 5) and leaves the order of the arms as it was.
 
 \emph{A trained reader.} With LoRA on the language model the order of the arms is unchanged (Table~\ref{tab:text}).
 
-\emph{Second task.} On VQAv2 the two logits are worth \vqdiff{nsfw_outputs}{none} points of accuracy over nothing, the narrow expert's hidden state \vqdiff{nsfw_hidden}{none}, and the wide expert's logits and hidden state \vq{in1k_outputs} and \vq{in1k_hidden} against \vq{none} for nothing.
+\emph{Another architecture.} A ResNet-50 trained on ImageNet-1k repeats the wide expert: its 1,000 logits give \cid{resnet50_outputs} and its pooled features \cid{resnet50_hidden} (Appendix~\ref{app:reference}).
+
+\emph{Second task.} On VQAv2 (accuracy; \vq{none} with no input) the order of the arms is the order on captioning: the wide expert's hidden state \vq{in1k_hidden}, its logits \vq{in1k_outputs}, the narrow expert's hidden state \vq{nsfw_hidden}, five labels as text \vq{in1k_text}, the two logits \vq{nsfw_outputs}.
+The two logits are \vqdiff{nsfw_outputs}{none} points above nothing [\vqci{nsfw_outputs}{none}], where we had predicted at most 1.
+Little of that is about the image: with another image's logits at test time the same run scores \vq{nsfw_outputs@shuffled_at_test}.

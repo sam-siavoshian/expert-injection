@@ -2,11 +2,11 @@
 \toprule
 what is passed & arm & frozen model & with LoRA \\
 \midrule
-five labels, two decimals & \texttt{in1k\_text} & 52.6 & n/a \\
-twenty labels, four decimals & \texttt{in1k\_text\_top20} & n/a & -- \\
+five labels, two decimals & \texttt{in1k\_text} & 52.6 & 69.7 \\
+twenty labels, four decimals & \texttt{in1k\_text\_top20} & 54.6 & -- \\
 ten logits, as a vector & \texttt{in1k\_outputs\_k10} & 41.7 & -- \\
-all 1,000 logits, as a vector & \texttt{in1k\_outputs} & 89.2 & n/a \\
-pooled hidden state & \texttt{in1k\_hidden} & 92.8 & n/a \\
-nothing & \texttt{none} & 9.0 & n/a \\
+all 1,000 logits, as a vector & \texttt{in1k\_outputs} & 89.2 & 89.5 \\
+pooled hidden state & \texttt{in1k\_hidden} & 92.8 & 94.5 \\
+nothing & \texttt{none} & 9.0 & 5.1 \\
 \bottomrule
 \end{tabular}

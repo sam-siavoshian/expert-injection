@@ -307,6 +307,16 @@ def numbers(D: Data) -> str:
             put("fact", "probe_new_max", f1(float(err.max())))
             put("fact", "probe_new_worst", tex(new[int(err.argmax())][0]))
             put("fact", "probe_new_rho", f"{np.corrcoef(rank([p for _, _, p, _ in new]), rank([g for _, _, _, g in new]))[0, 1]:.2f}")
+        top = [got - pred for _, _, pred, got in new if round(got, 1) >= 100]             # beyond the range the curve was fitted on
+        rest = [abs(got - pred) for _, _, pred, got in new if round(got, 1) < 100]
+        if top and rest:
+            put("fact", "probe_top_count", str(len(top)))
+            put("fact", "probe_top_min", f1(min(top)))
+            put("fact", "probe_top_max", f1(max(top)))
+            put("fact", "probe_rest_mae", f1(float(np.mean(rest))))
+        from study.arms import ARMS
+        nets = {ARMS[k].vector[0].replace("dinov2cat", "dinov2") for k, *_ in pr["calibration"] + new if k in ARMS and ARMS[k].vector}
+        put("fact", "probe_networks", str(len(nets)))
         allp = [(m, got) for _, m, got in pr["calibration"]] + [(m, got) for _, m, _, got in new]
         put("fact", "probe_all_rho", f"{np.corrcoef(rank([a for a, _ in allp]), rank([b for _, b in allp]))[0, 1]:.2f}"
             if len(new) >= 3 else "n/a")
