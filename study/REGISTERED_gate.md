@@ -181,3 +181,5 @@ minutes for one arm); the choice it makes is reported with the pilot's numbers.
   the laptop and scored there with the same command, `python -m study.score --split test --gate`, with the
   PTB tokenizer.  `study/aws/run_gate.sh`, the one-machine version, is kept but is not what runs.
 * The rule, the arms, the settings and the predictions above are unchanged.
+* Added 09:25 UTC, still before any score: `nsfw_text` ran out of GPU memory at step 50 on the 48 GB card (its
+  prompts are longer), so that arm is run with the same settings on `ml.g7e.2xlarge` (one 96 GB card).
