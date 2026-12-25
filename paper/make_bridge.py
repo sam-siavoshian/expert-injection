@@ -80,6 +80,22 @@ def one_mark(found: dict) -> dict:
     return {(label.replace("_lora[lora]", "[lora]"), seed): run for (label, seed), run in found.items()}
 
 
+def named_rates(found: dict, instances: str) -> dict:
+    """Per arm (seed 0, main settings) and object category: of the test images that have the category, the share
+    whose caption names it."""
+    from study import analyze
+    from study.coco import load_split
+    runs = {label: run for (label, seed), run in found.items() if seed == 0 and "[" not in label and "@" not in label}
+    keys = sorted(next(iter(runs.values()))["gens"], key=int)
+    by_id = {str(im.cocoid): im for im in load_split("test")}
+    objects = analyze.load_objects(instances, [by_id[k] for k in keys])
+    present = [objects[k] for k in keys]
+    rates = {a: analyze.named_by_category([r["gens"][k] for k in keys], present) for a, r in runs.items()
+             if sorted(r["gens"], key=int) == keys}
+    return {"categories": sorted(analyze.CATEGORIES),
+            "arms": {a: [None if v != v else v for v in row] for a, row in rates.items()}}
+
+
 def compute(root: str, instances: str | None) -> dict:
     from study import analyze, report
     from study.score import load_runs
@@ -96,6 +112,8 @@ def compute(root: str, instances: str | None) -> dict:
                 one = report.compare(per, groups, {k: v for k, v in found.items() if k[1] == 0}, a, b)["by_seed"]["0"]
                 comparisons[f"{a} - {b}"] = {"diff": one["diff"], "ci95": one["ci95"]}
         data[task] = {"rows": rows, "comparisons": comparisons}
+        if task == "caption" and instances:
+            data["named"] = named_rates(found, instances)
     found = one_mark(report.collect(root, "val", "caption"))           # the validation images choose a learning rate
     if found:
         data["caption_val"] = {"rows": report.table(found, "val", "caption", "ptb")[0]}
@@ -162,6 +180,36 @@ def probe_points(D: "Data") -> dict | None:
             "loo": reg["leave_one_out_mean_abs_error"], "pending": len(reg["predictions"]) - len(prospective),
             "first": [x for x in prospective if x[0] not in later], "first_pending": sum(D.sc(k) is None for k in first),
             "later": [x for x in prospective if x[0] in later]}
+
+
+ENOUGH_IMAGES = 50      # a category enters the per-category analysis if at least this many test images have it
+
+
+def named_stats(D: "Data") -> dict | None:
+    """Does the bridge name what a linear probe finds?  Per category, over arms: rank correlation between the probe's
+    average precision for the category and the rate at which captions name it when it is present.  Per expert, over
+    categories: rank correlation between what the probe lost against the parent and what the captions lost.  Over
+    all arms and categories at once, after taking out each arm's average and each category's average: the same."""
+    from scipy.stats import spearmanr
+    import numpy as np
+    probe, named = D.d.get("probe", {}), D.d.get("named", {}).get("arms", {})
+    counts = probe.get("test_images_with_category")
+    arms = sorted(a for a in named if "test_ap" in probe.get("arms", {}).get(a, {}))
+    if not counts or len(arms) < 5:
+        return None
+    cats = [j for j, n in enumerate(counts) if n >= ENOUGH_IMAGES]
+    ap = np.array([[probe["arms"][a]["test_ap"][j] for j in cats] for a in arms])
+    said = np.array([[named[a][j] for j in cats] for a in arms], dtype=np.float64)
+    over_arms = [float(spearmanr(ap[:, j], said[:, j]).statistic) for j in range(len(cats)) if said[:, j].std() > 0]
+    pairs = {}
+    for n, _, _, _, parent in EXPERTS:
+        e, p = f"{n}_hidden", SAME_PLACE.get(n, parent)
+        if e in arms and p in arms:
+            i, k = arms.index(e), arms.index(p)
+            pairs[n] = float(spearmanr(ap[k] - ap[i], said[k] - said[i]).statistic)
+    centred = lambda m: m - m.mean(0, keepdims=True) - m.mean(1, keepdims=True) + m.mean()     # without arm and category averages
+    left = float(spearmanr(centred(ap).ravel(), centred(said).ravel()).statistic)
+    return {"arms": len(arms), "categories": len(cats), "over_arms": over_arms, "pairs": pairs, "centred": left}
 
 
 def probe_error(points: list) -> tuple:
@@ -262,6 +310,19 @@ def numbers(D: Data) -> str:
         allp = [(m, got) for _, m, got in pr["calibration"]] + [(m, got) for _, m, _, got in new]
         put("fact", "probe_all_rho", f"{np.corrcoef(rank([a for a, _ in allp]), rank([b for _, b in allp]))[0, 1]:.2f}"
             if len(new) >= 3 else "n/a")
+    ns = named_stats(D)
+    if ns:
+        import numpy as np
+        put("fact", "named_arms", str(ns["arms"]))
+        put("fact", "named_categories", str(ns["categories"]))
+        put("fact", "named_rho_median", f"{np.median(ns['over_arms']):.2f}")
+        put("fact", "named_rho_low", f"{np.percentile(ns['over_arms'], 25):.2f}")
+        put("fact", "named_rho_high", f"{np.percentile(ns['over_arms'], 75):.2f}")
+        put("fact", "named_rho_positive", str(sum(v > 0 for v in ns["over_arms"])))
+        put("fact", "named_rho_counted", str(len(ns["over_arms"])))
+        put("fact", "named_rho_centred", f"{ns['centred']:.2f}")
+        for n, v in ns["pairs"].items():
+            put("fact", f"named_pair_{n}", f"{v:.2f}")
     verdicts = [v for _, _, v, _ in predictions(D)]
     put("fact", "pred_parts", str(len(verdicts)))
     put("fact", "pred_held", str(sum(v is True for v in verdicts)))
@@ -363,7 +424,8 @@ def table_text(D: Data) -> str:
 def table_reference(D: Data) -> str:
     rows = [[arm(a), what, f1(D.sc(a))] for a, what in [
         ("clip_hidden", "CLIP ViT-B/16 image tower, pooled"), ("clip_grid", "CLIP ViT-B/16, 50 tokens"),
-        ("dinov2_hidden", "DINOv2 ViT-B/14, pooled"), ("in21k_hidden", "ViT-B/16 ImageNet-21k, pooled"),
+        ("dinov2_hidden", "DINOv2 ViT-B/14, CLS token"), ("dinov2cat_hidden", "DINOv2 ViT-B/14, CLS and mean patch token (1,536)"),
+        ("in21k_hidden", "ViT-B/16 ImageNet-21k, pooled"),
         ("beit22k_hidden", "BEiT-B/16 ImageNet-22k classifier, pooled"), ("siglip2_hidden", "SigLIP 2 B/16, mean of tokens"),
         ("resnet50_hidden", "ResNet-50 ImageNet-1k, pooled"), ("resnet50_outputs", "ResNet-50, all 1,000 logits"),
         ("resnet101_hidden", "ResNet-101 ImageNet-1k, pooled"), ("convnext_hidden", "ConvNeXt-T ImageNet-1k, pooled"),

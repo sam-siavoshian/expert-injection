@@ -4,7 +4,8 @@ arm & given to the language model & CIDEr-D \\
 \midrule
 \texttt{clip\_hidden} & CLIP ViT-B/16 image tower, pooled & n/a \\
 \texttt{clip\_grid} & CLIP ViT-B/16, 50 tokens & n/a \\
-\texttt{dinov2\_hidden} & DINOv2 ViT-B/14, pooled & n/a \\
+\texttt{dinov2\_hidden} & DINOv2 ViT-B/14, CLS token & n/a \\
+\texttt{dinov2cat\_hidden} & DINOv2 ViT-B/14, CLS and mean patch token (1,536) & n/a \\
 \texttt{in21k\_hidden} & ViT-B/16 ImageNet-21k, pooled & 92.6 \\
 \texttt{beit22k\_hidden} & BEiT-B/16 ImageNet-22k classifier, pooled & n/a \\
 \texttt{siglip2\_hidden} & SigLIP 2 B/16, mean of tokens & n/a \\

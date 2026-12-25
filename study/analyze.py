@@ -237,6 +237,19 @@ def object_counts(captions: list[str], present: list[set[str]]) -> dict[str, np.
             "present": np.array([len(p) for p in present], dtype=np.float64)}
 
 
+def named_by_category(captions: list[str], present: list[set[str]]) -> list[float]:
+    """For each category in sorted order: of the images annotated with it, the share whose caption names it
+    (nan for a category no image has)."""
+    if len(captions) != len(present):
+        raise ValueError(f"{len(captions)} captions for {len(present)} images")
+    named = [mentions(c) for c in captions]
+    out = []
+    for name in sorted(CATEGORIES):
+        hits = [name in m for m, p in zip(named, present) if name in p]
+        out.append(float(np.mean(hits)) if hits else float("nan"))
+    return out
+
+
 def ratio_terms(num: np.ndarray, den: np.ndarray) -> np.ndarray | None:
     """One number per image whose mean is exactly sum(num) / sum(den), so that a ratio of sums can go through a
     bootstrap of means: r + (num - r * den) / mean(den), the first-order (delta method) term of each image.

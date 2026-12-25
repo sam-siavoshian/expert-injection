@@ -132,6 +132,15 @@ Figure~\ref{fig:probe} shows the outcome for the \fact{probe_new_arms} of them t
 The points mix hidden states, logits, principal components and random directions from eleven networks; one curve serves them all.
 The probe is biased where it should be: it scores object presence, and the arms it underestimates are the ones whose features carry more than object presence.
 
+\paragraph{Category by category.}
+The same link holds below the level of whole arms (an analysis made after the results, with no prediction).
+For each object category we have, per arm, the probe's average precision for that category and the rate at which the arm's captions name the category when it is in the image.
+Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the median rank correlation across arms between the two is \fact{named_rho_median} (quartiles \fact{named_rho_low} and \fact{named_rho_high}; positive for \fact{named_rho_positive} of \fact{named_rho_counted} categories).
+Much of that is the arms' overall quality.
+With each arm's average and each category's average taken out, the correlation over all arm-category cells is still \fact{named_rho_centred}: an interface in which a probe finds dogs better than its average is one whose bridge names dogs more often than its average.
+For the moderation expert against its parent, the categories the probe lost in fine-tuning are the categories the captions stopped naming (rank correlation over categories \fact{named_pair_nsfw}).
+The bridge behaves like a reader of what is linearly present in the interface.
+
 \subsection{Do the orderings survive other settings?}\label{sec:robust}
 
 \begin{table}[t]

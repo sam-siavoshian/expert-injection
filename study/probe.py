@@ -57,8 +57,13 @@ def average_precision(scores: np.ndarray, truth: np.ndarray) -> float:
     return float((precision * hits).sum() / hits.sum())
 
 
+def ap_by_category(scores: np.ndarray, truth: np.ndarray) -> list[float]:
+    """One average precision per category, in the categories' sorted order (nan for a category no image has)."""
+    return [average_precision(scores[:, j], truth[:, j]) for j in range(truth.shape[1])]
+
+
 def mean_ap(scores: np.ndarray, truth: np.ndarray) -> float:
-    return float(np.nanmean([average_precision(scores[:, j], truth[:, j]) for j in range(truth.shape[1])]))
+    return float(np.nanmean(ap_by_category(scores, truth)))
 
 
 class Ridge:
@@ -84,8 +89,9 @@ def probe(train_x: np.ndarray, train_y: np.ndarray, val_x: np.ndarray, val_y: np
     model = Ridge(train_x, train_y)
     on_val = {p: mean_ap(model.predict(val_x, p), val_y) for p in PENALTIES}
     best = max(on_val, key=on_val.get)
+    by_category = ap_by_category(model.predict(test_x, best), test_y)
     return {"width": int(train_x.shape[1]), "penalty": best, "val_map": on_val[best],
-            "test_map": mean_ap(model.predict(test_x, best), test_y)}
+            "test_map": float(np.nanmean(by_category)), "test_ap": by_category}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -99,7 +105,8 @@ def main(argv: list[str] | None = None) -> None:
     truth = {"train": presence(args.instances, args.feats, "train", TRAIN_IMAGES),
              "val": presence(args.instances, args.feats, "val", 1000), "test": presence(args.instances, args.feats, "test")}
     chance = float(np.mean(truth["test"].mean(0)))
-    report = {"train_images": TRAIN_IMAGES, "categories": truth["test"].shape[1], "chance_map": chance, "arms": {}}
+    report = {"train_images": TRAIN_IMAGES, "categories": truth["test"].shape[1], "chance_map": chance,
+              "category_names": sorted(CATEGORIES), "test_images_with_category": [int(v) for v in truth["test"].sum(0)], "arms": {}}
     print(f"chance (mean prevalence) {100 * chance:.1f}")
     for name in names:
         net, kind = ARMS[name].vector

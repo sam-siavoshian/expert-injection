@@ -1,1 +1,11 @@
-Draft.
+A language model can be given a specialised network's outputs as text, or its hidden state through a small trained projection, and the second is reported to carry more.
+The two differ in three things at once: where the signal is read, how many values are passed, and in what form.
+We separate them in a study whose design and \fact{pred_parts} numeric predictions were committed before the runs they concern.
+A text-only language model and an image classifier are frozen, a 23-million-parameter conditioner is trained between them to caption images the language model never sees, and \fact{runs} runs change only what the conditioner receives.
+For a two-logit moderation classifier the hidden state gives \cid{nsfw_hidden} CIDEr-D on COCO and the logits \cid{nsfw_outputs}, no better than nothing (\cid{none}).
+For a 1,000-class classifier of the same architecture the logits give \cid{in1k_outputs} and the hidden state \cid{in1k_hidden}.
+Cut to $k$ values, $k$ logits score within \fact{logit_rand_max} points of $k$ random directions of the hidden state.
+Across seven narrow experts on six architectures the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint the expert was fine-tuned from, and the outputs pass almost nothing as a vector or as text.
+A linear probe for object presence, computed from an interface's values in about a second, predicted the scores of \fact{probe_new_arms} bridges before they were scored, with a mean error of \fact{probe_new_mae} points.
+The gap between hidden state and outputs is therefore a gap in how much of the image the interface passes, not in where it is read.
+\fact{pred_failed} of the \fact{pred_parts} predictions failed, and we report each.

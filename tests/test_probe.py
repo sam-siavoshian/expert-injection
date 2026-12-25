@@ -38,3 +38,19 @@ def test_calibration_curve_and_leave_one_out():
     assert np.allclose(np.polyval(fit(x, y), 5.0), 2 + 15 - 12.5)
     assert leave_one_out(x, y).max() < 1e-8                       # an exact quadratic is recovered without any one point
     assert spearman(x, y[::-1].copy()) < 0 < spearman(x, x ** 3)
+
+
+def test_probe_reports_one_precision_per_category_and_their_mean():
+    rng = np.random.default_rng(1)
+    y = (rng.random((300, 4)) < 0.4).astype(np.float64)
+    x = y @ rng.standard_normal((4, 12)) + 0.1 * rng.standard_normal((300, 12))
+    r = probe(x[:200], y[:200], x[200:250], y[200:250], x[250:], y[250:])
+    assert len(r["test_ap"]) == 4 and abs(np.mean(r["test_ap"]) - r["test_map"]) < 1e-12
+
+
+def test_named_by_category_counts_only_images_that_have_the_category():
+    from study.analyze import CATEGORIES, named_by_category
+    names = sorted(CATEGORIES)
+    out = named_by_category(["a dog on a couch", "a cat", "two dogs"], [{"dog", "couch"}, {"dog"}, {"dog"}])
+    assert out[names.index("dog")] == 2 / 3 and out[names.index("couch")] == 1.0
+    assert np.isnan(out[names.index("cat")])                       # named once, annotated never: no image to count
