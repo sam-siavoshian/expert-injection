@@ -4,8 +4,13 @@
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{generated/bridge_table_predictions.tex}
+\caption{Predictions 1 to 11; the rest and the legend are in Table~\ref{tab:predictions}.}
+\label{tab:predictions_a}
+\end{table}
 
-\vspace{6pt}
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
 \input{generated/bridge_table_predictions_b.tex}
 \caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$) and after review (marked $^\dagger$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
 Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: accuracy; CLIP scores \vq{clip_hidden} there).}

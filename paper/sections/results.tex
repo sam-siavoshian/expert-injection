@@ -166,11 +166,9 @@ That it orders the \fact{vqa_probe_arms} vector arms we ran on question answerin
 A quadratic from cheap scores of a vision encoder to the performance of a multimodal model is known for whole encoders~\citep{yang2024law}; what is new here is that one curve, frozen in advance, also covers output heads, reductions and layers of the same networks.
 
 \paragraph{Category by category.}
-The same link holds below the level of whole arms (an analysis made after the results, with no prediction).
-For each object category we have, per arm, the probe's average precision for that category and the rate at which the arm's captions name the category when it is in the image.
-Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the median rank correlation across arms between the two is \fact{named_rho_median} (quartiles \fact{named_rho_low} and \fact{named_rho_high}; positive for \fact{named_rho_positive} of the \fact{named_rho_counted} categories that any caption names).
-Much of that is the arms' overall quality; with each arm's average and each category's average taken out, the correlation over all arm-category cells is still \fact{named_rho_centred}.
-For the three experts that kept the least of their parent's score, the categories the probe lost in fine-tuning tend to be the categories the captions stopped naming: the rank correlation over categories is \fact{named_pair_defect} for the defect classifier, \fact{named_pair_nsfw} for the moderation classifier and \fact{named_pair_aigen} for the detector of generated images (\fact{named_pair_low} to \fact{named_pair_high} for the five experts that lost little).
+The link holds below the level of whole arms (an analysis made after the results, with no prediction).
+Over the \fact{named_arms} vector arms and the \fact{named_categories} categories that at least 50 test images contain, the rank correlation across arms between the probe's average precision for a category and the rate at which captions name it when it is present has a median of \fact{named_rho_median} (positive for \fact{named_rho_positive} of the \fact{named_rho_counted} categories that any caption names); with each arm's and each category's average taken out, the correlation over all cells is \fact{named_rho_centred}.
+For the three experts that kept the least of their parent's score, the categories the probe lost in fine-tuning tend to be those the captions stopped naming (rank correlations \fact{named_pair_defect}, \fact{named_pair_nsfw} and \fact{named_pair_aigen}; \fact{named_pair_low} to \fact{named_pair_high} for the five experts that lost little).
 
 \subsection{Do the orderings survive other settings?}\label{sec:robust}
 
@@ -185,12 +183,11 @@ For the three experts that kept the least of their parent's score, the categorie
 
 Table~\ref{tab:core} runs the six core arms under every change we registered.
 \emph{Seeds.} Over three seeds the standard deviation is at most \fact{seed_sd_max} points for the seven arms tested (Appendix~\ref{app:seeds}).
-\emph{Model size.} A language model seven times smaller gives nearly the same numbers (\cmean{nsfw_hidden[0.6b]} against \cmean{nsfw_hidden} for the moderation expert's hidden state, \cmean{in1k_hidden[0.6b]} against \cmean{in1k_hidden} for the wide expert's), and so does one twice as large (\cid{nsfw_hidden[8b]} and \cid{in1k_hidden[8b]}).
-For the vector arms the interface is the bottleneck, not the reader; the text arm moves with the reader's size (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
-\emph{Learning rate.} With each arm at the best of three rates on the validation images ($3\cdot10^{-3}$ for every arm that is given something), the order of the arms is the order at $10^{-3}$, and the scores move little.
-\emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points (we had predicted less than 5) and leaves the order of the arms as it was.
-\emph{A trained reader.} With LoRA on the language model the order of the arms is unchanged, and only the text arm gains much (Section~\ref{sec:text}).
-\emph{Another architecture.} A ResNet-50 trained on ImageNet-1k repeats the wide expert: its 1,000 logits give \cid{resnet50_outputs} and its pooled features \cid{resnet50_hidden} (Appendix~\ref{app:reference}).
-\emph{Second task.} On VQAv2 (accuracy; \vq{none} with no input) the order of the arms is the order on captioning: the wide expert's hidden state \vq{in1k_hidden}, its logits \vq{in1k_outputs}, the narrow expert's hidden state \vq{nsfw_hidden}, five labels as text \vq{in1k_text}, the two logits \vq{nsfw_outputs}.
-The two logits are \vqdiff{nsfw_outputs}{none} points above nothing [\vqci{nsfw_outputs}{none}], where we had predicted at most 1.
-Little of that is about the image: with another image's logits at test time the same run scores \vq{nsfw_outputs@shuffled_at_test}.
+\emph{Model size.} A language model seven times smaller gives nearly the same numbers for the vector arms, and so does one twice as large: for these arms the interface is the bottleneck, not the reader.
+The text arm moves with the reader's size (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
+\emph{Learning rate.} With each arm at the best of three rates on the validation images, the order of the arms is the order at $10^{-3}$.
+\emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points (we had predicted less than 5) and leaves the order as it was.
+\emph{A trained reader.} With LoRA on the language model the order is unchanged, and only the text arm gains much (Section~\ref{sec:text}).
+\emph{Another architecture.} A ResNet-50 trained on ImageNet-1k repeats the wide expert: 1,000 logits \cid{resnet50_outputs}, pooled features \cid{resnet50_hidden}.
+\emph{Second task.} On VQAv2 (accuracy; \vq{none} with no input) the order of the arms is the order on captioning: \vq{in1k_hidden}, \vq{in1k_outputs}, \vq{nsfw_hidden}, \vq{in1k_text}, \vq{nsfw_outputs}.
+The two logits are \vqdiff{nsfw_outputs}{none} points above nothing [\vqci{nsfw_outputs}{none}], where we had predicted at most 1; with another image's logits at test time the same run scores \vq{nsfw_outputs@shuffled_at_test}, so little of that is about the image.
