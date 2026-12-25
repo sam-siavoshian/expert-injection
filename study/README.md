@@ -7,11 +7,12 @@ nothing.  The design and the bar of the first test are in `REGISTERED_gate.md`, 
 | file | what it does |
 | --- | --- |
 | `coco.py` | COCO captions, Karpathy split |
+| `vqa.py` | VQAv2 questions on the same image split, and the VQA accuracy |
 | `extract.py` | runs the frozen image networks once and stores hidden states, logits and token grids |
 | `arms.py` | the arms: what the language model is given in each |
 | `model.py` | the conditioner (the only trained part) and the frozen language model that takes soft tokens |
-| `train.py` | trains and evaluates one arm; resumable |
-| `cider.py`, `score.py` | CIDEr-D with per-image scores, paired bootstrap, the registered rule |
+| `train.py` | trains and evaluates one arm on captions or on questions; resumable |
+| `cider.py`, `score.py` | CIDEr-D with per-image scores, paired bootstrap, the registered rule; VQA accuracy per arm |
 | `aws/` | start and stop the one GPU instance, set it up, run the test on it |
 
 ## On a laptop (no GPU needed for the checks)
@@ -29,6 +30,19 @@ python -m study.train --arm nsfw_hidden --lm Qwen/Qwen3-0.6B --feats /tmp/feats 
 python -m study.train --arm none --lm Qwen/Qwen3-0.6B --feats /tmp/feats --out /tmp/runs --bs 16 --eval val:200
 python -m study.score --runs /tmp/runs --split val --compare nsfw_hidden none
 ```
+
+The second task, answering VQAv2 questions, uses the same arms, features and conditioner (`--task vqa`).  The
+question files (67 MB of archives, 590 MB unpacked) go to a directory outside the repository:
+
+```bash
+python -m study.vqa --root /tmp/vqa
+python -m study.train --task vqa --vqa /tmp/vqa --arm nsfw_hidden --lm Qwen/Qwen3-0.6B --feats /tmp/feats --out /tmp/runs --bs 16 --eval val:200 --eval_shuffled
+python -m study.train --task vqa --vqa /tmp/vqa --arm none --lm Qwen/Qwen3-0.6B --feats /tmp/feats --out /tmp/runs --bs 16 --eval val:200
+python -m study.score --task vqa --runs /tmp/runs --split val --compare nsfw_hidden none
+```
+
+A pass still visits every training image once, with one of its questions; evaluation asks two fixed questions per
+image.  The runs go to `<arm>_vqa_s<seed>/`, next to the caption runs.
 
 ## On AWS
 

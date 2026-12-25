@@ -15,6 +15,7 @@ from . import revision
 
 SOFT = "<<SOFT>>"
 FACTS = "<<FACTS>>"
+ASK = "<<ASK>>"
 INSTRUCTION = "Write a one-sentence caption for the image."
 PREFIX_INIT_TEXT = "This is a photograph. "
 
@@ -104,14 +105,15 @@ class BridgedLM:
     """A frozen causal language model that accepts soft tokens inside the user turn of its own chat template.
 
     The prompt is ``<chat prefix><soft tokens><facts><instruction><chat suffix>``; the reply is trained and scored
-    token by token.  ``facts`` is text (empty in arms that give the model no text about the image).
+    token by token.  ``facts`` is text (empty in arms that give the model no text about the image).  ``instruction``
+    is the same sentence for every example unless an example brings its own (a question about the image).
     """
 
     def __init__(self, name: str, device: torch.device, dtype: torch.dtype | None = None, instruction: str = INSTRUCTION,
                  lora_rank: int = 0, lora_alpha: float = 32.0):
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        self.name, self.device = name, device
+        self.name, self.device, self.instruction = name, device, instruction
         if dtype is None:
             dtype = torch.bfloat16 if device.type == "cuda" else torch.float32
         self.tok = AutoTokenizer.from_pretrained(name, revision=revision(name))
@@ -126,9 +128,9 @@ class BridgedLM:
         self.emb_rms = float(self.embed.weight.float().pow(2).mean().sqrt())
         self.pad_id = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id
 
-        user = {"role": "user", "content": SOFT + FACTS + instruction}
+        user = {"role": "user", "content": SOFT + FACTS + ASK}
         prompt = self._template([user], add_generation_prompt=True)
-        if prompt.count(SOFT) != 1 or prompt.count(FACTS) != 1:
+        if any(prompt.count(mark) != 1 for mark in (SOFT, FACTS, ASK)):
             raise ValueError("the chat template does not keep the user text verbatim")
         pre, self._post = prompt.split(SOFT)
         self.pre_ids = self._ids(pre)
@@ -146,13 +148,21 @@ class BridgedLM:
     def _ids(self, text: str) -> list[int]:
         return self.tok(text, add_special_tokens=False).input_ids
 
-    def post_ids(self, facts: str = "") -> list[int]:
-        """Token ids of everything after the soft tokens, for a given facts text (cached)."""
-        if facts not in self._post_cache:
-            if SOFT in facts or FACTS in facts:
-                raise ValueError("facts text contains a reserved marker")
-            self._post_cache[facts] = self._ids(self._post.replace(FACTS, facts + "\n" if facts else ""))
-        return self._post_cache[facts]
+    def post_ids(self, facts: str = "", instruction: str | None = None) -> list[int]:
+        """Token ids of everything after the soft tokens, for a given facts text.
+
+        With the fixed instruction the result is cached; with an example's own ``instruction`` it is not (there are
+        as many of those as examples).
+        """
+        if instruction is None and facts in self._post_cache:
+            return self._post_cache[facts]
+        ask = self.instruction if instruction is None else instruction
+        if any(mark in text for text in (facts, ask) for mark in (SOFT, FACTS, ASK)):
+            raise ValueError("facts or instruction text contains a reserved marker")
+        ids = self._ids(self._post.replace(FACTS, facts + "\n" if facts else "").replace(ASK, ask))
+        if instruction is None:
+            self._post_cache[facts] = ids
+        return ids
 
     def caption_ids(self, captions: list[str], max_tokens: int = 48) -> list[list[int]]:
         return [ids[:max_tokens] for ids in self.tok(captions, add_special_tokens=False).input_ids]
