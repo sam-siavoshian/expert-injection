@@ -18,7 +18,7 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
-from .arms import ARMS, Arm, derangement, facts_text
+from .arms import ARMS, Arm, derangement, facts_text, reducer
 from .coco import Image, load_split
 from .extract import pick_device
 from .model import BridgedLM, Conditioner
@@ -60,7 +60,11 @@ def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None
 
     vector = grid = None
     if arm.vector is not None:
-        vector = torch.from_numpy(feature(*arm.vector)).to(lm.device)
+        values = feature(*arm.vector)
+        if arm.reduce is not None:                                # fitted on all training vectors, whatever the split or limit
+            train_all = np.load(os.path.join(feats, arm.vector[0], f"train_{arm.vector[1]}.npy"), mmap_mode="r")
+            values = reducer(*arm.reduce, train_all)(values)
+        vector = torch.from_numpy(values).to(lm.device)
     if arm.grid is not None:
         grid = feature(arm.grid, "grid", mmap=True)
     if arm.text is not None:

@@ -15,7 +15,7 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from study import revision                                                      # noqa: E402
-from study.arms import ARMS, Arm, derangement, facts_text, short_label         # noqa: E402
+from study.arms import ARMS, Arm, derangement, facts_text, reducer, short_label         # noqa: E402
 from study.cider import CiderD, ngram_counts, simple_tokens                    # noqa: E402
 from study.coco import clean_caption, load_split                               # noqa: E402
 from study.extract import grid_tokens, preprocess                              # noqa: E402
@@ -59,6 +59,31 @@ def test_facts_text_gives_the_top_five_of_a_wide_expert():
     names = [item.split()[0] for item in text.split(": ")[1].rstrip(".").split("; ")]
     assert names[:3] == ["thing3", "thing500", "thing7"] and len(names) == 5 and "synonym" not in text
     assert short_label("tabby, tabby cat") == "tabby"
+
+
+def test_reducers_cut_vectors_to_k_numbers_with_one_fixed_map():
+    rs = np.random.RandomState(0)
+    train = rs.randn(500, 12) * np.array([1.0] * 10 + [4.0, 12.0])              # the last coordinate varies most
+    x = rs.randn(7, 12)
+    cols = reducer("cols", 3, train)(x)
+    assert cols.shape == (7, 3) and all(any(np.allclose(cols[:, j], x[:, c]) for c in range(12)) for j in range(3))
+    assert np.array_equal(cols, reducer("cols", 3, train)(x))                  # the same classes every time
+    pca = reducer("pca", 2, train)
+    assert pca(train).var(0)[0] > pca(train).var(0)[1] > reducer("rand", 2, train)(train).var(0).min()
+    assert abs(np.corrcoef(pca(train)[:, 0], train[:, 11])[0, 1]) > 0.9         # the leading component is the widest coordinate
+    q = reducer("rand", 4, train)
+    assert q(x).shape == (7, 4) and np.allclose(q(train).mean(0), 0, atol=1e-5)
+    full = reducer("rand", 12, train)(x)                                       # an orthonormal basis keeps distances
+    assert np.allclose(np.linalg.norm(full[0] - full[1]), np.linalg.norm(x[0] - x[1]), rtol=1e-4)
+    for bad in (("pca", 0), ("cols", 13), ("nope", 2)):
+        with pytest.raises(ValueError):
+            reducer(*bad, train)
+
+
+def test_reduced_arms_are_defined_for_each_width():
+    for k in (2, 10, 100):
+        assert ARMS[f"in1k_outputs_k{k}"].reduce == ("cols", k) and ARMS[f"in1k_hidden_pca{k}"].vector == ("in1k", "a")
+    assert ARMS["nsfw_hidden_pca2"].reduce == ("pca", 2)
 
 
 def test_clean_caption_and_first_line():
@@ -331,6 +356,16 @@ def test_shuffled_arm_reads_another_image_and_text_arm_reads_the_logits(feats, l
     z = np.load(feats / "in1k" / "val_z.npy")
     assert f"thing{int(z[0].argmax())} " in lm.tok.decode(text.post[0]) and text.vector is None
     assert T.load_data(ARMS["none"], lm, str(feats), "val", None, seed=0).post[0] == lm.post_ids()
+
+
+def test_reduced_arm_uses_the_training_fit_for_every_split(feats, tmp_path, lm, monkeypatch):
+    monkeypatch.setitem(ARMS, "tiny_pca", Arm(vector=("nsfw", "a"), reduce=("pca", 2)))
+    train_all = np.load(feats / "nsfw" / "train_a.npy")
+    val = T.load_data(ARMS["tiny_pca"], lm, str(feats), "val", 3, seed=0)
+    want = reducer("pca", 2, train_all)(np.load(feats / "nsfw" / "val_a.npy")[:3])
+    assert val.vector.shape == (3, 2) and np.allclose(val.vector.numpy(), want, atol=1e-5)
+    result = T.run(_args(feats, tmp_path, "tiny_pca"), lm)
+    assert np.isfinite(result["eval"]["val"]["nll_per_caption"])
 
 
 def test_misaligned_features_are_rejected(feats, tmp_path, lm):
