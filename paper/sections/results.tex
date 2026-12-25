@@ -19,14 +19,14 @@ Table~\ref{tab:gate} gives the go/no-go test.
 The bar, fixed in advance, was a lead of 20 points for \arm{nsfw_hidden} over the best of the four other arms with the interval above 10.
 The lead is \cdiff{nsfw_hidden}{none} points [\cci{nsfw_hidden}{none}]: the test passes.
 The hidden arm describes the image it is given: with another image's hidden state at test time it falls to \cid{nsfw_hidden@shuffled_at_test}, below the arm given nothing, and \obj{P}{nsfw_hidden}\% of the objects it names are in the image (a human reference: \obj{P}{human_first_reference}\%).
-The expert's two logits carry nothing the bridge can use, as a vector (\cid{nsfw_outputs}) or as text (\cid{nsfw_text}); the arm given nothing (\cid{none}) writes one caption for \fact{none_same_caption}\% of the test images.
+The expert's two logits carry nothing the bridge can use, as a vector (\cid{nsfw_outputs}) or as text (\cid{nsfw_text}).
 
 Passing was expected: 768 numbers against 2 is not a fair fight, and the rest of the paper takes the comparison apart.
 Two reference rows already say where the hidden arm's content comes from.
 The encoder the expert was fine-tuned from scores \cid{in21k_hidden}, which is \cdiff{in21k_hidden}{nsfw_hidden} above the expert [\cci{in21k_hidden}{nsfw_hidden}]: what the bridge reads is what pretraining left in the expert, less what the moderation fine-tune removed.
 The same architecture with fresh weights scores \cid{untrained_hidden}: random features pass a little about the image, and not much.
 
-\subsection{A head's outputs are directions like any others}\label{sec:width}
+\subsection{A head's outputs are $k$ directions of the hidden state}\label{sec:width}
 
 \begin{figure}[t]
 \centering
@@ -63,14 +63,15 @@ Three things hold at $k = 2$, 10 and 100.
 The score rises with $k$ for every kind of interface.
 $k$ logits are worth about as much as $k$ random directions of the hidden state: the differences are \cdiff{in1k_outputs_k2}{in1k_hidden_rand2} [\cci{in1k_outputs_k2}{in1k_hidden_rand2}], \cdiff{in1k_outputs_k10}{in1k_hidden_rand10} [\cci{in1k_outputs_k10}{in1k_hidden_rand10}] and \cdiff{in1k_outputs_k100}{in1k_hidden_rand100} [\cci{in1k_outputs_k100}{in1k_hidden_rand100}] points, small beside the \cdiff{in1k_outputs_k100}{in1k_outputs_k10} points between $k = 10$ and $k = 100$, not zero, and of both signs.
 Each of those is one random choice of classes and one of directions.
-With two more of each (added after review; prediction 20) the means over three draws are \fact{draw_mean_in1k_outputs_k10} for 10 logits and \fact{draw_mean_in1k_hidden_rand10} for 10 random directions, \fact{draw_mean_in1k_outputs_k100} and \fact{draw_mean_in1k_hidden_rand100} at $k = 100$; the standard deviation over draws is at most \fact{draw_sd_wide_max} points.
+With two more of each (added after review; prediction 20) the means over three draws are \fact{draw_mean_in1k_outputs_k10} for 10 logits and \fact{draw_mean_in1k_hidden_rand10} for 10 random directions, \fact{draw_mean_in1k_outputs_k100} and \fact{draw_mean_in1k_hidden_rand100} at $k = 100$, with a standard deviation over draws of at most \fact{draw_sd_wide_max} points.
+At $k = 100$ the two agree; at $k = 10$ the logits lead by \fact{draw_gap_k10}, past the 5 points we had allowed, so that clause failed: ten classes of the head are somewhat better than ten random directions.
 And a summary chosen for variance does better than either: the $k$ leading principal components lead the $k$ logits by \cdiff{in1k_hidden_pca2}{in1k_outputs_k2}, \cdiff{in1k_hidden_pca10}{in1k_outputs_k10} and \cdiff{in1k_hidden_pca100}{in1k_outputs_k100} points.
 One hundred components (\cid{in1k_hidden_pca100}) match all 1,000 logits (\cid{in1k_outputs}).
-An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are about as good as directions picked at random, and a head with few outputs passes few of them.
+An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are as good as directions picked at random or a little better, far from the best $k$, and a head with few outputs passes few of them.
 
 This does not make width the quantity that matters.
 The principal components above are one sign; depth is another: the CLS token of the expert's parent, always 768 values through the same projection, scores \cid{in21k_hidden_l6} after block 6, \cid{in21k_hidden_l9} after block 9 and \cid{in21k_hidden} at the last layer (Appendix~\ref{app:reference}), and the \fact{same_width_count} interfaces of width 768 in this study run from \fact{same_width_min} to \fact{same_width_max}.
-The claim here is the narrow one: the output layer is one more place to read, and its $k$ values are worth about what $k$ other values of the layer below it are.
+The claim here is the narrow one: the output layer is one more place to read, and its $k$ values are worth about what $k$ unselected values of the layer below it are.
 Section~\ref{sec:probe} gives a measure that orders interfaces across widths, depths and choices of direction.
 
 For the two-logit expert the same reading predicts that no two numbers from its hidden state would help much, and that is what we find: its two leading principal components score \cid{nsfw_hidden_pca2}, only \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits.

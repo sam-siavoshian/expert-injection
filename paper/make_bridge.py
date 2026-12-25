@@ -425,7 +425,8 @@ def numbers(D: Data) -> str:
         put("fact", "draw_sd_narrow_max", f1(max(v for a, v in sd_of.items() if not a.startswith("in1k"))))
         gaps = [np.mean(cells[f"in1k_outputs_k{k}"]) - np.mean(cells[f"in1k_hidden_rand{k}"]) for k in (10, 100)]
         gaps += [D.sc(f"{n}_outputs") - np.mean(cells[f"{n}_hidden_rand{k}"]) for n, k in NARROW if n in READ]
-        put("fact", "draw_gap_max", f1(max(abs(g) for g in gaps)))
+        put("fact", "draw_gap_low", signed(min(gaps)))
+        put("fact", "draw_gap_high", signed(max(gaps)))
         for k in (10, 100):
             put("fact", f"draw_gap_k{k}", signed(np.mean(cells[f"in1k_outputs_k{k}"]) - np.mean(cells[f"in1k_hidden_rand{k}"])))
         for n, k in NARROW:
@@ -798,7 +799,7 @@ def figure_width(D: Data) -> None:
     import matplotlib.pyplot as plt
 
     plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.5, 2.35))
     series = [("in1k_hidden_pca{}", "k principal components", "#1b5e8a", "o"),
               ("in1k_hidden_rand{}", "k random directions", "#7a7a7a", "s"),
               ("in1k_outputs_k{}", "k logits", "#c2571a", "^")]
@@ -892,7 +893,7 @@ def figure_probe(D: Data) -> None:
     if not pr:
         return
     plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
-    fig, ax = plt.subplots(figsize=(3.7, 2.7))
+    fig, ax = plt.subplots(figsize=(3.7, 2.4))
     xs = np.linspace(3, 80, 200)
     ax.plot(xs, np.polyval(pr["coef"], xs), color="#888888", linewidth=1.0, label="curve fitted on the grey points")
     ax.scatter([m for _, m, _ in pr["calibration"]], [g for _, _, g in pr["calibration"]], s=16, color="#888888",

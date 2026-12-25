@@ -145,34 +145,34 @@
   "ended_utc": "2026-12-25T16:20:58Z"
  },
  "bridge-s3-m-a": {
-  "status": "InProgress",
+  "status": "Completed",
   "created_utc": "2026-12-25T19:07:43Z",
-  "ended_utc": null
+  "ended_utc": "2026-12-25T22:08:15Z"
  },
  "bridge-s3-m-b": {
-  "status": "InProgress",
+  "status": "Completed",
   "created_utc": "2026-12-25T19:07:45Z",
-  "ended_utc": null
+  "ended_utc": "2026-12-25T22:06:11Z"
  },
  "bridge-s3-m-c": {
-  "status": "InProgress",
+  "status": "Completed",
   "created_utc": "2026-12-25T19:07:47Z",
-  "ended_utc": null
+  "ended_utc": "2026-12-25T21:35:38Z"
  },
  "bridge-s3-n-cells": {
-  "status": "InProgress",
+  "status": "Completed",
   "created_utc": "2026-12-25T19:07:36Z",
-  "ended_utc": null
+  "ended_utc": "2026-12-25T21:03:24Z"
  },
  "bridge-s3-n-emotion": {
-  "status": "InProgress",
+  "status": "Completed",
   "created_utc": "2026-12-25T19:07:38Z",
-  "ended_utc": null
+  "ended_utc": "2026-12-25T21:03:17Z"
  },
  "bridge-s3-n-leaf": {
-  "status": "InProgress",
+  "status": "Completed",
   "created_utc": "2026-12-25T19:07:40Z",
-  "ended_utc": null
+  "ended_utc": "2026-12-25T21:22:38Z"
  },
  "bridge-s3-x-grid-lo": {
   "status": "Completed",

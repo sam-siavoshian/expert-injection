@@ -17,7 +17,7 @@ The findings:
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \textbf{An output head is $k$ directions of the hidden state.}
 A two-logit moderation classifier's hidden state gives \cid{nsfw_hidden} CIDEr-D and its logits \cid{nsfw_outputs}, no better than nothing (\cid{none}); a 1,000-class classifier of the same architecture gives \cid{in1k_hidden} and \cid{in1k_outputs}.
-At equal width the output layer is not a worse place to read: over three random draws, $k$ logits score within \fact{draw_gap_max} points of $k$ random directions of the hidden state, for the wide expert at $k = 10$ and 100 and for three narrow heads (Sections~\ref{sec:width},~\ref{sec:experts}).
+At equal width the output layer is not a worse place to read: averaged over three random draws, $k$ logits score \fact{draw_gap_low} to \fact{draw_gap_high} points against $k$ random directions of the hidden state, for the wide expert at $k = 10$ and 100 and for three narrow heads; the largest lead, at $k = 10$, is past the 5 points we had allowed (Sections~\ref{sec:width},~\ref{sec:experts}).
 \item \textbf{Width is not the quantity; what a linear probe reads is.}
 At a fixed width of 768 values, \fact{same_width_count} interfaces score from \fact{same_width_min} to \fact{same_width_max}, and one network read at three depths gives \cid{in21k_hidden_l6}, \cid{in21k_hidden_l9} and \cid{in21k_hidden}.
 A ridge probe for object presence, computed from the interface's values, predicted the CIDEr-D of \fact{probe_new_arms} bridges before their results were read, with a mean error of \fact{probe_new_mae} points against \fact{width_only_mae} for a predictor that knows only the width (Section~\ref{sec:probe}).

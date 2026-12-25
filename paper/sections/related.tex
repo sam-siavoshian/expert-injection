@@ -1,7 +1,7 @@
 \section{Related work}\label{sec:related}
 
 \paragraph{Trained bridges into frozen language models.}
-Frozen~\citep{tsimpoukelli2021frozen} and MAGMA~\citep{eichenberg2021magma} train a vision encoder in front of a frozen language model; ClipCap~\citep{mokady2021clipcap} and LiMBeR~\citep{merullo2022limber} freeze both sides and train only a mapping, as in prefix and prompt tuning~\citep{li2021prefix,lester2021prompt}; BLIP-2, Flamingo and LLaVA train more~\citep{li2023blip2,alayrac2022flamingo,liu2023llava,liu2024llava15}.
+Frozen~\citep{tsimpoukelli2021frozen} and MAGMA~\citep{eichenberg2021magma} train a vision encoder in front of a frozen language model; ClipCap~\citep{mokady2021clipcap} and LiMBeR~\citep{merullo2022limber} freeze both sides and train only a mapping~\citep{li2021prefix,lester2021prompt}; BLIP-2, Flamingo and LLaVA train more~\citep{li2023blip2,alayrac2022flamingo,liu2023llava,liu2024llava15}.
 Our hidden arm is this known construction; ClipCap reports COCO CIDEr 113.08 with a transformer mapper into a frozen GPT-2, and our hidden arms score \fact{hidden_min} to \fact{hidden_max} from one pooled vector.
 
 \paragraph{Closest work.}
@@ -20,4 +20,4 @@ What a probe of a given family can extract is usable information in the sense of
 \paragraph{Text tools, latent channels, fine-tuned features.}
 Tool use hands a language model an expert's outputs as text~\citep{schick2023toolformer,wu2023visualchatgpt,shen2023hugginggpt,suris2023vipergpt,zeng2022socratic,jiao2024training}.
 Between language models, several papers report gains for embeddings, activations or caches over text~\citep{pham2024cipher,ramesh2025communicating,fu2025c2c,flamant2026bicameral}, and a benchmark finds no latent method above text on average~\citep{tao2026latentcommbench}.
-Features that serve their training task better can transfer worse~\citep{yosinski2014transferable,kornblith2019better,kornblith2021why}, reports disagree on whether fine-tuning loses concepts outside the new task~\citep{mukhoti2023finetuning,mai2024finetuning}, and images can be partly reconstructed from ImageNet logits~\citep{dosovitskiy2016inverting,teterwak2021understanding,muller2020subclass}.
+Features that serve their training task better can transfer worse~\citep{yosinski2014transferable,kornblith2019better,kornblith2021why,mukhoti2023finetuning,mai2024finetuning}, and images can be partly reconstructed from ImageNet logits~\citep{dosovitskiy2016inverting,teterwak2021understanding,muller2020subclass}.

@@ -4,19 +4,16 @@
 All runs use Qwen3, and every expert is an image classifier; audio, molecules or game states are untested.
 No task here needs what a narrow expert was trained for, so ``nothing the fine-tune added helps'' is measured only where it could hardly help.
 
-\emph{A small bridge and a simple task.}
+\emph{A small bridge, a simple task, one text format.}
 The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
-COCO captioning and question answering reward naming common objects; counts, positions or text in the image would stress an interface differently.
+COCO captioning and question answering reward naming common objects.
+The text arms use one sentence format with probabilities rounded to two decimals, and no arm separates the rounding, or the names of classes, from the form.
 
 \emph{Expected results.}
 A 1,000-by-768 head of rank 768 loses no information, so the wide expert's near-equality tests the optimisation more than the content; that two logits carry little and that pretrained features survive a light fine-tune are not surprises.
-The parts with room to fail were the equal-width comparisons and the probe.
 
 \emph{The probe is near its target.}
 It scores COCO objects and predicts a metric that rewards naming them, on the same images; it was calibrated on bridges of this study, and beyond captioning we have only the order of \fact{vqa_probe_arms} arms on question answering.
-
-\emph{One text format.}
-Labels with probabilities in one sentence, rounded to two decimals where the vector holds logits; no arm separates the rounding, or the names of classes, from the form.
 
 \emph{Seeds, draws, public experts.}
 Most arms have one seed; three seeds vary by at most \fact{seed_sd_max} points and three random draws by at most \fact{draw_sd_max}, so we do not interpret differences of two or three points.
