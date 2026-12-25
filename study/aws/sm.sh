@@ -11,7 +11,8 @@
 #
 # Environment: REGION (us-east-1), TYPE (ml.g6e.xlarge), MAX_HOURS (8), GROUP (name of the saved directory in the
 # bucket; jobs with the same GROUP share results and resume points; default: the job name), FEATS_FROM (GROUP of
-# an earlier extraction whose features the job should read).
+# an earlier extraction whose features the job should read), HF_FROM (GROUP of an earlier run_models.sh job whose
+# stored models the job should read instead of downloading them).
 set -euo pipefail
 
 REGION="${REGION:-us-east-1}"
@@ -59,9 +60,9 @@ case "${1:-}" in
     TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
     git -C "$ROOT" archive --format=tar.gz -o "$TMP/study.tar.gz" HEAD study
     aws s3 cp --quiet "$TMP/study.tar.gz" "s3://$BUCKET/code/$JOB/study.tar.gz"
-    python3 - "$JOB" "$SCRIPT" "$GROUP" "$COMMIT" "$BUCKET" "$ROLE_ARN" "$IMAGE" "$TYPE" "$MAX_HOURS" "${FEATS_FROM:-}" "$NAME" "$@" > "$TMP/job.json" <<'PY'
+    python3 - "$JOB" "$SCRIPT" "$GROUP" "$COMMIT" "$BUCKET" "$ROLE_ARN" "$IMAGE" "$TYPE" "$MAX_HOURS" "${FEATS_FROM:-}" "${HF_FROM:-}" "$NAME" "$@" > "$TMP/job.json" <<'PY'
 import json, sys
-job, script, group, commit, bucket, role, image, itype, hours, feats_from, name, *extra = sys.argv[1:]
+job, script, group, commit, bucket, role, image, itype, hours, feats_from, hf_from, name, *extra = sys.argv[1:]
 env = {"SCRIPT": script, "RUN_NAME": "runs", "STUDY_COMMIT": commit}
 for kv in extra:
     k, _, v = kv.partition("=")
@@ -71,6 +72,8 @@ def channel(name, uri):
 channels = [channel("code", f"s3://{bucket}/code/{job}/")]
 if feats_from:
     channels.append(channel("feats", f"s3://{bucket}/saved/{feats_from}/feats/"))
+if hf_from:
+    channels.append(channel("hf", f"s3://{bucket}/saved/{hf_from}/hf/"))
 start = "mkdir -p /opt/ml/work && tar -xzf /opt/ml/input/data/code/study.tar.gz -C /opt/ml/work && exec bash /opt/ml/work/study/aws/sm_entry.sh"
 print(json.dumps({
     "TrainingJobName": job,

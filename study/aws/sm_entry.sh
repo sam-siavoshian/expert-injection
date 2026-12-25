@@ -6,6 +6,7 @@
 #   /opt/ml/checkpoints   copied to the bucket while the job runs, and back again if a job with the same
 #                         group restarts, so results and resume points survive the job
 #   /opt/ml/input/data/feats   stored features, when the job was submitted with FEATS_FROM
+#   /opt/ml/input/data/hf      stored models, when the job was submitted with HF_FROM
 set -euo pipefail
 
 export HOME="${HOME:-/root}" KEEP_ON=1
@@ -16,6 +17,7 @@ unset LD_LIBRARY_PATH                              # the image's own CUDA librar
 chmod 1777 /tmp                                    # the job's scratch disk is mounted there, closed to the user apt runs as
 mkdir -p "$SCRATCH" "$SAVED"
 if [ -f /opt/ml/input/data/feats/.done ]; then export FEATS=/opt/ml/input/data/feats; else export FEATS="$SCRATCH/feats"; fi
+if [ -d /opt/ml/input/data/hf/hub ]; then export HF_HOME=/opt/ml/input/data/hf HF_HUB_OFFLINE=1; fi   # models stored by run_models.sh
 export RUNS="$SAVED/${RUN_NAME:?RUN_NAME is not set}"
 
 echo "script ${SCRIPT:?SCRIPT is not set}, runs in $RUNS, features in $FEATS, commit ${STUDY_COMMIT:-unknown}"
