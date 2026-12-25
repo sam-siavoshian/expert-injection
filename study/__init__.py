@@ -25,6 +25,11 @@ REVISIONS = {
     "facebook/dinov2-base": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
     # the conversion pull request that adds safetensors weights; the main branch has pickled weights only
     "openai/clip-vit-base-patch16": "5ef227a78de3f75873f373246dac80def63b0003",
+    # the experts' parent checkpoints; the first three are safetensors conversion pull requests (refs/pr/3, 4, 2)
+    "microsoft/beit-base-patch16-224-pt22k-ft22k": "2ca3c80e490c7d8e2a99e5702af66039f21a3841",
+    "facebook/convnext-tiny-224": "754ee4efa2810dce51a80eff8b21737c8da9a92f",
+    "microsoft/resnet-101": "5b977138c80713ccee33a115e91899aea7a2f9a6",
+    "google/siglip2-base-patch16-224": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
 }
 
 

@@ -79,6 +79,10 @@ for _layer in (6, 9):
     ARMS[f"nsfw_hidden_l{_layer}"] = Arm(vector=("nsfw", f"a{_layer}"))
     ARMS[f"in21k_hidden_l{_layer}"] = Arm(vector=("in21k", f"a{_layer}"))
 
+# The parents of four narrow experts (added after registration; see block K of REGISTERED_stage3.md).
+for _n in ("beit22k", "siglip2", "convnext", "resnet101"):
+    ARMS[f"{_n}_hidden"] = Arm(vector=(_n, "a"))
+
 # A text interface that passes more: the 20 most probable classes with four decimals.
 ARMS["in1k_text_top20"] = Arm(text="in1k", text_top_k=20, text_digits=4)
 

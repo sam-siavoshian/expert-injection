@@ -13,6 +13,7 @@ bash "$WORK/study/aws/setup.sh"
 cd "$WORK"
 # NETS and GRID choose what is stored (default: the registered four networks with the expert's token grid).
 # LAYERS adds the CLS token after those blocks for LAYER_NETS, without touching anything stored before.
+# LINEAGE=1 also writes lineage.json (study/lineage.py).
 # TAG names this job's checksum list, so that several extraction jobs can add to the same stored directory.
 TAG="${TAG:-base}"
 NETS="${NETS-nsfw in1k in21k untrained}"
@@ -30,6 +31,9 @@ if [ -n "${LAYERS:-}" ]; then
     mkdir -p "$OUT/$net"
     cp "$SCRATCH/feats_layers/$net"/*_a[0-9]*.npy "$OUT/$net/"
   done
+fi
+if [ -n "${LINEAGE:-}" ]; then                      # how far each expert's weights are from its stated parent
+  "$PY" -m study.lineage --out "$OUT/lineage.json"
 fi
 touch "$OUT/.done"
 ( cd "$OUT" && find . -type f ! -name 'sha256*.txt' -print0 | sort -z | xargs -0 sha256sum > "sha256_$TAG.txt" )

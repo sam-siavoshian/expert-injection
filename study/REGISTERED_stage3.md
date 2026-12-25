@@ -139,3 +139,26 @@ A prediction that fails is reported as failed, in the paper's main text if it co
 About 114 runs, roughly 65 GPU-hours on L40S cards at about $3.2 per GPU-hour with job overheads: about $210.
 Spent before this stage: about $20.  Order: A, C, B, D, F, E, H, G, I, J.  If the total spent reaches $400 the
 remaining blocks are dropped and listed as not run.
+
+## Addendum, 25 Dec 2026, 13:30 UTC: block K (added after results; not part of the registration above)
+
+**What was known when this was added.**  Blocks A and B were scored on the test split, with part of C and E:
+`gender_hidden` 96.0, `in1k_hidden` 92.8, `in21k_hidden` 92.6, `in1k_outputs` 89.2, `emotion_hidden` 87.7,
+`nsfw_hidden` 79.4, `nsfw_grid` 55.4, `in1k_text` 52.6, `none` 8.6.  A narrow expert on a BEiT encoder scored
+above the general ViT encoder, so question 3 cannot be answered for four of the six experts without their own
+parents: the registration compared only the two ViT experts and the DINOv2 one with theirs.
+
+**K. Parents (4 runs).**  The pooled hidden state, read at the same place as in the expert, of the public
+checkpoint each of the other four experts was fine-tuned from: `beit22k_hidden`
+(microsoft/beit-base-patch16-224-pt22k-ft22k, parent of `gender`), `siglip2_hidden`
+(google/siglip2-base-patch16-224, `aigen`), `convnext_hidden` (facebook/convnext-tiny-224, `cells`),
+`resnet101_hidden` (microsoft/resnet-101, `defect`).  The parent of `aigen` is not named on its card; its
+configuration is that of SigLIP 2 B/16 at 224 pixels.  Every expert-parent pair is checked on the weights
+(`study/lineage.py`: distance between shared tensors relative to their norm); a pair whose weights are as far
+apart as unrelated networks is reported as unverified and left out of the comparison.
+
+17. **Prediction.**  Each of the four parents is at or above its expert (`beit22k_hidden` >= `gender_hidden`, and
+    so on).  Together with prediction 10 this gives, for every expert, the share of its parent's score that
+    narrow fine-tuning kept; no size is predicted.
+
+Results from this block are marked in the paper as added after the first results were seen.

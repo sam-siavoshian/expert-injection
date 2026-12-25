@@ -49,7 +49,16 @@ NETS = {
     "resnet50": {"repo": "microsoft/resnet-50", "head": True, "auto": True},
     "dinov2": {"repo": "facebook/dinov2-base", "head": False, "auto": True},
     "clip": {"repo": "openai/clip-vit-base-patch16", "head": False, "auto": True, "clip": True},
+    # The public checkpoints four of the narrow experts were fine-tuned from.  Loaded as classifiers so that ``a`` is
+    # read at the same place as in the expert (SigLIP 2 has no classification head; its head here is fresh and unused).
+    "beit22k": {"repo": "microsoft/beit-base-patch16-224-pt22k-ft22k", "head": True, "auto": True},
+    "siglip2": {"repo": "google/siglip2-base-patch16-224", "head": True, "auto": True},
+    "convnext": {"repo": "facebook/convnext-tiny-224", "head": True, "auto": True},
+    "resnet101": {"repo": "microsoft/resnet-101", "head": True, "auto": True},
 }
+# expert -> the network it was fine-tuned from (model cards; checked on the weights by study/lineage.py)
+PARENTS = {"nsfw": "in21k", "in1k": "in21k", "emotion": "in21k", "gender": "beit22k", "leaf": "dinov2",
+           "aigen": "siglip2", "cells": "convnext", "defect": "resnet101"}
 SIZE = 224
 GRID_TOKENS = 50
 
