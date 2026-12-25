@@ -39,4 +39,7 @@ What still costs money: three buckets, `bridge-study-731461375428-us-east-1`, `-
 us-east-2 and us-west-2 are not needed any more.  Deleting the buckets, the role `bridge-study-sagemaker` and
 its inline policies ends all cost; every result the paper uses is committed under `results/study/`.
 
+After the second referee round one more paper build ran (`bridge-paper-20`, ml.m5.2xlarge at $0.46/h, 230 billable
+seconds, about $0.03); the total stays about $373.  No training run was added.
+
 EC2 GPU quota: zero in every region; the requests for G-family vCPUs were never needed.
