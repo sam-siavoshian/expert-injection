@@ -3,7 +3,8 @@
 # for each seed in SEEDS.  With BENCH=1 it only measures training speed and writes budget.json, the registered
 # rule that fixes the number of passes for every arm of a study (two, unless two would exceed MAX_MINUTES).
 #
-#   ARMS="nsfw_hidden none" LM=Qwen/Qwen3-4B EPOCHS=2 [SEEDS="0 1 2"] [EVAL="val:1000 test"] [TRAIN_FLAGS="--lr 3e-4"]
+#   ARMS="nsfw_hidden none" LM=Qwen/Qwen3-4B EPOCHS=2 [SEEDS="0 1 2"] [PAIRS="in1k_text:1 none:2"] [TASK=vqa]
+#   [EVAL="val:1000 test"] [TRAIN_FLAGS="--lr 3e-4"]
 set -euo pipefail
 
 : "${WORK:?}" "${RUNS:?}" "${KEEP:?}" "${FEATS:?}" "${SCRATCH:?}" "${LM:?}"
@@ -29,7 +30,12 @@ done
 keep() {                                              # copy each finished arm to the saved directory exactly once
   for d in "$RUNS"/*/; do
     n="$(basename "$d")"
-    if [ -f "$d/result.json" ] && [ ! -e "$KEEP/$n" ]; then cp -r "$d" "$KEEP/$n"; fi
+    if [ -f "$d/result.json" ] && [ ! -e "$KEEP/$n" ]; then
+      mkdir "$KEEP/$n"
+      for f in "$d"/*; do                                # not the resume point: the trainer deletes it when it ends
+        case "$f" in *ckpt.pt*) ;; *) cp "$f" "$KEEP/$n/" ;; esac
+      done
+    fi
   done
 }
 
@@ -48,27 +54,37 @@ PYEOF
   exit 0
 fi
 
-: "${ARMS:?}" "${EPOCHS:?}"
+: "${EPOCHS:?}"
+# The runs of this job: every arm in ARMS with every seed in SEEDS, and/or explicit arm:seed pairs in PAIRS,
+# PAIRS2, PAIRS3 (three variables because one value may hold 512 characters).
+LIST=""
+for seed in ${SEEDS:-0}; do for arm in ${ARMS:-}; do LIST="$LIST $arm:$seed"; done; done
+LIST="$LIST ${PAIRS:-} ${PAIRS2:-} ${PAIRS3:-}"
+[ -n "${LIST// /}" ] || { echo "no runs: set ARMS or PAIRS" >&2; exit 1; }
 IMAGES=""; [ "$SKIP_COCO" = "1" ] || IMAGES="--images $SCRATCH/coco"
+TASK_FLAGS=""
+if [ "${TASK:-caption}" = "vqa" ]; then
+  "$PY" -m study.vqa --root "$SCRATCH/vqa"
+  TASK_FLAGS="--task vqa --vqa $SCRATCH/vqa"
+fi
 GPUS="$(nvidia-smi -L | wc -l)"
-# One worker per GPU; the (seed, arm) pairs are dealt out in turn.  A failed arm does not stop the others: the
-# job ends with an error after every worker has finished, and the finished arms are already saved.
+# One worker per GPU; the runs are dealt out in turn.  A failed run does not stop the others: the job ends with
+# an error after every worker has finished, and the finished runs are already saved.
 worker() {
-  local gpu="$1" i=0 failed=0 seed arm
-  for seed in ${SEEDS:-0}; do
-    for arm in $ARMS; do
-      if [ $(( i % GPUS )) = "$gpu" ]; then
-        # shellcheck disable=SC2086
-        if CUDA_VISIBLE_DEVICES="$gpu" "$PY" -m study.train --arm "$arm" --lm "$LM" --feats "$FEATS" --out "$RUNS" \
-            --seed "$seed" --epochs "$EPOCHS" --eval ${EVAL:-val:1000 test} --eval_shuffled $IMAGES ${TRAIN_FLAGS:-}; then
-          flock "$RUNS/.keep.lock" bash -c "$(declare -f keep); keep"
-          echo "done $arm seed $seed gpu $gpu $(date -u +%FT%TZ)"
-        else
-          echo "FAILED $arm seed $seed gpu $gpu $(date -u +%FT%TZ)"; failed=1
-        fi
+  local gpu="$1" i=0 failed=0 pair arm seed
+  for pair in $LIST; do
+    arm="${pair%%:*}"; seed="${pair##*:}"
+    if [ $(( i % GPUS )) = "$gpu" ]; then
+      # shellcheck disable=SC2086
+      if CUDA_VISIBLE_DEVICES="$gpu" "$PY" -m study.train --arm "$arm" --lm "$LM" --feats "$FEATS" --out "$RUNS" \
+          --seed "$seed" --epochs "$EPOCHS" --eval ${EVAL:-val:1000 test} --eval_shuffled $IMAGES $TASK_FLAGS ${TRAIN_FLAGS:-}; then
+        flock "$RUNS/.keep.lock" bash -c "$(declare -f keep); keep" || echo "WARNING: saving after $arm seed $seed failed"
+        echo "done $arm seed $seed gpu $gpu $(date -u +%FT%TZ)"
+      else
+        echo "FAILED $arm seed $seed gpu $gpu $(date -u +%FT%TZ)"; failed=1
       fi
-      i=$(( i + 1 ))
-    done
+    fi
+    i=$(( i + 1 ))
   done
   return "$failed"
 }
