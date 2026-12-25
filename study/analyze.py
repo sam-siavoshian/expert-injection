@@ -9,8 +9,6 @@ For every arm found under ``--runs`` (the same run directories ``study.score`` r
   in it is compared with the set of categories its caption names (``mentions``: whole words, simple plurals, the
   synonym table below).  Precision, recall and F1 are micro-averaged: counts are summed over images first.
 * Caption statistics: mean length, distinct captions, share of the single most frequent caption, vocabulary.
-* With ``--spice``, SPICE through the COCO toolkit.  It needs Java and two Stanford CoreNLP jars that the toolkit
-  does not ship; when they are missing the flag stops with the command that fetches them instead of downloading.
 
 The first human reference of every image is scored the same way as a ceiling (``REFERENCE``).  Intervals and
 ``--compare`` differences come from ``study.score.paired_bootstrap`` over images.  A micro-averaged score is a
@@ -50,7 +48,6 @@ ARCHIVE_SHA256 = "031296bbc80c45a1d1f76bf9a90ead27e94e99ec629208449507a4917a3bf0
 ARCHIVE_MEMBERS = {"train2014": "annotations/instances_train2014.json", "val2014": "annotations/instances_val2014.json"}
 MAX_MEMBER_BYTES = 2 ** 30
 
-SPICE_FETCH = 'python -c "from pycocoevalcap.spice.get_stanford_models import get_stanford_models as get; get()"'
 
 # The 80 COCO categories and the words that count as naming them.  Plurals in -s, -es, -ies and -ves are found
 # from the singular; phrases are matched before single words, so "hot dog" is not a dog.  The table was checked on
@@ -369,46 +366,13 @@ def fetch_instances(out_dir: str) -> list[str]:
         return extract_instances(archive, out_dir)
 
 
-def spice_scorer():
-    """The COCO toolkit's SPICE class, once Java and the CoreNLP jars are known to be there.  Never downloads: the
-    toolkit would fetch missing jars by itself, so missing jars are an error here."""
-    if shutil.which("java") is None:
-        raise RuntimeError("SPICE needs Java")
-    try:
-        from pycocoevalcap.spice import get_stanford_models as models
-        from pycocoevalcap.spice.spice import Spice
-    except ImportError as e:
-        raise RuntimeError("SPICE needs the pycocoevalcap package") from e
-    lib = os.path.join(models.SPICEDIR, models.SPICELIB)
-    missing = [j for j in (f"{models.JAR}.jar", f"{models.JAR}-models.jar") if not os.path.isfile(os.path.join(lib, j))]
-    if missing:
-        raise RuntimeError(f"SPICE needs {' and '.join(missing)} in {lib}, which the toolkit does not ship.  Fetch "
-                           f"them once (about 400 MB over plain HTTP from nlp.stanford.edu, unverified) with:\n"
-                           f"  {SPICE_FETCH}")
-    return Spice
-
-
-def spice_scores(refs: dict[str, list[str]], cands: dict[str, str]) -> dict[str, float]:
-    """SPICE F-score (x100) per image through the COCO toolkit."""
-    if set(refs) != set(cands):
-        raise ValueError("candidates and references cover different images")
-    keys = sorted(refs)
-    _, per_image = spice_scorer()().compute_score({k: list(refs[k]) for k in keys}, {k: [cands[k]] for k in keys})
-    if len(per_image) != len(keys):
-        raise RuntimeError(f"SPICE returned {len(per_image)} scores for {len(keys)} images")
-    return {k: 100.0 * float(np.nan_to_num(s["All"]["f"])) for k, s in zip(keys, per_image)}
-
-
-def analyze_runs(runs: dict[str, dict], split: str, instances: str, draws: int = BOOTSTRAP_DRAWS,
-                 spice: bool = False) -> dict:
+def analyze_runs(runs: dict[str, dict], split: str, instances: str, draws: int = BOOTSTRAP_DRAWS) -> dict:
     """Per arm (and for the first human reference): object scores, caption statistics and per-image vectors in a
     fixed image order."""
     if not runs:
         raise ValueError("no finished runs found")
     if REFERENCE in runs:
         raise ValueError(f"an arm cannot be called {REFERENCE}")
-    if spice:
-        spice_scorer()                                        # stop now, not after the annotations are read
     keys = sorted(next(iter(runs.values()))["gens"], key=int)
     for arm, r in runs.items():
         if sorted(r["gens"], key=int) != keys:
@@ -429,10 +393,6 @@ def analyze_runs(runs: dict[str, dict], split: str, instances: str, draws: int =
         scores, per_image = object_scores(object_counts(caps, present), draws)
         per_image["words"] = np.array([len(simple_tokens(c)) for c in caps], dtype=np.float64)
         out["arms"][arm] = {"objects": scores, "captions": caption_stats(caps)}
-        if spice and arm != REFERENCE:                        # the reference would be scored against itself
-            by_key = spice_scores({k: list(by_id[k].captions) for k in keys}, dict(zip(keys, caps)))
-            per_image["spice"] = np.array([by_key[k] for k in keys])
-            out["arms"][arm]["spice"] = float(per_image["spice"].mean())
         out["_per_image"][arm] = per_image
     return out
 
@@ -462,7 +422,6 @@ def main(argv: list[str] | None = None) -> None:
                     help="download the two instance files into --instances if they are missing")
     ap.add_argument("--compare", nargs=2, action="append", default=[], metavar=("ARM_A", "ARM_B"),
                     help=f"paired difference A - B; {REFERENCE} is the first human caption")
-    ap.add_argument("--spice", action="store_true", help="also SPICE (needs Java and the CoreNLP jars)")
     ap.add_argument("--draws", type=int, default=BOOTSTRAP_DRAWS, help="bootstrap draws")
     ap.add_argument("--out", default=None, help="write the analysis as JSON")
     args = ap.parse_args(argv)
@@ -479,11 +438,11 @@ def main(argv: list[str] | None = None) -> None:
         return
     if not os.path.isdir(args.runs):
         ap.error(f"--runs {args.runs} is not a directory")
-    scores = analyze_runs(load_runs(args.runs, args.split, args.seed), args.split, instances, args.draws, args.spice)
+    scores = analyze_runs(load_runs(args.runs, args.split, args.seed), args.split, instances, args.draws)
     report = {k: v for k, v in scores.items() if not k.startswith("_")}
     print(f"{args.split}: {scores['images']} images, {scores['mean_categories_per_image']:.2f} categories each")
     print(f"{'arm':34s} {'precision':>9s} {'recall':>7s} {'F1':>6s} {'words':>6s} {'distinct':>9s} {'top share':>9s} "
-          f"{'vocab':>6s}" + (f" {'SPICE':>6s}" if args.spice else ""))
+          f"{'vocab':>6s}")
 
     def pct(v: float | None) -> str:
         return "n/a" if v is None else f"{100 * v:.1f}"
@@ -491,8 +450,7 @@ def main(argv: list[str] | None = None) -> None:
     for arm, s in sorted(scores["arms"].items(), key=lambda kv: -(kv[1]["objects"]["f1"] or 0.0)):
         o, c = s["objects"], s["captions"]
         print(f"{arm:34s} {pct(o['precision']):>9s} {pct(o['recall']):>7s} {pct(o['f1']):>6s} {c['mean_words']:6.1f} "
-              f"{c['distinct_captions']:9d} {pct(c['most_frequent_fraction']):>9s} {c['vocabulary']:6d}"
-              + (f" {s['spice']:6.2f}" if "spice" in s else ""))
+              f"{c['distinct_captions']:9d} {pct(c['most_frequent_fraction']):>9s} {c['vocabulary']:6d}")
     report["comparisons"] = {}
     for a, b in args.compare:
         report["comparisons"][f"{a} - {b}"] = compare(scores, a, b, args.draws)

@@ -207,35 +207,6 @@ def test_download_checks_scheme_size_and_digest(tmp_path, monkeypatch):
         A.download_archive(str(tmp_path / "b.zip"), size=len(data), sha256=digest)
 
 
-# ---------------------------------------------------------------- SPICE
-
-def test_spice_stops_with_the_fetch_command_when_the_jars_are_missing(tmp_path, monkeypatch):
-    models = pytest.importorskip("pycocoevalcap.spice.get_stanford_models")
-    spice = pytest.importorskip("pycocoevalcap.spice.spice")
-    monkeypatch.setattr(models, "SPICEDIR", str(tmp_path))
-    monkeypatch.setattr(A.shutil, "which", lambda name: "/usr/bin/java")
-    monkeypatch.setattr(spice, "get_stanford_models", lambda: pytest.fail("the toolkit's downloader must not run"))
-    with pytest.raises(RuntimeError, match="get_stanford_models") as e:
-        A.spice_scores({"1": ["a dog"]}, {"1": "a dog"})
-    assert "models.jar" in str(e.value) and os.listdir(tmp_path) == []
-
-    class FakeSpice:
-        def compute_score(self, gts, res):
-            assert sorted(gts) == sorted(res) == ["10", "9"] and res["9"] == ["a cat"]
-            return 0.0, [{"All": {"f": 0.5}}, {"All": {"f": float("nan")}}]
-
-    os.makedirs(tmp_path / models.SPICELIB)
-    for jar in (f"{models.JAR}.jar", f"{models.JAR}-models.jar"):
-        (tmp_path / models.SPICELIB / jar).write_bytes(b"")
-    monkeypatch.setattr(spice, "Spice", FakeSpice)
-    assert A.spice_scores({"9": ["a cat"], "10": ["a dog"]}, {"9": "a cat", "10": "a dog"}) == {"10": 50.0, "9": 0.0}
-    with pytest.raises(ValueError):
-        A.spice_scores({"9": ["a cat"]}, {"10": "a dog"})
-    monkeypatch.setattr(A.shutil, "which", lambda name: None)
-    with pytest.raises(RuntimeError, match="Java"):
-        A.spice_scores({"9": ["a cat"]}, {"9": "a cat"})
-
-
 # ---------------------------------------------------------------- end to end
 
 def _write_run(runs, arm, gens, seed=0):
@@ -306,24 +277,3 @@ def test_images_outside_the_split_and_captions_that_are_not_text_are_errors(stud
     _write_run(study / "runs3", "broken", {**GOOD, 4: None})
     with pytest.raises(ValueError, match="not text"):
         A.main(["--runs", str(study / "runs3"), "--instances", str(study / "instances")])
-
-
-def test_spice_flag_stops_before_any_work_when_spice_cannot_run(study, monkeypatch):
-    def unavailable():
-        raise RuntimeError("SPICE needs Java")
-
-    monkeypatch.setattr(A, "spice_scorer", unavailable)
-    monkeypatch.setattr(A, "load_split", lambda split: pytest.fail("nothing should be loaded"))
-    with pytest.raises(RuntimeError, match="Java"):
-        A.main(["--runs", str(study / "runs"), "--instances", str(study / "instances"), "--spice"])
-
-
-def test_spice_flag_adds_a_per_image_score_to_every_arm(study, monkeypatch):
-    monkeypatch.setattr(A, "spice_scorer", lambda: None)
-    monkeypatch.setattr(A, "spice_scores", lambda refs, cands: {k: 10.0 * int(k) for k in cands})
-    runs = A.load_runs(str(study / "runs"), "test", 0)
-    scores = A.analyze_runs(runs, "test", str(study / "instances"), draws=50, spice=True)
-    assert scores["arms"]["good"]["spice"] == 25.0 and "spice" not in scores["arms"][A.REFERENCE]
-    assert scores["_per_image"]["constant"]["spice"].tolist() == [10.0, 20.0, 30.0, 40.0]
-    assert set(A.compare(scores, "good", "constant", 50)) == {"precision", "recall", "f1", "words", "spice"}
-    assert "spice" not in A.compare(scores, "good", A.REFERENCE, 50)
