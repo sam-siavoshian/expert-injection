@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Runs inside a training job: trains and evaluates the arms named in ARMS one after another on stored features,
+# for each seed in SEEDS.  With BENCH=1 it only measures training speed and writes budget.json, the registered
+# rule that fixes the number of passes for every arm of a study (two, unless two would exceed MAX_MINUTES).
+#
+#   ARMS="nsfw_hidden none" LM=Qwen/Qwen3-4B EPOCHS=2 [SEEDS="0 1 2"] [EVAL="val:1000 test"] [TRAIN_FLAGS="--lr 3e-4"]
+set -euo pipefail
+
+: "${WORK:?}" "${RUNS:?}" "${FEATS:?}" "${SCRATCH:?}" "${LM:?}"
+PY="$WORK/.venv/bin/python"
+TRAIN_IMAGES=113287
+export HF_HUB_DISABLE_TELEMETRY=1 TOKENIZERS_PARALLELISM=false PYTHONWARNINGS=ignore STUDY_COMMIT="${STUDY_COMMIT:-}"
+export SKIP_COCO="${SKIP_COCO:-1}"            # set to 0 for arms that read pixels
+
+echo "started $(date -u +%FT%TZ), commit ${STUDY_COMMIT:-unknown}"
+bash "$WORK/study/aws/setup.sh"
+cd "$WORK"
+mkdir -p "$RUNS"
+[ -f "$FEATS/.done" ] || { echo "no stored features in $FEATS" >&2; exit 1; }
+
+if [ "${BENCH:-0}" = "1" ]; then                      # speed only: nothing is evaluated here
+  "$PY" -m study.train --arm nsfw_hidden --lm "$LM" --feats "$FEATS" --out "$SCRATCH/bench" --bench 60 --log_every 20 | tee "$RUNS/bench.log"
+  RATE="$(grep -o '[0-9.]* examples/s' "$RUNS/bench.log" | tail -1 | cut -d' ' -f1)"
+  "$PY" - "$RATE" "$TRAIN_IMAGES" "${MAX_MINUTES:?}" > "$RUNS/budget.json" <<'PYEOF'
+import json, sys
+rate, images, limit = float(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3])
+minutes = 2 * images / rate / 60
+print(json.dumps({"examples_per_second": rate, "minutes_for_two_passes": minutes, "epochs": 2 if minutes <= limit else 1}))
+PYEOF
+  echo "budget: $(cat "$RUNS/budget.json")"
+  nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader
+  exit 0
+fi
+
+: "${ARMS:?}" "${EPOCHS:?}"
+IMAGES=""; [ "$SKIP_COCO" = "1" ] || IMAGES="--images $SCRATCH/coco"
+for seed in ${SEEDS:-0}; do
+  for arm in $ARMS; do
+    # shellcheck disable=SC2086
+    "$PY" -m study.train --arm "$arm" --lm "$LM" --feats "$FEATS" --out "$RUNS" --seed "$seed" --epochs "$EPOCHS" \
+      --eval ${EVAL:-val:1000 test} --eval_shuffled $IMAGES ${TRAIN_FLAGS:-}
+    echo "done $arm seed $seed $(date -u +%FT%TZ)"
+  done
+done
+echo "finished $(date -u +%FT%TZ)"
