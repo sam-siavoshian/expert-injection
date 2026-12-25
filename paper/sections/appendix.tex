@@ -37,6 +37,34 @@ Numbers are differences in test CIDEr-D at seed 0 unless stated (prediction 16: 
 \label{tab:core}
 \end{table}
 
+\section{Likelihood of the reference captions}\label{app:nll}
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generated/bridge_table_nll.tex}
+\caption{The registered second measure: negative log-likelihood of the five reference captions under each trained arm (nats per caption, test images, seed 0; lower is better), beside the number of trained parameters in millions, test CIDEr-D and the number of distinct captions written for the 5,000 test images.}
+\label{tab:nll}
+\end{table}
+
+The go/no-go file registered the likelihood of the references as a second measure, and Table~\ref{tab:nll} gives it.
+Three things are visible in it that CIDEr-D near the floor does not show, where an arm writes a handful of stock captions.
+\emph{The floor depends on what is trained.}
+\arm{none} trains eight tokens; \arm{nsfw_shuffled} trains the full projection on features of other images and fits the captions \ndiff{none}{nsfw_shuffled} nats better [\nci{none}{nsfw_shuffled}] with no information about the image, and \arm{none} with LoRA better again.
+An arm should be read against the floor that trains what it trains.
+\emph{Tiny heads pass a little.}
+From the shuffled floor the logits of the moderation, defect, generated-image and gender experts gain \ndiff{nsfw_shuffled}{nsfw_outputs} [\nci{nsfw_shuffled}{nsfw_outputs}], \ndiff{nsfw_shuffled}{defect_outputs} [\nci{nsfw_shuffled}{defect_outputs}], \ndiff{nsfw_shuffled}{aigen_outputs} [\nci{nsfw_shuffled}{aigen_outputs}] and \ndiff{nsfw_shuffled}{gender_outputs} [\nci{nsfw_shuffled}{gender_outputs}] nats, against \ndiff{nsfw_shuffled}{cells_outputs} to \ndiff{nsfw_shuffled}{leaf_outputs} for the heads with six to eight classes and \ndiff{nsfw_shuffled}{nsfw_hidden} for a hidden state.
+The floor is a ViT's shuffled hidden state for all of them, which has 766 more inputs than a two-logit arm.
+\emph{Logits lead random directions at small $k$.}
+For the registered draw the lead is \ndiff{in1k_hidden_rand2}{in1k_outputs_k2} nats at $k = 2$ [\nci{in1k_hidden_rand2}{in1k_outputs_k2}], \ndiff{in1k_hidden_rand10}{in1k_outputs_k10} at $k = 10$ [\nci{in1k_hidden_rand10}{in1k_outputs_k10}] and \ndiff{in1k_hidden_rand100}{in1k_outputs_k100} at $k = 100$ [\nci{in1k_hidden_rand100}{in1k_outputs_k100}]; over three draws, \fact{nll_draw_gap_k10} and \fact{nll_draw_gap_k100}.
+The frozen text arms of the narrow experts are \ndiff{cells_text}{none} to \ndiff{leaf_text}{none} nats worse than \arm{none}; with LoRA the sentences are \ndiff{none[lora]}{cells_text[lora]} to \ndiff{none[lora]}{leaf_text[lora]} nats better than no input and \ndiff{cells_text[lora]}{cells_outputs[lora]} to \ndiff{leaf_text[lora]}{leaf_outputs[lora]} worse than the logits as a vector.
+Differences are paired over images (the mean of per-image means), so they can differ from the table's per-caption means in the last digit.
+
+\section{The probe, category by category}\label{app:category}
+
+The link between probe and bridge holds below the level of whole arms (an analysis made after the results, with no prediction).
+Over \fact{named_arms} vector arms and \fact{named_categories} object categories, the rank correlation across arms between the probe's average precision for a category and the rate at which captions name it when present has a median of \fact{named_rho_median}; with each arm's and each category's average taken out, the correlation over all cells is \fact{named_rho_centred}.
+
 \section{Seeds}\label{app:seeds}
 
 \begin{table}[H]
@@ -82,7 +110,7 @@ Each network's own image preprocessing is used.
 The projection is $\mathrm{Linear}(d, 1024)$, GELU, $\mathrm{Linear}(1024, 1024)$, GELU, $\mathrm{Linear}(1024, 8 \cdot d_{\mathrm{LM}})$ with the last layer initialised at zero, after standardising each input coordinate with its training mean and standard deviation.
 Token-grid arms add 50 tokens after the 8 soft tokens, each through a two-layer projection.
 Text arms list the top classes as ``label probability'' pairs in one sentence; an expert with at most ten classes has all of them listed.
-Trained parameters: \fact{params_vector} for a 768-value vector arm, \fact{params_grid} for a token-grid arm, \fact{params_text} for a text arm or no input, and \fact{params_lora} for a text arm with LoRA.
+Trained parameters: \fact{params_vector} for a 768-value vector arm, \fact{params_grid} for a token-grid arm, \fact{params_text} for a text arm or no input, and \fact{params_lora} for a text arm with LoRA (a vector arm with LoRA trains the adapters and its projection, \fact{params_lora_vector} million for a narrow head; Table~\ref{tab:nll}).
 
 \paragraph{Optimisation.} AdamW, no weight decay, learning rate $10^{-3}$, 3\% linear warm-up, cosine decay to zero, gradient norm clipped at 1.0, batch 64, 3,540 steps.
 Runs that do not fit a 48 GB card at batch 64 compute each batch in two or four pieces and add the gradients, which gives the same update.

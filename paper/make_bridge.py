@@ -82,6 +82,18 @@ def pairs_wanted() -> list[tuple[str, str]]:
     return list(dict.fromkeys(p))
 
 
+def nll_pairs_wanted() -> list[tuple[str, str]]:
+    """Every paired difference in the likelihood of the references the paper quotes (A - B, nats per caption)."""
+    p = [("none", "nsfw_shuffled"), ("nsfw_shuffled", "nsfw_hidden")]
+    p += [("nsfw_shuffled", f"{n}_outputs") for n, *_ in EXPERTS if n != "in1k"]
+    p += [(f"in1k_hidden_rand{k}", f"in1k_outputs_k{k}") for k in WIDTHS]
+    for n in ("nsfw",) + READ:
+        p.append((f"{n}_text", "none"))
+    for n in READ:
+        p += [("none[lora]", f"{n}_text[lora]"), (f"{n}_text[lora]", f"{n}_outputs[lora]")]
+    return list(dict.fromkeys(p))
+
+
 def one_mark(found: dict) -> dict:
     """Runs with adapters are stored as ``<arm>_lora`` under ``runs_lora``: one mark is enough."""
     return {(label.replace("_lora[lora]", "[lora]"), seed): run for (label, seed), run in found.items()}
@@ -119,6 +131,12 @@ def compute(root: str, instances: str | None) -> dict:
                 one = report.compare(per, groups, {k: v for k, v in found.items() if k[1] == 0}, a, b)["by_seed"]["0"]
                 comparisons[f"{a} - {b}"] = {"diff": one["diff"], "ci95": one["ci95"]}
         data[task] = {"rows": rows, "comparisons": comparisons}
+        if task == "caption":                                    # the registered second measure, paired over images
+            from study.score import paired_bootstrap
+            by_image = lambda r: r["result"]["eval"][r.get("eval_key", "test")]["nll_per_caption_by_image"]
+            data[task]["nll_comparisons"] = {
+                f"{a} - {b}": paired_bootstrap(by_image(found[(a, 0)]), by_image(found[(b, 0)]))
+                for a, b in nll_pairs_wanted() if (a, 0) in found and (b, 0) in found}
         if task == "caption" and instances:
             data["named"] = named_rates(found, instances)
     found = one_mark(report.collect(root, "val", "caption"))           # the validation images choose a learning rate
@@ -309,7 +327,9 @@ def numbers(D: Data) -> str:
              r"\newcommand{\csd}[1]{\br@get{sd}{#1}}", r"\newcommand{\vq}[1]{\br@get{vq}{#1}}",
              r"\newcommand{\cdiff}[2]{\br@get{diff}{#1 - #2}}", r"\newcommand{\cci}[2]{\br@get{ci}{#1 - #2}}",
              r"\newcommand{\vqdiff}[2]{\br@get{vqdiff}{#1 - #2}}", r"\newcommand{\vqci}[2]{\br@get{vqci}{#1 - #2}}",
-             r"\newcommand{\obj}[2]{\br@get{obj#1}{#2}}", r"\newcommand{\fact}[1]{\br@get{fact}{#1}}"]
+             r"\newcommand{\obj}[2]{\br@get{obj#1}{#2}}", r"\newcommand{\fact}[1]{\br@get{fact}{#1}}",
+             r"\newcommand{\nll}[1]{\br@get{nll}{#1}}", r"\newcommand{\ndiff}[2]{\br@get{ndiff}{#1 - #2}}",
+             r"\newcommand{\nci}[2]{\br@get{nci}{#1 - #2}}"]
 
     def put(kind: str, key: str, value: str) -> None:
         lines.append(rf"\expandafter\def\csname br@{kind}@\detokenize{{{key}}}\endcsname{{{value}}}")
@@ -323,6 +343,13 @@ def numbers(D: Data) -> str:
     for key, c in sorted(D.d.get("caption", {}).get("comparisons", {}).items()):
         put("diff", key, minus(c["diff"]))
         put("ci", key, f"{minus(c['ci95'][0])} to {minus(c['ci95'][1])}")
+    two = lambda x: f"{x:.2f}".replace("-", "$-$")
+    for label, r in sorted(D.d.get("caption", {}).get("rows", {}).items()):
+        if r.get("nll_per_caption") is not None and 0 in r["seeds"]:
+            put("nll", label, two(r["nll_per_caption"]))
+    for key, c in sorted(D.d.get("caption", {}).get("nll_comparisons", {}).items()):
+        put("ndiff", key, two(c["diff"]))
+        put("nci", key, f"{two(c['ci95'][0])} to {two(c['ci95'][1])}")
     for label, r in sorted(D.d.get("vqa", {}).get("rows", {}).items()):
         put("vq", label, f1(D.sc(label, "vqa")))
     for key, c in sorted(D.d.get("vqa", {}).get("comparisons", {}).items()):
@@ -409,7 +436,28 @@ def numbers(D: Data) -> str:
             from scipy.stats import spearmanr
             put("fact", "vqa_probe_arms", str(len(vq)))
             put("fact", "vqa_probe_rho", f"{spearmanr([a for a, _ in vq], [b for _, b in vq]).statistic:.2f}")
+        maps = lambda a: [100 * arms_p[x]["test_map"] for d in DRAWS if (x := a if d == 0 else f"{a}_d{d}") in arms_p]
+        arms_p = D.d.get("probe", {}).get("arms", {})
+        for k in (10, 100):                                 # does the probe order logits and random directions as the bridge does?
+            lo, ra = maps(f"in1k_outputs_k{k}"), maps(f"in1k_hidden_rand{k}")
+            if len(lo) == len(ra) == len(DRAWS):
+                put("fact", f"probe_map_logits_k{k}", f1(float(np.mean(lo))))
+                put("fact", f"probe_map_random_k{k}", f1(float(np.mean(ra))))
+        pca = [got - pred for k, _, pred, got in new if "_pca" in k and got > FLOOR]
+        if pca:                                             # signed: positive when the bridge scores above the prediction
+            put("fact", "probe_pca_count", str(len(pca)))
+            put("fact", "probe_pca_under", str(sum(e > 0 for e in pca)))
+            put("fact", "probe_pca_bias", signed(float(np.mean(pca))))
+        trained = {k: v for k, v in full.items() if not k.startswith("untrained")}
+        if trained:
+            put("fact", "same_width_trained_min", f1(min(trained.values())))
     cells = draw_cells(D)
+    nll_of = lambda a: (D.row(a) or {}).get("nll_per_caption")
+    for k in (10, 100):                                     # likelihood over the three draws: random minus logits, in nats
+        lo = [nll_of(a if d == 0 else f"{a}_d{d}") for d in DRAWS for a in (f"in1k_outputs_k{k}",)]
+        ra = [nll_of(a if d == 0 else f"{a}_d{d}") for d in DRAWS for a in (f"in1k_hidden_rand{k}",)]
+        if None not in lo + ra:
+            put("fact", f"nll_draw_gap_k{k}", f"{np.mean(ra) - np.mean(lo):.2f}".replace("-", "$-$"))
     sds = []
     for a, got in cells.items():
         if len(got) == len(DRAWS):
@@ -439,6 +487,9 @@ def numbers(D: Data) -> str:
         put("fact", "read_share_min", f"{min(share):.0f}")
         put("fact", "read_share_max", f"{max(share):.0f}")
     par = D.d.get("parameters", {})
+    wide = [par[f"{n}_outputs_lora"] for n in READ if f"{n}_outputs_lora" in par]
+    if len(wide) == len(READ):                            # a vector arm with adapters trains the projection as well
+        put("fact", "params_lora_vector", f"{max(wide) / 1e6:.1f}")
     for key, label in (("text", "in1k_text"), ("vector", "in1k_hidden"), ("grid", "nsfw_grid"), ("lora", "in1k_text_lora")):
         if label in par:
             put("fact", f"params_{key}", f"{par[label]:,}".replace(",", "{,}"))
@@ -467,6 +518,11 @@ def numbers(D: Data) -> str:
     put("fact", "pred_held", str(sum(v is True for v in verdicts)))
     put("fact", "pred_failed", str(sum(v is False for v in verdicts)))
     put("fact", "pred_open", str(sum(v is None for v in verdicts)))
+    put("fact", "pred_failed_count", str(len({re.match(r"\d+", n).group() for n, _, v, _ in predictions(D) if v is False})))
+    ok, shown = tuned_order(D)
+    if ok is not None:                                    # how many arms chose the highest rate of the three
+        put("fact", "lr_arms", str(shown.count(" 1e-3") + shown.count(" 3e-4") + shown.count(" 3e-3")))
+        put("fact", "lr_edge", str(shown.count(" 3e-3")))
     kept = [(n, D.sc(f"{n}_hidden"), D.sc(SAME_PLACE.get(n, p))) for n, _, _, _, p in EXPERTS]
     for n, h, p in kept:
         if h is not None and p is not None:
@@ -497,6 +553,11 @@ def numbers(D: Data) -> str:
         put("fact", "kept_min", f"{min(shares):.0f}")
         put("fact", "kept_max", f"{max(shares):.0f}")
         put("fact", "kept_count", str(len(shares)))
+    floor = D.sc("none")
+    above = [100 * (h - floor) / (p - floor) for n, h, p in kept if n != "in1k" and None not in (h, p, floor)]
+    if above:                                             # the same share with the score of no input taken off both
+        put("fact", "kept_above_min", f"{min(above):.0f}")
+        put("fact", "kept_above_max", f"{max(above):.0f}")
     sds = [r["sd"] for k, r in rows.items() if r["sd"] is not None and len(r["seeds"]) >= 3 and "[" not in k and "@" not in k]
     if sds:
         put("fact", "seed_sd_max", f"{max(sds):.1f}")
@@ -569,6 +630,37 @@ def table_reference(D: Data) -> str:
         ("nsfw_hidden_l6", "moderation expert, CLS after block 6"), ("in21k_hidden_l6", "its parent, CLS after block 6"),
         ("nsfw_hidden_l9", "moderation expert, CLS after block 9"), ("in21k_hidden_l9", "its parent, CLS after block 9")]]
     return tabular("llr", ["arm", "given to the language model", "CIDEr-D"], rows)
+
+
+def table_nll(D: Data) -> str:
+    """The registered second measure: negative log-likelihood of the references, beside what each arm trains."""
+    par = D.d.get("parameters", {})
+
+    def row(label: str, given: str) -> list[str] | None:
+        r = D.row(label)
+        if r is None or r.get("nll_per_caption") is None:
+            return None
+        base, _, variant = label.partition("[")
+        n = par.get(f"{base}_{variant[:-1]}" if variant else base)
+        return [arm(label), given, "" if n is None else f"{n / 1e6:.2f}", f"{r['nll_per_caption']:.2f}", f1(D.sc(label)),
+                f"{r['distinct_captions']:,}".replace(",", "{,}")]
+
+    groups = [[("none", "nothing"), ("nsfw_shuffled", "another image's hidden state, in training too"), ("none[lora]", "nothing")],
+              [(f"{n}_outputs", f"{k} logits") for n, k in NARROW if n not in READ] + [("nsfw_text", "2 classes as text")],
+              [(f"{n}_outputs", f"{k} logits") for n, k in NARROW if n in READ]
+              + [(f"{n}_text", f"{k} classes as text") for n, k in NARROW if n in READ],
+              [(f"{n}_text[lora]", f"{k} classes as text") for n, k in NARROW if n in READ]
+              + [(f"{n}_outputs[lora]", f"{k} logits") for n, k in NARROW if n in READ],
+              [(f"in1k_{kind}{k}", f"{k} {what}") for k in WIDTHS
+               for kind, what in (("outputs_k", "logits"), ("hidden_rand", "random directions"), ("hidden_pca", "principal components"))],
+              [("in1k_text", "5 labels as text"), ("in1k_outputs", "1{,}000 logits"), ("in1k_hidden", "hidden state"),
+               ("nsfw_hidden", "hidden state")]]
+    rows: list[list[str] | None] = []
+    for g in groups:
+        got = [r for label, given in g if (r := row(label, given))]
+        if got:
+            rows += ([None] if rows else []) + got
+    return tabular("llrrrr", ["arm", "the conditioner receives", "trained (M)", "nats", "CIDEr-D", "distinct"], rows)
 
 
 def table_seeds(D: Data) -> str:
@@ -917,7 +1009,7 @@ def build(data: dict) -> None:
     os.makedirs(FIG, exist_ok=True)
     write("bridge_numbers.tex", numbers(D))
     for name, fn in [("gate", table_gate), ("experts", table_experts), ("core", table_core),
-                     ("reference", table_reference), ("seeds", table_seeds), ("lineage", table_lineage),
+                     ("reference", table_reference), ("nll", table_nll), ("seeds", table_seeds), ("lineage", table_lineage),
                      ("predictions", table_predictions), ("examples", table_examples), ("repos", table_repos)]:
         write(f"bridge_table_{name}.tex", fn(D))
     figure_width(D)

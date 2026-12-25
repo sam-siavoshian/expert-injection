@@ -1,0 +1,44 @@
+\begin{tabular}{llrrrr}
+\toprule
+arm & the conditioner receives & trained (M) & nats & CIDEr-D & distinct \\
+\midrule
+\texttt{none} & nothing & 0.02 & 34.47 & 9.0 & 2 \\
+\texttt{nsfw\_shuffled} & another image's hidden state, in training too & 22.85 & 32.79 & 6.0 & 16 \\
+\texttt{none[lora]} & nothing & 5.92 & 31.72 & 5.1 & 1 \\
+\midrule
+\texttt{nsfw\_outputs} & 2 logits & 22.07 & 32.80 & 6.4 & 61 \\
+\texttt{gender\_outputs} & 2 logits & 22.07 & 32.35 & 9.1 & 72 \\
+\texttt{aigen\_outputs} & 2 logits & 22.07 & 32.57 & 7.8 & 57 \\
+\texttt{defect\_outputs} & 3 logits & 22.07 & 32.72 & 5.9 & 65 \\
+\texttt{nsfw\_text} & 2 classes as text & 0.02 & 34.57 & 9.0 & 7 \\
+\midrule
+\texttt{cells\_outputs} & 6 logits & 22.07 & 31.77 & 20.0 & 715 \\
+\texttt{emotion\_outputs} & 7 logits & 22.07 & 31.47 & 22.6 & 775 \\
+\texttt{leaf\_outputs} & 8 logits & 22.07 & 31.30 & 26.6 & 984 \\
+\texttt{cells\_text} & 6 classes as text & 0.02 & 34.54 & 4.3 & 22 \\
+\texttt{emotion\_text} & 7 classes as text & 0.02 & 34.61 & 7.7 & 38 \\
+\texttt{leaf\_text} & 8 classes as text & 0.02 & 34.74 & 7.4 & 8 \\
+\midrule
+\texttt{cells\_text[lora]} & 6 classes as text & 5.92 & 31.11 & 13.9 & 178 \\
+\texttt{emotion\_text[lora]} & 7 classes as text & 5.92 & 31.07 & 16.2 & 315 \\
+\texttt{leaf\_text[lora]} & 8 classes as text & 5.92 & 30.92 & 19.6 & 398 \\
+\texttt{cells\_outputs[lora]} & 6 logits & 27.97 & 30.56 & 21.0 & 516 \\
+\texttt{emotion\_outputs[lora]} & 7 logits & 27.97 & 30.51 & 23.1 & 711 \\
+\texttt{leaf\_outputs[lora]} & 8 logits & 27.97 & 30.25 & 27.5 & 783 \\
+\midrule
+\texttt{in1k\_outputs\_k2} & 2 logits & 22.07 & 32.01 & 11.5 & 123 \\
+\texttt{in1k\_hidden\_rand2} & 2 random directions & 22.07 & 32.51 & 9.4 & 79 \\
+\texttt{in1k\_hidden\_pca2} & 2 principal components & 22.07 & 30.85 & 22.8 & 205 \\
+\texttt{in1k\_outputs\_k10} & 10 logits & 22.07 & 30.20 & 41.7 & 1{,}502 \\
+\texttt{in1k\_hidden\_rand10} & 10 random directions & 22.07 & 30.56 & 38.9 & 1{,}346 \\
+\texttt{in1k\_hidden\_pca10} & 10 principal components & 22.07 & 28.53 & 62.4 & 1{,}935 \\
+\texttt{in1k\_outputs\_k100} & 100 logits & 22.17 & 27.19 & 80.8 & 3{,}122 \\
+\texttt{in1k\_hidden\_rand100} & 100 random directions & 22.17 & 27.11 & 84.1 & 3{,}208 \\
+\texttt{in1k\_hidden\_pca100} & 100 principal components & 22.17 & 26.59 & 88.7 & 3{,}325 \\
+\midrule
+\texttt{in1k\_text} & 5 labels as text & 0.02 & 30.49 & 52.6 & 1{,}997 \\
+\texttt{in1k\_outputs} & 1{,}000 logits & 23.09 & 26.30 & 89.2 & 3{,}259 \\
+\texttt{in1k\_hidden} & hidden state & 22.85 & 26.07 & 92.8 & 3{,}481 \\
+\texttt{nsfw\_hidden} & hidden state & 22.85 & 26.97 & 79.2 & 3{,}351 \\
+\bottomrule
+\end{tabular}

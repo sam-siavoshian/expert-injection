@@ -15,20 +15,19 @@ The findings:
 
 \begin{itemize}\setlength{\itemsep}{2pt}
 \item \textbf{An output head is $k$ directions of the hidden state.}
-A two-logit moderation classifier's hidden state gives \cid{nsfw_hidden} CIDEr-D and its logits \cid{nsfw_outputs}, no better than nothing (\cid{none}); a 1,000-class classifier of the same architecture gives \cid{in1k_hidden} and \cid{in1k_outputs}.
-At equal width the output layer is not a worse place to read: averaged over three random draws, $k$ logits score \fact{draw_gap_low} to \fact{draw_gap_high} points against $k$ random directions of the hidden state, for the wide expert at $k = 10$ and 100 and for three narrow heads; the largest lead, at $k = 10$, is past the 5 points we had allowed (Sections~\ref{sec:width},~\ref{sec:experts}).
+A moderation classifier's hidden state gives \cid{nsfw_hidden} CIDEr-D and its two logits \cid{nsfw_outputs} (nothing: \cid{none}); a 1,000-class classifier of the same architecture gives \cid{in1k_hidden} and \cid{in1k_outputs}.
+At equal width the output layer is not a worse place to read: averaged over three random draws, $k$ logits score \fact{draw_gap_low} to \fact{draw_gap_high} points against $k$ random directions of the hidden state; the largest lead, at $k = 10$, is past the 5 points we had allowed (Sections~\ref{sec:width},~\ref{sec:experts}).
 \item \textbf{Width is not the quantity; what a linear probe reads is.}
-At a fixed width of 768 values, \fact{same_width_count} interfaces score from \fact{same_width_min} to \fact{same_width_max}, and one network read at three depths gives \cid{in21k_hidden_l6}, \cid{in21k_hidden_l9} and \cid{in21k_hidden}.
+At a fixed width of 768 values, \fact{same_width_count} interfaces score from \fact{same_width_trained_min} to \fact{same_width_max} (an untrained network: \fact{same_width_min}).
 A ridge probe for object presence, computed from the interface's values, predicted the CIDEr-D of \fact{probe_new_arms} bridges before their results were read, with a mean error of \fact{probe_new_mae} points against \fact{width_only_mae} for a predictor that knows only the width (Section~\ref{sec:probe}).
 \item \textbf{A narrow expert passes what its parent left in it.}
 Across seven narrow experts on six architectures the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint it was fine-tuned from; nothing the fine-tune added helps to describe a scene (Section~\ref{sec:experts}).
 \item \textbf{Text needs a trained reader, and still passes less.}
-Five labels with probabilities, as text, score \cid{in1k_text} for the 1,000-class expert with a frozen language model and \cid{in1k_text[lora]} with LoRA, against \cid{in1k_outputs} for its logits as a vector.
-For narrow experts with six to eight classes the sentence gives a frozen reader nothing, and a trained one \cid{cells_text[lora]} to \cid{leaf_text[lora]} (no input: \cid{none[lora]}), \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points below the same logits as a vector (Section~\ref{sec:text}).
+A narrow expert's outputs as a sentence give a frozen reader with eight trained tokens nothing, and a reader with LoRA \cid{cells_text[lora]} to \cid{leaf_text[lora]} (no input: \cid{none[lora]}), \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points below the same logits as a vector; five labels of the 1,000-class expert score \cid{in1k_text} frozen and \cid{in1k_text[lora]} with LoRA, against \cid{in1k_outputs} for its logits as a vector (Section~\ref{sec:text}).
 \end{itemize}
 
 \noindent
 The orderings hold at 0.6, 4 and 8 billion parameters, at three learning rates, over seeds, with LoRA, and on visual question answering (Section~\ref{sec:robust}).
-\fact{pred_failed} of the \fact{pred_parts} clauses failed (Section~\ref{sec:predictions}).
+\fact{pred_failed} of the \fact{pred_parts} clauses failed, in \fact{pred_failed_count} of the \fact{pred_count} predictions (Section~\ref{sec:predictions}).
 We do not propose an architecture; the trained projection is a known construction, and parts of the picture are known for trained decoders (Section~\ref{sec:related}).
-The practical reading: a wide head's outputs through a projection are nearly as good as its hidden state; a narrow expert's hidden state buys back its parent encoder at a discount, so the parent is the better source; a probe that runs in seconds says in advance which case applies; and outputs handed over as text need a reader trained to read them.
+The practical reading, for tasks that do not need the expert's own labels: a narrow expert's hidden state buys back its parent encoder at a discount; a probe that runs in seconds, once calibrated on trained bridges, ranks interfaces in advance; and outputs handed over as text need a reader trained to read them.

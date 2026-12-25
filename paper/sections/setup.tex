@@ -13,9 +13,9 @@ An arm is a choice of what the conditioner receives from the expert; data, order
 \arm{hidden}: the activation that feeds the expert's output layer (for a ViT, the final CLS token after the layer norm).
 \arm{outputs}: all of the expert's logits, through the same projection.
 \arm{text}: no vector; the expert's outputs are written into the prompt the way a tool call would return them (``An image classifier reports: normal 0.97; nsfw 0.03.''), and the 8 free tokens are still trained.
-\arm{shuffled}: the hidden state of a different image, at training and at test time, which has the parameters of \arm{hidden} and no information.
+\arm{shuffled}: the hidden state of a different image, at training and at test time, which has the parameters of \arm{hidden} and no information; it is the floor for an arm that trains a projection.
 \arm{none}: the free tokens alone.
-The arms do not train the same number of parameters: a vector arm trains the projection (\fact{params_vector} parameters for 768 inputs), while \arm{text} and \arm{none} train the 8 free tokens only (\fact{params_text}), so a text arm reads its sentence with frozen weights (Section~\ref{sec:text} adds a trained reader).
+A vector arm trains the projection (\fact{params_vector} parameters for 768 inputs); \arm{text} and \arm{none} train the 8 free tokens only (\fact{params_text}).
 Further arms cut a vector to $k$ values before the projection: $k$ logits (a fixed random choice of classes), the $k$ leading principal components of the hidden state, or $k$ random orthogonal directions of it.
 
 \paragraph{Experts.}
@@ -27,7 +27,7 @@ For each expert we also run the public checkpoint it was fine-tuned from, with t
 \paragraph{Data, training, scoring.}
 COCO captions on the Karpathy split: 113,287 training images, 5,000 test images.
 Each run makes two passes over the training images with one reference caption drawn per image per pass (batch 64, AdamW at $10^{-3}$); all arms see the same examples in the same order.
-Captions are decoded greedily and scored with CIDEr-D ($\times 100$) against the five references.
+Captions are decoded greedily and scored with CIDEr-D ($\times 100$) against the five references; the registered second measure, the negative log-likelihood of the references in nats per caption, is in Appendix~\ref{app:nll}.
 Differences are paired bootstraps over the 5,000 test images with 95\% intervals in brackets.
 Each run is also evaluated with another image's features at test time, and its captions are checked against the COCO instance labels.
 Unless a table says otherwise the numbers are from seed 0.
@@ -38,5 +38,3 @@ Additions are in dated addenda to the second file.
 After the first results: the parents of four experts, random directions for the narrow experts, one further arm and the probe of Section~\ref{sec:probe}, with predictions 17 to 19.
 After an independent review of a draft of this paper: other random draws and a trained reader for narrow experts, with predictions 20 and 21.
 Each addendum was committed before any result of its own runs was read; for the probe, \fact{probe_running_arms} of its \fact{probe_first_arms} arms were already training or had finished on the remote machine, unread.
-The time stamps are those of our own commits, with no third party.
-Additions are marked wherever they appear.

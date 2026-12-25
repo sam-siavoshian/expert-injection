@@ -10,6 +10,9 @@
 \newcommand{\vqci}[2]{\br@get{vqci}{#1 - #2}}
 \newcommand{\obj}[2]{\br@get{obj#1}{#2}}
 \newcommand{\fact}[1]{\br@get{fact}{#1}}
+\newcommand{\nll}[1]{\br@get{nll}{#1}}
+\newcommand{\ndiff}[2]{\br@get{ndiff}{#1 - #2}}
+\newcommand{\nci}[2]{\br@get{nci}{#1 - #2}}
 \expandafter\def\csname br@sc@\detokenize{aigen_hidden}\endcsname{79.4}
 \expandafter\def\csname br@mean@\detokenize{aigen_hidden}\endcsname{79.4}
 \expandafter\def\csname br@sc@\detokenize{aigen_hidden@shuffled_at_test}\endcsname{4.4}
@@ -754,6 +757,262 @@
 \expandafter\def\csname br@ci@\detokenize{siglip2_hidden - aigen_hidden}\endcsname{24.4 to 27.9}
 \expandafter\def\csname br@diff@\detokenize{untrained_hidden - none}\endcsname{7.4}
 \expandafter\def\csname br@ci@\detokenize{untrained_hidden - none}\endcsname{6.4 to 8.3}
+\expandafter\def\csname br@nll@\detokenize{aigen_hidden}\endcsname{27.01}
+\expandafter\def\csname br@nll@\detokenize{aigen_hidden@shuffled_at_test}\endcsname{43.61}
+\expandafter\def\csname br@nll@\detokenize{aigen_hidden_pca2}\endcsname{32.55}
+\expandafter\def\csname br@nll@\detokenize{aigen_hidden_pca2@shuffled_at_test}\endcsname{33.70}
+\expandafter\def\csname br@nll@\detokenize{aigen_hidden_rand2}\endcsname{32.56}
+\expandafter\def\csname br@nll@\detokenize{aigen_hidden_rand2@shuffled_at_test}\endcsname{33.71}
+\expandafter\def\csname br@nll@\detokenize{aigen_outputs}\endcsname{32.57}
+\expandafter\def\csname br@nll@\detokenize{aigen_outputs@shuffled_at_test}\endcsname{33.84}
+\expandafter\def\csname br@nll@\detokenize{aigen_text}\endcsname{34.62}
+\expandafter\def\csname br@nll@\detokenize{beit22k_hidden}\endcsname{25.56}
+\expandafter\def\csname br@nll@\detokenize{beit22k_hidden@shuffled_at_test}\endcsname{46.31}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden}\endcsname{26.53}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden@shuffled_at_test}\endcsname{44.27}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_pca6}\endcsname{29.74}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_pca6@shuffled_at_test}\endcsname{39.16}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_rand6}\endcsname{31.93}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_rand6@shuffled_at_test}\endcsname{34.23}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_rand6_d1}\endcsname{31.62}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_rand6_d1@shuffled_at_test}\endcsname{34.57}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_rand6_d2}\endcsname{31.85}
+\expandafter\def\csname br@nll@\detokenize{cells_hidden_rand6_d2@shuffled_at_test}\endcsname{34.48}
+\expandafter\def\csname br@nll@\detokenize{cells_outputs}\endcsname{31.77}
+\expandafter\def\csname br@nll@\detokenize{cells_outputs@shuffled_at_test}\endcsname{34.68}
+\expandafter\def\csname br@nll@\detokenize{cells_outputs[lora]}\endcsname{30.56}
+\expandafter\def\csname br@nll@\detokenize{cells_outputs[lora]@shuffled_at_test}\endcsname{33.05}
+\expandafter\def\csname br@nll@\detokenize{cells_text}\endcsname{34.54}
+\expandafter\def\csname br@nll@\detokenize{cells_text[lora]}\endcsname{31.11}
+\expandafter\def\csname br@nll@\detokenize{clip_grid}\endcsname{26.50}
+\expandafter\def\csname br@nll@\detokenize{clip_grid@shuffled_at_test}\endcsname{44.64}
+\expandafter\def\csname br@nll@\detokenize{clip_hidden}\endcsname{25.03}
+\expandafter\def\csname br@nll@\detokenize{clip_hidden@shuffled_at_test}\endcsname{46.26}
+\expandafter\def\csname br@nll@\detokenize{convnext_hidden}\endcsname{26.31}
+\expandafter\def\csname br@nll@\detokenize{convnext_hidden@shuffled_at_test}\endcsname{44.70}
+\expandafter\def\csname br@nll@\detokenize{defect_hidden}\endcsname{29.22}
+\expandafter\def\csname br@nll@\detokenize{defect_hidden@shuffled_at_test}\endcsname{38.54}
+\expandafter\def\csname br@nll@\detokenize{defect_hidden_pca3}\endcsname{32.79}
+\expandafter\def\csname br@nll@\detokenize{defect_hidden_pca3@shuffled_at_test}\endcsname{33.26}
+\expandafter\def\csname br@nll@\detokenize{defect_hidden_rand3}\endcsname{32.61}
+\expandafter\def\csname br@nll@\detokenize{defect_hidden_rand3@shuffled_at_test}\endcsname{33.23}
+\expandafter\def\csname br@nll@\detokenize{defect_outputs}\endcsname{32.72}
+\expandafter\def\csname br@nll@\detokenize{defect_outputs@shuffled_at_test}\endcsname{33.22}
+\expandafter\def\csname br@nll@\detokenize{defect_text}\endcsname{34.43}
+\expandafter\def\csname br@nll@\detokenize{dinov2_hidden}\endcsname{25.64}
+\expandafter\def\csname br@nll@\detokenize{dinov2_hidden@shuffled_at_test}\endcsname{45.38}
+\expandafter\def\csname br@nll@\detokenize{dinov2cat_hidden}\endcsname{25.22}
+\expandafter\def\csname br@nll@\detokenize{dinov2cat_hidden@shuffled_at_test}\endcsname{45.88}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden}\endcsname{26.56}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden@shuffled_at_test}\endcsname{44.07}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_pca7}\endcsname{29.81}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_pca7@shuffled_at_test}\endcsname{39.12}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_rand7}\endcsname{31.77}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_rand7@shuffled_at_test}\endcsname{34.44}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_rand7_d1}\endcsname{31.84}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_rand7_d1@shuffled_at_test}\endcsname{34.46}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_rand7_d2}\endcsname{31.70}
+\expandafter\def\csname br@nll@\detokenize{emotion_hidden_rand7_d2@shuffled_at_test}\endcsname{34.54}
+\expandafter\def\csname br@nll@\detokenize{emotion_outputs}\endcsname{31.47}
+\expandafter\def\csname br@nll@\detokenize{emotion_outputs@shuffled_at_test}\endcsname{34.48}
+\expandafter\def\csname br@nll@\detokenize{emotion_outputs[lora]}\endcsname{30.51}
+\expandafter\def\csname br@nll@\detokenize{emotion_outputs[lora]@shuffled_at_test}\endcsname{33.07}
+\expandafter\def\csname br@nll@\detokenize{emotion_text}\endcsname{34.61}
+\expandafter\def\csname br@nll@\detokenize{emotion_text[lora]}\endcsname{31.07}
+\expandafter\def\csname br@nll@\detokenize{gender_hidden}\endcsname{25.82}
+\expandafter\def\csname br@nll@\detokenize{gender_hidden@shuffled_at_test}\endcsname{45.54}
+\expandafter\def\csname br@nll@\detokenize{gender_hidden_pca2}\endcsname{31.13}
+\expandafter\def\csname br@nll@\detokenize{gender_hidden_pca2@shuffled_at_test}\endcsname{36.79}
+\expandafter\def\csname br@nll@\detokenize{gender_hidden_rand2}\endcsname{32.65}
+\expandafter\def\csname br@nll@\detokenize{gender_hidden_rand2@shuffled_at_test}\endcsname{33.34}
+\expandafter\def\csname br@nll@\detokenize{gender_outputs}\endcsname{32.35}
+\expandafter\def\csname br@nll@\detokenize{gender_outputs@shuffled_at_test}\endcsname{33.65}
+\expandafter\def\csname br@nll@\detokenize{gender_text}\endcsname{34.38}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden}\endcsname{26.07}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden@shuffled_at_test}\endcsname{45.03}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[0.6b]}\endcsname{28.45}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[0.6b]@shuffled_at_test}\endcsname{48.14}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[8b]}\endcsname{25.49}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[8b]@shuffled_at_test}\endcsname{44.05}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[linear]}\endcsname{28.02}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[linear]@shuffled_at_test}\endcsname{45.52}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[lora]}\endcsname{25.55}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[lora]@shuffled_at_test}\endcsname{43.52}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[lr3e-3]}\endcsname{25.73}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[lr3e-3]@shuffled_at_test}\endcsname{45.11}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[lr3e-4]}\endcsname{27.01}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden[lr3e-4]@shuffled_at_test}\endcsname{45.98}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_pca10}\endcsname{28.53}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_pca100}\endcsname{26.59}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_pca100@shuffled_at_test}\endcsname{44.82}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_pca10@shuffled_at_test}\endcsname{41.63}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_pca2}\endcsname{30.85}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_pca2@shuffled_at_test}\endcsname{37.77}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand10}\endcsname{30.56}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand100}\endcsname{27.11}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand100@shuffled_at_test}\endcsname{43.62}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand100_d1}\endcsname{27.21}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand100_d1@shuffled_at_test}\endcsname{43.25}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand100_d2}\endcsname{27.27}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand100_d2@shuffled_at_test}\endcsname{43.39}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand10@shuffled_at_test}\endcsname{36.20}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand10_d1}\endcsname{30.78}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand10_d1@shuffled_at_test}\endcsname{35.65}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand10_d2}\endcsname{30.61}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand10_d2@shuffled_at_test}\endcsname{36.06}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand2}\endcsname{32.51}
+\expandafter\def\csname br@nll@\detokenize{in1k_hidden_rand2@shuffled_at_test}\endcsname{33.64}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs}\endcsname{26.30}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs@shuffled_at_test}\endcsname{44.47}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[0.6b]}\endcsname{28.65}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[0.6b]@shuffled_at_test}\endcsname{47.78}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[8b]}\endcsname{25.59}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[8b]@shuffled_at_test}\endcsname{43.96}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[linear]}\endcsname{27.59}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[linear]@shuffled_at_test}\endcsname{45.57}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[lora]}\endcsname{25.80}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[lora]@shuffled_at_test}\endcsname{43.10}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[lr3e-3]}\endcsname{26.06}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[lr3e-3]@shuffled_at_test}\endcsname{45.02}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[lr3e-4]}\endcsname{27.02}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs[lr3e-4]@shuffled_at_test}\endcsname{44.44}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k10}\endcsname{30.20}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k100}\endcsname{27.19}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k100@shuffled_at_test}\endcsname{43.26}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k100_d1}\endcsname{27.17}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k100_d1@shuffled_at_test}\endcsname{43.15}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k100_d2}\endcsname{27.15}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k100_d2@shuffled_at_test}\endcsname{43.41}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k10@shuffled_at_test}\endcsname{37.43}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k10_d1}\endcsname{30.29}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k10_d1@shuffled_at_test}\endcsname{37.04}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k10_d2}\endcsname{29.88}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k10_d2@shuffled_at_test}\endcsname{37.85}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k2}\endcsname{32.01}
+\expandafter\def\csname br@nll@\detokenize{in1k_outputs_k2@shuffled_at_test}\endcsname{34.46}
+\expandafter\def\csname br@nll@\detokenize{in1k_text}\endcsname{30.49}
+\expandafter\def\csname br@nll@\detokenize{in1k_text[0.6b]}\endcsname{34.40}
+\expandafter\def\csname br@nll@\detokenize{in1k_text[8b]}\endcsname{29.42}
+\expandafter\def\csname br@nll@\detokenize{in1k_text[lora]}\endcsname{27.54}
+\expandafter\def\csname br@nll@\detokenize{in1k_text[lr3e-3]}\endcsname{30.18}
+\expandafter\def\csname br@nll@\detokenize{in1k_text[lr3e-4]}\endcsname{31.21}
+\expandafter\def\csname br@nll@\detokenize{in1k_text_top20}\endcsname{30.22}
+\expandafter\def\csname br@nll@\detokenize{in21k_hidden}\endcsname{26.17}
+\expandafter\def\csname br@nll@\detokenize{in21k_hidden@shuffled_at_test}\endcsname{44.71}
+\expandafter\def\csname br@nll@\detokenize{in21k_hidden_l6}\endcsname{27.63}
+\expandafter\def\csname br@nll@\detokenize{in21k_hidden_l6@shuffled_at_test}\endcsname{42.48}
+\expandafter\def\csname br@nll@\detokenize{in21k_hidden_l9}\endcsname{26.77}
+\expandafter\def\csname br@nll@\detokenize{in21k_hidden_l9@shuffled_at_test}\endcsname{43.93}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden}\endcsname{25.55}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden@shuffled_at_test}\endcsname{45.25}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_pca8}\endcsname{28.92}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_pca8@shuffled_at_test}\endcsname{41.31}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_rand8}\endcsname{31.29}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_rand8@shuffled_at_test}\endcsname{35.21}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_rand8_d1}\endcsname{31.10}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_rand8_d1@shuffled_at_test}\endcsname{35.41}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_rand8_d2}\endcsname{31.47}
+\expandafter\def\csname br@nll@\detokenize{leaf_hidden_rand8_d2@shuffled_at_test}\endcsname{34.91}
+\expandafter\def\csname br@nll@\detokenize{leaf_outputs}\endcsname{31.30}
+\expandafter\def\csname br@nll@\detokenize{leaf_outputs@shuffled_at_test}\endcsname{34.97}
+\expandafter\def\csname br@nll@\detokenize{leaf_outputs[lora]}\endcsname{30.25}
+\expandafter\def\csname br@nll@\detokenize{leaf_outputs[lora]@shuffled_at_test}\endcsname{33.42}
+\expandafter\def\csname br@nll@\detokenize{leaf_text}\endcsname{34.74}
+\expandafter\def\csname br@nll@\detokenize{leaf_text[lora]}\endcsname{30.92}
+\expandafter\def\csname br@nll@\detokenize{none}\endcsname{34.47}
+\expandafter\def\csname br@nll@\detokenize{none[0.6b]}\endcsname{37.86}
+\expandafter\def\csname br@nll@\detokenize{none[8b]}\endcsname{33.41}
+\expandafter\def\csname br@nll@\detokenize{none[lora]}\endcsname{31.72}
+\expandafter\def\csname br@nll@\detokenize{none[lr3e-3]}\endcsname{34.29}
+\expandafter\def\csname br@nll@\detokenize{none[lr3e-4]}\endcsname{34.97}
+\expandafter\def\csname br@nll@\detokenize{nsfw_grid}\endcsname{30.02}
+\expandafter\def\csname br@nll@\detokenize{nsfw_grid@shuffled_at_test}\endcsname{41.53}
+\expandafter\def\csname br@nll@\detokenize{nsfw_grid[lr3e-4]}\endcsname{30.44}
+\expandafter\def\csname br@nll@\detokenize{nsfw_grid[lr3e-4]@shuffled_at_test}\endcsname{41.67}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden}\endcsname{26.97}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden@shuffled_at_test}\endcsname{43.57}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[0.6b]}\endcsname{29.55}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[0.6b]@shuffled_at_test}\endcsname{46.78}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[8b]}\endcsname{26.38}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[8b]@shuffled_at_test}\endcsname{42.49}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[linear]}\endcsname{30.02}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[linear]@shuffled_at_test}\endcsname{43.76}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[lr3e-3]}\endcsname{26.68}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[lr3e-3]@shuffled_at_test}\endcsname{43.73}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[lr3e-4]}\endcsname{27.97}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden[lr3e-4]@shuffled_at_test}\endcsname{43.44}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_l6}\endcsname{27.88}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_l6@shuffled_at_test}\endcsname{42.08}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_l9}\endcsname{27.34}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_l9@shuffled_at_test}\endcsname{43.25}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_pca2}\endcsname{32.37}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_pca2@shuffled_at_test}\endcsname{33.96}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_rand2}\endcsname{32.67}
+\expandafter\def\csname br@nll@\detokenize{nsfw_hidden_rand2@shuffled_at_test}\endcsname{33.10}
+\expandafter\def\csname br@nll@\detokenize{nsfw_outputs}\endcsname{32.80}
+\expandafter\def\csname br@nll@\detokenize{nsfw_outputs@shuffled_at_test}\endcsname{33.28}
+\expandafter\def\csname br@nll@\detokenize{nsfw_outputs[0.6b]}\endcsname{35.84}
+\expandafter\def\csname br@nll@\detokenize{nsfw_outputs[0.6b]@shuffled_at_test}\endcsname{36.38}
+\expandafter\def\csname br@nll@\detokenize{nsfw_outputs[8b]}\endcsname{31.87}
+\expandafter\def\csname br@nll@\detokenize{nsfw_outputs[8b]@shuffled_at_test}\endcsname{32.38}
+\expandafter\def\csname br@nll@\detokenize{nsfw_shuffled}\endcsname{32.79}
+\expandafter\def\csname br@nll@\detokenize{nsfw_text}\endcsname{34.57}
+\expandafter\def\csname br@nll@\detokenize{pixels_in21k}\endcsname{26.40}
+\expandafter\def\csname br@nll@\detokenize{pixels_scratch}\endcsname{31.57}
+\expandafter\def\csname br@nll@\detokenize{resnet101_hidden}\endcsname{26.26}
+\expandafter\def\csname br@nll@\detokenize{resnet101_hidden@shuffled_at_test}\endcsname{44.72}
+\expandafter\def\csname br@nll@\detokenize{resnet50_hidden}\endcsname{26.33}
+\expandafter\def\csname br@nll@\detokenize{resnet50_hidden@shuffled_at_test}\endcsname{44.39}
+\expandafter\def\csname br@nll@\detokenize{resnet50_outputs}\endcsname{26.59}
+\expandafter\def\csname br@nll@\detokenize{resnet50_outputs@shuffled_at_test}\endcsname{44.11}
+\expandafter\def\csname br@nll@\detokenize{siglip2_hidden}\endcsname{24.98}
+\expandafter\def\csname br@nll@\detokenize{siglip2_hidden@shuffled_at_test}\endcsname{46.15}
+\expandafter\def\csname br@nll@\detokenize{untrained_hidden}\endcsname{31.59}
+\expandafter\def\csname br@nll@\detokenize{untrained_hidden@shuffled_at_test}\endcsname{34.40}
+\expandafter\def\csname br@ndiff@\detokenize{cells_text - none}\endcsname{0.07}
+\expandafter\def\csname br@nci@\detokenize{cells_text - none}\endcsname{0.05 to 0.09}
+\expandafter\def\csname br@ndiff@\detokenize{cells_text[lora] - cells_outputs[lora]}\endcsname{0.55}
+\expandafter\def\csname br@nci@\detokenize{cells_text[lora] - cells_outputs[lora]}\endcsname{0.52 to 0.58}
+\expandafter\def\csname br@ndiff@\detokenize{emotion_text - none}\endcsname{0.14}
+\expandafter\def\csname br@nci@\detokenize{emotion_text - none}\endcsname{0.12 to 0.16}
+\expandafter\def\csname br@ndiff@\detokenize{emotion_text[lora] - emotion_outputs[lora]}\endcsname{0.55}
+\expandafter\def\csname br@nci@\detokenize{emotion_text[lora] - emotion_outputs[lora]}\endcsname{0.53 to 0.58}
+\expandafter\def\csname br@ndiff@\detokenize{in1k_hidden_rand10 - in1k_outputs_k10}\endcsname{0.36}
+\expandafter\def\csname br@nci@\detokenize{in1k_hidden_rand10 - in1k_outputs_k10}\endcsname{0.29 to 0.43}
+\expandafter\def\csname br@ndiff@\detokenize{in1k_hidden_rand100 - in1k_outputs_k100}\endcsname{$-$0.08}
+\expandafter\def\csname br@nci@\detokenize{in1k_hidden_rand100 - in1k_outputs_k100}\endcsname{$-$0.12 to $-$0.04}
+\expandafter\def\csname br@ndiff@\detokenize{in1k_hidden_rand2 - in1k_outputs_k2}\endcsname{0.49}
+\expandafter\def\csname br@nci@\detokenize{in1k_hidden_rand2 - in1k_outputs_k2}\endcsname{0.45 to 0.54}
+\expandafter\def\csname br@ndiff@\detokenize{leaf_text - none}\endcsname{0.27}
+\expandafter\def\csname br@nci@\detokenize{leaf_text - none}\endcsname{0.25 to 0.29}
+\expandafter\def\csname br@ndiff@\detokenize{leaf_text[lora] - leaf_outputs[lora]}\endcsname{0.67}
+\expandafter\def\csname br@nci@\detokenize{leaf_text[lora] - leaf_outputs[lora]}\endcsname{0.64 to 0.71}
+\expandafter\def\csname br@ndiff@\detokenize{none - nsfw_shuffled}\endcsname{1.68}
+\expandafter\def\csname br@nci@\detokenize{none - nsfw_shuffled}\endcsname{1.65 to 1.72}
+\expandafter\def\csname br@ndiff@\detokenize{none[lora] - cells_text[lora]}\endcsname{0.61}
+\expandafter\def\csname br@nci@\detokenize{none[lora] - cells_text[lora]}\endcsname{0.58 to 0.64}
+\expandafter\def\csname br@ndiff@\detokenize{none[lora] - emotion_text[lora]}\endcsname{0.65}
+\expandafter\def\csname br@nci@\detokenize{none[lora] - emotion_text[lora]}\endcsname{0.62 to 0.69}
+\expandafter\def\csname br@ndiff@\detokenize{none[lora] - leaf_text[lora]}\endcsname{0.80}
+\expandafter\def\csname br@nci@\detokenize{none[lora] - leaf_text[lora]}\endcsname{0.77 to 0.84}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - aigen_outputs}\endcsname{0.22}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - aigen_outputs}\endcsname{0.19 to 0.25}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - cells_outputs}\endcsname{1.02}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - cells_outputs}\endcsname{0.96 to 1.07}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - defect_outputs}\endcsname{0.06}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - defect_outputs}\endcsname{0.04 to 0.09}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - emotion_outputs}\endcsname{1.32}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - emotion_outputs}\endcsname{1.26 to 1.37}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - gender_outputs}\endcsname{0.44}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - gender_outputs}\endcsname{0.41 to 0.48}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - leaf_outputs}\endcsname{1.49}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - leaf_outputs}\endcsname{1.44 to 1.55}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - nsfw_hidden}\endcsname{5.82}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - nsfw_hidden}\endcsname{5.76 to 5.88}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_shuffled - nsfw_outputs}\endcsname{$-$0.01}
+\expandafter\def\csname br@nci@\detokenize{nsfw_shuffled - nsfw_outputs}\endcsname{$-$0.04 to 0.01}
+\expandafter\def\csname br@ndiff@\detokenize{nsfw_text - none}\endcsname{0.10}
+\expandafter\def\csname br@nci@\detokenize{nsfw_text - none}\endcsname{0.08 to 0.12}
 \expandafter\def\csname br@vq@\detokenize{clip_hidden}\endcsname{57.9}
 \expandafter\def\csname br@vq@\detokenize{clip_hidden@shuffled_at_test}\endcsname{36.8}
 \expandafter\def\csname br@vq@\detokenize{in1k_hidden}\endcsname{54.8}
@@ -859,6 +1118,16 @@
 \expandafter\def\csname br@fact@\detokenize{same_width_max}\endcsname{105.9}
 \expandafter\def\csname br@fact@\detokenize{vqa_probe_arms}\endcsname{5}
 \expandafter\def\csname br@fact@\detokenize{vqa_probe_rho}\endcsname{1.00}
+\expandafter\def\csname br@fact@\detokenize{probe_map_logits_k10}\endcsname{19.3}
+\expandafter\def\csname br@fact@\detokenize{probe_map_random_k10}\endcsname{21.0}
+\expandafter\def\csname br@fact@\detokenize{probe_map_logits_k100}\endcsname{61.9}
+\expandafter\def\csname br@fact@\detokenize{probe_map_random_k100}\endcsname{63.5}
+\expandafter\def\csname br@fact@\detokenize{probe_pca_count}\endcsname{4}
+\expandafter\def\csname br@fact@\detokenize{probe_pca_under}\endcsname{4}
+\expandafter\def\csname br@fact@\detokenize{probe_pca_bias}\endcsname{$+$7.6}
+\expandafter\def\csname br@fact@\detokenize{same_width_trained_min}\endcsname{66.6}
+\expandafter\def\csname br@fact@\detokenize{nll_draw_gap_k10}\endcsname{0.52}
+\expandafter\def\csname br@fact@\detokenize{nll_draw_gap_k100}\endcsname{0.02}
 \expandafter\def\csname br@fact@\detokenize{draw_mean_in1k_outputs_k10}\endcsname{42.2}
 \expandafter\def\csname br@fact@\detokenize{draw_sd_in1k_outputs_k10}\endcsname{2.2}
 \expandafter\def\csname br@fact@\detokenize{draw_low_in1k_outputs_k10}\endcsname{40.3}
@@ -899,6 +1168,7 @@
 \expandafter\def\csname br@fact@\detokenize{draw_gap_leaf}\endcsname{$-$0.3}
 \expandafter\def\csname br@fact@\detokenize{read_share_min}\endcsname{56}
 \expandafter\def\csname br@fact@\detokenize{read_share_max}\endcsname{65}
+\expandafter\def\csname br@fact@\detokenize{params_lora_vector}\endcsname{28.0}
 \expandafter\def\csname br@fact@\detokenize{params_text}\endcsname{20{,}480}
 \expandafter\def\csname br@fact@\detokenize{params_vector}\endcsname{22{,}849{,}536}
 \expandafter\def\csname br@fact@\detokenize{params_grid}\endcsname{8{,}550{,}400}
@@ -936,6 +1206,9 @@
 \expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{30}
 \expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{8}
 \expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{0}
+\expandafter\def\csname br@fact@\detokenize{pred_failed_count}\endcsname{7}
+\expandafter\def\csname br@fact@\detokenize{lr_arms}\endcsname{5}
+\expandafter\def\csname br@fact@\detokenize{lr_edge}\endcsname{4}
 \expandafter\def\csname br@fact@\detokenize{kept_nsfw}\endcsname{86}
 \expandafter\def\csname br@fact@\detokenize{lost_nsfw}\endcsname{13.3}
 \expandafter\def\csname br@fact@\detokenize{kept_gender}\endcsname{96}
@@ -963,6 +1236,8 @@
 \expandafter\def\csname br@fact@\detokenize{kept_min}\endcsname{54}
 \expandafter\def\csname br@fact@\detokenize{kept_max}\endcsname{99}
 \expandafter\def\csname br@fact@\detokenize{kept_count}\endcsname{7}
+\expandafter\def\csname br@fact@\detokenize{kept_above_min}\endcsname{48}
+\expandafter\def\csname br@fact@\detokenize{kept_above_max}\endcsname{99}
 \expandafter\def\csname br@fact@\detokenize{seed_sd_max}\endcsname{0.8}
 \expandafter\def\csname br@fact@\detokenize{dollars}\endcsname{373}
 \makeatother
