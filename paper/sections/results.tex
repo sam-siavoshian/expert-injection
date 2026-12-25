@@ -74,8 +74,7 @@ The principal components above are one sign; depth is another: the CLS token of 
 The claim here is the narrow one: the output layer is one more place to read, and its $k$ values are worth about what $k$ unselected values of the layer below it are.
 Section~\ref{sec:probe} gives a measure that orders interfaces across widths, depths and choices of direction.
 
-For the two-logit expert the same reading predicts that no two numbers from its hidden state would help much, and that is what we find: its two leading principal components score \cid{nsfw_hidden_pca2}, only \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits.
-We had predicted at least 5; the prediction failed, and it failed towards the account given here.
+For the two-logit expert no two numbers from the hidden state help much either: its two leading principal components score \cid{nsfw_hidden_pca2}, \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits (we had predicted at least 5).
 
 \subsection{Seven narrow experts, and what fine-tuning cost them}\label{sec:experts}
 
@@ -121,6 +120,13 @@ For the moderation expert the loss sits in the last layers: read after block 6 i
 The 1,000-class fine-tune, which is on-task for naming objects, loses nothing (\cid{in1k_hidden} against \cid{in21k_hidden}).
 The ranking of the experts is the ranking of their parents less these losses, not of their tasks: the two highest hidden states belong to a rice-leaf disease classifier and a pedestrian gender classifier, whose parents are DINOv2 and BEiT.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.41\linewidth]{figures/bridge_probe.pdf}
+\caption{Each point is one vector interface. Horizontal: mean average precision of a ridge probe for the 80 COCO object categories, computed from the values the interface passes. Vertical: test CIDEr-D of the bridge trained on that interface.}
+\label{fig:probe}
+\end{figure}
+
 \subsection{Outputs as text and outputs as a vector}\label{sec:text}
 
 
@@ -139,12 +145,6 @@ Text still costs \cdiff{cells_outputs[lora]}{cells_text[lora]}, \cdiff{emotion_o
 
 \subsection{A linear probe predicts the bridge}\label{sec:probe}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.41\linewidth]{figures/bridge_probe.pdf}
-\caption{Each point is one vector interface. Horizontal: mean average precision of a ridge probe for the 80 COCO object categories, computed from the values the interface passes. Vertical: test CIDEr-D of the bridge trained on that interface.}
-\label{fig:probe}
-\end{figure}
 
 Width does not order the interfaces, so we looked for a measurement of an interface that does.
 We tried the simplest one after the first results were in: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images.

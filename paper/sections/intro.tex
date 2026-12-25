@@ -6,8 +6,7 @@ The other connects the network's internal state to the language model through a 
 Recent work reports that the second way carries more than the first~\citep{si2026llamia}, and it is tempting to conclude that hidden states hold something outputs do not.
 
 The two ways differ in three things at once: the layer the signal is read from (a hidden layer or the output layer), how many values are passed (hundreds or a handful), and in what form (a vector through a trained projection, or text).
-A comparison of ``hidden state through a projector'' with ``outputs as text'' cannot say which of the three made the difference.
-This paper separates them.
+A comparison of ``hidden state through a projector'' with ``outputs as text'' cannot say which made the difference; this paper separates them.
 
 We freeze a text-only language model and an image classifier, train only a conditioner between them, and change what the conditioner is given.
 The task is to caption an image the language model never sees.

@@ -828,7 +828,7 @@ def figure_width(D: Data) -> None:
     ax.minorticks_off()
     ax.set_xlabel("values passed from the 1,000-class expert")
     ax.set_ylabel("CIDEr-D (test)")
-    ax.legend(frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(0.0, 1.02))
+    ax.legend(frameon=False, fontsize=7, loc="lower right", bbox_to_anchor=(1.0, 0.1), handlelength=1.6, labelspacing=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "bridge_width.pdf"))
     plt.close(fig)

@@ -10,7 +10,6 @@ A frozen reader did not read the numbers; a trained one did (21a) and stayed bel
 
 \emph{A linear projection is not enough (11e).}
 Predicted within 5 points of the MLP for hidden states; it lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]}.
-A bridge needs more than a linear map to use what a linear probe finds.
 
 \emph{Token grids did not beat the pooled vector (7, 11b).}
 Fifty tokens of the last layer scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP; a lower learning rate did not help (\cid{nsfw_grid[lr3e-4]}, the one run outside the registration and its addenda).
