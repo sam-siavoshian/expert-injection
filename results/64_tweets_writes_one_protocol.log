@@ -1,0 +1,23 @@
+sarcasm fixed 0 {'right': 0.7015, 'changed_where_asked': 0.6878, 'kept_where_not_asked': 0.7075, 'val_right': 0.7287, 'targets': 'soft', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 21s
+sarcasm fixed 1 {'right': 0.7577, 'changed_where_asked': 0.7511, 'kept_where_not_asked': 0.7605, 'val_right': 0.7274, 'targets': 'hard', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 50s
+sarcasm fixed 2 {'right': 0.7564, 'changed_where_asked': 0.7426, 'kept_where_not_asked': 0.7623, 'val_right': 0.7339, 'targets': 'hard', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 77s
+sarcasm fixed 3 {'right': 0.7538, 'changed_where_asked': 0.7722, 'kept_where_not_asked': 0.7459, 'val_right': 0.7195, 'targets': 'hard', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 99s
+sarcasm fixed 4 {'right': 0.7551, 'changed_where_asked': 0.7511, 'kept_where_not_asked': 0.7569, 'val_right': 0.713, 'targets': 'hard', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 121s
+sarcasm gated 0 {'right': 0.7819, 'changed_where_asked': 0.7342, 'kept_where_not_asked': 0.8026, 'val_right': 0.7523, 'targets': 'soft', 'l2': 0.0, 'iterations': 109, 'solver_success': True} 174s
+sarcasm gated 1 {'right': 0.7806, 'changed_where_asked': 0.7215, 'kept_where_not_asked': 0.8062, 'val_right': 0.7549, 'targets': 'soft', 'l2': 0.0, 'iterations': 100, 'solver_success': True} 233s
+sarcasm gated 2 {'right': 0.7768, 'changed_where_asked': 0.7257, 'kept_where_not_asked': 0.7989, 'val_right': 0.7536, 'targets': 'soft', 'l2': 0.0, 'iterations': 97, 'solver_success': True} 294s
+sarcasm gated 3 {'right': 0.7666, 'changed_where_asked': 0.7595, 'kept_where_not_asked': 0.7697, 'val_right': 0.7339, 'targets': 'hard', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 371s
+sarcasm gated 4 {'right': 0.7768, 'changed_where_asked': 0.7511, 'kept_where_not_asked': 0.7879, 'val_right': 0.7195, 'targets': 'hard', 'l2': 0.0, 'iterations': 103, 'solver_success': True} 450s
+sarcasm nothing 0.6977040816326531 fixed 0.7448979591836734 gated 0.7765306122448979 rule 0.8392857142857143
+moderate fixed 0 {'right': 0.8837, 'changed_where_asked': 0.2857, 'kept_where_not_asked': 0.9091, 'val_right': 0.904, 'targets': 'hard', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 499s
+moderate fixed 1 {'right': 0.9093, 'changed_where_asked': 0.3714, 'kept_where_not_asked': 0.9321, 'val_right': 0.921, 'targets': 'hard', 'l2': 0.0, 'iterations': 41, 'solver_success': True} 562s
+moderate fixed 2 {'right': 0.9105, 'changed_where_asked': 0.4286, 'kept_where_not_asked': 0.9309, 'val_right': 0.927, 'targets': 'soft', 'l2': 0.0, 'iterations': 52, 'solver_success': True} 625s
+moderate fixed 3 {'right': 0.893, 'changed_where_asked': 0.4857, 'kept_where_not_asked': 0.9103, 'val_right': 0.917, 'targets': 'soft', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 665s
+moderate fixed 4 {'right': 0.8942, 'changed_where_asked': 0.5429, 'kept_where_not_asked': 0.9091, 'val_right': 0.909, 'targets': 'soft', 'l2': 0.0, 'iterations': 300, 'solver_success': False} 701s
+moderate gated 0 {'right': 0.9151, 'changed_where_asked': 0.4571, 'kept_where_not_asked': 0.9345, 'val_right': 0.91, 'targets': 'soft', 'l2': 0.0, 'iterations': 48, 'solver_success': True} 799s
+moderate gated 1 {'right': 0.9116, 'changed_where_asked': 0.3429, 'kept_where_not_asked': 0.9358, 'val_right': 0.926, 'targets': 'hard', 'l2': 0.0, 'iterations': 47, 'solver_success': True} 898s
+moderate gated 2 {'right': 0.914, 'changed_where_asked': 0.4857, 'kept_where_not_asked': 0.9321, 'val_right': 0.933, 'targets': 'soft', 'l2': 0.0, 'iterations': 62, 'solver_success': True} 1000s
+moderate gated 3 {'right': 0.9105, 'changed_where_asked': 0.4571, 'kept_where_not_asked': 0.9297, 'val_right': 0.918, 'targets': 'soft', 'l2': 0.0, 'iterations': 54, 'solver_success': True} 1098s
+moderate gated 4 {'right': 0.914, 'changed_where_asked': 0.3714, 'kept_where_not_asked': 0.937, 'val_right': 0.911, 'targets': 'soft', 'l2': 0.0, 'iterations': 49, 'solver_success': True} 1190s
+moderate nothing 0.9593023255813954 fixed 0.8981395348837209 gated 0.9130232558139534 rule 0.9325581395348838
+done 1190s

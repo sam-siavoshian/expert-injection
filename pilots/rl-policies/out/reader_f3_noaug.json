@@ -1,0 +1,1 @@
+{"name": "f3_noaug", "frames": 3, "aug": 0, "width": 64, "depth": 8, "budget": 840.0, "seed": 1, "epochs": 4, "seen": 352067, "train_states": 107201, "val_acc": 0.8745277523994446, "val_far": 0.8039775490760803, "test_acc": 0.8755385200202737, "test_far": 0.8097274941929635, "test_far16": 0.8136637134599896, "seconds": 866.4729554653168}

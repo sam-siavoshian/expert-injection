@@ -34,3 +34,16 @@ data/tweets.npz
 ckpt/*_60iters.pt
 ckpt/*_120iters.pt
 ckpt/tweets_graft_*.pt
+pilots/**/*.npz
+pilots/**/*.npy
+pilots/**/*.pkl
+pilots/**/*.pt
+pilots/**/ckpt/
+pilots/**/levels/
+pilots/**/feats/
+pilots/**/zoo/
+pilots/**/pylib/
+pilots/**/probe.log
+pilots/**/*.zst
+pilots/**/*.csv
+pilots/census/out/pool.json

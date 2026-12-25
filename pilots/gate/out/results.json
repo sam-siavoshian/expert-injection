@@ -1,0 +1,1432 @@
+{
+ "n": {
+  "train": 36000,
+  "validation": 12000,
+  "test": 12000
+ },
+ "targets": [
+  "rating",
+  "crushing",
+  "mate",
+  "advantage",
+  "fork",
+  "kingsideAttack",
+  "sacrifice",
+  "advancedPawn",
+  "defensiveMove",
+  "pin",
+  "discoveredAttack"
+ ],
+ "base_rates": {
+  "crushing": 0.3828,
+  "mate": 0.3028,
+  "advantage": 0.3052,
+  "fork": 0.1323,
+  "kingsideAttack": 0.088,
+  "sacrifice": 0.0767,
+  "advancedPawn": 0.0614,
+  "defensiveMove": 0.0562,
+  "pin": 0.0657,
+  "discoveredAttack": 0.0538
+ },
+ "families": {
+  "H": {
+   "linear": {
+    "rating_spearman": 0.4830126623967253,
+    "theme_macro_auc": 0.8326427358853327,
+    "per_target_test": {
+     "rating": 0.4830126623967253,
+     "crushing": 0.7789849586005582,
+     "mate": 0.9004280435881219,
+     "advantage": 0.7926315714319587,
+     "fork": 0.7724770924074237,
+     "kingsideAttack": 0.9474127237285132,
+     "sacrifice": 0.7965744192434469,
+     "advancedPawn": 0.9470516867528083,
+     "defensiveMove": 0.8091633390564957,
+     "pin": 0.7852292051119993,
+     "discoveredAttack": 0.7964743189320007
+    },
+    "chosen": {
+     "rating": "linear|l2=1",
+     "crushing": "linear|l2=0.1",
+     "mate": "linear|l2=0.01",
+     "advantage": "linear|l2=0.1",
+     "fork": "linear|l2=0.1",
+     "kingsideAttack": "linear|l2=0.1",
+     "sacrifice": "linear|l2=0.1",
+     "advancedPawn": "linear|l2=0.1",
+     "defensiveMove": "linear|l2=0.1",
+     "pin": "linear|l2=0.1",
+     "discoveredAttack": "linear|l2=0.1"
+    },
+    "per_target_validation": {
+     "rating": 0.4864191420243068,
+     "crushing": 0.7847595232969056,
+     "mate": 0.8996451508968745,
+     "advantage": 0.791730376247145,
+     "fork": 0.78653952081557,
+     "kingsideAttack": 0.9474197059942827,
+     "sacrifice": 0.8134264523122656,
+     "advancedPawn": 0.9399845838408187,
+     "defensiveMove": 0.8096206122236289,
+     "pin": 0.78822075292167,
+     "discoveredAttack": 0.8059164351720619
+    }
+   },
+   "mlp": {
+    "rating_spearman": 0.5204668120747611,
+    "theme_macro_auc": 0.8423082995658906,
+    "per_target_test": {
+     "rating": 0.5204668120747611,
+     "crushing": 0.7916209380174049,
+     "mate": 0.9172066522895631,
+     "advantage": 0.8033192182448828,
+     "fork": 0.7935939784650727,
+     "kingsideAttack": 0.9514353547813663,
+     "sacrifice": 0.8101054583267933,
+     "advancedPawn": 0.948568161428657,
+     "defensiveMove": 0.8124053307170305,
+     "pin": 0.7954039566925213,
+     "discoveredAttack": 0.7994239466956127
+    },
+    "chosen": {
+     "rating": "mlp|w=1024|ep=9",
+     "crushing": "mlp|w=1024|ep=9",
+     "mate": "mlp|w=1024|ep=9",
+     "advantage": "mlp|w=1024|ep=7",
+     "fork": "mlp|w=1024|ep=10",
+     "kingsideAttack": "mlp|w=1024|ep=10",
+     "sacrifice": "mlp|w=1024|ep=7",
+     "advancedPawn": "mlp|w=1024|ep=10",
+     "defensiveMove": "mlp|w=512|ep=5",
+     "pin": "mlp|w=1024|ep=9",
+     "discoveredAttack": "mlp|w=1024|ep=8"
+    },
+    "per_target_validation": {
+     "rating": 0.5181757636714812,
+     "crushing": 0.7964386006265962,
+     "mate": 0.9181612246090285,
+     "advantage": 0.8072892708792456,
+     "fork": 0.8048830143216767,
+     "kingsideAttack": 0.9530689169933888,
+     "sacrifice": 0.8270555394202891,
+     "advancedPawn": 0.9395982831558912,
+     "defensiveMove": 0.8240802749814723,
+     "pin": 0.8039037833250693,
+     "discoveredAttack": 0.8081701060150802
+    }
+   },
+   "best": {
+    "rating_spearman": 0.5204668120747611,
+    "theme_macro_auc": 0.8421566520983056,
+    "per_target_test": {
+     "rating": 0.5204668120747611,
+     "crushing": 0.7916209380174049,
+     "mate": 0.9172066522895631,
+     "advantage": 0.8033192182448828,
+     "fork": 0.7935939784650727,
+     "kingsideAttack": 0.9514353547813663,
+     "sacrifice": 0.8101054583267933,
+     "advancedPawn": 0.9470516867528083,
+     "defensiveMove": 0.8124053307170305,
+     "pin": 0.7954039566925213,
+     "discoveredAttack": 0.7994239466956127
+    },
+    "chosen": {
+     "rating": "mlp|w=1024|ep=9",
+     "crushing": "mlp|w=1024|ep=9",
+     "mate": "mlp|w=1024|ep=9",
+     "advantage": "mlp|w=1024|ep=7",
+     "fork": "mlp|w=1024|ep=10",
+     "kingsideAttack": "mlp|w=1024|ep=10",
+     "sacrifice": "mlp|w=1024|ep=7",
+     "advancedPawn": "linear|l2=0.1",
+     "defensiveMove": "mlp|w=512|ep=5",
+     "pin": "mlp|w=1024|ep=9",
+     "discoveredAttack": "mlp|w=1024|ep=8"
+    },
+    "per_target_validation": {
+     "rating": 0.5181757636714812,
+     "crushing": 0.7964386006265962,
+     "mate": 0.9181612246090285,
+     "advantage": 0.8072892708792456,
+     "fork": 0.8048830143216767,
+     "kingsideAttack": 0.9530689169933888,
+     "sacrifice": 0.8270555394202891,
+     "advancedPawn": 0.9399845838408187,
+     "defensiveMove": 0.8240802749814723,
+     "pin": 0.8039037833250693,
+     "discoveredAttack": 0.8081701060150802
+    }
+   }
+  },
+  "N": {
+   "linear": {
+    "rating_spearman": 0.49242309557174035,
+    "theme_macro_auc": 0.8156265688674695,
+    "per_target_test": {
+     "rating": 0.49242309557174035,
+     "crushing": 0.7574731438851484,
+     "mate": 0.8865295043977964,
+     "advantage": 0.77980445641866,
+     "fork": 0.7474079269124658,
+     "kingsideAttack": 0.9320988808036506,
+     "sacrifice": 0.7899321142677759,
+     "advancedPawn": 0.9372100817375996,
+     "defensiveMove": 0.8051257297032132,
+     "pin": 0.7555134342102642,
+     "discoveredAttack": 0.7651704163381224
+    },
+    "chosen": {
+     "rating": "linear|l2=1",
+     "crushing": "linear|l2=0.1",
+     "mate": "linear|l2=0.01",
+     "advantage": "linear|l2=0.1",
+     "fork": "linear|l2=0.1",
+     "kingsideAttack": "linear|l2=0.01",
+     "sacrifice": "linear|l2=0.1",
+     "advancedPawn": "linear|l2=0.01",
+     "defensiveMove": "linear|l2=0.1",
+     "pin": "linear|l2=0.1",
+     "discoveredAttack": "linear|l2=0.1"
+    },
+    "per_target_validation": {
+     "rating": 0.48887662847380375,
+     "crushing": 0.7669817589237988,
+     "mate": 0.8898233360247398,
+     "advantage": 0.7810683709313352,
+     "fork": 0.7637699141930677,
+     "kingsideAttack": 0.9336123231053801,
+     "sacrifice": 0.8079672873186153,
+     "advancedPawn": 0.927512248696818,
+     "defensiveMove": 0.7965207307235055,
+     "pin": 0.7482710308306499,
+     "discoveredAttack": 0.77548557174443
+    }
+   },
+   "mlp": {
+    "rating_spearman": 0.5051016782081753,
+    "theme_macro_auc": 0.8177293401399475,
+    "per_target_test": {
+     "rating": 0.5051016782081753,
+     "crushing": 0.7645303358617676,
+     "mate": 0.8914474632034609,
+     "advantage": 0.7820743376609154,
+     "fork": 0.7669403449420403,
+     "kingsideAttack": 0.9235892193591618,
+     "sacrifice": 0.795554661748548,
+     "advancedPawn": 0.9269902013424921,
+     "defensiveMove": 0.809298144060175,
+     "pin": 0.7551167757170979,
+     "discoveredAttack": 0.7617519175038145
+    },
+    "chosen": {
+     "rating": "mlp|w=1024|ep=10",
+     "crushing": "mlp|w=1024|ep=8",
+     "mate": "mlp|w=1024|ep=10",
+     "advantage": "mlp|w=1024|ep=5",
+     "fork": "mlp|w=1024|ep=10",
+     "kingsideAttack": "mlp|w=1024|ep=10",
+     "sacrifice": "mlp|w=1024|ep=9",
+     "advancedPawn": "mlp|w=1024|ep=7",
+     "defensiveMove": "mlp|w=512|ep=3",
+     "pin": "mlp|w=1024|ep=8",
+     "discoveredAttack": "mlp|w=512|ep=7"
+    },
+    "per_target_validation": {
+     "rating": 0.4938511911031799,
+     "crushing": 0.7659109448313238,
+     "mate": 0.8929348450280867,
+     "advantage": 0.7830011619986377,
+     "fork": 0.7781475868223656,
+     "kingsideAttack": 0.9291576320237895,
+     "sacrifice": 0.8131404812639474,
+     "advancedPawn": 0.9202938898135582,
+     "defensiveMove": 0.8081225971930583,
+     "pin": 0.7627512548041212,
+     "discoveredAttack": 0.784802780769885
+    }
+   },
+   "trees": {
+    "rating_spearman": 0.546356707056493,
+    "theme_macro_auc": 0.8470702452382028,
+    "per_target_test": {
+     "rating": 0.546356707056493,
+     "crushing": 0.7891556764091664,
+     "mate": 0.922269338206339,
+     "advantage": 0.8082037794498652,
+     "fork": 0.7908346163262502,
+     "kingsideAttack": 0.9641015071216551,
+     "sacrifice": 0.816894620153822,
+     "advancedPawn": 0.9479038905863763,
+     "defensiveMove": 0.8304164827078734,
+     "pin": 0.7874626374750766,
+     "discoveredAttack": 0.8134599039456033
+    },
+    "chosen": {
+     "rating": "trees|n=150",
+     "crushing": "trees|n=150",
+     "mate": "trees|n=275",
+     "advantage": "trees|n=125",
+     "fork": "trees|n=300",
+     "kingsideAttack": "trees|n=225",
+     "sacrifice": "trees|n=75",
+     "advancedPawn": "trees|n=75",
+     "defensiveMove": "trees|n=50",
+     "pin": "trees|n=125",
+     "discoveredAttack": "trees|n=300"
+    },
+    "per_target_validation": {
+     "rating": 0.5440255716745699,
+     "crushing": 0.792232485560076,
+     "mate": 0.9199469486384088,
+     "advantage": 0.8089536001923308,
+     "fork": 0.8085821822794808,
+     "kingsideAttack": 0.9676218459877335,
+     "sacrifice": 0.8342478034716129,
+     "advancedPawn": 0.9438257110784126,
+     "defensiveMove": 0.8224834095348011,
+     "pin": 0.7998297734003085,
+     "discoveredAttack": 0.8155801065820057
+    }
+   },
+   "best": {
+    "rating_spearman": 0.546356707056493,
+    "theme_macro_auc": 0.8470702452382028,
+    "per_target_test": {
+     "rating": 0.546356707056493,
+     "crushing": 0.7891556764091664,
+     "mate": 0.922269338206339,
+     "advantage": 0.8082037794498652,
+     "fork": 0.7908346163262502,
+     "kingsideAttack": 0.9641015071216551,
+     "sacrifice": 0.816894620153822,
+     "advancedPawn": 0.9479038905863763,
+     "defensiveMove": 0.8304164827078734,
+     "pin": 0.7874626374750766,
+     "discoveredAttack": 0.8134599039456033
+    },
+    "chosen": {
+     "rating": "trees|n=150",
+     "crushing": "trees|n=150",
+     "mate": "trees|n=275",
+     "advantage": "trees|n=125",
+     "fork": "trees|n=300",
+     "kingsideAttack": "trees|n=225",
+     "sacrifice": "trees|n=75",
+     "advancedPawn": "trees|n=75",
+     "defensiveMove": "trees|n=50",
+     "pin": "trees|n=125",
+     "discoveredAttack": "trees|n=300"
+    },
+    "per_target_validation": {
+     "rating": 0.5440255716745699,
+     "crushing": 0.792232485560076,
+     "mate": 0.9199469486384088,
+     "advantage": 0.8089536001923308,
+     "fork": 0.8085821822794808,
+     "kingsideAttack": 0.9676218459877335,
+     "sacrifice": 0.8342478034716129,
+     "advancedPawn": 0.9438257110784126,
+     "defensiveMove": 0.8224834095348011,
+     "pin": 0.7998297734003085,
+     "discoveredAttack": 0.8155801065820057
+    }
+   }
+  },
+  "Nplus": {
+   "linear": {
+    "rating_spearman": 0.7797694107070929,
+    "theme_macro_auc": 0.9011881828317077,
+    "per_target_test": {
+     "rating": 0.7797694107070929,
+     "crushing": 0.8602165571667585,
+     "mate": 0.9990001001248469,
+     "advantage": 0.8524990833096328,
+     "fork": 0.8654753500853017,
+     "kingsideAttack": 0.9571098180267588,
+     "sacrifice": 0.9546269227750745,
+     "advancedPawn": 0.9879084395285244,
+     "defensiveMove": 0.8935202681710408,
+     "pin": 0.7862244449837104,
+     "discoveredAttack": 0.8553008441454265
+    },
+    "chosen": {
+     "rating": "linear|l2=0.1",
+     "crushing": "linear|l2=0.01",
+     "mate": "linear|l2=0.01",
+     "advantage": "linear|l2=0.01",
+     "fork": "linear|l2=0.01",
+     "kingsideAttack": "linear|l2=0.01",
+     "sacrifice": "linear|l2=0.01",
+     "advancedPawn": "linear|l2=0.01",
+     "defensiveMove": "linear|l2=0.01",
+     "pin": "linear|l2=0.01",
+     "discoveredAttack": "linear|l2=0.01"
+    },
+    "per_target_validation": {
+     "rating": 0.7733933483614721,
+     "crushing": 0.8675241376878303,
+     "mate": 0.9987720651968934,
+     "advantage": 0.8530217307101547,
+     "fork": 0.8778078952788544,
+     "kingsideAttack": 0.957982140170456,
+     "sacrifice": 0.9580739466595584,
+     "advancedPawn": 0.9885665279483344,
+     "defensiveMove": 0.8909544209717762,
+     "pin": 0.7784441457826626,
+     "discoveredAttack": 0.8546629627529906
+    }
+   },
+   "mlp": {
+    "rating_spearman": 0.7624310519131471,
+    "theme_macro_auc": 0.8984045532145508,
+    "per_target_test": {
+     "rating": 0.7624310519131471,
+     "crushing": 0.847478176926755,
+     "mate": 0.9969007675931263,
+     "advantage": 0.848524203835257,
+     "fork": 0.8711145515105124,
+     "kingsideAttack": 0.9535345401659135,
+     "sacrifice": 0.945078480615288,
+     "advancedPawn": 0.9829262877415527,
+     "defensiveMove": 0.8974066552203418,
+     "pin": 0.7813098185229386,
+     "discoveredAttack": 0.8597720500138245
+    },
+    "chosen": {
+     "rating": "mlp|w=512|ep=10",
+     "crushing": "mlp|w=512|ep=7",
+     "mate": "mlp|w=512|ep=10",
+     "advantage": "mlp|w=512|ep=4",
+     "fork": "mlp|w=512|ep=10",
+     "kingsideAttack": "mlp|w=512|ep=10",
+     "sacrifice": "mlp|w=512|ep=10",
+     "advancedPawn": "mlp|w=512|ep=9",
+     "defensiveMove": "mlp|w=512|ep=7",
+     "pin": "mlp|w=512|ep=5",
+     "discoveredAttack": "mlp|w=512|ep=7"
+    },
+    "per_target_validation": {
+     "rating": 0.7586189883822831,
+     "crushing": 0.8518295365118489,
+     "mate": 0.9972541066129681,
+     "advantage": 0.8437892508447864,
+     "fork": 0.8796620152353791,
+     "kingsideAttack": 0.9547134727544672,
+     "sacrifice": 0.9471955963369699,
+     "advancedPawn": 0.9811104823545714,
+     "defensiveMove": 0.9007188397433918,
+     "pin": 0.792494240444184,
+     "discoveredAttack": 0.8623679772095924
+    }
+   },
+   "trees": {
+    "rating_spearman": 0.8203597928497304,
+    "theme_macro_auc": 0.9426056567024649,
+    "per_target_test": {
+     "rating": 0.8203597928497304,
+     "crushing": 0.8864764311749489,
+     "mate": 0.9989439196917155,
+     "advantage": 0.8769817575014355,
+     "fork": 0.9336001571525202,
+     "kingsideAttack": 0.9889010548190236,
+     "sacrifice": 0.9903651310626276,
+     "advancedPawn": 0.9958563184818484,
+     "defensiveMove": 0.9691264491864934,
+     "pin": 0.8515303128808691,
+     "discoveredAttack": 0.9342750350731672
+    },
+    "chosen": {
+     "rating": "trees|n=275",
+     "crushing": "trees|n=100",
+     "mate": "trees|n=300",
+     "advantage": "trees|n=50",
+     "fork": "trees|n=150",
+     "kingsideAttack": "trees|n=300",
+     "sacrifice": "trees|n=300",
+     "advancedPawn": "trees|n=150",
+     "defensiveMove": "trees|n=50",
+     "pin": "trees|n=100",
+     "discoveredAttack": "trees|n=175"
+    },
+    "per_target_validation": {
+     "rating": 0.8155240506880558,
+     "crushing": 0.8889965644859535,
+     "mate": 0.9987301436684052,
+     "advantage": 0.8732324264401438,
+     "fork": 0.9373802971146677,
+     "kingsideAttack": 0.9899413227602198,
+     "sacrifice": 0.9907002642054201,
+     "advancedPawn": 0.99513136793843,
+     "defensiveMove": 0.9682559288537549,
+     "pin": 0.8514010101148677,
+     "discoveredAttack": 0.9311165598956856
+    }
+   },
+   "best": {
+    "rating_spearman": 0.8203597928497304,
+    "theme_macro_auc": 0.9426112747457779,
+    "per_target_test": {
+     "rating": 0.8203597928497304,
+     "crushing": 0.8864764311749489,
+     "mate": 0.9990001001248469,
+     "advantage": 0.8769817575014355,
+     "fork": 0.9336001571525202,
+     "kingsideAttack": 0.9889010548190236,
+     "sacrifice": 0.9903651310626276,
+     "advancedPawn": 0.9958563184818484,
+     "defensiveMove": 0.9691264491864934,
+     "pin": 0.8515303128808691,
+     "discoveredAttack": 0.9342750350731672
+    },
+    "chosen": {
+     "rating": "trees|n=275",
+     "crushing": "trees|n=100",
+     "mate": "linear|l2=0.01",
+     "advantage": "trees|n=50",
+     "fork": "trees|n=150",
+     "kingsideAttack": "trees|n=300",
+     "sacrifice": "trees|n=300",
+     "advancedPawn": "trees|n=150",
+     "defensiveMove": "trees|n=50",
+     "pin": "trees|n=100",
+     "discoveredAttack": "trees|n=175"
+    },
+    "per_target_validation": {
+     "rating": 0.8155240506880558,
+     "crushing": 0.8889965644859535,
+     "mate": 0.9987720651968934,
+     "advantage": 0.8732324264401438,
+     "fork": 0.9373802971146677,
+     "kingsideAttack": 0.9899413227602198,
+     "sacrifice": 0.9907002642054201,
+     "advancedPawn": 0.99513136793843,
+     "defensiveMove": 0.9682559288537549,
+     "pin": 0.8514010101148677,
+     "discoveredAttack": 0.9311165598956856
+    }
+   }
+  },
+  "board": {
+   "linear": {
+    "rating_spearman": 0.3229513450742857,
+    "theme_macro_auc": 0.7784512404382251,
+    "per_target_test": {
+     "rating": 0.3229513450742857,
+     "crushing": 0.7470943325553143,
+     "mate": 0.8249624597609292,
+     "advantage": 0.738597406752055,
+     "fork": 0.7027053409600045,
+     "kingsideAttack": 0.9349477505316321,
+     "sacrifice": 0.721528557133888,
+     "advancedPawn": 0.9179491788231805,
+     "defensiveMove": 0.7956130488103998,
+     "pin": 0.7097095932385714,
+     "discoveredAttack": 0.6914047358162746
+    },
+    "chosen": {
+     "rating": "linear|l2=0.001",
+     "crushing": "linear|l2=0.001",
+     "mate": "linear|l2=0.001",
+     "advantage": "linear|l2=0.01",
+     "fork": "linear|l2=0.01",
+     "kingsideAttack": "linear|l2=0.001",
+     "sacrifice": "linear|l2=0.001",
+     "advancedPawn": "linear|l2=0.01",
+     "defensiveMove": "linear|l2=0.01",
+     "pin": "linear|l2=0.01",
+     "discoveredAttack": "linear|l2=0.001"
+    },
+    "per_target_validation": {
+     "rating": 0.3205691182436449,
+     "crushing": 0.7535754124101681,
+     "mate": 0.8299031652617188,
+     "advantage": 0.7375570648181539,
+     "fork": 0.7115006240253905,
+     "kingsideAttack": 0.9333179633776142,
+     "sacrifice": 0.7379995747793914,
+     "advancedPawn": 0.9163603421397375,
+     "defensiveMove": 0.7847959495815835,
+     "pin": 0.7127865568880466,
+     "discoveredAttack": 0.7163339758489711
+    }
+   },
+   "mlp": {
+    "rating_spearman": 0.4071778531733492,
+    "theme_macro_auc": 0.799382855494694,
+    "per_target_test": {
+     "rating": 0.4071778531733492,
+     "crushing": 0.7630184247414497,
+     "mate": 0.8666701817811987,
+     "advantage": 0.7657394982785609,
+     "fork": 0.743044138181966,
+     "kingsideAttack": 0.9436799636994949,
+     "sacrifice": 0.7400441453460995,
+     "advancedPawn": 0.9275484587025082,
+     "defensiveMove": 0.8007031313874581,
+     "pin": 0.732376342606091,
+     "discoveredAttack": 0.711004270222113
+    },
+    "chosen": {
+     "rating": "mlp|w=1024|ep=8",
+     "crushing": "mlp|w=1024|ep=8",
+     "mate": "mlp|w=1024|ep=10",
+     "advantage": "mlp|w=1024|ep=8",
+     "fork": "mlp|w=1024|ep=8",
+     "kingsideAttack": "mlp|w=1024|ep=10",
+     "sacrifice": "mlp|w=1024|ep=7",
+     "advancedPawn": "mlp|w=1024|ep=10",
+     "defensiveMove": "mlp|w=1024|ep=8",
+     "pin": "mlp|w=1024|ep=8",
+     "discoveredAttack": "mlp|w=1024|ep=9"
+    },
+    "per_target_validation": {
+     "rating": 0.40658180696997664,
+     "crushing": 0.7641640713161489,
+     "mate": 0.8690449637006142,
+     "advantage": 0.7673961213286853,
+     "fork": 0.7575588782408466,
+     "kingsideAttack": 0.9433759325964015,
+     "sacrifice": 0.756868326877232,
+     "advancedPawn": 0.9248424578288419,
+     "defensiveMove": 0.7979294245422122,
+     "pin": 0.7460612208200471,
+     "discoveredAttack": 0.7288922274505357
+    }
+   },
+   "best": {
+    "rating_spearman": 0.4071778531733492,
+    "theme_macro_auc": 0.799382855494694,
+    "per_target_test": {
+     "rating": 0.4071778531733492,
+     "crushing": 0.7630184247414497,
+     "mate": 0.8666701817811987,
+     "advantage": 0.7657394982785609,
+     "fork": 0.743044138181966,
+     "kingsideAttack": 0.9436799636994949,
+     "sacrifice": 0.7400441453460995,
+     "advancedPawn": 0.9275484587025082,
+     "defensiveMove": 0.8007031313874581,
+     "pin": 0.732376342606091,
+     "discoveredAttack": 0.711004270222113
+    },
+    "chosen": {
+     "rating": "mlp|w=1024|ep=8",
+     "crushing": "mlp|w=1024|ep=8",
+     "mate": "mlp|w=1024|ep=10",
+     "advantage": "mlp|w=1024|ep=8",
+     "fork": "mlp|w=1024|ep=8",
+     "kingsideAttack": "mlp|w=1024|ep=10",
+     "sacrifice": "mlp|w=1024|ep=7",
+     "advancedPawn": "mlp|w=1024|ep=10",
+     "defensiveMove": "mlp|w=1024|ep=8",
+     "pin": "mlp|w=1024|ep=8",
+     "discoveredAttack": "mlp|w=1024|ep=9"
+    },
+    "per_target_validation": {
+     "rating": 0.40658180696997664,
+     "crushing": 0.7641640713161489,
+     "mate": 0.8690449637006142,
+     "advantage": 0.7673961213286853,
+     "fork": 0.7575588782408466,
+     "kingsideAttack": 0.9433759325964015,
+     "sacrifice": 0.756868326877232,
+     "advancedPawn": 0.9248424578288419,
+     "defensiveMove": 0.7979294245422122,
+     "pin": 0.7460612208200471,
+     "discoveredAttack": 0.7288922274505357
+    }
+   }
+  },
+  "outputs": {
+   "linear": {
+    "rating_spearman": 0.4273024199153942,
+    "theme_macro_auc": 0.7885309520230298,
+    "per_target_test": {
+     "rating": 0.4273024199153942,
+     "crushing": 0.7353697322212596,
+     "mate": 0.8367291686045846,
+     "advantage": 0.7520831371024252,
+     "fork": 0.7118802321676887,
+     "kingsideAttack": 0.8869464069145402,
+     "sacrifice": 0.7731562450949615,
+     "advancedPawn": 0.910020032934052,
+     "defensiveMove": 0.7910043659553593,
+     "pin": 0.735436991004924,
+     "discoveredAttack": 0.7526832082305033
+    },
+    "chosen": {
+     "rating": "linear|l2=0.1",
+     "crushing": "linear|l2=0.1",
+     "mate": "linear|l2=0.1",
+     "advantage": "linear|l2=0.1",
+     "fork": "linear|l2=0.1",
+     "kingsideAttack": "linear|l2=0.01",
+     "sacrifice": "linear|l2=0.1",
+     "advancedPawn": "linear|l2=0.1",
+     "defensiveMove": "linear|l2=0.1",
+     "pin": "linear|l2=0.1",
+     "discoveredAttack": "linear|l2=0.1"
+    },
+    "per_target_validation": {
+     "rating": 0.4161287137475549,
+     "crushing": 0.7472796380367642,
+     "mate": 0.8460202628706079,
+     "advantage": 0.7556483151019754,
+     "fork": 0.7332525449649897,
+     "kingsideAttack": 0.8878315972068572,
+     "sacrifice": 0.7885441570059656,
+     "advancedPawn": 0.9005424589407566,
+     "defensiveMove": 0.7811197876459054,
+     "pin": 0.724061603973824,
+     "discoveredAttack": 0.7603590764782584
+    }
+   },
+   "mlp": {
+    "rating_spearman": 0.44540552257392896,
+    "theme_macro_auc": 0.7917002669984629,
+    "per_target_test": {
+     "rating": 0.44540552257392896,
+     "crushing": 0.7451195603089706,
+     "mate": 0.8524271920664281,
+     "advantage": 0.7607820996539043,
+     "fork": 0.7303594428439961,
+     "kingsideAttack": 0.8820978597654173,
+     "sacrifice": 0.7698644737874745,
+     "advancedPawn": 0.9034405109560717,
+     "defensiveMove": 0.7906354018477639,
+     "pin": 0.7287479558703419,
+     "discoveredAttack": 0.7535281728842602
+    },
+    "chosen": {
+     "rating": "mlp|w=512|ep=6",
+     "crushing": "mlp|w=512|ep=4",
+     "mate": "mlp|w=512|ep=10",
+     "advantage": "mlp|w=512|ep=3",
+     "fork": "mlp|w=512|ep=5",
+     "kingsideAttack": "mlp|w=512|ep=4",
+     "sacrifice": "mlp|w=512|ep=7",
+     "advancedPawn": "mlp|w=512|ep=5",
+     "defensiveMove": "mlp|w=512|ep=3",
+     "pin": "mlp|w=512|ep=4",
+     "discoveredAttack": "mlp|w=512|ep=5"
+    },
+    "per_target_validation": {
+     "rating": 0.43961519727159354,
+     "crushing": 0.7482547505122646,
+     "mate": 0.8577722646901353,
+     "advantage": 0.7609181792683416,
+     "fork": 0.7462170572278958,
+     "kingsideAttack": 0.8835272720836173,
+     "sacrifice": 0.7848190614502002,
+     "advancedPawn": 0.894347420256288,
+     "defensiveMove": 0.7892646035658041,
+     "pin": 0.7207728878035587,
+     "discoveredAttack": 0.7727986989058336
+    }
+   },
+   "best": {
+    "rating_spearman": 0.44540552257392896,
+    "theme_macro_auc": 0.7938411545553802,
+    "per_target_test": {
+     "rating": 0.44540552257392896,
+     "crushing": 0.7451195603089706,
+     "mate": 0.8524271920664281,
+     "advantage": 0.7607820996539043,
+     "fork": 0.7303594428439961,
+     "kingsideAttack": 0.8869464069145402,
+     "sacrifice": 0.7731562450949615,
+     "advancedPawn": 0.910020032934052,
+     "defensiveMove": 0.7906354018477639,
+     "pin": 0.735436991004924,
+     "discoveredAttack": 0.7535281728842602
+    },
+    "chosen": {
+     "rating": "mlp|w=512|ep=6",
+     "crushing": "mlp|w=512|ep=4",
+     "mate": "mlp|w=512|ep=10",
+     "advantage": "mlp|w=512|ep=3",
+     "fork": "mlp|w=512|ep=5",
+     "kingsideAttack": "linear|l2=0.01",
+     "sacrifice": "linear|l2=0.1",
+     "advancedPawn": "linear|l2=0.1",
+     "defensiveMove": "mlp|w=512|ep=3",
+     "pin": "linear|l2=0.1",
+     "discoveredAttack": "mlp|w=512|ep=5"
+    },
+    "per_target_validation": {
+     "rating": 0.43961519727159354,
+     "crushing": 0.7482547505122646,
+     "mate": 0.8577722646901353,
+     "advantage": 0.7609181792683416,
+     "fork": 0.7462170572278958,
+     "kingsideAttack": 0.8878315972068572,
+     "sacrifice": 0.7885441570059656,
+     "advancedPawn": 0.9005424589407566,
+     "defensiveMove": 0.7892646035658041,
+     "pin": 0.724061603973824,
+     "discoveredAttack": 0.7727986989058336
+    }
+   }
+  },
+  "U": {
+   "linear": {
+    "rating_spearman": 0.27000854645143574,
+    "theme_macro_auc": 0.7448609575905261,
+    "per_target_test": {
+     "rating": 0.27000854645143574,
+     "crushing": 0.7141801685463468,
+     "mate": 0.7663748200614406,
+     "advantage": 0.7196986508964046,
+     "fork": 0.6635878263890435,
+     "kingsideAttack": 0.9177031935307017,
+     "sacrifice": 0.680218372312039,
+     "advancedPawn": 0.9003874431367173,
+     "defensiveMove": 0.7375727904504946,
+     "pin": 0.6936602891934132,
+     "discoveredAttack": 0.6552260213886585
+    },
+    "chosen": {
+     "rating": "linear|l2=0.1",
+     "crushing": "linear|l2=0.01",
+     "mate": "linear|l2=0.01",
+     "advantage": "linear|l2=0.1",
+     "fork": "linear|l2=0.01",
+     "kingsideAttack": "linear|l2=0.01",
+     "sacrifice": "linear|l2=0.1",
+     "advancedPawn": "linear|l2=0.01",
+     "defensiveMove": "linear|l2=0.1",
+     "pin": "linear|l2=0.01",
+     "discoveredAttack": "linear|l2=0.01"
+    },
+    "per_target_validation": {
+     "rating": 0.24422888814268987,
+     "crushing": 0.7212210737512621,
+     "mate": 0.7683134529911276,
+     "advantage": 0.7147412215677632,
+     "fork": 0.664733193170582,
+     "kingsideAttack": 0.9179804586205981,
+     "sacrifice": 0.7151732240271186,
+     "advancedPawn": 0.8934831158145236,
+     "defensiveMove": 0.7056183343819479,
+     "pin": 0.6801691217253091,
+     "discoveredAttack": 0.6812633936164182
+    }
+   },
+   "mlp": {
+    "rating_spearman": 0.317184815365247,
+    "theme_macro_auc": 0.7616261788761605,
+    "per_target_test": {
+     "rating": 0.317184815365247,
+     "crushing": 0.729549932510686,
+     "mate": 0.798934867668766,
+     "advantage": 0.7354234113877114,
+     "fork": 0.6907620760196286,
+     "kingsideAttack": 0.9308889504972976,
+     "sacrifice": 0.7013888125882907,
+     "advancedPawn": 0.9011091781051801,
+     "defensiveMove": 0.7357799689314038,
+     "pin": 0.7156619041237543,
+     "discoveredAttack": 0.6767626869288876
+    },
+    "chosen": {
+     "rating": "mlp|w=512|ep=10",
+     "crushing": "mlp|w=512|ep=8",
+     "mate": "mlp|w=512|ep=10",
+     "advantage": "mlp|w=512|ep=8",
+     "fork": "mlp|w=512|ep=9",
+     "kingsideAttack": "mlp|w=512|ep=10",
+     "sacrifice": "mlp|w=512|ep=9",
+     "advancedPawn": "mlp|w=512|ep=10",
+     "defensiveMove": "mlp|w=512|ep=8",
+     "pin": "mlp|w=512|ep=10",
+     "discoveredAttack": "mlp|w=512|ep=8"
+    },
+    "per_target_validation": {
+     "rating": 0.3090336242274786,
+     "crushing": 0.7373472022183287,
+     "mate": 0.8024048384630423,
+     "advantage": 0.7334581480145851,
+     "fork": 0.6937743363020108,
+     "kingsideAttack": 0.9307039498721137,
+     "sacrifice": 0.7353093897191516,
+     "advancedPawn": 0.8957686385298049,
+     "defensiveMove": 0.7182737810338439,
+     "pin": 0.7011015916070704,
+     "discoveredAttack": 0.7000390469981291
+    }
+   },
+   "best": {
+    "rating_spearman": 0.317184815365247,
+    "theme_macro_auc": 0.7616261788761605,
+    "per_target_test": {
+     "rating": 0.317184815365247,
+     "crushing": 0.729549932510686,
+     "mate": 0.798934867668766,
+     "advantage": 0.7354234113877114,
+     "fork": 0.6907620760196286,
+     "kingsideAttack": 0.9308889504972976,
+     "sacrifice": 0.7013888125882907,
+     "advancedPawn": 0.9011091781051801,
+     "defensiveMove": 0.7357799689314038,
+     "pin": 0.7156619041237543,
+     "discoveredAttack": 0.6767626869288876
+    },
+    "chosen": {
+     "rating": "mlp|w=512|ep=10",
+     "crushing": "mlp|w=512|ep=8",
+     "mate": "mlp|w=512|ep=10",
+     "advantage": "mlp|w=512|ep=8",
+     "fork": "mlp|w=512|ep=9",
+     "kingsideAttack": "mlp|w=512|ep=10",
+     "sacrifice": "mlp|w=512|ep=9",
+     "advancedPawn": "mlp|w=512|ep=10",
+     "defensiveMove": "mlp|w=512|ep=8",
+     "pin": "mlp|w=512|ep=10",
+     "discoveredAttack": "mlp|w=512|ep=8"
+    },
+    "per_target_validation": {
+     "rating": 0.3090336242274786,
+     "crushing": 0.7373472022183287,
+     "mate": 0.8024048384630423,
+     "advantage": 0.7334581480145851,
+     "fork": 0.6937743363020108,
+     "kingsideAttack": 0.9307039498721137,
+     "sacrifice": 0.7353093897191516,
+     "advancedPawn": 0.8957686385298049,
+     "defensiveMove": 0.7182737810338439,
+     "pin": 0.7011015916070704,
+     "discoveredAttack": 0.7000390469981291
+    }
+   }
+  }
+ },
+ "bootstrap": {
+  "resamples": 2000,
+  "seconds": 154.5,
+  "family_ci": {
+   "H": {
+    "rating_spearman": [
+     0.5059159481931432,
+     0.5354223004852419
+    ],
+    "theme_macro_auc": [
+     0.837942003509521,
+     0.8466159719765458
+    ]
+   },
+   "N": {
+    "rating_spearman": [
+     0.5321145614915007,
+     0.5596182339991974
+    ],
+    "theme_macro_auc": [
+     0.8428270028205772,
+     0.8510617468124101
+    ]
+   },
+   "Nplus": {
+    "rating_spearman": [
+     0.8133869394876438,
+     0.8268167361915776
+    ],
+    "theme_macro_auc": [
+     0.9403633718556518,
+     0.9448569067070238
+    ]
+   },
+   "board": {
+    "rating_spearman": [
+     0.3911534824876544,
+     0.42238292762096585
+    ],
+    "theme_macro_auc": [
+     0.7946346480681711,
+     0.8040552456267849
+    ]
+   },
+   "outputs": {
+    "rating_spearman": [
+     0.42966908346086136,
+     0.46077764287970663
+    ],
+    "theme_macro_auc": [
+     0.7888413777284499,
+     0.798811003207154
+    ]
+   },
+   "U": {
+    "rating_spearman": [
+     0.30122527512334774,
+     0.33358043125431724
+    ],
+    "theme_macro_auc": [
+     0.7568015137684432,
+     0.7667108451058365
+    ]
+   }
+  },
+  "differences": {
+   "H-N": {
+    "rating_spearman": {
+     "point": -0.025889894981731887,
+     "ci95": [
+      -0.03807863952278513,
+      -0.0132779182391055
+     ]
+    },
+    "theme_macro_auc": {
+     "point": -0.004913593139897254,
+     "ci95": [
+      -0.00840250796289738,
+      -0.001202172836525187
+     ]
+    },
+    "per_theme_auc": {
+     "crushing": {
+      "point": 0.002465261608238456,
+      "ci95": [
+       -0.004341329655748899,
+       0.00928011633895877
+      ]
+     },
+     "mate": {
+      "point": -0.005062685916775944,
+      "ci95": [
+       -0.009419036581653351,
+       -0.0005349856926611706
+      ]
+     },
+     "advantage": {
+      "point": -0.004884561204982374,
+      "ci95": [
+       -0.011311445117968739,
+       0.0015633898401481083
+      ]
+     },
+     "fork": {
+      "point": 0.002759362138822552,
+      "ci95": [
+       -0.007799012537194139,
+       0.013999082683366103
+      ]
+     },
+     "kingsideAttack": {
+      "point": -0.012666152340288783,
+      "ci95": [
+       -0.016467703669575097,
+       -0.008887185632801968
+      ]
+     },
+     "sacrifice": {
+      "point": -0.006789161827028711,
+      "ci95": [
+       -0.020491716772019754,
+       0.007069767894322377
+      ]
+     },
+     "advancedPawn": {
+      "point": -0.0008522038335679882,
+      "ci95": [
+       -0.006457781308357163,
+       0.004882749418410436
+      ]
+     },
+     "defensiveMove": {
+      "point": -0.01801115199084291,
+      "ci95": [
+       -0.03147257036177473,
+       -0.0047733001912852345
+      ]
+     },
+     "pin": {
+      "point": 0.007941319217444676,
+      "ci95": [
+       -0.007495197575174859,
+       0.023073772059570643
+      ]
+     },
+     "discoveredAttack": {
+      "point": -0.014035957249990627,
+      "ci95": [
+       -0.030023556129604063,
+       0.0016248643636031115
+      ]
+     }
+    }
+   },
+   "H-Nplus": {
+    "rating_spearman": {
+     "point": -0.2998929807749693,
+     "ci95": [
+      -0.31371160805155496,
+      -0.28575869503992374
+     ]
+    },
+    "theme_macro_auc": {
+     "point": -0.10045462264747229,
+     "ci95": [
+      -0.1044335082336273,
+      -0.09635397969053856
+     ]
+    },
+    "per_theme_auc": {
+     "crushing": {
+      "point": -0.09485549315754405,
+      "ci95": [
+       -0.10203257483031757,
+       -0.08728301339864379
+      ]
+     },
+     "mate": {
+      "point": -0.08179344783528375,
+      "ci95": [
+       -0.08687354182278997,
+       -0.07669767060941587
+      ]
+     },
+     "advantage": {
+      "point": -0.07366253925655264,
+      "ci95": [
+       -0.08061773306481813,
+       -0.06717237401315233
+      ]
+     },
+     "fork": {
+      "point": -0.14000617868744747,
+      "ci95": [
+       -0.15115308266415392,
+       -0.12896011414787592
+      ]
+     },
+     "kingsideAttack": {
+      "point": -0.03746570003765726,
+      "ci95": [
+       -0.04174656216179484,
+       -0.03353377367415764
+      ]
+     },
+     "sacrifice": {
+      "point": -0.18025967273583432,
+      "ci95": [
+       -0.19453156435471658,
+       -0.16600971287934582
+      ]
+     },
+     "advancedPawn": {
+      "point": -0.04880463172904015,
+      "ci95": [
+       -0.056630413649843565,
+       -0.041654747621139326
+      ]
+     },
+     "defensiveMove": {
+      "point": -0.1567211184694629,
+      "ci95": [
+       -0.17397391262962567,
+       -0.14014379042211073
+      ]
+     },
+     "pin": {
+      "point": -0.056126356188347826,
+      "ci95": [
+       -0.07134425943250397,
+       -0.040880861284093684
+      ]
+     },
+     "discoveredAttack": {
+      "point": -0.13485108837755455,
+      "ci95": [
+       -0.150439593579474,
+       -0.11938471153059853
+      ]
+     }
+    }
+   },
+   "H-board": {
+    "rating_spearman": {
+     "point": 0.11328895890141188,
+     "ci95": [
+      0.09944018015657131,
+      0.12734997102819312
+     ]
+    },
+    "theme_macro_auc": {
+     "point": 0.04277379660361158,
+     "ci95": [
+      0.03861279807206111,
+      0.04680111845352516
+     ]
+    },
+    "per_theme_auc": {
+     "crushing": {
+      "point": 0.0286025132759552,
+      "ci95": [
+       0.020899160444221826,
+       0.03583795161996966
+      ]
+     },
+     "mate": {
+      "point": 0.050536470508364406,
+      "ci95": [
+       0.04478910779643553,
+       0.05658182180099011
+      ]
+     },
+     "advantage": {
+      "point": 0.03757971996632192,
+      "ci95": [
+       0.030511437744073937,
+       0.044414332976777805
+      ]
+     },
+     "fork": {
+      "point": 0.05054984028310672,
+      "ci95": [
+       0.039416334352314064,
+       0.06143249799306404
+      ]
+     },
+     "kingsideAttack": {
+      "point": 0.007755391081871399,
+      "ci95": [
+       0.00357772503306725,
+       0.01189058271732422
+      ]
+     },
+     "sacrifice": {
+      "point": 0.07006131298069374,
+      "ci95": [
+       0.05612788142181009,
+       0.08471899912272478
+      ]
+     },
+     "advancedPawn": {
+      "point": 0.019503228050300025,
+      "ci95": [
+       0.013473277537606831,
+       0.0265317122067605
+      ]
+     },
+     "defensiveMove": {
+      "point": 0.011702199329572394,
+      "ci95": [
+       -0.002273840642158939,
+       0.025315619668538677
+      ]
+     },
+     "pin": {
+      "point": 0.06302761408643032,
+      "ci95": [
+       0.04778526280162828,
+       0.07779513286864687
+      ]
+     },
+     "discoveredAttack": {
+      "point": 0.08841967647349969,
+      "ci95": [
+       0.06885049649263517,
+       0.10711433271613538
+      ]
+     }
+    }
+   },
+   "H-outputs": {
+    "rating_spearman": {
+     "point": 0.07506128950083213,
+     "ci95": [
+      0.0620583509444691,
+      0.08825872210588585
+     ]
+    },
+    "theme_macro_auc": {
+     "point": 0.04831549754292541,
+     "ci95": [
+      0.04443492667958211,
+      0.05267899727999004
+     ]
+    },
+    "per_theme_auc": {
+     "crushing": {
+      "point": 0.04650137770843421,
+      "ci95": [
+       0.03898535183487557,
+       0.05409122987866396
+      ]
+     },
+     "mate": {
+      "point": 0.06477946022313497,
+      "ci95": [
+       0.058589040925558056,
+       0.07091545969885348
+      ]
+     },
+     "advantage": {
+      "point": 0.04253711859097853,
+      "ci95": [
+       0.03451445058257212,
+       0.049928862737313756
+      ]
+     },
+     "fork": {
+      "point": 0.06323453562107662,
+      "ci95": [
+       0.05185788025624788,
+       0.0748950390411385
+      ]
+     },
+     "kingsideAttack": {
+      "point": 0.06448894786682613,
+      "ci95": [
+       0.05686495539170902,
+       0.07266511286354087
+      ]
+     },
+     "sacrifice": {
+      "point": 0.03694921323183176,
+      "ci95": [
+       0.0230437925871665,
+       0.050939652267655074
+      ]
+     },
+     "advancedPawn": {
+      "point": 0.03703165381875628,
+      "ci95": [
+       0.028755287532551223,
+       0.04640980538699547
+      ]
+     },
+     "defensiveMove": {
+      "point": 0.02176992886926654,
+      "ci95": [
+       0.0062667280560886355,
+       0.0371618602788195
+      ]
+     },
+     "pin": {
+      "point": 0.059966965687597296,
+      "ci95": [
+       0.04367359708087191,
+       0.07595028048065951
+      ]
+     },
+     "discoveredAttack": {
+      "point": 0.04589577381135246,
+      "ci95": [
+       0.028524932104487425,
+       0.06379138552183938
+      ]
+     }
+    }
+   },
+   "H-U": {
+    "rating_spearman": {
+     "point": 0.20328199670951408,
+     "ci95": [
+      0.18671691161945625,
+      0.21935795011127426
+     ]
+    },
+    "theme_macro_auc": {
+     "point": 0.08053047322214513,
+     "ci95": [
+      0.0761013464883977,
+      0.08528261598584708
+     ]
+    },
+    "per_theme_auc": {
+     "crushing": {
+      "point": 0.062071005506718846,
+      "ci95": [
+       0.05373516514105187,
+       0.07056236749920637
+      ]
+     },
+     "mate": {
+      "point": 0.11827178462079713,
+      "ci95": [
+       0.11067405524575265,
+       0.12611385497239583
+      ]
+     },
+     "advantage": {
+      "point": 0.06789580685717145,
+      "ci95": [
+       0.05934966648337947,
+       0.07630582771087327
+      ]
+     },
+     "fork": {
+      "point": 0.10283190244544416,
+      "ci95": [
+       0.08875357957928615,
+       0.11609130564194364
+      ]
+     },
+     "kingsideAttack": {
+      "point": 0.02054640428406873,
+      "ci95": [
+       0.015449074339410021,
+       0.025942648947609927
+      ]
+     },
+     "sacrifice": {
+      "point": 0.10871664573850259,
+      "ci95": [
+       0.0930450351461232,
+       0.1233105715165493
+      ]
+     },
+     "advancedPawn": {
+      "point": 0.045942508647628166,
+      "ci95": [
+       0.038199856545077474,
+       0.0550090414571974
+      ]
+     },
+     "defensiveMove": {
+      "point": 0.07662536178562662,
+      "ci95": [
+       0.057683381632457835,
+       0.09491167442763487
+      ]
+     },
+     "pin": {
+      "point": 0.07974205256876699,
+      "ci95": [
+       0.06313636812529705,
+       0.09588630869418564
+      ]
+     },
+     "discoveredAttack": {
+      "point": 0.12266125976672504,
+      "ci95": [
+       0.09994756830018814,
+       0.14421242823972294
+      ]
+     }
+    }
+   }
+  }
+ },
+ "verdict": {
+  "gate": "FAIL",
+  "dR": {
+   "point": -0.025889894981731887,
+   "ci95": [
+    -0.03807863952278513,
+    -0.0132779182391055
+   ]
+  },
+  "dA": {
+   "point": -0.004913593139897254,
+   "ci95": [
+    -0.00840250796289738,
+    -0.001202172836525187
+   ]
+  },
+  "bar": "dR >= 0.05 and dA >= 0.05 and both 95% intervals exclude zero"
+ }
+}

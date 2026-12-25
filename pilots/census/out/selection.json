@@ -1,0 +1,300 @@
+{
+ "chosen": [
+  {
+   "id": "eliasalbouzidi/distilbert-nsfw-text-classifier",
+   "author": "eliasalbouzidi",
+   "downloads": 9741,
+   "n_labels": 2,
+   "stratum": "2",
+   "labels": [
+    "safe",
+    "nsfw"
+   ],
+   "datasets": [
+    "eliasalbouzidi/NSFW-Safe-Dataset"
+   ],
+   "problem_type": "single_label_classification",
+   "tags": [
+    "dataset:eliasalbouzidi/NSFW-Safe-Dataset"
+   ],
+   "rank": 1
+  },
+  {
+   "id": "rasbt/ai-text-detector-distilbert",
+   "author": "rasbt",
+   "downloads": 838,
+   "n_labels": 2,
+   "stratum": "2",
+   "labels": [
+    "HUMAN",
+    "AI"
+   ],
+   "datasets": [
+    "rasbt/human-vs-ai-50k"
+   ],
+   "problem_type": "single_label_classification",
+   "tags": [
+    "dataset:rasbt/human-vs-ai-50k"
+   ],
+   "rank": 5
+  },
+  {
+   "id": "ele-sage/distilbert-base-uncased-name-classifier",
+   "author": "ele-sage",
+   "downloads": 683,
+   "n_labels": 2,
+   "stratum": "2",
+   "labels": [
+    "PERSON",
+    "COMPANY"
+   ],
+   "datasets": [
+    "ele-sage/person-company-names-classification"
+   ],
+   "problem_type": "single_label_classification",
+   "tags": [
+    "dataset:ele-sage/person-company-names-classification"
+   ],
+   "rank": 7
+  },
+  {
+   "id": "cybersectony/phishing-email-detection-distilbert_v2.4.1",
+   "author": "cybersectony",
+   "downloads": 311203,
+   "n_labels": 4,
+   "stratum": "3-6",
+   "labels": [
+    "LABEL_0",
+    "LABEL_1",
+    "LABEL_2",
+    "LABEL_3"
+   ],
+   "datasets": [
+    "cybersectony/PhishingEmailDetectionv2.0"
+   ],
+   "problem_type": "single_label_classification",
+   "tags": [
+    "dataset:cybersectony/PhishingEmailDetectionv2.0"
+   ],
+   "rank": 0
+  },
+  {
+   "id": "tabularisai/robust-sentiment-analysis",
+   "author": "tabularisai",
+   "downloads": 697,
+   "n_labels": 5,
+   "stratum": "3-6",
+   "labels": [
+    "Very Negative",
+    "Negative",
+    "Neutral",
+    "Positive",
+    "Very Positive"
+   ],
+   "datasets": null,
+   "problem_type": null,
+   "tags": [],
+   "rank": 6
+  },
+  {
+   "id": "WealthFromAI/empire-content-distilbert",
+   "author": "WealthFromAI",
+   "downloads": 568,
+   "n_labels": 5,
+   "stratum": "3-6",
+   "labels": [
+    "AI",
+    "SmartHome",
+    "Spiritual",
+    "Reviews",
+    "Lifestyle"
+   ],
+   "datasets": null,
+   "problem_type": "single_label_classification",
+   "tags": [],
+   "rank": 8
+  },
+  {
+   "id": "Vrandan/Comment-Moderation",
+   "author": "Vrandan",
+   "downloads": 1352,
+   "n_labels": 9,
+   "stratum": "7-30",
+   "labels": [
+    "S",
+    "H",
+    "V",
+    "HR",
+    "SH",
+    "S3",
+    "H2",
+    "V2",
+    "OK"
+   ],
+   "datasets": null,
+   "problem_type": "multi_label_classification",
+   "tags": [],
+   "rank": 2
+  },
+  {
+   "id": "Xtiphyn/News-classification",
+   "author": "Xtiphyn",
+   "downloads": 222,
+   "n_labels": 30,
+   "stratum": "7-30",
+   "labels": [
+    "LABEL_0",
+    "LABEL_1",
+    "LABEL_2",
+    "LABEL_3",
+    "LABEL_4",
+    "LABEL_5",
+    "LABEL_6",
+    "LABEL_7",
+    "LABEL_8",
+    "LABEL_9",
+    "LABEL_10",
+    "LABEL_11"
+   ],
+   "datasets": null,
+   "problem_type": "single_label_classification",
+   "tags": [],
+   "rank": 16
+  },
+  {
+   "id": "Hemg/EMOTION-AI-distilbert",
+   "author": "Hemg",
+   "downloads": 220,
+   "n_labels": 28,
+   "stratum": "7-30",
+   "labels": [
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust"
+   ],
+   "datasets": null,
+   "problem_type": "single_label_classification",
+   "tags": [],
+   "rank": 19
+  },
+  {
+   "id": "Sana9/distilbert-vuln2cwe-flat",
+   "author": "Sana9",
+   "downloads": 1309,
+   "n_labels": 713,
+   "stratum": ">30",
+   "labels": [
+    "CWE-300",
+    "CWE-833",
+    "CWE-676",
+    "CWE-1385",
+    "CWE-284",
+    "CWE-119",
+    "CWE-312",
+    "CWE-1282",
+    "CWE-406",
+    "CWE-403",
+    "CWE-230",
+    "CWE-425"
+   ],
+   "datasets": null,
+   "problem_type": "multi_label_classification",
+   "tags": [],
+   "rank": 3
+  },
+  {
+   "id": "optimum/distilbert-base-uncased-finetuned-banking77",
+   "author": "optimum",
+   "downloads": 347,
+   "n_labels": 77,
+   "stratum": ">30",
+   "labels": [
+    "activate_my_card",
+    "age_limit",
+    "apple_pay_or_google_pay",
+    "atm_support",
+    "automatic_top_up",
+    "balance_not_updated_after_bank_transfer",
+    "balance_not_updated_after_cheque_or_cash_deposit",
+    "beneficiary_not_allowed",
+    "cancel_transfer",
+    "card_about_to_expire",
+    "card_acceptance",
+    "card_arrival"
+   ],
+   "datasets": [
+    "banking77"
+   ],
+   "problem_type": "single_label_classification",
+   "tags": [
+    "dataset:banking77"
+   ],
+   "rank": 13
+  },
+  {
+   "id": "mulliken/cwe-predictor",
+   "author": "mulliken",
+   "downloads": 193,
+   "n_labels": 232,
+   "stratum": ">30",
+   "labels": [
+    "CWE-1",
+    "CWE-1021",
+    "CWE-113",
+    "CWE-116",
+    "CWE-117",
+    "CWE-118",
+    "CWE-1187",
+    "CWE-1188",
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122"
+   ],
+   "datasets": [
+    "zefang-liu/cve-and-cwe-mapping-dataset"
+   ],
+   "problem_type": "single_label_classification",
+   "tags": [
+    "dataset:zefang-liu/cve-and-cwe-mapping-dataset"
+   ],
+   "rank": 68
+  }
+ ],
+ "skipped": [
+  [
+   "Hooshaai/svd-linear-attention-distilbert-agnews-full-svd-llm-v2",
+   "no safetensors"
+  ],
+  [
+   "Vishnou/distilbert_base_SST2",
+   "arch mismatch"
+  ],
+  [
+   "pakornor/test_trainer",
+   "arch mismatch"
+  ],
+  [
+   "PranavY2k/my_distilbert_model",
+   "no safetensors"
+  ],
+  [
+   "Mbabazi/results_distilbert-base-uncased",
+   "no safetensors"
+  ],
+  [
+   "imalexianne/test_trainer",
+   "no safetensors"
+  ]
+ ],
+ "n_listed": 400
+}

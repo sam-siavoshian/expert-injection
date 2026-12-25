@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 10218.03it/s]
+ele-sage/distilbert-base-uncased-name-classifier K 2 load_s 3.5 total_s 122.5
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 45989.21it/s]
+Vrandan/Comment-Moderation K 9 load_s 2.4 total_s 131.0
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 25846.28it/s]
+optimum/distilbert-base-uncased-finetuned-banking77 K 77 load_s 2.6 total_s 173.1
+chunk done

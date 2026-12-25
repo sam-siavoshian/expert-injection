@@ -1,0 +1,12 @@
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+instances 62
+write       beta  48.0 | first push as requested 0.645 | as originally planned 0.274 | solved 0.871 | requested AND solved 0.581 | n=62 | 58s
+write       beta  64.0 | first push as requested 0.645 | as originally planned 0.274 | solved 0.855 | requested AND solved 0.565 | n=62 | 67s
+write       beta  96.0 | first push as requested 0.758 | as originally planned 0.194 | solved 0.903 | requested AND solved 0.694 | n=62 | 77s
+rand        beta  32.0 | first push as requested 0.242 | as originally planned 0.742 | solved 0.919 | requested AND solved 0.194 | n=62 | 92s
+rand        beta  64.0 | first push as requested 0.290 | as originally planned 0.645 | solved 0.887 | requested AND solved 0.242 | n=62 | 104s

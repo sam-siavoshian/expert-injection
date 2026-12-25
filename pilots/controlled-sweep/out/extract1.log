@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 10743.24it/s]
+rasbt/ai-text-detector-distilbert K 2 load_s 3.4 total_s 150.7
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 37940.99it/s]
+WealthFromAI/empire-content-distilbert K 5 load_s 2.7 total_s 155.5
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 2313.15it/s]
+Sana9/distilbert-vuln2cwe-flat K 713 load_s 2.6 total_s 176.9
+chunk done

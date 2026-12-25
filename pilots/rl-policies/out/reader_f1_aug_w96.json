@@ -1,0 +1,1 @@
+{"name": "f1_aug_w96", "frames": 1, "aug": 1, "width": 96, "depth": 8, "budget": 520.0, "seed": 3, "epochs": 2, "seen": 140737, "train_states": 107201, "val_acc": 0.8952069878578186, "val_far": 0.8411615490913391, "test_acc": 0.8986948808920425, "test_far": 0.8419069741091156, "test_far16": 0.855782441843938, "seconds": 565.081757068634}

@@ -1,0 +1,146 @@
+{
+ "H-N_mlp": {
+  "rating": {
+   "point": 0.0154,
+   "ci95": [
+    0.0037,
+    0.027
+   ]
+  },
+  "themes": {
+   "point": 0.0244,
+   "ci95": [
+    0.0208,
+    0.0283
+   ]
+  }
+ },
+ "H-N_linear": {
+  "rating": {
+   "point": 0.028,
+   "ci95": [
+    0.0153,
+    0.0409
+   ]
+  },
+  "themes": {
+   "point": 0.0265,
+   "ci95": [
+    0.023,
+    0.0304
+   ]
+  }
+ },
+ "H-N_trees": {
+  "rating": {
+   "point": -0.0259,
+   "ci95": [
+    -0.0381,
+    -0.0133
+   ]
+  },
+  "themes": {
+   "point": -0.0049,
+   "ci95": [
+    -0.0084,
+    -0.0012
+   ]
+  }
+ },
+ "H_linear-N_linear": {
+  "rating": {
+   "point": -0.0094,
+   "ci95": [
+    -0.0217,
+    0.0024
+   ]
+  },
+  "themes": {
+   "point": 0.017,
+   "ci95": [
+    0.0142,
+    0.0201
+   ]
+  }
+ },
+ "chosen_readers": {
+  "H": {
+   "rating": "mlp|w=1024|ep=9",
+   "crushing": "mlp|w=1024|ep=9",
+   "mate": "mlp|w=1024|ep=9",
+   "advantage": "mlp|w=1024|ep=7",
+   "fork": "mlp|w=1024|ep=10",
+   "kingsideAttack": "mlp|w=1024|ep=10",
+   "sacrifice": "mlp|w=1024|ep=7",
+   "advancedPawn": "linear|l2=0.1",
+   "defensiveMove": "mlp|w=512|ep=5",
+   "pin": "mlp|w=1024|ep=9",
+   "discoveredAttack": "mlp|w=1024|ep=8"
+  },
+  "N": {
+   "rating": "trees|n=150",
+   "crushing": "trees|n=150",
+   "mate": "trees|n=275",
+   "advantage": "trees|n=125",
+   "fork": "trees|n=300",
+   "kingsideAttack": "trees|n=225",
+   "sacrifice": "trees|n=75",
+   "advancedPawn": "trees|n=75",
+   "defensiveMove": "trees|n=50",
+   "pin": "trees|n=125",
+   "discoveredAttack": "trees|n=300"
+  },
+  "Nplus": {
+   "rating": "trees|n=275",
+   "crushing": "trees|n=100",
+   "mate": "linear|l2=0.01",
+   "advantage": "trees|n=50",
+   "fork": "trees|n=150",
+   "kingsideAttack": "trees|n=300",
+   "sacrifice": "trees|n=300",
+   "advancedPawn": "trees|n=150",
+   "defensiveMove": "trees|n=50",
+   "pin": "trees|n=100",
+   "discoveredAttack": "trees|n=175"
+  },
+  "board": {
+   "rating": "mlp|w=1024|ep=8",
+   "crushing": "mlp|w=1024|ep=8",
+   "mate": "mlp|w=1024|ep=10",
+   "advantage": "mlp|w=1024|ep=8",
+   "fork": "mlp|w=1024|ep=8",
+   "kingsideAttack": "mlp|w=1024|ep=10",
+   "sacrifice": "mlp|w=1024|ep=7",
+   "advancedPawn": "mlp|w=1024|ep=10",
+   "defensiveMove": "mlp|w=1024|ep=8",
+   "pin": "mlp|w=1024|ep=8",
+   "discoveredAttack": "mlp|w=1024|ep=9"
+  },
+  "outputs": {
+   "rating": "mlp|w=512|ep=6",
+   "crushing": "mlp|w=512|ep=4",
+   "mate": "mlp|w=512|ep=10",
+   "advantage": "mlp|w=512|ep=3",
+   "fork": "mlp|w=512|ep=5",
+   "kingsideAttack": "linear|l2=0.01",
+   "sacrifice": "linear|l2=0.1",
+   "advancedPawn": "linear|l2=0.1",
+   "defensiveMove": "mlp|w=512|ep=3",
+   "pin": "linear|l2=0.1",
+   "discoveredAttack": "mlp|w=512|ep=5"
+  },
+  "U": {
+   "rating": "mlp|w=512|ep=10",
+   "crushing": "mlp|w=512|ep=8",
+   "mate": "mlp|w=512|ep=10",
+   "advantage": "mlp|w=512|ep=8",
+   "fork": "mlp|w=512|ep=9",
+   "kingsideAttack": "mlp|w=512|ep=10",
+   "sacrifice": "mlp|w=512|ep=9",
+   "advancedPawn": "mlp|w=512|ep=10",
+   "defensiveMove": "mlp|w=512|ep=8",
+   "pin": "mlp|w=512|ep=10",
+   "discoveredAttack": "mlp|w=512|ep=8"
+  }
+ }
+}

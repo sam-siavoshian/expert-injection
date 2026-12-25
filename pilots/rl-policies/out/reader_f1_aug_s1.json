@@ -1,0 +1,1 @@
+{"name": "f1_aug_s1", "frames": 1, "aug": 1, "width": 64, "depth": 8, "budget": 520.0, "seed": 1, "epochs": 3, "seen": 274818, "train_states": 107201, "val_acc": 0.9077798128128052, "val_far": 0.8551782369613647, "test_acc": 0.9123268288562257, "test_far": 0.8615659169452156, "test_far16": 0.869237693656133, "seconds": 540.11727643013}

@@ -1,0 +1,16 @@
+Hemg__EMOTION-AI-distilbert emotion K 28 logits 0.727 {'logits_mlp': 0.698, 'overlap_raw': 0.426, 'overlap_std': 0.359, 'var_in_head': 0.662, 'kernelW': 0.682, 'rowW': 0.712}
+Hemg__EMOTION-AI-distilbert irony K 28 logits 0.655 {'logits_mlp': 0.624, 'overlap_raw': 0.415, 'overlap_std': 0.35, 'var_in_head': 0.657, 'kernelW': 0.666, 'rowW': 0.668}
+Hemg__EMOTION-AI-distilbert offensive K 28 logits 0.751 {'logits_mlp': 0.718, 'overlap_raw': 0.414, 'overlap_std': 0.341, 'var_in_head': 0.651, 'kernelW': 0.76, 'rowW': 0.748}
+Hemg__EMOTION-AI-distilbert agnews K 28 logits 0.570 {'logits_mlp': 0.592, 'overlap_raw': 0.358, 'overlap_std': 0.31, 'var_in_head': 0.568, 'kernelW': 0.748, 'rowW': 0.59}
+Hemg__EMOTION-AI-distilbert length K 28 logits 0.445 {'logits_mlp': 0.432, 'overlap_raw': 0.426, 'overlap_std': 0.359, 'var_in_head': 0.662, 'kernelW': 0.586, 'rowW': 0.452}
+Xtiphyn__News-classification emotion K 30 logits 0.559 {'logits_mlp': 0.504, 'overlap_raw': 0.572, 'overlap_std': 0.546, 'var_in_head': 0.624, 'kernelW': 0.542, 'rowW': 0.54}
+Xtiphyn__News-classification irony K 30 logits 0.581 {'logits_mlp': 0.542, 'overlap_raw': 0.59, 'overlap_std': 0.566, 'var_in_head': 0.627, 'kernelW': 0.572, 'rowW': 0.592}
+Xtiphyn__News-classification offensive K 30 logits 0.674 {'logits_mlp': 0.676, 'overlap_raw': 0.563, 'overlap_std': 0.527, 'var_in_head': 0.629, 'kernelW': 0.686, 'rowW': 0.666}
+Xtiphyn__News-classification agnews K 30 logits 0.861 {'logits_mlp': 0.838, 'overlap_raw': 0.576, 'overlap_std': 0.49, 'var_in_head': 0.679, 'kernelW': 0.862, 'rowW': 0.842}
+Xtiphyn__News-classification length K 30 logits 0.597 {'logits_mlp': 0.62, 'overlap_raw': 0.572, 'overlap_std': 0.546, 'var_in_head': 0.624, 'kernelW': 0.66, 'rowW': 0.604}
+mulliken__cwe-predictor emotion K 232 logits 0.606 {'logits_mlp': 0.538, 'overlap_raw': 0.353, 'overlap_std': 0.316, 'var_in_head': 0.637, 'kernelW': 0.642, 'rowW': 0.614}
+mulliken__cwe-predictor irony K 232 logits 0.594 {'logits_mlp': 0.596, 'overlap_raw': 0.357, 'overlap_std': 0.325, 'var_in_head': 0.658, 'kernelW': 0.618, 'rowW': 0.594}
+mulliken__cwe-predictor offensive K 232 logits 0.721 {'logits_mlp': 0.69, 'overlap_raw': 0.354, 'overlap_std': 0.318, 'var_in_head': 0.643, 'kernelW': 0.69, 'rowW': 0.716}
+mulliken__cwe-predictor agnews K 232 logits 0.771 {'logits_mlp': 0.712, 'overlap_raw': 0.353, 'overlap_std': 0.311, 'var_in_head': 0.653, 'kernelW': 0.81, 'rowW': 0.786}
+mulliken__cwe-predictor length K 232 logits 0.543 {'logits_mlp': 0.516, 'overlap_raw': 0.353, 'overlap_std': 0.316, 'var_in_head': 0.637, 'kernelW': 0.57, 'rowW': 0.56}
+chunk done

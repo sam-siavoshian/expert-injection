@@ -1,0 +1,6 @@
+/home/user/expert-injection/pilots/rl-policies/scripts/reader.py:54: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"{name} epoch {ep} seen {seen} loss {float(loss):.3f} {time.time()-t0:.0f}s", flush=True)
+f1_aug_w96 epoch 1 seen 107201 loss 0.237 397s
+f1_aug_w96 epoch 2 seen 140737 loss 0.269 520s
+{"name": "f1_aug_w96", "frames": 1, "aug": 1, "width": 96, "depth": 8, "budget": 520.0, "seed": 3, "epochs": 2, "seen": 140737, "train_states": 107201, "val_acc": 0.8952069878578186, "val_far": 0.8411615490913391, "test_acc": 0.8986948808920425, "test_far": 0.8419069741091156, "test_far16": 0.855782441843938, "seconds": 565.081757068634}

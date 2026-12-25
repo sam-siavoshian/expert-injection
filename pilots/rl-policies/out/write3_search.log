@@ -1,0 +1,2 @@
+instances 144 search found prefix 144 | mean prefix length 8.5 (seed B's own prefix: 20.8) | 0s
+{"cond": "search_prefix", "n": 144, "found": 1.0, "requested": 1.0, "solved": 0.5138888888888888, "req_and_solved": 0.5138888888888888, "ci": [0.4375, 0.5972222222222222], "sec": 39.247188091278076}

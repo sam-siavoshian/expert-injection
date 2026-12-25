@@ -1,0 +1,6 @@
+Hemg__EMOTION-AI-distilbert emotion K 28 {'hidden': 0.735, 'T_raw': 0.723, 'T_std': 0.727, 'T_raw_pool': 0.742, 'sketch_white': 0.376} 3s
+Hemg__EMOTION-AI-distilbert irony K 28 {'hidden': 0.681, 'T_raw': 0.674, 'T_std': 0.663, 'T_raw_pool': 0.671, 'sketch_white': 0.521} 5s
+Hemg__EMOTION-AI-distilbert offensive K 28 {'hidden': 0.759, 'T_raw': 0.749, 'T_std': 0.744, 'T_raw_pool': 0.745, 'sketch_white': 0.634} 7s
+Hemg__EMOTION-AI-distilbert agnews K 28 {'hidden': 0.723, 'T_raw': 0.666, 'T_std': 0.643, 'T_raw_pool': 0.603, 'sketch_white': 0.281} 9s
+Hemg__EMOTION-AI-distilbert length K 28 {'hidden': 0.539, 'T_raw': 0.455, 'T_std': 0.443, 'T_raw_pool': 0.459, 'sketch_white': 0.369} 11s
+chunk done

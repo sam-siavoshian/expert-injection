@@ -1,0 +1,1 @@
+T60 384x30: 32.1 positions/s on 2 threads -> 60000 positions = 31.2 min (rule: run only if <= 10 min); hidden a dims 24576

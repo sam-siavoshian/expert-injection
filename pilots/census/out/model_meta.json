@@ -1,0 +1,98 @@
+{
+ "eliasalbouzidi/distilbert-nsfw-text-classifier": {
+  "embed_corr": 0.9999410510063171,
+  "drift_all": 0.015004602448449096,
+  "drift_transformer": 0.01939955761727457,
+  "n_labels": 2,
+  "secs": 32.701416969299316,
+  "dl_secs": 2.6331772804260254
+ },
+ "rasbt/ai-text-detector-distilbert": {
+  "embed_corr": 0.9995028972625732,
+  "drift_all": 0.038844593894004534,
+  "drift_transformer": 0.04881648593286801,
+  "n_labels": 2,
+  "secs": 31.87870144844055,
+  "dl_secs": 2.693754196166992
+ },
+ "ele-sage/distilbert-base-uncased-name-classifier": {
+  "embed_corr": 0.9980123043060303,
+  "drift_all": 0.05418757935524271,
+  "drift_transformer": 0.058284965091607285,
+  "n_labels": 2,
+  "secs": 32.542935609817505,
+  "dl_secs": 3.077320098876953
+ },
+ "cybersectony/phishing-email-detection-distilbert_v2.4.1": {
+  "embed_corr": 0.9997605085372925,
+  "drift_all": 0.030772183293361757,
+  "drift_transformer": 0.03939874759799549,
+  "n_labels": 4,
+  "secs": 33.8218207359314,
+  "dl_secs": 3.152961254119873
+ },
+ "tabularisai/robust-sentiment-analysis": {
+  "embed_corr": 0.999886691570282,
+  "drift_all": 0.017324697788137753,
+  "drift_transformer": 0.0214574772305935,
+  "n_labels": 5,
+  "secs": 32.60302233695984,
+  "dl_secs": 2.4142282009124756
+ },
+ "WealthFromAI/empire-content-distilbert": {
+  "embed_corr": 0.9999963641166687,
+  "drift_all": 0.00890537942086145,
+  "drift_transformer": 0.012453941576572806,
+  "n_labels": 5,
+  "secs": 45.28715443611145,
+  "dl_secs": 2.852174758911133
+ },
+ "Vrandan/Comment-Moderation": {
+  "embed_corr": 1.0,
+  "drift_all": 0.009518202359550426,
+  "drift_transformer": 0.013471103849927602,
+  "n_labels": 9,
+  "secs": 48.79051423072815,
+  "dl_secs": 2.4995155334472656
+ },
+ "Xtiphyn/News-classification": {
+  "embed_corr": 0.997332751750946,
+  "drift_all": 0.07847377135331464,
+  "drift_transformer": 0.09496429408687677,
+  "n_labels": 30,
+  "secs": 47.54311776161194,
+  "dl_secs": 2.799656867980957
+ },
+ "Hemg/EMOTION-AI-distilbert": {
+  "embed_corr": 0.9999332427978516,
+  "drift_all": 0.017701915590230752,
+  "drift_transformer": 0.023377301757896644,
+  "n_labels": 28,
+  "secs": 47.50199604034424,
+  "dl_secs": 2.588639974594116
+ },
+ "Sana9/distilbert-vuln2cwe-flat": {
+  "embed_corr": 1.0,
+  "drift_all": 0.03370836442464623,
+  "drift_transformer": 0.047707420017183,
+  "n_labels": 713,
+  "secs": 47.369388580322266,
+  "dl_secs": 2.7874109745025635
+ },
+ "optimum/distilbert-base-uncased-finetuned-banking77": {
+  "embed_corr": 0.9999555349349976,
+  "drift_all": 0.03329184493930867,
+  "drift_transformer": 0.04652450738841243,
+  "n_labels": 77,
+  "secs": 38.58486270904541,
+  "dl_secs": 2.4865522384643555
+ },
+ "mulliken/cwe-predictor": {
+  "embed_corr": 0.9998759627342224,
+  "drift_all": 0.027438130838816077,
+  "drift_transformer": 0.0367539041007548,
+  "n_labels": 232,
+  "secs": 34.517361879348755,
+  "dl_secs": 2.757704496383667
+ }
+}

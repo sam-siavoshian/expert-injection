@@ -1,0 +1,52 @@
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 3345.25it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert/distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+02:17:30 base 30.78792691230774
+02:18:02 random 31.824506282806396
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 3962.53it/s]
+02:18:35 eliasalbouzidi/distilbert-nsfw-text-classifier {'embed_corr': 0.9999410510063171, 'drift_all': 0.015004602448449096, 'drift_transformer': 0.01939955761727457, 'n_labels': 2, 'secs': 32.701416969299316, 'dl_secs': 2.6331772804260254}
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 4278.43it/s]
+02:19:07 rasbt/ai-text-detector-distilbert {'embed_corr': 0.9995028972625732, 'drift_all': 0.038844593894004534, 'drift_transformer': 0.04881648593286801, 'n_labels': 2, 'secs': 31.87870144844055, 'dl_secs': 2.693754196166992}
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 4075.64it/s]
+02:19:39 ele-sage/distilbert-base-uncased-name-classifier {'embed_corr': 0.9980123043060303, 'drift_all': 0.05418757935524271, 'drift_transformer': 0.058284965091607285, 'n_labels': 2, 'secs': 32.542935609817505, 'dl_secs': 3.077320098876953}
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 267.84 MB. The target location /root/.cache/huggingface/hub/models--cybersectony--phishing-email-detection-distilbert_v2.4.1/blobs only has 105.32 MB free disk space.
+  warnings.warn(
+02:19:42 FAIL cybersectony/phishing-email-detection-distilbert_v2.4.1 RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 267.84 MB. The target location /home/user/expert-injection/pilots/census/hf_tmp/models--tabularisai--robust-sentiment-analysis/blobs only has 105.30 MB free disk space.
+  warnings.warn(
+02:19:44 FAIL tabularisai/robust-sentiment-analysis RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 267.84 MB. The target location /home/user/expert-injection/pilots/census/hf_tmp/models--WealthFromAI--empire-content-distilbert/blobs only has 105.29 MB free disk space.
+  warnings.warn(
+02:19:46 FAIL WealthFromAI/empire-content-distilbert RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 267.85 MB. The target location /home/user/expert-injection/pilots/census/hf_tmp/models--Vrandan--Comment-Moderation/blobs only has 105.28 MB free disk space.
+  warnings.warn(
+02:19:48 FAIL Vrandan/Comment-Moderation RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 267.92 MB. The target location /home/user/expert-injection/pilots/census/hf_tmp/models--Xtiphyn--News-classification/blobs only has 105.26 MB free disk space.
+  warnings.warn(
+02:19:50 FAIL Xtiphyn/News-classification RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 267.91 MB. The target location /home/user/expert-injection/pilots/census/hf_tmp/models--Hemg--EMOTION-AI-distilbert/blobs only has 105.24 MB free disk space.
+  warnings.warn(
+02:19:52 FAIL Hemg/EMOTION-AI-distilbert RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+/home/user/expert-injection/.venv/lib/python3.13/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 270.02 MB. The target location /home/user/expert-injection/pilots/census/hf_tmp/models--Sana9--distilbert-vuln2cwe-flat/blobs only has 105.23 MB free disk space.
+  warnings.warn(
+02:19:54 FAIL Sana9/distilbert-vuln2cwe-flat RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 3824.91it/s]
+02:20:33 optimum/distilbert-base-uncased-finetuned-banking77 {'embed_corr': 0.9999555349349976, 'drift_all': 0.03329184493930867, 'drift_transformer': 0.04652450738841243, 'n_labels': 77, 'secs': 38.58486270904541, 'dl_secs': 2.4865522384643555}
+Invalid model-index. Not loading eval results into CardData.
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 3890.92it/s]
+02:21:07 mulliken/cwe-predictor {'embed_corr': 0.9998759627342224, 'drift_all': 0.027438130838816077, 'drift_transformer': 0.0367539041007548, 'n_labels': 232, 'secs': 34.517361879348755, 'dl_secs': 2.757704496383667}
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2249.65it/s]
+02:21:17 minilm 9.59540605545044
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3764.08it/s]
+02:24:27 qwen 190.37482380867004
+02:24:27 DONE

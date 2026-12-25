@@ -1,0 +1,3 @@
+A_model medium_valid_000.txt[600:1000] solved 0.745 steps 25632 time 96s
+B_gobfm3wm_model medium_valid_000.txt[600:1000] solved 0.728 steps 25784 time 94s
+B_gobfm3wm_model medium_valid_001.txt[0:1000] solved 0.756 steps 64038 time 205s

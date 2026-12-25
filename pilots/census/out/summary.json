@@ -1,0 +1,991 @@
+{
+ "shared": {
+  "emotion": {
+   "majority": 40.440000000000005,
+   "wordcount": 40.12,
+   "tfidf": 60.68,
+   "random": 45.72,
+   "base": 69.08,
+   "base/cls6": 68.83999999999999,
+   "base/mean6": 68.24,
+   "minilm": 68.88,
+   "qwen15": 67.84
+  },
+  "irony": {
+   "majority": 56.76,
+   "wordcount": 54.84,
+   "tfidf": 69.08,
+   "random": 59.55999999999999,
+   "base": 66.75999999999999,
+   "base/cls6": 66.75999999999999,
+   "base/mean6": 67.12,
+   "minilm": 67.52,
+   "qwen15": 72.08
+  },
+  "offensive": {
+   "majority": 67.47999999999999,
+   "wordcount": 67.36,
+   "tfidf": 70.28,
+   "random": 67.67999999999999,
+   "base": 74.83999999999999,
+   "base/cls6": 74.64,
+   "base/mean6": 75.44,
+   "minilm": 72.76,
+   "qwen15": 75.67999999999999
+  },
+  "agnews": {
+   "majority": 24.0,
+   "wordcount": 36.08,
+   "tfidf": 82.6,
+   "random": 55.44,
+   "base": 85.03999999999999,
+   "base/cls6": 84.52,
+   "base/mean6": 85.35999999999999,
+   "minilm": 84.55999999999999,
+   "qwen15": 86.76
+  },
+  "length": {
+   "majority": 38.35999999999999,
+   "wordcount": 100.0,
+   "tfidf": 60.68,
+   "random": 80.47999999999999,
+   "base": 74.4,
+   "base/cls6": 69.16,
+   "base/mean6": 75.92000000000002,
+   "minilm": 60.919999999999995,
+   "qwen15": 84.52
+  }
+ },
+ "table": {
+  "eliasalbouzidi/distilbert-nsfw-text-classifier|emotion": {
+   "logits": 44.2,
+   "hidden": 68.76,
+   "hidden_sym": 68.76,
+   "feed": 65.32,
+   "cls6": 68.11999999999999,
+   "mean6": 69.52000000000001
+  },
+  "eliasalbouzidi/distilbert-nsfw-text-classifier|irony": {
+   "logits": 56.120000000000005,
+   "hidden": 65.52,
+   "hidden_sym": 66.28,
+   "feed": 64.52,
+   "cls6": 65.96,
+   "mean6": 64.72
+  },
+  "eliasalbouzidi/distilbert-nsfw-text-classifier|offensive": {
+   "logits": 78.16000000000001,
+   "hidden": 79.2,
+   "hidden_sym": 79.2,
+   "feed": 79.16000000000001,
+   "cls6": 79.03999999999999,
+   "mean6": 80.4
+  },
+  "eliasalbouzidi/distilbert-nsfw-text-classifier|agnews": {
+   "logits": 31.8,
+   "hidden": 85.2,
+   "hidden_sym": 85.2,
+   "feed": 80.20000000000002,
+   "cls6": 82.04,
+   "mean6": 85.2
+  },
+  "eliasalbouzidi/distilbert-nsfw-text-classifier|length": {
+   "logits": 37.08,
+   "hidden": 67.2,
+   "hidden_sym": 67.2,
+   "feed": 55.39999999999999,
+   "cls6": 60.75999999999999,
+   "mean6": 67.2
+  },
+  "rasbt/ai-text-detector-distilbert|emotion": {
+   "logits": 40.36000000000001,
+   "hidden": 57.55999999999999,
+   "hidden_sym": 59.63999999999999,
+   "feed": 50.88,
+   "cls6": 50.63999999999999,
+   "mean6": 59.63999999999999
+  },
+  "rasbt/ai-text-detector-distilbert|irony": {
+   "logits": 56.720000000000006,
+   "hidden": 65.0,
+   "hidden_sym": 65.4,
+   "feed": 63.28,
+   "cls6": 65.08,
+   "mean6": 65.60000000000001
+  },
+  "rasbt/ai-text-detector-distilbert|offensive": {
+   "logits": 67.24,
+   "hidden": 71.96000000000001,
+   "hidden_sym": 73.08,
+   "feed": 67.0,
+   "cls6": 66.56,
+   "mean6": 73.08
+  },
+  "rasbt/ai-text-detector-distilbert|agnews": {
+   "logits": 23.759999999999998,
+   "hidden": 76.56,
+   "hidden_sym": 76.56,
+   "feed": 48.8,
+   "cls6": 59.72,
+   "mean6": 76.56
+  },
+  "rasbt/ai-text-detector-distilbert|length": {
+   "logits": 49.32,
+   "hidden": 74.07999999999998,
+   "hidden_sym": 74.07999999999998,
+   "feed": 66.04,
+   "cls6": 70.32000000000001,
+   "mean6": 73.88
+  },
+  "ele-sage/distilbert-base-uncased-name-classifier|emotion": {
+   "logits": 39.959999999999994,
+   "hidden": 60.4,
+   "hidden_sym": 60.4,
+   "feed": 57.04,
+   "cls6": 60.12,
+   "mean6": 62.040000000000006
+  },
+  "ele-sage/distilbert-base-uncased-name-classifier|irony": {
+   "logits": 56.83999999999999,
+   "hidden": 63.2,
+   "hidden_sym": 64.36,
+   "feed": 62.0,
+   "cls6": 64.60000000000001,
+   "mean6": 63.67999999999999
+  },
+  "ele-sage/distilbert-base-uncased-name-classifier|offensive": {
+   "logits": 67.47999999999999,
+   "hidden": 71.71999999999998,
+   "hidden_sym": 71.71999999999998,
+   "feed": 69.91999999999999,
+   "cls6": 71.32,
+   "mean6": 72.32000000000001
+  },
+  "ele-sage/distilbert-base-uncased-name-classifier|agnews": {
+   "logits": 35.88,
+   "hidden": 77.04,
+   "hidden_sym": 77.04,
+   "feed": 74.6,
+   "cls6": 77.00000000000001,
+   "mean6": 77.64
+  },
+  "ele-sage/distilbert-base-uncased-name-classifier|length": {
+   "logits": 39.32000000000001,
+   "hidden": 69.24,
+   "hidden_sym": 69.24,
+   "feed": 63.0,
+   "cls6": 67.32000000000001,
+   "mean6": 69.24
+  },
+  "cybersectony/phishing-email-detection-distilbert_v2.4.1|emotion": {
+   "logits": 38.6,
+   "hidden": 63.36000000000001,
+   "hidden_sym": 63.36000000000001,
+   "feed": 51.080000000000005,
+   "cls6": 58.08,
+   "mean6": 63.36000000000001
+  },
+  "cybersectony/phishing-email-detection-distilbert_v2.4.1|irony": {
+   "logits": 57.64,
+   "hidden": 59.36,
+   "hidden_sym": 60.35999999999999,
+   "feed": 56.32,
+   "cls6": 59.56,
+   "mean6": 61.239999999999995
+  },
+  "cybersectony/phishing-email-detection-distilbert_v2.4.1|offensive": {
+   "logits": 67.52,
+   "hidden": 73.64,
+   "hidden_sym": 73.64,
+   "feed": 68.63999999999999,
+   "cls6": 71.48,
+   "mean6": 73.56
+  },
+  "cybersectony/phishing-email-detection-distilbert_v2.4.1|agnews": {
+   "logits": 48.72,
+   "hidden": 81.55999999999999,
+   "hidden_sym": 81.55999999999999,
+   "feed": 76.16,
+   "cls6": 81.04,
+   "mean6": 81.55999999999999
+  },
+  "cybersectony/phishing-email-detection-distilbert_v2.4.1|length": {
+   "logits": 46.48,
+   "hidden": 65.56,
+   "hidden_sym": 65.56,
+   "feed": 55.84,
+   "cls6": 59.440000000000005,
+   "mean6": 65.56
+  },
+  "tabularisai/robust-sentiment-analysis|emotion": {
+   "logits": 53.2,
+   "hidden": 66.2,
+   "hidden_sym": 66.88,
+   "feed": 64.72,
+   "cls6": 67.28,
+   "mean6": 66.84
+  },
+  "tabularisai/robust-sentiment-analysis|irony": {
+   "logits": 55.92,
+   "hidden": 66.84,
+   "hidden_sym": 67.28,
+   "feed": 66.03999999999999,
+   "cls6": 66.88000000000001,
+   "mean6": 66.64
+  },
+  "tabularisai/robust-sentiment-analysis|offensive": {
+   "logits": 70.64,
+   "hidden": 75.11999999999999,
+   "hidden_sym": 75.36,
+   "feed": 73.44000000000001,
+   "cls6": 74.44,
+   "mean6": 75.6
+  },
+  "tabularisai/robust-sentiment-analysis|agnews": {
+   "logits": 41.28,
+   "hidden": 81.92,
+   "hidden_sym": 81.92,
+   "feed": 72.88,
+   "cls6": 75.04,
+   "mean6": 81.92
+  },
+  "tabularisai/robust-sentiment-analysis|length": {
+   "logits": 39.76,
+   "hidden": 66.4,
+   "hidden_sym": 66.4,
+   "feed": 57.95999999999999,
+   "cls6": 63.63999999999999,
+   "mean6": 68.16000000000001
+  },
+  "WealthFromAI/empire-content-distilbert|emotion": {
+   "logits": 41.400000000000006,
+   "hidden": 63.760000000000005,
+   "hidden_sym": 63.760000000000005,
+   "feed": 59.63999999999999,
+   "cls6": 62.4,
+   "mean6": 63.760000000000005
+  },
+  "WealthFromAI/empire-content-distilbert|irony": {
+   "logits": 58.71999999999999,
+   "hidden": 62.519999999999996,
+   "hidden_sym": 63.84000000000001,
+   "feed": 60.28,
+   "cls6": 62.4,
+   "mean6": 65.00000000000001
+  },
+  "WealthFromAI/empire-content-distilbert|offensive": {
+   "logits": 66.64,
+   "hidden": 72.8,
+   "hidden_sym": 72.8,
+   "feed": 71.55999999999999,
+   "cls6": 72.0,
+   "mean6": 73.04
+  },
+  "WealthFromAI/empire-content-distilbert|agnews": {
+   "logits": 71.03999999999999,
+   "hidden": 85.03999999999999,
+   "hidden_sym": 85.03999999999999,
+   "feed": 83.88,
+   "cls6": 85.0,
+   "mean6": 85.2
+  },
+  "WealthFromAI/empire-content-distilbert|length": {
+   "logits": 43.56,
+   "hidden": 71.16,
+   "hidden_sym": 71.16,
+   "feed": 57.440000000000005,
+   "cls6": 63.63999999999999,
+   "mean6": 71.16
+  },
+  "Vrandan/Comment-Moderation|emotion": {
+   "logits": 55.76000000000001,
+   "hidden": 68.04,
+   "hidden_sym": 68.04,
+   "feed": 66.12,
+   "cls6": 68.04,
+   "mean6": 68.52
+  },
+  "Vrandan/Comment-Moderation|irony": {
+   "logits": 55.92,
+   "hidden": 64.36,
+   "hidden_sym": 64.36,
+   "feed": 62.68,
+   "cls6": 63.72,
+   "mean6": 66.56
+  },
+  "Vrandan/Comment-Moderation|offensive": {
+   "logits": 74.36,
+   "hidden": 75.75999999999999,
+   "hidden_sym": 76.28,
+   "feed": 75.84,
+   "cls6": 76.19999999999999,
+   "mean6": 77.16
+  },
+  "Vrandan/Comment-Moderation|agnews": {
+   "logits": 62.160000000000004,
+   "hidden": 84.68,
+   "hidden_sym": 84.68,
+   "feed": 81.60000000000001,
+   "cls6": 83.83999999999997,
+   "mean6": 84.64
+  },
+  "Vrandan/Comment-Moderation|length": {
+   "logits": 43.52,
+   "hidden": 73.16,
+   "hidden_sym": 73.16,
+   "feed": 61.919999999999995,
+   "cls6": 67.91999999999999,
+   "mean6": 73.16
+  },
+  "Xtiphyn/News-classification|emotion": {
+   "logits": 54.879999999999995,
+   "hidden": 58.879999999999995,
+   "hidden_sym": 58.879999999999995,
+   "feed": 54.800000000000004,
+   "cls6": 57.8,
+   "mean6": 59.040000000000006
+  },
+  "Xtiphyn/News-classification|irony": {
+   "logits": 58.599999999999994,
+   "hidden": 64.12,
+   "hidden_sym": 64.12,
+   "feed": 59.75999999999999,
+   "cls6": 61.6,
+   "mean6": 64.12
+  },
+  "Xtiphyn/News-classification|offensive": {
+   "logits": 68.43999999999998,
+   "hidden": 71.16,
+   "hidden_sym": 71.88,
+   "feed": 69.4,
+   "cls6": 70.07999999999998,
+   "mean6": 71.88
+  },
+  "Xtiphyn/News-classification|agnews": {
+   "logits": 84.60000000000001,
+   "hidden": 85.48,
+   "hidden_sym": 85.55999999999999,
+   "feed": 85.35999999999999,
+   "cls6": 85.39999999999999,
+   "mean6": 85.32
+  },
+  "Xtiphyn/News-classification|length": {
+   "logits": 63.80000000000001,
+   "hidden": 71.2,
+   "hidden_sym": 71.2,
+   "feed": 65.76,
+   "cls6": 70.24,
+   "mean6": 71.92
+  },
+  "Hemg/EMOTION-AI-distilbert|emotion": {
+   "logits": 71.52000000000001,
+   "hidden": 73.31999999999998,
+   "hidden_sym": 74.6,
+   "feed": 72.11999999999999,
+   "cls6": 73.36,
+   "mean6": 74.6
+  },
+  "Hemg/EMOTION-AI-distilbert|irony": {
+   "logits": 65.88000000000001,
+   "hidden": 65.96,
+   "hidden_sym": 66.44,
+   "feed": 66.12,
+   "cls6": 65.84,
+   "mean6": 65.96
+  },
+  "Hemg/EMOTION-AI-distilbert|offensive": {
+   "logits": 73.72000000000001,
+   "hidden": 75.27999999999999,
+   "hidden_sym": 76.47999999999999,
+   "feed": 74.44,
+   "cls6": 75.8,
+   "mean6": 76.32
+  },
+  "Hemg/EMOTION-AI-distilbert|agnews": {
+   "logits": 55.199999999999996,
+   "hidden": 81.56000000000002,
+   "hidden_sym": 81.56000000000002,
+   "feed": 70.12,
+   "cls6": 73.44,
+   "mean6": 81.56000000000002
+  },
+  "Hemg/EMOTION-AI-distilbert|length": {
+   "logits": 42.00000000000001,
+   "hidden": 62.4,
+   "hidden_sym": 62.4,
+   "feed": 51.16,
+   "cls6": 56.720000000000006,
+   "mean6": 62.4
+  },
+  "Sana9/distilbert-vuln2cwe-flat|emotion": {
+   "logits": 63.2,
+   "hidden": 66.64,
+   "hidden_sym": 68.12,
+   "feed": 66.24,
+   "cls6": 67.28,
+   "mean6": 67.84000000000002
+  },
+  "Sana9/distilbert-vuln2cwe-flat|irony": {
+   "logits": 64.12,
+   "hidden": 65.08,
+   "hidden_sym": 65.19999999999999,
+   "feed": 64.88000000000001,
+   "cls6": 65.36,
+   "mean6": 65.8
+  },
+  "Sana9/distilbert-vuln2cwe-flat|offensive": {
+   "logits": 73.08,
+   "hidden": 74.52,
+   "hidden_sym": 75.36,
+   "feed": 74.03999999999999,
+   "cls6": 74.8,
+   "mean6": 75.6
+  },
+  "Sana9/distilbert-vuln2cwe-flat|agnews": {
+   "logits": 81.83999999999999,
+   "hidden": 84.88,
+   "hidden_sym": 85.0,
+   "feed": 83.80000000000001,
+   "cls6": 84.2,
+   "mean6": 85.48
+  },
+  "Sana9/distilbert-vuln2cwe-flat|length": {
+   "logits": 59.12,
+   "hidden": 73.84,
+   "hidden_sym": 73.84,
+   "feed": 61.760000000000005,
+   "cls6": 66.0,
+   "mean6": 73.84
+  },
+  "optimum/distilbert-base-uncased-finetuned-banking77|emotion": {
+   "logits": 54.52,
+   "hidden": 61.239999999999995,
+   "hidden_sym": 61.239999999999995,
+   "feed": 58.08,
+   "cls6": 58.71999999999999,
+   "mean6": 61.480000000000004
+  },
+  "optimum/distilbert-base-uncased-finetuned-banking77|irony": {
+   "logits": 56.96,
+   "hidden": 60.6,
+   "hidden_sym": 61.8,
+   "feed": 59.88,
+   "cls6": 60.31999999999999,
+   "mean6": 61.8
+  },
+  "optimum/distilbert-base-uncased-finetuned-banking77|offensive": {
+   "logits": 68.64000000000001,
+   "hidden": 72.08,
+   "hidden_sym": 72.2,
+   "feed": 70.87999999999998,
+   "cls6": 70.24000000000001,
+   "mean6": 72.39999999999999
+  },
+  "optimum/distilbert-base-uncased-finetuned-banking77|agnews": {
+   "logits": 79.32,
+   "hidden": 83.52000000000001,
+   "hidden_sym": 83.52000000000001,
+   "feed": 81.52,
+   "cls6": 83.35999999999999,
+   "mean6": 83.72
+  },
+  "optimum/distilbert-base-uncased-finetuned-banking77|length": {
+   "logits": 47.48,
+   "hidden": 61.31999999999999,
+   "hidden_sym": 61.31999999999999,
+   "feed": 54.04,
+   "cls6": 56.279999999999994,
+   "mean6": 61.31999999999999
+  },
+  "mulliken/cwe-predictor|emotion": {
+   "logits": 58.4,
+   "hidden": 64.52,
+   "hidden_sym": 64.52,
+   "feed": 63.63999999999999,
+   "cls6": 64.16000000000001,
+   "mean6": 66.12
+  },
+  "mulliken/cwe-predictor|irony": {
+   "logits": 60.08,
+   "hidden": 62.92000000000001,
+   "hidden_sym": 62.92000000000001,
+   "feed": 61.08,
+   "cls6": 60.96,
+   "mean6": 64.56
+  },
+  "mulliken/cwe-predictor|offensive": {
+   "logits": 71.12,
+   "hidden": 72.8,
+   "hidden_sym": 73.16,
+   "feed": 73.64,
+   "cls6": 72.52000000000001,
+   "mean6": 74.08
+  },
+  "mulliken/cwe-predictor|agnews": {
+   "logits": 74.84,
+   "hidden": 82.83999999999999,
+   "hidden_sym": 82.83999999999999,
+   "feed": 79.52000000000001,
+   "cls6": 81.76,
+   "mean6": 82.83999999999999
+  },
+  "mulliken/cwe-predictor|length": {
+   "logits": 55.199999999999996,
+   "hidden": 65.16,
+   "hidden_sym": 65.16,
+   "feed": 55.72000000000001,
+   "cls6": 58.08,
+   "mean6": 65.16
+  }
+ },
+ "surplus": {
+  "rule(ii): vs logits, base, qwen [registered taps]": {
+   "r0": 0,
+   "per_resample_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.166666666666667
+   ],
+   "robust": 0,
+   "r0_pairs": []
+  },
+  "registered: + tfidf": {
+   "r0": 0,
+   "per_resample_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.166666666666667
+   ],
+   "robust": 0,
+   "r0_pairs": []
+  },
+  "symmetric taps vs logits, base, qwen": {
+   "r0": 1,
+   "per_resample_pct": [
+    2.0833333333333335,
+    2.0833333333333335,
+    0.0,
+    0.0,
+    4.166666666666667
+   ],
+   "robust": 0,
+   "r0_pairs": [
+    [
+     "Hemg/EMOTION-AI-distilbert",
+     "emotion"
+    ]
+   ]
+  },
+  "vs logits only": {
+   "r0": 33,
+   "per_resample_pct": [
+    68.75,
+    66.66666666666667,
+    64.58333333333333,
+    75.0,
+    64.58333333333333
+   ],
+   "robust": 28,
+   "r0_pairs": [
+    [
+     "eliasalbouzidi/distilbert-nsfw-text-classifier",
+     "emotion"
+    ],
+    [
+     "eliasalbouzidi/distilbert-nsfw-text-classifier",
+     "irony"
+    ],
+    [
+     "eliasalbouzidi/distilbert-nsfw-text-classifier",
+     "agnews"
+    ],
+    [
+     "rasbt/ai-text-detector-distilbert",
+     "emotion"
+    ],
+    [
+     "rasbt/ai-text-detector-distilbert",
+     "irony"
+    ],
+    [
+     "rasbt/ai-text-detector-distilbert",
+     "offensive"
+    ],
+    [
+     "rasbt/ai-text-detector-distilbert",
+     "agnews"
+    ],
+    [
+     "ele-sage/distilbert-base-uncased-name-classifier",
+     "emotion"
+    ],
+    [
+     "ele-sage/distilbert-base-uncased-name-classifier",
+     "offensive"
+    ],
+    [
+     "ele-sage/distilbert-base-uncased-name-classifier",
+     "agnews"
+    ],
+    [
+     "cybersectony/phishing-email-detection-distilbert_v2.4.1",
+     "emotion"
+    ],
+    [
+     "cybersectony/phishing-email-detection-distilbert_v2.4.1",
+     "offensive"
+    ],
+    [
+     "cybersectony/phishing-email-detection-distilbert_v2.4.1",
+     "agnews"
+    ],
+    [
+     "tabularisai/robust-sentiment-analysis",
+     "emotion"
+    ],
+    [
+     "tabularisai/robust-sentiment-analysis",
+     "irony"
+    ],
+    [
+     "tabularisai/robust-sentiment-analysis",
+     "offensive"
+    ],
+    [
+     "tabularisai/robust-sentiment-analysis",
+     "agnews"
+    ],
+    [
+     "WealthFromAI/empire-content-distilbert",
+     "emotion"
+    ],
+    [
+     "WealthFromAI/empire-content-distilbert",
+     "irony"
+    ],
+    [
+     "WealthFromAI/empire-content-distilbert",
+     "offensive"
+    ],
+    [
+     "WealthFromAI/empire-content-distilbert",
+     "agnews"
+    ],
+    [
+     "Vrandan/Comment-Moderation",
+     "emotion"
+    ],
+    [
+     "Vrandan/Comment-Moderation",
+     "irony"
+    ],
+    [
+     "Vrandan/Comment-Moderation",
+     "agnews"
+    ],
+    [
+     "Xtiphyn/News-classification",
+     "emotion"
+    ],
+    [
+     "Xtiphyn/News-classification",
+     "irony"
+    ],
+    [
+     "Hemg/EMOTION-AI-distilbert",
+     "agnews"
+    ],
+    [
+     "Sana9/distilbert-vuln2cwe-flat",
+     "emotion"
+    ],
+    [
+     "Sana9/distilbert-vuln2cwe-flat",
+     "agnews"
+    ],
+    [
+     "optimum/distilbert-base-uncased-finetuned-banking77",
+     "emotion"
+    ],
+    [
+     "optimum/distilbert-base-uncased-finetuned-banking77",
+     "agnews"
+    ],
+    [
+     "mulliken/cwe-predictor",
+     "emotion"
+    ],
+    [
+     "mulliken/cwe-predictor",
+     "agnews"
+    ]
+   ]
+  },
+  "vs base only": {
+   "r0": 0,
+   "per_resample_pct": [
+    0.0,
+    4.166666666666667,
+    2.0833333333333335,
+    6.25,
+    4.166666666666667
+   ],
+   "robust": 0,
+   "r0_pairs": []
+  },
+  "vs qwen only": {
+   "r0": 1,
+   "per_resample_pct": [
+    2.0833333333333335,
+    2.0833333333333335,
+    2.0833333333333335,
+    2.0833333333333335,
+    4.166666666666667
+   ],
+   "robust": 1,
+   "r0_pairs": [
+    [
+     "eliasalbouzidi/distilbert-nsfw-text-classifier",
+     "offensive"
+    ]
+   ]
+  },
+  "vs logits+base": {
+   "r0": 0,
+   "per_resample_pct": [
+    0.0,
+    0.0,
+    0.0,
+    2.0833333333333335,
+    4.166666666666667
+   ],
+   "robust": 0,
+   "r0_pairs": []
+  }
+ },
+ "paired_se_median": 1.8702180333573168,
+ "base_beats_hidden_r0": 17,
+ "retention": {
+  "eliasalbouzidi/distilbert-nsfw-text-classifier": {
+   "reg": 0.7400000000000091,
+   "sym": 0.9300000000000104,
+   "mean6": 0.9200000000000088,
+   "cls6": 0.10000000000000142,
+   "feed_vs_cls": -1.4899999999999913,
+   "hid_minus_logits": 22.099999999999998,
+   "hid_minus_qwen": -0.9199999999999982,
+   "length": -7.200000000000003
+  },
+  "rasbt/ai-text-detector-distilbert": {
+   "reg": -6.159999999999993,
+   "sym": -5.259999999999993,
+   "mean6": -5.319999999999995,
+   "cls6": -13.189999999999996,
+   "feed_vs_cls": -3.009999999999998,
+   "hid_minus_logits": 20.75,
+   "hid_minus_qwen": -7.82,
+   "length": -0.3200000000000216
+  },
+  "ele-sage/distilbert-base-uncased-name-classifier": {
+   "reg": -5.8399999999999945,
+   "sym": -5.549999999999995,
+   "mean6": -5.119999999999994,
+   "cls6": -5.429999999999991,
+   "feed_vs_cls": -2.370000000000008,
+   "hid_minus_logits": 18.050000000000004,
+   "hid_minus_qwen": -7.500000000000002,
+   "length": -5.160000000000011
+  },
+  "cybersectony/phishing-email-detection-distilbert_v2.4.1": {
+   "reg": -4.449999999999994,
+   "sym": -4.199999999999996,
+   "mean6": -4.109999999999998,
+   "cls6": -6.1499999999999915,
+   "feed_vs_cls": -4.4900000000000055,
+   "hid_minus_logits": 16.36,
+   "hid_minus_qwen": -6.110000000000001,
+   "length": -8.840000000000003
+  },
+  "tabularisai/robust-sentiment-analysis": {
+   "reg": -1.409999999999993,
+   "sym": -1.0699999999999932,
+   "mean6": -1.2899999999999956,
+   "cls6": -2.7799999999999905,
+   "feed_vs_cls": -1.6400000000000041,
+   "hid_minus_logits": 17.259999999999998,
+   "hid_minus_qwen": -3.0700000000000003,
+   "length": -8.0
+  },
+  "WealthFromAI/empire-content-distilbert": {
+   "reg": -2.899999999999995,
+   "sym": -2.5699999999999914,
+   "mean6": -2.2899999999999885,
+   "cls6": -3.239999999999995,
+   "feed_vs_cls": -1.6100000000000048,
+   "hid_minus_logits": 11.58,
+   "hid_minus_qwen": -4.560000000000002,
+   "length": -3.240000000000009
+  },
+  "Vrandan/Comment-Moderation": {
+   "reg": -0.7199999999999918,
+   "sym": -0.5899999999999892,
+   "mean6": 0.18000000000000327,
+   "cls6": -0.740000000000002,
+   "feed_vs_cls": -1.3899999999999881,
+   "hid_minus_logits": 11.159999999999997,
+   "hid_minus_qwen": -2.379999999999999,
+   "length": -1.240000000000009
+  },
+  "Xtiphyn/News-classification": {
+   "reg": -4.0199999999999925,
+   "sym": -3.8199999999999967,
+   "mean6": -3.9499999999999957,
+   "cls6": -4.970000000000001,
+   "feed_vs_cls": -1.389999999999997,
+   "hid_minus_logits": 3.2800000000000047,
+   "hid_minus_qwen": -5.68,
+   "length": -3.200000000000003
+  },
+  "Hemg/EMOTION-AI-distilbert": {
+   "reg": 0.10000000000000142,
+   "sym": 0.840000000000007,
+   "mean6": 0.5700000000000038,
+   "cls6": -1.5799999999999947,
+   "feed_vs_cls": -1.4100000000000001,
+   "hid_minus_logits": 7.449999999999987,
+   "hid_minus_qwen": -1.5600000000000058,
+   "length": -12.000000000000007
+  },
+  "Sana9/distilbert-vuln2cwe-flat": {
+   "reg": -1.149999999999995,
+   "sym": -0.5099999999999945,
+   "mean6": -0.3599999999999923,
+   "cls6": -0.779999999999994,
+   "feed_vs_cls": -0.6699999999999982,
+   "hid_minus_logits": 2.219999999999999,
+   "hid_minus_qwen": -2.8100000000000023,
+   "length": -0.5600000000000023
+  },
+  "optimum/distilbert-base-uncased-finetuned-banking77": {
+   "reg": -4.569999999999991,
+   "sym": -4.239999999999991,
+   "mean6": -4.189999999999998,
+   "cls6": -5.529999999999999,
+   "feed_vs_cls": -0.5700000000000003,
+   "hid_minus_logits": 4.499999999999998,
+   "hid_minus_qwen": -6.229999999999999,
+   "length": -13.080000000000013
+  },
+  "mulliken/cwe-predictor": {
+   "reg": -3.159999999999995,
+   "sym": -3.069999999999995,
+   "mean6": -2.139999999999997,
+   "cls6": -3.8399999999999874,
+   "feed_vs_cls": -0.3800000000000061,
+   "hid_minus_logits": 4.659999999999997,
+   "hid_minus_qwen": -4.820000000000002,
+   "length": -9.240000000000009
+  }
+ },
+ "rule_i": {
+  "reg": {
+   "mean": -2.794999999999994,
+   "sd": 2.294992572774672,
+   "rho_labels": [
+    0.201066018974522,
+    -0.5271151208497303,
+    0.8304212741731646
+   ],
+   "rho_drift_tr": [
+    -0.6713286713286714,
+    -0.9145983190732188,
+    -0.19282294832826735
+   ],
+   "rho_drift_all": [
+    -0.6713286713286714,
+    -0.921985815602837,
+    -0.16844439211992773
+   ]
+  },
+  "sym": {
+   "mean": -2.4258333333333266,
+   "sd": 2.2846820281380458,
+   "rho_labels": [
+    0.2363407591454908,
+    -0.4891843934494634,
+    0.839974533905563
+   ],
+   "rho_drift_tr": [
+    -0.6293706293706295,
+    -0.9354838709677419,
+    -0.09483967674661088
+   ],
+   "rho_drift_all": [
+    -0.6293706293706295,
+    -0.9359487393049142,
+    -0.07742183293719034
+   ]
+  },
+  "mean6": {
+   "mean": -2.258333333333328,
+   "sd": 2.2600838010743742,
+   "rho_labels": [
+    0.23986823316258768,
+    -0.4964761222517381,
+    0.8531205226235695
+   ],
+   "rho_drift_tr": [
+    -0.6363636363636365,
+    -0.905109489051095,
+    -0.10218978102189781
+   ],
+   "rho_drift_all": [
+    -0.6363636363636365,
+    -0.8992805755395683,
+    -0.10712386018237076
+   ]
+  },
+  "cls6": {
+   "mean": -4.010833333333329,
+   "sd": 3.569541499289721,
+   "rho_labels": [
+    0.1940110709403283,
+    -0.5238818955206967,
+    0.8007320400827254
+   ],
+   "rho_drift_tr": [
+    -0.6083916083916086,
+    -0.8832328361366762,
+    -0.06808824092144027
+   ],
+   "rho_drift_all": [
+    -0.6083916083916086,
+    -0.8819296722378989,
+    -0.08029197080291971
+   ]
+  }
+ },
+ "hid_minus_logits": {
+  "mean": 11.614166666666664,
+  "rho_labels": [
+   -0.952417984616157,
+   -0.9946091251481443,
+   -0.771676396278756
+  ]
+ },
+ "adjacent": {
+  "adj": [
+   -2.8799999999999955,
+   0.44000000000001194,
+   0.0,
+   0.9200000000000017,
+   4.360000000000014,
+   4.239999999999981
+  ],
+  "nonadj_mean": -3.3628571428571363
+ }
+}

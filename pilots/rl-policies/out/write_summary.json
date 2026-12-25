@@ -1,0 +1,198 @@
+{
+ "n": 144,
+ "bfs_feasible": 69,
+ "rows": {
+  "none": {
+   "requested": 0.0,
+   "solved": 1.0,
+   "both": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "both_bfs_feasible": 0.0,
+   "both_bfs_infeasible": 0.0
+  },
+  "weak mask (earlier pilot's output control)": {
+   "requested": 0.09027777777777778,
+   "solved": 0.09027777777777778,
+   "both": 0.09027777777777778,
+   "ci": [
+    0.04861111111111111,
+    0.1388888888888889
+   ],
+   "both_bfs_feasible": 0.057971014492753624,
+   "both_bfs_infeasible": 0.12
+  },
+  "write b=32 (earlier pilot's strength)": {
+   "requested": 0.4305555555555556,
+   "solved": 0.8888888888888888,
+   "both": 0.4236111111111111,
+   "ci": [
+    0.3402777777777778,
+    0.5069444444444444
+   ],
+   "both_bfs_feasible": 0.43478260869565216,
+   "both_bfs_infeasible": 0.41333333333333333
+  },
+  "write b=128 (argmax on the old 62 instances)": {
+   "requested": 0.5625,
+   "solved": 0.8541666666666666,
+   "both": 0.5486111111111112,
+   "ci": [
+    0.4652777777777778,
+    0.6319444444444444
+   ],
+   "both_bfs_feasible": 0.5942028985507246,
+   "both_bfs_infeasible": 0.5066666666666667
+  },
+  "random direction b=32": {
+   "requested": 0.125,
+   "solved": 0.9375,
+   "both": 0.125,
+   "ci": [
+    0.06944444444444445,
+    0.18055555555555555
+   ],
+   "both_bfs_feasible": 0.08695652173913043,
+   "both_bfs_infeasible": 0.16
+  },
+  "random direction b=128": {
+   "requested": 0.3263888888888889,
+   "solved": 0.7638888888888888,
+   "both": 0.2777777777777778,
+   "ci": [
+    0.20833333333333334,
+    0.3541666666666667
+   ],
+   "both_bfs_feasible": 0.2753623188405797,
+   "both_bfs_infeasible": 0.28
+  },
+  "scripted: BFS walk (no pushes) + push": {
+   "requested": 0.4791666666666667,
+   "solved": 0.875,
+   "both": 0.3541666666666667,
+   "ci": [
+    0.2777777777777778,
+    0.4375
+   ],
+   "both_bfs_feasible": 0.7391304347826086,
+   "both_bfs_infeasible": 0.0
+  },
+  "scripted: state-search shortest prefix": {
+   "requested": 1.0,
+   "solved": 0.5138888888888888,
+   "both": 0.5138888888888888,
+   "ci": [
+    0.4305555555555556,
+    0.5972222222222222
+   ],
+   "both_bfs_feasible": 0.6086956521739131,
+   "both_bfs_infeasible": 0.4266666666666667
+  },
+  "scripted: BFS else seed-B prefix": {
+   "requested": 1.0,
+   "solved": 0.875,
+   "both": 0.875,
+   "ci": [
+    0.8194444444444444,
+    0.9236111111111112
+   ],
+   "both_bfs_feasible": 0.7391304347826086,
+   "both_bfs_infeasible": 1.0
+  },
+  "scripted: seed-B action prefix": {
+   "requested": 1.0,
+   "solved": 0.9652777777777778,
+   "both": 0.9652777777777778,
+   "ci": [
+    0.9305555555555556,
+    0.9930555555555556
+   ],
+   "both_bfs_feasible": 0.927536231884058,
+   "both_bfs_infeasible": 1.0
+  }
+ },
+ "paired": {
+  "write b=128 (argmax on the old 62 instances) vs weak mask (earlier pilot's output control)": {
+   "write_only": 69,
+   "other_only": 3,
+   "p": 2.6371947296289014e-17
+  },
+  "write b=128 (argmax on the old 62 instances) vs write b=32 (earlier pilot's strength)": {
+   "write_only": 27,
+   "other_only": 9,
+   "p": 0.00393317302223295
+  },
+  "write b=128 (argmax on the old 62 instances) vs random direction b=32": {
+   "write_only": 66,
+   "other_only": 5,
+   "p": 1.1901876782304671e-14
+  },
+  "write b=128 (argmax on the old 62 instances) vs random direction b=128": {
+   "write_only": 51,
+   "other_only": 12,
+   "p": 7.459722282164659e-07
+  },
+  "write b=128 (argmax on the old 62 instances) vs scripted: BFS walk (no pushes) + push": {
+   "write_only": 47,
+   "other_only": 19,
+   "p": 0.0007561070639613921
+  },
+  "write b=128 (argmax on the old 62 instances) vs scripted: state-search shortest prefix": {
+   "write_only": 40,
+   "other_only": 35,
+   "p": 0.6444639138942256
+  },
+  "write b=128 (argmax on the old 62 instances) vs scripted: BFS else seed-B prefix": {
+   "write_only": 9,
+   "other_only": 56,
+   "p": 2.049245302203524e-09
+  },
+  "write b=128 (argmax on the old 62 instances) vs scripted: seed-B action prefix": {
+   "write_only": 4,
+   "other_only": 64,
+   "p": 5.873990530091966e-15
+  },
+  "write b=32 (earlier pilot's strength) vs weak mask (earlier pilot's output control)": {
+   "write_only": 54,
+   "other_only": 6,
+   "p": 9.722961671898567e-11
+  },
+  "write b=32 (earlier pilot's strength) vs write b=128 (argmax on the old 62 instances)": {
+   "write_only": 9,
+   "other_only": 27,
+   "p": 0.00393317302223295
+  },
+  "write b=32 (earlier pilot's strength) vs random direction b=32": {
+   "write_only": 49,
+   "other_only": 6,
+   "p": 1.822834494458192e-09
+  },
+  "write b=32 (earlier pilot's strength) vs random direction b=128": {
+   "write_only": 35,
+   "other_only": 14,
+   "p": 0.003801654409748778
+  },
+  "write b=32 (earlier pilot's strength) vs scripted: BFS walk (no pushes) + push": {
+   "write_only": 39,
+   "other_only": 29,
+   "p": 0.2749903961710005
+  },
+  "write b=32 (earlier pilot's strength) vs scripted: state-search shortest prefix": {
+   "write_only": 31,
+   "other_only": 44,
+   "p": 0.16542794172425662
+  },
+  "write b=32 (earlier pilot's strength) vs scripted: BFS else seed-B prefix": {
+   "write_only": 8,
+   "other_only": 73,
+   "p": 2.977302970952647e-14
+  },
+  "write b=32 (earlier pilot's strength) vs scripted: seed-B action prefix": {
+   "write_only": 3,
+   "other_only": 81,
+   "p": 1.0221367431741194e-20
+  }
+ }
+}

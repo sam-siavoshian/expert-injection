@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 18649.32it/s]
+cybersectony/phishing-email-detection-distilbert_v2.4.1 K 4 load_s 3.7 total_s 120.4
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 5715.21it/s]
+Xtiphyn/News-classification K 30 load_s 2.5 total_s 159.0
+Invalid model-index. Not loading eval results into CardData.
+Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 46301.63it/s]
+mulliken/cwe-predictor K 232 load_s 2.9 total_s 156.5
+chunk done

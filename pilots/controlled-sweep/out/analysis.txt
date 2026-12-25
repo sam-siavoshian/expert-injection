@@ -1,0 +1,183 @@
+=== SWEEP: seeds [0, 1, 2, 3] rows 140
+controls [fine] chance 11.7 untrained-copy hidden 55.7 untrained top-m PCs {'1': np.float64(23.8), '2': np.float64(33.2), '4': np.float64(42.5), '9': np.float64(47.8)} pixel-PCA128 LR 33.9 input CNN n=1000 60.9
+controls [bright] chance 35.1 untrained-copy hidden 92.4 untrained top-m PCs {'1': np.float64(83.0), '2': np.float64(90.7), '4': np.float64(92.2), '9': np.float64(92.6)} pixel-PCA128 LR 90.0 input CNN n=1000 95.4
+init K concept n | expert_acc hidden logits logits_mlp T_raw T_std sketch_white kernelW overlap_raw overlap_std var_in_head var_top
+scratch  K= 2 fine   n=4 | expert_acc=80.7 hidden=61.0 logits=37.6 logits_mlp=37.3 T_raw=30.3 T_std=30.6 sketch_white=17.1 kernelW=61.1 overlap_raw=0.56 overlap_std=0.36 var_in_head=0.42 var_top=0.67
+scratch  K= 3 fine   n=4 | expert_acc=78.2 hidden=66.5 logits=53.4 logits_mlp=55.6 T_raw=44.8 T_std=47.3 sketch_white=17.5 kernelW=66.8 overlap_raw=0.47 overlap_std=0.44 var_in_head=0.38 var_top=0.72
+scratch  K= 5 fine   n=4 | expert_acc=75.6 hidden=71.2 logits=68.6 logits_mlp=69.9 T_raw=66.8 T_std=66.5 sketch_white=23.2 kernelW=71.9 overlap_raw=0.42 overlap_std=0.38 var_in_head=0.43 var_top=0.86
+scratch  K=10 fine   n=4 | expert_acc=76.8 hidden=76.5 logits=76.5 logits_mlp=76.8 T_raw=75.4 T_std=75.6 sketch_white=32.5 kernelW=76.6 overlap_raw=0.38 overlap_std=0.38 var_in_head=0.53 var_top=0.96
+scratch  K= 2 within n=4 | expert_acc=80.7 hidden=71.4 logits=45.9 T_raw=39.1 overlap_raw=0.56 overlap_std=0.36 var_in_head=0.42 var_top=0.67
+scratch  K= 3 within n=4 | expert_acc=78.2 hidden=82.4 logits=67.7 T_raw=59.7 overlap_raw=0.47 overlap_std=0.44 var_in_head=0.38 var_top=0.72
+scratch  K= 5 within n=4 | expert_acc=75.6 hidden=91.1 logits=87.8 T_raw=87.8 overlap_raw=0.42 overlap_std=0.38 var_in_head=0.43 var_top=0.86
+scratch  K= 2 bright n=4 | expert_acc=80.7 hidden=83.4 logits=58.1 logits_mlp=61.5 T_raw=44.4 T_std=46.2 sketch_white=37.4 kernelW=83.4 overlap_raw=0.56 overlap_std=0.36 var_in_head=0.42 var_top=0.67
+scratch  K= 3 bright n=4 | expert_acc=78.2 hidden=88.3 logits=59.4 logits_mlp=72.3 T_raw=52.9 T_std=56.0 sketch_white=40.5 kernelW=88.9 overlap_raw=0.47 overlap_std=0.44 var_in_head=0.38 var_top=0.72
+scratch  K= 5 bright n=4 | expert_acc=75.6 hidden=89.9 logits=78.2 logits_mlp=84.4 T_raw=77.8 T_std=76.3 sketch_white=44.4 kernelW=89.9 overlap_raw=0.42 overlap_std=0.38 var_in_head=0.43 var_top=0.86
+scratch  K=10 bright n=4 | expert_acc=76.8 hidden=92.6 logits=89.4 logits_mlp=90.9 T_raw=91.5 T_std=90.9 sketch_white=50.2 kernelW=92.6 overlap_raw=0.38 overlap_std=0.38 var_in_head=0.53 var_top=0.96
+pre10    K=10 fine   n=4 | expert_acc=77.0 hidden=76.9 logits=76.6 logits_mlp=77.0 T_raw=75.5 T_std=75.4 sketch_white=34.7 kernelW=77.2 overlap_raw=0.40 overlap_std=0.39 var_in_head=0.55 var_top=0.96
+pre10    K=10 bright n=4 | expert_acc=77.0 hidden=91.3 logits=88.8 logits_mlp=90.6 T_raw=90.4 T_std=90.1 sketch_white=51.8 kernelW=91.5 overlap_raw=0.40 overlap_std=0.39 var_in_head=0.55 var_top=0.96
+ft2      K= 2 fine   n=4 | expert_acc=84.3 hidden=75.2 logits=47.7 logits_mlp=51.7 T_raw=36.4 T_std=37.6 sketch_white=15.9 kernelW=75.7 overlap_raw=0.03 overlap_std=0.05 var_in_head=0.03 var_top=0.50
+ft2      K= 3 fine   n=4 | expert_acc=78.7 hidden=75.6 logits=60.5 logits_mlp=64.9 T_raw=54.6 T_std=56.5 sketch_white=17.9 kernelW=75.5 overlap_raw=0.03 overlap_std=0.06 var_in_head=0.04 var_top=0.67
+ft2      K= 5 fine   n=4 | expert_acc=74.7 hidden=75.0 logits=70.9 logits_mlp=72.9 T_raw=71.6 T_std=71.2 sketch_white=24.8 kernelW=76.0 overlap_raw=0.11 overlap_std=0.15 var_in_head=0.09 var_top=0.88
+ft2      K=10 fine   n=4 | expert_acc=73.3 hidden=77.0 logits=76.7 logits_mlp=76.9 T_raw=75.8 T_std=75.6 sketch_white=33.5 kernelW=77.1 overlap_raw=0.19 overlap_std=0.22 var_in_head=0.24 var_top=0.97
+ft2      K= 2 within n=4 | expert_acc=84.3 hidden=84.4 logits=54.9 T_raw=52.6 overlap_raw=0.03 overlap_std=0.05 var_in_head=0.03 var_top=0.50
+ft2      K= 3 within n=4 | expert_acc=78.7 hidden=90.6 logits=74.1 T_raw=79.5 overlap_raw=0.03 overlap_std=0.06 var_in_head=0.04 var_top=0.67
+ft2      K= 5 within n=4 | expert_acc=74.7 hidden=95.2 logits=91.0 T_raw=91.9 overlap_raw=0.11 overlap_std=0.15 var_in_head=0.09 var_top=0.88
+ft2      K= 2 bright n=4 | expert_acc=84.3 hidden=90.6 logits=56.4 logits_mlp=67.4 T_raw=51.4 T_std=53.6 sketch_white=39.2 kernelW=90.5 overlap_raw=0.03 overlap_std=0.05 var_in_head=0.03 var_top=0.50
+ft2      K= 3 bright n=4 | expert_acc=78.7 hidden=91.1 logits=66.4 logits_mlp=77.1 T_raw=68.0 T_std=69.7 sketch_white=40.0 kernelW=90.9 overlap_raw=0.03 overlap_std=0.06 var_in_head=0.04 var_top=0.67
+ft2      K= 5 bright n=4 | expert_acc=74.7 hidden=91.0 logits=78.0 logits_mlp=85.8 T_raw=82.2 T_std=80.3 sketch_white=44.3 kernelW=91.1 overlap_raw=0.11 overlap_std=0.15 var_in_head=0.09 var_top=0.88
+ft2      K=10 bright n=4 | expert_acc=73.3 hidden=92.2 logits=90.1 logits_mlp=91.6 T_raw=91.4 T_std=89.5 sketch_white=51.0 kernelW=92.4 overlap_raw=0.19 overlap_std=0.22 var_in_head=0.24 var_top=0.97
+ft6      K= 2 fine   n=4 | expert_acc=86.6 hidden=76.8 logits=49.3 logits_mlp=52.3 T_raw=38.4 T_std=36.8 sketch_white=16.2 kernelW=76.9 overlap_raw=0.03 overlap_std=0.03 var_in_head=0.03 var_top=0.43
+ft6      K= 3 fine   n=4 | expert_acc=81.1 hidden=77.2 logits=63.9 logits_mlp=67.1 T_raw=55.7 T_std=56.8 sketch_white=19.1 kernelW=77.2 overlap_raw=0.04 overlap_std=0.06 var_in_head=0.05 var_top=0.67
+ft6      K= 5 fine   n=4 | expert_acc=79.1 hidden=78.2 logits=74.7 logits_mlp=76.0 T_raw=74.3 T_std=74.8 sketch_white=23.2 kernelW=78.6 overlap_raw=0.12 overlap_std=0.16 var_in_head=0.11 var_top=0.85
+ft6      K=10 fine   n=4 | expert_acc=77.4 hidden=79.0 logits=79.4 logits_mlp=79.2 T_raw=77.7 T_std=77.3 sketch_white=35.4 kernelW=79.3 overlap_raw=0.23 overlap_std=0.27 var_in_head=0.28 var_top=0.97
+ft6      K= 2 within n=4 | expert_acc=86.6 hidden=85.0 logits=55.2 T_raw=54.9 overlap_raw=0.03 overlap_std=0.03 var_in_head=0.03 var_top=0.43
+ft6      K= 3 within n=4 | expert_acc=81.1 hidden=91.3 logits=75.2 T_raw=80.2 overlap_raw=0.04 overlap_std=0.06 var_in_head=0.05 var_top=0.67
+ft6      K= 5 within n=4 | expert_acc=79.1 hidden=95.3 logits=91.0 T_raw=92.5 overlap_raw=0.12 overlap_std=0.16 var_in_head=0.11 var_top=0.85
+ft6      K= 2 bright n=4 | expert_acc=86.6 hidden=90.0 logits=54.4 logits_mlp=65.0 T_raw=50.6 T_std=53.0 sketch_white=38.2 kernelW=90.0 overlap_raw=0.03 overlap_std=0.03 var_in_head=0.03 var_top=0.43
+ft6      K= 3 bright n=4 | expert_acc=81.1 hidden=90.3 logits=61.9 logits_mlp=74.3 T_raw=63.8 T_std=66.3 sketch_white=41.1 kernelW=90.5 overlap_raw=0.04 overlap_std=0.06 var_in_head=0.05 var_top=0.67
+ft6      K= 5 bright n=4 | expert_acc=79.1 hidden=91.4 logits=74.8 logits_mlp=84.1 T_raw=82.3 T_std=82.3 sketch_white=45.1 kernelW=91.8 overlap_raw=0.12 overlap_std=0.16 var_in_head=0.11 var_top=0.85
+ft6      K=10 bright n=4 | expert_acc=77.4 hidden=91.5 logits=89.0 logits_mlp=90.9 T_raw=89.6 T_std=88.1 sketch_white=51.5 kernelW=92.1 overlap_raw=0.23 overlap_std=0.27 var_in_head=0.28 var_top=0.97
+SWEEP S scratch concepts=fine+bright [all] n=32 gain(hidden-logits) mean 13.6 | MAE T_raw 5.4 | MAE T_std 4.8 | MAE B0_hidden 13.6 | MAE B1_chance 41.8 | MAE sketch_white 32.3 | MAE B3_logK 5.5
+    T_raw MAE 95% CI 3.5..7.6; signed (logits - T_raw) mean +4.6, logits above T in 24/32, max |err| 21.2; MAE(T)-MAE(T_std) CI [-0.5,+2.0]; MAE(T)-MAE(B0_hidden) CI [-11.8,-4.8]; MAE(T)-MAE(B1_chance) CI [-43.1,-29.5]; MAE(T)-MAE(sketch_white) CI [-31.8,-21.8]; MAE(T)-MAE(B3_logK) CI [-2.4,+2.5]
+    scaling control: mean |T_raw - T_std| = 2.3
+SWEEP S scratch concepts=fine+bright [informative] n=20 gain(hidden-logits) mean 20.5 | MAE T_raw 7.7 | MAE T_std 6.7 | MAE B0_hidden 20.5 | MAE B1_chance 31.6 | MAE sketch_white 26.0 | MAE B3_logK 6.4
+    T_raw MAE 95% CI 5.0..10.7; signed (logits - T_raw) mean +7.3, logits above T in 16/20, max |err| 21.2; MAE(T)-MAE(T_std) CI [-0.9,+3.1]; MAE(T)-MAE(B0_hidden) CI [-17.6,-8.4]; MAE(T)-MAE(B1_chance) CI [-29.7,-18.1]; MAE(T)-MAE(sketch_white) CI [-23.3,-13.2]; MAE(T)-MAE(B3_logK) CI [-2.4,+5.1]
+    scaling control: mean |T_raw - T_std| = 3.3
+SWEEP S scratch concepts=fine [all] n=16 gain(hidden-logits) mean 9.8 | MAE T_raw 4.7 | MAE T_std 4.1 | MAE B0_hidden 9.9 | MAE B1_chance 47.4 | MAE sketch_white 36.4 | MAE B3_logK 4.6
+    T_raw MAE 95% CI 2.5..7.1; signed (logits - T_raw) mean +4.7, logits above T in 15/16, max |err| 13.6; MAE(T)-MAE(T_std) CI [-0.6,+2.0]; MAE(T)-MAE(B0_hidden) CI [-9.5,-1.4]; MAE(T)-MAE(B1_chance) CI [-51.3,-34.2]; MAE(T)-MAE(sketch_white) CI [-37.9,-25.6]; MAE(T)-MAE(B3_logK) CI [-2.6,+3.1]
+    scaling control: mean |T_raw - T_std| = 1.8
+SWEEP S scratch concepts=fine [informative] n=8 gain(hidden-logits) mean 18.3 | MAE T_raw 7.9 | MAE T_std 6.7 | MAE B0_hidden 18.3 | MAE B1_chance 33.8 | MAE sketch_white 28.2 | MAE B3_logK 4.3
+    T_raw MAE 95% CI 4.6..10.9; signed (logits - T_raw) mean +7.9, logits above T in 7/8, max |err| 13.6; MAE(T)-MAE(T_std) CI [-1.0,+3.6]; MAE(T)-MAE(B0_hidden) CI [-16.8,-4.0]; MAE(T)-MAE(B1_chance) CI [-31.5,-20.3]; MAE(T)-MAE(sketch_white) CI [-25.8,-15.0]; MAE(T)-MAE(B3_logK) CI [-0.9,+7.6]
+    scaling control: mean |T_raw - T_std| = 2.8
+SWEEP S scratch concepts=within [all] n=12 gain(hidden-logits) mean 14.5 | MAE T_raw 5.3 | MAE B0_hidden 14.5 | MAE B1_chance 30.1 | MAE B3_logK 2.4
+    T_raw MAE 95% CI 2.7..8.1; signed (logits - T_raw) mean +4.9, logits above T in 9/12, max |err| 14.1; MAE(T)-MAE(B0_hidden) CI [-14.7,-4.7]; MAE(T)-MAE(B1_chance) CI [-28.6,-20.6]; MAE(T)-MAE(B3_logK) CI [+0.1,+5.6]
+SWEEP S scratch concepts=within [informative] n=9 gain(hidden-logits) mean 18.4 | MAE T_raw 6.7 | MAE B0_hidden 18.4 | MAE B1_chance 28.9 | MAE B3_logK 3.0
+    T_raw MAE 95% CI 3.7..9.8; signed (logits - T_raw) mean +6.5, logits above T in 8/9, max |err| 14.1; MAE(T)-MAE(B0_hidden) CI [-17.9,-6.1]; MAE(T)-MAE(B1_chance) CI [-26.2,-18.1]; MAE(T)-MAE(B3_logK) CI [+0.2,+7.1]
+SWEEP F fine-tuned (ft2+ft6) concepts=fine+bright [all] n=64 gain(hidden-logits) mean 15.5 | MAE T_raw 6.5 | MAE T_std 6.1 | MAE B0_hidden 15.6 | MAE B1_chance 45.0 | MAE sketch_white 34.8 | MAE B3_logK 5.8
+    T_raw MAE 95% CI 4.9..8.3; signed (logits - T_raw) mean +1.9, logits above T in 38/64, max |err| 26.9; MAE(T)-MAE(T_std) CI [-0.4,+1.3]; MAE(T)-MAE(B0_hidden) CI [-12.0,-6.4]; MAE(T)-MAE(B1_chance) CI [-43.4,-33.6]; MAE(T)-MAE(sketch_white) CI [-32.1,-24.4]; MAE(T)-MAE(B3_logK) CI [-0.9,+2.5]
+    scaling control: mean |T_raw - T_std| = 2.3
+SWEEP F fine-tuned (ft2+ft6) concepts=fine+bright [informative] n=40 gain(hidden-logits) mean 23.7 | MAE T_raw 9.6 | MAE T_std 8.8 | MAE B0_hidden 23.7 | MAE B1_chance 35.8 | MAE sketch_white 29.7 | MAE B3_logK 6.4
+    T_raw MAE 95% CI 7.5..11.8; signed (logits - T_raw) mean +2.9, logits above T in 24/40, max |err| 26.9; MAE(T)-MAE(T_std) CI [-0.4,+2.1]; MAE(T)-MAE(B0_hidden) CI [-18.0,-10.4]; MAE(T)-MAE(B1_chance) CI [-30.9,-21.5]; MAE(T)-MAE(sketch_white) CI [-24.3,-15.8]; MAE(T)-MAE(B3_logK) CI [+0.9,+5.6]
+    scaling control: mean |T_raw - T_std| = 3.1
+SWEEP F fine-tuned (ft2+ft6) concepts=fine [all] n=32 gain(hidden-logits) mean 11.4 | MAE T_raw 5.4 | MAE T_std 5.4 | MAE B0_hidden 11.5 | MAE B1_chance 53.8 | MAE sketch_white 42.1 | MAE B3_logK 4.4
+    T_raw MAE 95% CI 3.3..7.8; signed (logits - T_raw) mean +4.8, logits above T in 25/32, max |err| 26.9; MAE(T)-MAE(T_std) CI [-1.0,+0.8]; MAE(T)-MAE(B0_hidden) CI [-9.8,-2.9]; MAE(T)-MAE(B1_chance) CI [-53.6,-42.8]; MAE(T)-MAE(sketch_white) CI [-40.2,-33.1]; MAE(T)-MAE(B3_logK) CI [-1.4,+3.5]
+    scaling control: mean |T_raw - T_std| = 1.6
+SWEEP F fine-tuned (ft2+ft6) concepts=fine [informative] n=17 gain(hidden-logits) mean 20.0 | MAE T_raw 8.8 | MAE T_std 8.8 | MAE B0_hidden 20.0 | MAE B1_chance 44.6 | MAE sketch_white 38.4 | MAE B3_logK 4.7
+    T_raw MAE 95% CI 5.4..12.4; signed (logits - T_raw) mean +8.6, logits above T in 14/17, max |err| 26.9; MAE(T)-MAE(T_std) CI [-1.8,+1.6]; MAE(T)-MAE(B0_hidden) CI [-16.9,-5.7]; MAE(T)-MAE(B1_chance) CI [-41.2,-30.4]; MAE(T)-MAE(sketch_white) CI [-33.9,-25.2]; MAE(T)-MAE(B3_logK) CI [-0.2,+8.2]
+    scaling control: mean |T_raw - T_std| = 2.5
+SWEEP F fine-tuned (ft2+ft6) concepts=within [all] n=24 gain(hidden-logits) mean 16.7 | MAE T_raw 5.0 | MAE B0_hidden 16.7 | MAE B1_chance 36.5 | MAE B3_logK 3.5
+    T_raw MAE 95% CI 2.9..7.5; signed (logits - T_raw) mean -1.7, logits above T in 6/24, max |err| 21.0; MAE(T)-MAE(B0_hidden) CI [-16.1,-7.7]; MAE(T)-MAE(B1_chance) CI [-34.6,-27.7]; MAE(T)-MAE(B3_logK) CI [-0.0,+3.5]
+SWEEP F fine-tuned (ft2+ft6) concepts=within [informative] n=18 gain(hidden-logits) mean 21.1 | MAE T_raw 6.4 | MAE B0_hidden 21.1 | MAE B1_chance 36.5 | MAE B3_logK 4.2
+    T_raw MAE 95% CI 3.7..9.3; signed (logits - T_raw) mean -2.0, logits above T in 4/18, max |err| 21.0; MAE(T)-MAE(B0_hidden) CI [-19.3,-10.1]; MAE(T)-MAE(B1_chance) CI [-34.2,-25.5]; MAE(T)-MAE(B3_logK) CI [+0.1,+4.5]
+SWEEP F ft2 concepts=fine+bright [all] n=32 gain(hidden-logits) mean 15.1 | MAE T_raw 6.6 | MAE T_std 5.9 | MAE B0_hidden 15.2 | MAE B1_chance 45.0 | MAE sketch_white 35.0 | MAE B3_logK 5.6
+    T_raw MAE 95% CI 4.3..9.3; signed (logits - T_raw) mean +1.9, logits above T in 19/32, max |err| 26.9; MAE(T)-MAE(T_std) CI [-0.2,+1.9]; MAE(T)-MAE(B0_hidden) CI [-12.5,-4.8]; MAE(T)-MAE(B1_chance) CI [-45.3,-31.0]; MAE(T)-MAE(sketch_white) CI [-33.5,-22.7]; MAE(T)-MAE(B3_logK) CI [-1.2,+3.3]
+    scaling control: mean |T_raw - T_std| = 2.0
+SWEEP F ft2 concepts=fine+bright [informative] n=20 gain(hidden-logits) mean 23.1 | MAE T_raw 9.6 | MAE T_std 8.4 | MAE B0_hidden 23.1 | MAE B1_chance 36.4 | MAE sketch_white 30.4 | MAE B3_logK 6.2
+    T_raw MAE 95% CI 6.5..13.1; signed (logits - T_raw) mean +3.1, logits above T in 12/20, max |err| 26.9; MAE(T)-MAE(T_std) CI [-0.2,+2.8]; MAE(T)-MAE(B0_hidden) CI [-18.6,-8.5]; MAE(T)-MAE(B1_chance) CI [-33.7,-19.6]; MAE(T)-MAE(sketch_white) CI [-26.9,-14.2]; MAE(T)-MAE(B3_logK) CI [+0.5,+6.4]
+    scaling control: mean |T_raw - T_std| = 2.6
+SWEEP F ft2 concepts=fine [all] n=16 gain(hidden-logits) mean 11.8 | MAE T_raw 5.1 | MAE T_std 4.5 | MAE B0_hidden 11.8 | MAE B1_chance 52.3 | MAE sketch_white 40.9 | MAE B3_logK 4.4
+    T_raw MAE 95% CI 2.3..8.7; signed (logits - T_raw) mean +4.3, logits above T in 12/16, max |err| 26.9; MAE(T)-MAE(T_std) CI [-0.1,+1.5]; MAE(T)-MAE(B0_hidden) CI [-12.2,-1.9]; MAE(T)-MAE(B1_chance) CI [-54.5,-39.3]; MAE(T)-MAE(sketch_white) CI [-40.6,-30.7]; MAE(T)-MAE(B3_logK) CI [-2.6,+4.3]
+    scaling control: mean |T_raw - T_std| = 1.3
+SWEEP F ft2 concepts=fine [informative] n=9 gain(hidden-logits) mean 19.7 | MAE T_raw 8.0 | MAE T_std 7.0 | MAE B0_hidden 19.7 | MAE B1_chance 44.2 | MAE sketch_white 37.9 | MAE B3_logK 4.7
+    T_raw MAE 95% CI 3.4..13.5; signed (logits - T_raw) mean +7.7, logits above T in 7/9, max |err| 26.9; MAE(T)-MAE(T_std) CI [-0.3,+2.5]; MAE(T)-MAE(B0_hidden) CI [-19.3,-4.0]; MAE(T)-MAE(B1_chance) CI [-44.5,-28.6]; MAE(T)-MAE(sketch_white) CI [-36.3,-23.6]; MAE(T)-MAE(B3_logK) CI [-1.8,+8.8]
+    scaling control: mean |T_raw - T_std| = 1.9
+SWEEP F ft2 concepts=within [all] n=12 gain(hidden-logits) mean 16.7 | MAE T_raw 5.0 | MAE B0_hidden 16.7 | MAE B1_chance 36.3 | MAE B3_logK 3.3
+    T_raw MAE 95% CI 2.1..8.7; signed (logits - T_raw) mean -1.4, logits above T in 4/12, max |err| 21.0; MAE(T)-MAE(B0_hidden) CI [-18.1,-5.9]; MAE(T)-MAE(B1_chance) CI [-35.5,-26.6]; MAE(T)-MAE(B3_logK) CI [-0.5,+4.5]
+SWEEP F ft2 concepts=within [informative] n=8 gain(hidden-logits) mean 23.0 | MAE T_raw 6.9 | MAE B0_hidden 23.0 | MAE B1_chance 36.2 | MAE B3_logK 4.5
+    T_raw MAE 95% CI 2.9..11.7; signed (logits - T_raw) mean -1.5, logits above T in 2/8, max |err| 21.0; MAE(T)-MAE(B0_hidden) CI [-23.4,-9.0]; MAE(T)-MAE(B1_chance) CI [-35.8,-22.9]; MAE(T)-MAE(B3_logK) CI [-1.1,+6.3]
+SWEEP F ft6 concepts=fine+bright [all] n=32 gain(hidden-logits) mean 15.9 | MAE T_raw 6.4 | MAE T_std 6.3 | MAE B0_hidden 16.0 | MAE B1_chance 45.1 | MAE sketch_white 34.7 | MAE B3_logK 5.7
+    T_raw MAE 95% CI 4.3..8.8; signed (logits - T_raw) mean +1.9, logits above T in 19/32, max |err| 22.8; MAE(T)-MAE(T_std) CI [-1.2,+1.4]; MAE(T)-MAE(B0_hidden) CI [-14.1,-5.6]; MAE(T)-MAE(B1_chance) CI [-45.7,-31.4]; MAE(T)-MAE(sketch_white) CI [-33.6,-22.6]; MAE(T)-MAE(B3_logK) CI [-1.8,+3.3]
+    scaling control: mean |T_raw - T_std| = 2.6
+SWEEP F ft6 concepts=fine+bright [informative] n=20 gain(hidden-logits) mean 24.3 | MAE T_raw 9.5 | MAE T_std 9.1 | MAE B0_hidden 24.3 | MAE B1_chance 35.1 | MAE sketch_white 28.9 | MAE B3_logK 6.4
+    T_raw MAE 95% CI 6.8..12.3; signed (logits - T_raw) mean +2.7, logits above T in 12/20, max |err| 22.8; MAE(T)-MAE(T_std) CI [-1.5,+2.4]; MAE(T)-MAE(B0_hidden) CI [-20.8,-9.5]; MAE(T)-MAE(B1_chance) CI [-31.6,-19.6]; MAE(T)-MAE(sketch_white) CI [-24.7,-13.9]; MAE(T)-MAE(B3_logK) CI [-0.5,+6.4]
+    scaling control: mean |T_raw - T_std| = 3.6
+SWEEP F ft6 concepts=fine [all] n=16 gain(hidden-logits) mean 10.9 | MAE T_raw 5.6 | MAE T_std 6.4 | MAE B0_hidden 11.2 | MAE B1_chance 55.2 | MAE sketch_white 43.3 | MAE B3_logK 4.2
+    T_raw MAE 95% CI 2.8..9.0; signed (logits - T_raw) mean +5.3, logits above T in 13/16, max |err| 22.8; MAE(T)-MAE(T_std) CI [-2.5,+0.5]; MAE(T)-MAE(B0_hidden) CI [-11.0,-1.3]; MAE(T)-MAE(B1_chance) CI [-57.1,-41.2]; MAE(T)-MAE(sketch_white) CI [-42.7,-32.2]; MAE(T)-MAE(B3_logK) CI [-2.4,+5.2]
+    scaling control: mean |T_raw - T_std| = 1.9
+SWEEP F ft6 concepts=fine [informative] n=8 gain(hidden-logits) mean 20.4 | MAE T_raw 9.7 | MAE T_std 10.8 | MAE B0_hidden 20.4 | MAE B1_chance 45.0 | MAE sketch_white 38.9 | MAE B3_logK 4.5
+    T_raw MAE 95% CI 5.3..14.5; signed (logits - T_raw) mean +9.6, logits above T in 7/8, max |err| 22.8; MAE(T)-MAE(T_std) CI [-4.4,+1.5]; MAE(T)-MAE(B0_hidden) CI [-19.4,-3.4]; MAE(T)-MAE(B1_chance) CI [-41.9,-28.7]; MAE(T)-MAE(sketch_white) CI [-34.8,-23.7]; MAE(T)-MAE(B3_logK) CI [-1.6,+11.1]
+    scaling control: mean |T_raw - T_std| = 3.1
+SWEEP F ft6 concepts=within [all] n=12 gain(hidden-logits) mean 16.7 | MAE T_raw 5.1 | MAE B0_hidden 16.7 | MAE B1_chance 36.8 | MAE B3_logK 3.6
+    T_raw MAE 95% CI 2.1..8.6; signed (logits - T_raw) mean -2.0, logits above T in 2/12, max |err| 17.9; MAE(T)-MAE(B0_hidden) CI [-17.2,-6.7]; MAE(T)-MAE(B1_chance) CI [-36.3,-25.9]; MAE(T)-MAE(B3_logK) CI [-0.8,+4.0]
+SWEEP F ft6 concepts=within [informative] n=10 gain(hidden-logits) mean 19.5 | MAE T_raw 6.1 | MAE B0_hidden 19.5 | MAE B1_chance 36.7 | MAE B3_logK 4.0
+    T_raw MAE 95% CI 2.7..9.9; signed (logits - T_raw) mean -2.4, logits above T in 2/10, max |err| 17.9; MAE(T)-MAE(B0_hidden) CI [-19.7,-7.9]; MAE(T)-MAE(B1_chance) CI [-35.9,-24.2]; MAE(T)-MAE(B3_logK) CI [-0.5,+4.9]
+=== ZOO (blind): model K concept | chance hidden base logits logits_mlp T_raw T_std T_pool sketch rowW kernelW overlap_raw var_in_head rankW m_eff
+ele-sage__distilbert-base-uncased-name K=   2 agnews    | 26.7 75.8 85.6 34.3 36.0 33.8 34.2 33.8 26.1 36.0 78.0 0.36 0.329 1 1
+ele-sage__distilbert-base-uncased-name K=   2 emotion   | 41.8 57.4 70.4 41.9 41.8 42.1 42.2 42.1 41.8 42.0 61.6 0.37 0.329 1 1
+ele-sage__distilbert-base-uncased-name K=   2 irony     | 54.7 63.9 68.7 54.7 54.6 54.7 54.7 54.7 54.8 54.6 61.2 0.36 0.324 1 1
+ele-sage__distilbert-base-uncased-name K=   2 length    | 40.2 61.4 68.7 40.2 42.0 40.0 40.9 40.0 38.9 39.8 65.4 0.37 0.329 1 2
+ele-sage__distilbert-base-uncased-name K=   2 offensive | 65.8 68.9 75.8 65.8 63.8 65.8 65.8 65.8 65.8 63.8 66.0 0.37 0.337 1 32
+eliasalbouzidi__distilbert-nsfw-text-c K=   2 agnews    | 26.7 80.5 85.6 27.7 36.4 26.8 24.3 25.5 24.5 28.0 83.4 0.54 0.280 1 1
+eliasalbouzidi__distilbert-nsfw-text-c K=   2 emotion   | 41.8 68.7 70.4 43.7 43.0 44.9 44.8 45.0 41.5 42.4 68.2 0.61 0.473 1 2
+eliasalbouzidi__distilbert-nsfw-text-c K=   2 irony     | 54.7 65.0 68.7 54.7 54.6 54.7 54.7 54.7 54.5 54.6 67.0 0.59 0.452 1 1
+eliasalbouzidi__distilbert-nsfw-text-c K=   2 length    | 40.2 56.1 68.7 36.7 32.2 36.3 36.5 36.1 40.1 34.8 56.0 0.61 0.473 1 8
+eliasalbouzidi__distilbert-nsfw-text-c K=   2 offensive | 65.8 79.3 75.8 77.3 80.6 76.8 75.9 77.1 65.8 74.4 82.6 0.59 0.470 1 2
+rasbt__ai-text-detector-distilbert     K=   2 agnews    | 26.7 54.5 85.6 24.0 24.4 23.5 24.2 24.0 25.0 24.8 54.8 0.57 0.484 1 1
+rasbt__ai-text-detector-distilbert     K=   2 emotion   | 41.8 53.0 70.4 41.8 41.6 41.8 41.8 41.8 41.4 41.4 54.0 0.48 0.396 1 1
+rasbt__ai-text-detector-distilbert     K=   2 irony     | 54.7 62.1 68.7 54.7 54.6 54.7 54.7 54.7 54.7 54.6 62.2 0.33 0.293 1 1
+rasbt__ai-text-detector-distilbert     K=   2 length    | 40.2 66.2 68.7 42.7 41.2 39.2 39.3 39.2 39.6 40.2 66.6 0.48 0.396 1 8
+rasbt__ai-text-detector-distilbert     K=   2 offensive | 65.8 66.3 75.8 65.8 63.8 65.8 65.8 65.8 65.7 63.8 64.2 0.46 0.382 1 128
+cybersectony__phishing-email-detection K=   4 agnews    | 26.7 78.8 85.6 47.0 47.6 38.7 42.4 37.6 26.6 45.2 80.8 0.34 0.391 3 4
+cybersectony__phishing-email-detection K=   4 emotion   | 41.8 51.3 70.4 41.8 37.4 41.5 41.5 41.6 39.9 41.4 51.4 0.34 0.430 3 1
+cybersectony__phishing-email-detection K=   4 irony     | 54.7 56.8 68.7 55.3 56.6 55.4 55.3 55.5 53.8 56.0 60.6 0.33 0.429 3 2
+cybersectony__phishing-email-detection K=   4 length    | 40.2 56.0 68.7 46.8 46.2 46.1 46.1 45.8 36.2 48.2 57.2 0.34 0.430 3 1
+cybersectony__phishing-email-detection K=   4 offensive | 65.8 68.1 75.8 65.8 63.8 65.8 65.6 65.8 65.6 63.8 68.8 0.33 0.433 3 64
+WealthFromAI__empire-content-distilber K=   5 agnews    | 26.7 84.4 85.6 62.9 69.2 67.7 67.7 65.4 26.5 61.6 85.6 0.58 0.458 4 4
+WealthFromAI__empire-content-distilber K=   5 emotion   | 41.8 60.1 70.4 41.7 44.6 43.0 42.1 42.6 38.7 41.2 63.2 0.53 0.451 4 1
+WealthFromAI__empire-content-distilber K=   5 irony     | 54.7 58.3 68.7 58.1 56.2 57.1 56.9 56.9 53.5 58.4 59.2 0.51 0.460 4 1
+WealthFromAI__empire-content-distilber K=   5 length    | 40.2 58.0 68.7 43.1 43.6 41.6 42.0 42.4 36.1 40.6 57.4 0.53 0.451 4 8
+WealthFromAI__empire-content-distilber K=   5 offensive | 65.8 72.1 75.8 65.8 64.2 65.8 65.8 65.8 65.5 63.8 71.6 0.47 0.432 4 32
+tabularisai__robust-sentiment-analysis K=   5 agnews    | 26.7 73.7 85.6 39.1 41.8 41.4 40.3 35.7 25.6 40.0 71.6 0.28 0.247 4 4
+tabularisai__robust-sentiment-analysis K=   5 emotion   | 41.8 66.0 70.4 54.7 56.0 54.3 54.1 53.3 41.3 52.2 66.8 0.31 0.291 4 8
+tabularisai__robust-sentiment-analysis K=   5 irony     | 54.7 64.9 68.7 53.7 53.8 54.1 54.1 54.2 52.7 53.8 68.6 0.31 0.270 4 1
+tabularisai__robust-sentiment-analysis K=   5 length    | 40.2 57.8 68.7 40.7 38.4 40.9 41.1 40.7 33.7 39.4 56.4 0.31 0.291 4 1
+tabularisai__robust-sentiment-analysis K=   5 offensive | 65.8 74.6 75.8 70.4 68.8 69.5 69.3 69.3 65.6 69.8 72.6 0.29 0.284 4 8
+Vrandan__Comment-Moderation            K=   9 agnews    | 26.7 83.9 85.6 63.1 64.6 74.1 69.9 69.2 26.0 58.8 84.4 0.19 0.285 8 8
+Vrandan__Comment-Moderation            K=   9 emotion   | 41.8 66.5 70.4 56.8 56.0 62.6 61.4 63.0 38.5 55.4 69.2 0.25 0.431 8 8
+Vrandan__Comment-Moderation            K=   9 irony     | 54.7 59.8 68.7 55.9 57.4 55.2 56.0 55.6 53.7 55.8 61.8 0.24 0.418 8 4
+Vrandan__Comment-Moderation            K=   9 length    | 40.2 62.3 68.7 40.5 45.4 46.0 42.6 45.5 35.5 38.8 66.4 0.25 0.431 8 8
+Vrandan__Comment-Moderation            K=   9 offensive | 65.8 75.6 75.8 74.3 72.4 75.5 74.3 74.3 65.6 73.0 75.8 0.25 0.443 8 4
+Hemg__EMOTION-AI-distilbert            K=  28 agnews    | 26.7 72.3 85.6 57.0 59.2 66.6 64.3 60.3 28.1 59.0 74.8 0.36 0.568 27 16
+Hemg__EMOTION-AI-distilbert            K=  28 emotion   | 41.8 73.5 70.4 72.7 69.8 72.3 72.7 74.2 37.6 71.2 68.2 0.43 0.662 27 32
+Hemg__EMOTION-AI-distilbert            K=  28 irony     | 54.7 68.1 68.7 65.5 62.4 67.4 66.3 67.1 52.1 66.8 66.6 0.41 0.657 27 32
+Hemg__EMOTION-AI-distilbert            K=  28 length    | 40.2 53.9 68.7 44.5 43.2 45.5 44.3 45.9 36.9 45.2 58.6 0.43 0.662 27 16
+Hemg__EMOTION-AI-distilbert            K=  28 offensive | 65.8 75.9 75.8 75.1 71.8 74.9 74.4 74.5 63.4 74.8 76.0 0.41 0.651 27 16
+Xtiphyn__News-classification           K=  30 agnews    | 26.7 85.6 85.6 86.1 83.8 86.7 87.2 86.1 31.1 84.2 86.2 0.58 0.679 29 8
+Xtiphyn__News-classification           K=  30 emotion   | 41.8 55.5 70.4 55.9 50.4 54.7 54.9 56.2 34.2 54.0 54.2 0.57 0.624 29 None
+Xtiphyn__News-classification           K=  30 irony     | 54.7 58.9 68.7 58.1 54.2 59.2 58.8 59.4 52.4 59.2 57.2 0.59 0.627 29 4
+Xtiphyn__News-classification           K=  30 length    | 40.2 66.5 68.7 59.7 62.0 64.7 64.1 62.1 35.5 60.4 66.0 0.57 0.624 29 16
+Xtiphyn__News-classification           K=  30 offensive | 65.8 70.3 75.8 67.4 67.6 67.3 67.3 67.5 62.8 66.6 68.6 0.56 0.629 29 32
+optimum__distilbert-base-uncased-finet K=  77 agnews    | 26.7 83.3 85.6 81.4 78.6 83.9 84.0 83.3 29.1 81.6 83.6 0.45 0.702 76 32
+optimum__distilbert-base-uncased-finet K=  77 emotion   | 41.8 60.5 70.4 56.5 49.4 57.6 57.7 57.7 35.3 58.6 59.4 0.46 0.712 76 16
+optimum__distilbert-base-uncased-finet K=  77 irony     | 54.7 60.4 68.7 59.0 57.0 59.5 59.2 60.9 52.0 58.6 59.6 0.47 0.716 76 4
+optimum__distilbert-base-uncased-finet K=  77 length    | 40.2 53.8 68.7 46.3 41.4 49.7 50.1 49.0 37.5 48.0 53.0 0.46 0.712 76 64
+optimum__distilbert-base-uncased-finet K=  77 offensive | 65.8 71.7 75.8 70.2 65.6 71.3 71.1 70.4 59.9 68.6 68.4 0.46 0.706 76 64
+mulliken__cwe-predictor                K= 232 agnews    | 26.7 81.3 85.6 77.1 71.2 79.8 78.9 78.7 37.6 78.6 81.0 0.35 0.653 231 32
+mulliken__cwe-predictor                K= 232 emotion   | 41.8 64.5 70.4 60.6 53.8 59.9 58.1 62.1 37.3 61.4 64.2 0.35 0.637 231 32
+mulliken__cwe-predictor                K= 232 irony     | 54.7 60.5 68.7 59.4 59.6 59.5 59.2 59.4 54.0 59.4 61.8 0.36 0.658 231 8
+mulliken__cwe-predictor                K= 232 length    | 40.2 56.3 68.7 54.3 51.6 55.7 55.5 54.6 37.5 56.0 57.0 0.35 0.637 231 64
+mulliken__cwe-predictor                K= 232 offensive | 65.8 71.7 75.8 72.1 69.0 71.2 71.5 70.3 58.2 71.6 69.0 0.35 0.643 231 32
+Sana9__distilbert-vuln2cwe-flat        K= 713 agnews    | 26.7 84.9 85.6 83.2 83.8 63.3 62.3 82.3 49.9 86.2 76.6 0.93 0.942 712 16
+Sana9__distilbert-vuln2cwe-flat        K= 713 emotion   | 41.8 64.1 70.4 63.1 61.4 42.1 42.3 58.9 37.5 66.2 55.4 0.93 0.947 712 32
+Sana9__distilbert-vuln2cwe-flat        K= 713 irony     | 54.7 63.3 68.7 62.9 61.4 55.3 56.3 60.9 55.0 61.0 60.8 0.93 0.946 712 32
+Sana9__distilbert-vuln2cwe-flat        K= 713 length    | 40.2 62.9 68.7 62.5 57.4 47.5 48.3 52.7 44.8 62.4 56.8 0.93 0.947 712 None
+Sana9__distilbert-vuln2cwe-flat        K= 713 offensive | 65.8 75.8 75.8 73.7 72.6 62.7 62.1 70.1 61.5 73.0 67.0 0.93 0.946 712 None
+max |my logits - census pilot logits| over models: 0.00390625
+ZOO all 12 models x 5 concepts [all] n=60 gain(hidden-logits) mean 9.9 | MAE T_raw 2.7 | MAE T_std 2.5 | MAE T_raw_pool 1.6 | MAE B0_hidden 10.0 | MAE B1_chance 11.2 | MAE sketch_white 12.2 | MAE B3_logK 4.1
+    T_raw MAE 95% CI 1.6..4.0; signed (logits - T_raw) mean +0.5, logits above T in 26/60, max |err| 21.0; MAE(T)-MAE(T_std) CI [+0.0,+0.5]; MAE(T)-MAE(T_raw_pool) CI [+0.3,+2.2]; MAE(T)-MAE(B0_hidden) CI [-10.5,-4.2]; MAE(T)-MAE(B1_chance) CI [-12.1,-5.3]; MAE(T)-MAE(sketch_white) CI [-12.7,-6.6]; MAE(T)-MAE(B3_logK) CI [-2.9,-0.0]
+    scaling control: mean |T_raw - T_std| = 0.7
+ZOO all 12 models x 5 concepts [informative] n=11 gain(hidden-logits) mean 19.1 | MAE T_raw 4.7 | MAE T_std 3.5 | MAE T_raw_pool 3.6 | MAE B0_hidden 19.1 | MAE B1_chance 18.5 | MAE sketch_white 20.0 | MAE B3_logK 6.1
+    T_raw MAE 95% CI 2.7..6.8; signed (logits - T_raw) mean -2.9, logits above T in 4/11, max |err| 10.9; MAE(T)-MAE(T_std) CI [+0.3,+2.1]; MAE(T)-MAE(T_raw_pool) CI [-0.2,+2.7]; MAE(T)-MAE(B0_hidden) CI [-22.2,-7.8]; MAE(T)-MAE(B1_chance) CI [-19.0,-9.3]; MAE(T)-MAE(sketch_white) CI [-20.1,-11.2]; MAE(T)-MAE(B3_logK) CI [-4.5,+1.8]
+    scaling control: mean |T_raw - T_std| = 1.3
+ZOO K<=30 [all] n=45 gain(hidden-logits) mean 12.5 | MAE T_raw 1.7 | MAE T_std 1.3 | MAE T_raw_pool 1.4 | MAE B0_hidden 12.6 | MAE B1_chance 8.4 | MAE sketch_white 9.8 | MAE B3_logK 3.7
+    T_raw MAE 95% CI 1.0..2.5; signed (logits - T_raw) mean -0.7, logits above T in 19/45, max |err| 10.9; MAE(T)-MAE(T_std) CI [+0.1,+0.7]; MAE(T)-MAE(T_raw_pool) CI [-0.1,+0.7]; MAE(T)-MAE(B0_hidden) CI [-14.5,-7.8]; MAE(T)-MAE(B1_chance) CI [-10.2,-3.8]; MAE(T)-MAE(sketch_white) CI [-11.5,-5.2]; MAE(T)-MAE(B3_logK) CI [-3.1,-1.1]
+    scaling control: mean |T_raw - T_std| = 0.7
+ZOO K<=30 [informative] n=10 gain(hidden-logits) mean 20.2 | MAE T_raw 4.8 | MAE T_std 3.5 | MAE T_raw_pool 3.6 | MAE B0_hidden 20.2 | MAE B1_chance 19.7 | MAE sketch_white 21.1 | MAE B3_logK 6.6
+    T_raw MAE 95% CI 2.6..7.2; signed (logits - T_raw) mean -2.9, logits above T in 4/10, max |err| 10.9; MAE(T)-MAE(T_std) CI [+0.5,+2.3]; MAE(T)-MAE(T_raw_pool) CI [-0.3,+2.9]; MAE(T)-MAE(B0_hidden) CI [-23.7,-8.5]; MAE(T)-MAE(B1_chance) CI [-20.2,-10.5]; MAE(T)-MAE(sketch_white) CI [-21.2,-12.1]; MAE(T)-MAE(B3_logK) CI [-4.7,+1.0]
+    scaling control: mean |T_raw - T_std| = 1.4
+ZOO K<=9 [all] n=35 gain(hidden-logits) mean 15.0 | MAE T_raw 1.5 | MAE T_std 1.2 | MAE T_raw_pool 1.4 | MAE B0_hidden 15.0 | MAE B1_chance 5.5 | MAE sketch_white 6.6 | MAE B3_logK 3.8
+    T_raw MAE 95% CI 0.8..2.4; signed (logits - T_raw) mean -0.4, logits above T in 15/35, max |err| 10.9; MAE(T)-MAE(T_std) CI [-0.0,+0.8]; MAE(T)-MAE(T_raw_pool) CI [-0.2,+0.5]; MAE(T)-MAE(B0_hidden) CI [-17.3,-9.8]; MAE(T)-MAE(B1_chance) CI [-6.7,-1.8]; MAE(T)-MAE(sketch_white) CI [-7.7,-2.9]; MAE(T)-MAE(B3_logK) CI [-3.5,-1.2]
+    scaling control: mean |T_raw - T_std| = 0.7
+ZOO K<=9 [informative] n=8 gain(hidden-logits) mean 22.5 | MAE T_raw 4.2 | MAE T_std 2.9 | MAE T_raw_pool 3.8 | MAE B0_hidden 22.5 | MAE B1_chance 18.5 | MAE sketch_white 19.7 | MAE B3_logK 8.5
+    T_raw MAE 95% CI 1.9..6.9; signed (logits - T_raw) mean -1.8, logits above T in 4/8, max |err| 10.9; MAE(T)-MAE(T_std) CI [+0.3,+2.5]; MAE(T)-MAE(T_raw_pool) CI [-0.8,+1.9]; MAE(T)-MAE(B0_hidden) CI [-26.9,-10.7]; MAE(T)-MAE(B1_chance) CI [-20.5,-9.0]; MAE(T)-MAE(sketch_white) CI [-21.4,-10.6]; MAE(T)-MAE(B3_logK) CI [-7.6,-1.1]
+    scaling control: mean |T_raw - T_std| = 1.4

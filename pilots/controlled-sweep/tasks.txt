@@ -1,0 +1,8 @@
+python zoo_extract.py 0 4 > out/extract0.log 2>&1
+python zoo_extract.py 1 4 > out/extract1.log 2>&1
+python zoo_extract.py 2 4 > out/extract2.log 2>&1
+python zoo_extract.py 3 4 > out/extract3.log 2>&1
+python sweep2.py 0 out/sweep.jsonl > out/sweep0.log 2>&1
+python sweep2.py 1 out/sweep.jsonl > out/sweep1.log 2>&1
+python sweep2.py 2 out/sweep.jsonl > out/sweep2.log 2>&1
+python sweep2.py 3 out/sweep.jsonl > out/sweep3.log 2>&1

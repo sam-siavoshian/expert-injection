@@ -1,0 +1,16 @@
+Vrandan__Comment-Moderation emotion K 9 logits 0.568 {'logits_mlp': 0.56, 'overlap_raw': 0.248, 'overlap_std': 0.184, 'var_in_head': 0.431, 'kernelW': 0.692, 'rowW': 0.554}
+Vrandan__Comment-Moderation irony K 9 logits 0.559 {'logits_mlp': 0.574, 'overlap_raw': 0.24, 'overlap_std': 0.153, 'var_in_head': 0.418, 'kernelW': 0.618, 'rowW': 0.558}
+Vrandan__Comment-Moderation offensive K 9 logits 0.743 {'logits_mlp': 0.724, 'overlap_raw': 0.245, 'overlap_std': 0.158, 'var_in_head': 0.443, 'kernelW': 0.758, 'rowW': 0.73}
+Vrandan__Comment-Moderation agnews K 9 logits 0.631 {'logits_mlp': 0.646, 'overlap_raw': 0.185, 'overlap_std': 0.069, 'var_in_head': 0.285, 'kernelW': 0.844, 'rowW': 0.588}
+Vrandan__Comment-Moderation length K 9 logits 0.405 {'logits_mlp': 0.454, 'overlap_raw': 0.248, 'overlap_std': 0.184, 'var_in_head': 0.431, 'kernelW': 0.664, 'rowW': 0.388}
+ele-sage__distilbert-base-uncased-name-classifier emotion K 2 logits 0.419 {'logits_mlp': 0.418, 'overlap_raw': 0.365, 'overlap_std': 0.073, 'var_in_head': 0.329, 'kernelW': 0.616, 'rowW': 0.42}
+ele-sage__distilbert-base-uncased-name-classifier irony K 2 logits 0.547 {'logits_mlp': 0.546, 'overlap_raw': 0.357, 'overlap_std': 0.057, 'var_in_head': 0.324, 'kernelW': 0.612, 'rowW': 0.546}
+ele-sage__distilbert-base-uncased-name-classifier offensive K 2 logits 0.658 {'logits_mlp': 0.638, 'overlap_raw': 0.369, 'overlap_std': 0.059, 'var_in_head': 0.337, 'kernelW': 0.66, 'rowW': 0.638}
+ele-sage__distilbert-base-uncased-name-classifier agnews K 2 logits 0.343 {'logits_mlp': 0.36, 'overlap_raw': 0.357, 'overlap_std': 0.053, 'var_in_head': 0.329, 'kernelW': 0.78, 'rowW': 0.36}
+ele-sage__distilbert-base-uncased-name-classifier length K 2 logits 0.402 {'logits_mlp': 0.42, 'overlap_raw': 0.365, 'overlap_std': 0.073, 'var_in_head': 0.329, 'kernelW': 0.654, 'rowW': 0.398}
+rasbt__ai-text-detector-distilbert emotion K 2 logits 0.418 {'logits_mlp': 0.416, 'overlap_raw': 0.475, 'overlap_std': 0.225, 'var_in_head': 0.396, 'kernelW': 0.54, 'rowW': 0.414}
+rasbt__ai-text-detector-distilbert irony K 2 logits 0.547 {'logits_mlp': 0.546, 'overlap_raw': 0.333, 'overlap_std': 0.046, 'var_in_head': 0.293, 'kernelW': 0.622, 'rowW': 0.546}
+rasbt__ai-text-detector-distilbert offensive K 2 logits 0.658 {'logits_mlp': 0.638, 'overlap_raw': 0.462, 'overlap_std': 0.139, 'var_in_head': 0.382, 'kernelW': 0.642, 'rowW': 0.638}
+rasbt__ai-text-detector-distilbert agnews K 2 logits 0.240 {'logits_mlp': 0.244, 'overlap_raw': 0.566, 'overlap_std': 0.39, 'var_in_head': 0.484, 'kernelW': 0.548, 'rowW': 0.248}
+rasbt__ai-text-detector-distilbert length K 2 logits 0.427 {'logits_mlp': 0.412, 'overlap_raw': 0.475, 'overlap_std': 0.225, 'var_in_head': 0.396, 'kernelW': 0.666, 'rowW': 0.402}
+chunk done

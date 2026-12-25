@@ -1,0 +1,61 @@
+BASE emotion K None {'hidden': 0.704} 1s
+BASE irony K None {'hidden': 0.687} 2s
+BASE offensive K None {'hidden': 0.758} 2s
+BASE agnews K None {'hidden': 0.856} 3s
+BASE length K None {'hidden': 0.687} 4s
+Sana9__distilbert-vuln2cwe-flat emotion K 713 {'hidden': 0.641, 'T_raw': 0.421, 'T_std': 0.423, 'T_raw_pool': 0.589, 'sketch_white': 0.375} 5s
+Sana9__distilbert-vuln2cwe-flat irony K 713 {'hidden': 0.633, 'T_raw': 0.553, 'T_std': 0.563, 'T_raw_pool': 0.609, 'sketch_white': 0.55} 8s
+Sana9__distilbert-vuln2cwe-flat offensive K 713 {'hidden': 0.758, 'T_raw': 0.627, 'T_std': 0.621, 'T_raw_pool': 0.701, 'sketch_white': 0.615} 11s
+Sana9__distilbert-vuln2cwe-flat agnews K 713 {'hidden': 0.849, 'T_raw': 0.633, 'T_std': 0.623, 'T_raw_pool': 0.823, 'sketch_white': 0.499} 14s
+Sana9__distilbert-vuln2cwe-flat length K 713 {'hidden': 0.629, 'T_raw': 0.475, 'T_std': 0.483, 'T_raw_pool': 0.527, 'sketch_white': 0.448} 18s
+Vrandan__Comment-Moderation emotion K 9 {'hidden': 0.665, 'T_raw': 0.626, 'T_std': 0.614, 'T_raw_pool': 0.63, 'sketch_white': 0.385} 5s
+Vrandan__Comment-Moderation irony K 9 {'hidden': 0.598, 'T_raw': 0.552, 'T_std': 0.56, 'T_raw_pool': 0.556, 'sketch_white': 0.537} 7s
+Vrandan__Comment-Moderation offensive K 9 {'hidden': 0.756, 'T_raw': 0.755, 'T_std': 0.743, 'T_raw_pool': 0.743, 'sketch_white': 0.656} 10s
+Vrandan__Comment-Moderation agnews K 9 {'hidden': 0.839, 'T_raw': 0.741, 'T_std': 0.699, 'T_raw_pool': 0.692, 'sketch_white': 0.26} 13s
+Vrandan__Comment-Moderation length K 9 {'hidden': 0.623, 'T_raw': 0.46, 'T_std': 0.426, 'T_raw_pool': 0.455, 'sketch_white': 0.355} 16s
+WealthFromAI__empire-content-distilbert emotion K 5 {'hidden': 0.601, 'T_raw': 0.43, 'T_std': 0.421, 'T_raw_pool': 0.426, 'sketch_white': 0.387} 6s
+WealthFromAI__empire-content-distilbert irony K 5 {'hidden': 0.583, 'T_raw': 0.571, 'T_std': 0.569, 'T_raw_pool': 0.569, 'sketch_white': 0.535} 8s
+WealthFromAI__empire-content-distilbert offensive K 5 {'hidden': 0.721, 'T_raw': 0.658, 'T_std': 0.658, 'T_raw_pool': 0.658, 'sketch_white': 0.655} 11s
+WealthFromAI__empire-content-distilbert agnews K 5 {'hidden': 0.844, 'T_raw': 0.677, 'T_std': 0.677, 'T_raw_pool': 0.654, 'sketch_white': 0.265} 15s
+WealthFromAI__empire-content-distilbert length K 5 {'hidden': 0.58, 'T_raw': 0.416, 'T_std': 0.42, 'T_raw_pool': 0.424, 'sketch_white': 0.361} 19s
+Xtiphyn__News-classification emotion K 30 {'hidden': 0.555, 'T_raw': 0.547, 'T_std': 0.549, 'T_raw_pool': 0.562, 'sketch_white': 0.342} 5s
+Xtiphyn__News-classification irony K 30 {'hidden': 0.589, 'T_raw': 0.592, 'T_std': 0.588, 'T_raw_pool': 0.594, 'sketch_white': 0.524} 6s
+Xtiphyn__News-classification offensive K 30 {'hidden': 0.703, 'T_raw': 0.673, 'T_std': 0.673, 'T_raw_pool': 0.675, 'sketch_white': 0.628} 8s
+Xtiphyn__News-classification agnews K 30 {'hidden': 0.856, 'T_raw': 0.867, 'T_std': 0.872, 'T_raw_pool': 0.861, 'sketch_white': 0.311} 10s
+Xtiphyn__News-classification length K 30 {'hidden': 0.665, 'T_raw': 0.647, 'T_std': 0.641, 'T_raw_pool': 0.621, 'sketch_white': 0.355} 13s
+cybersectony__phishing-email-detection-distilbert_v2.4.1 emotion K 4 {'hidden': 0.513, 'T_raw': 0.415, 'T_std': 0.415, 'T_raw_pool': 0.416, 'sketch_white': 0.399} 4s
+cybersectony__phishing-email-detection-distilbert_v2.4.1 irony K 4 {'hidden': 0.568, 'T_raw': 0.554, 'T_std': 0.553, 'T_raw_pool': 0.555, 'sketch_white': 0.538} 6s
+cybersectony__phishing-email-detection-distilbert_v2.4.1 offensive K 4 {'hidden': 0.681, 'T_raw': 0.658, 'T_std': 0.656, 'T_raw_pool': 0.658, 'sketch_white': 0.656} 8s
+cybersectony__phishing-email-detection-distilbert_v2.4.1 agnews K 4 {'hidden': 0.788, 'T_raw': 0.387, 'T_std': 0.424, 'T_raw_pool': 0.376, 'sketch_white': 0.266} 10s
+cybersectony__phishing-email-detection-distilbert_v2.4.1 length K 4 {'hidden': 0.56, 'T_raw': 0.461, 'T_std': 0.461, 'T_raw_pool': 0.458, 'sketch_white': 0.362} 15s
+ele-sage__distilbert-base-uncased-name-classifier emotion K 2 {'hidden': 0.574, 'T_raw': 0.421, 'T_std': 0.422, 'T_raw_pool': 0.421, 'sketch_white': 0.418} 4s
+ele-sage__distilbert-base-uncased-name-classifier irony K 2 {'hidden': 0.639, 'T_raw': 0.547, 'T_std': 0.547, 'T_raw_pool': 0.547, 'sketch_white': 0.548} 5s
+ele-sage__distilbert-base-uncased-name-classifier offensive K 2 {'hidden': 0.689, 'T_raw': 0.658, 'T_std': 0.658, 'T_raw_pool': 0.658, 'sketch_white': 0.658} 7s
+ele-sage__distilbert-base-uncased-name-classifier agnews K 2 {'hidden': 0.758, 'T_raw': 0.338, 'T_std': 0.342, 'T_raw_pool': 0.338, 'sketch_white': 0.261} 10s
+ele-sage__distilbert-base-uncased-name-classifier length K 2 {'hidden': 0.614, 'T_raw': 0.4, 'T_std': 0.409, 'T_raw_pool': 0.4, 'sketch_white': 0.389} 12s
+eliasalbouzidi__distilbert-nsfw-text-classifier emotion K 2 {'hidden': 0.687, 'T_raw': 0.449, 'T_std': 0.448, 'T_raw_pool': 0.45, 'sketch_white': 0.415} 3s
+eliasalbouzidi__distilbert-nsfw-text-classifier irony K 2 {'hidden': 0.65, 'T_raw': 0.547, 'T_std': 0.547, 'T_raw_pool': 0.547, 'sketch_white': 0.545} 5s
+eliasalbouzidi__distilbert-nsfw-text-classifier offensive K 2 {'hidden': 0.793, 'T_raw': 0.768, 'T_std': 0.759, 'T_raw_pool': 0.771, 'sketch_white': 0.658} 6s
+eliasalbouzidi__distilbert-nsfw-text-classifier agnews K 2 {'hidden': 0.805, 'T_raw': 0.268, 'T_std': 0.243, 'T_raw_pool': 0.255, 'sketch_white': 0.245} 8s
+eliasalbouzidi__distilbert-nsfw-text-classifier length K 2 {'hidden': 0.561, 'T_raw': 0.363, 'T_std': 0.365, 'T_raw_pool': 0.361, 'sketch_white': 0.401} 10s
+mulliken__cwe-predictor emotion K 232 {'hidden': 0.645, 'T_raw': 0.599, 'T_std': 0.581, 'T_raw_pool': 0.621, 'sketch_white': 0.373} 3s
+mulliken__cwe-predictor irony K 232 {'hidden': 0.605, 'T_raw': 0.595, 'T_std': 0.592, 'T_raw_pool': 0.594, 'sketch_white': 0.54} 5s
+mulliken__cwe-predictor offensive K 232 {'hidden': 0.717, 'T_raw': 0.712, 'T_std': 0.715, 'T_raw_pool': 0.703, 'sketch_white': 0.582} 6s
+mulliken__cwe-predictor agnews K 232 {'hidden': 0.813, 'T_raw': 0.798, 'T_std': 0.789, 'T_raw_pool': 0.787, 'sketch_white': 0.376} 8s
+mulliken__cwe-predictor length K 232 {'hidden': 0.563, 'T_raw': 0.557, 'T_std': 0.555, 'T_raw_pool': 0.546, 'sketch_white': 0.375} 10s
+optimum__distilbert-base-uncased-finetuned-banking77 emotion K 77 {'hidden': 0.605, 'T_raw': 0.576, 'T_std': 0.577, 'T_raw_pool': 0.577, 'sketch_white': 0.353} 3s
+optimum__distilbert-base-uncased-finetuned-banking77 irony K 77 {'hidden': 0.604, 'T_raw': 0.595, 'T_std': 0.592, 'T_raw_pool': 0.609, 'sketch_white': 0.52} 4s
+optimum__distilbert-base-uncased-finetuned-banking77 offensive K 77 {'hidden': 0.717, 'T_raw': 0.713, 'T_std': 0.711, 'T_raw_pool': 0.704, 'sketch_white': 0.599} 6s
+optimum__distilbert-base-uncased-finetuned-banking77 agnews K 77 {'hidden': 0.833, 'T_raw': 0.839, 'T_std': 0.84, 'T_raw_pool': 0.833, 'sketch_white': 0.291} 8s
+optimum__distilbert-base-uncased-finetuned-banking77 length K 77 {'hidden': 0.538, 'T_raw': 0.497, 'T_std': 0.501, 'T_raw_pool': 0.49, 'sketch_white': 0.375} 10s
+rasbt__ai-text-detector-distilbert emotion K 2 {'hidden': 0.53, 'T_raw': 0.418, 'T_std': 0.418, 'T_raw_pool': 0.418, 'sketch_white': 0.414} 3s
+rasbt__ai-text-detector-distilbert irony K 2 {'hidden': 0.621, 'T_raw': 0.547, 'T_std': 0.547, 'T_raw_pool': 0.547, 'sketch_white': 0.547} 5s
+rasbt__ai-text-detector-distilbert offensive K 2 {'hidden': 0.663, 'T_raw': 0.658, 'T_std': 0.658, 'T_raw_pool': 0.658, 'sketch_white': 0.657} 8s
+rasbt__ai-text-detector-distilbert agnews K 2 {'hidden': 0.545, 'T_raw': 0.235, 'T_std': 0.242, 'T_raw_pool': 0.24, 'sketch_white': 0.25} 15s
+rasbt__ai-text-detector-distilbert length K 2 {'hidden': 0.662, 'T_raw': 0.392, 'T_std': 0.393, 'T_raw_pool': 0.392, 'sketch_white': 0.396} 19s
+tabularisai__robust-sentiment-analysis emotion K 5 {'hidden': 0.66, 'T_raw': 0.543, 'T_std': 0.541, 'T_raw_pool': 0.533, 'sketch_white': 0.413} 4s
+tabularisai__robust-sentiment-analysis irony K 5 {'hidden': 0.649, 'T_raw': 0.541, 'T_std': 0.541, 'T_raw_pool': 0.542, 'sketch_white': 0.527} 6s
+tabularisai__robust-sentiment-analysis offensive K 5 {'hidden': 0.746, 'T_raw': 0.695, 'T_std': 0.693, 'T_raw_pool': 0.693, 'sketch_white': 0.656} 8s
+tabularisai__robust-sentiment-analysis agnews K 5 {'hidden': 0.737, 'T_raw': 0.414, 'T_std': 0.403, 'T_raw_pool': 0.357, 'sketch_white': 0.256} 10s
+tabularisai__robust-sentiment-analysis length K 5 {'hidden': 0.578, 'T_raw': 0.409, 'T_std': 0.411, 'T_raw_pool': 0.407, 'sketch_white': 0.337} 13s
+chunk done

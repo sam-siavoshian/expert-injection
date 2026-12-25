@@ -214,21 +214,20 @@ if TR and GW:
     for k in ("moderate", "sarcasm"):
         for r_ in ("gated_by_probe_of_a", "gated_by_probe_of_outputs", "rehead_soft_gate_by_probe_of_a", "rehead_hard_gate_by_probe_of_a"):
             if get(GW, "tweets", k, r_): TR["write"][k][r_] = GW["tweets"][k][r_]
-TRV = js("tweets_trivial_rules.json")
-if TR and TRV:
-    for k in ("moderate", "sarcasm"): TR["write"][k]["always_apply"] = TRV[k]["always_apply"]
-rowsW = [("unsteered", "\\emph{trivial:} classifier unchanged"), ("always_apply", "\\emph{trivial:} the change applied to every tweet"), ("output_offset", "offset on the outputs"), ("output_affine", "affine map of the outputs"), ("output_network", "network on the outputs"),
-         ("output_probe_then_rule", "probe of the outputs, then the rule"), ("hidden_gain_offset", "gain and offset on $a$ (convex write)"), ("gated_by_probe_of_outputs", "the same, gated by a probe of the outputs"), ("gated_by_probe_of_a", "the same, gated by a probe of $a$ (convex)"),
-         ("probe_then_rule", "probe of $a$, then the rule"), ("rule_with_true_labels", "\\emph{rule with the true property}")]
-L = ["\\begin{tabular}{l rrrr rrrr}", "\\toprule", " & \\multicolumn{4}{c}{moderate} & \\multicolumn{4}{c}{sarcasm}\\\\", "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}",
-     " & changed & kept & mean & right & changed & kept & mean & right\\\\", "\\midrule"]
-for r, lab in rowsW:
-    cells = [lab]
-    for k in ("moderate", "sarcasm"):
-        e = get(TR, "write", k, r); cells += [P] * 4 if e is None else [f"{100 * e['changed_where_asked']:.1f}", f"{100 * e['kept_where_not_asked']:.1f}", f"{100 * e['balanced']:.1f}", f"{100 * e['right']:.1f}"]
-    L.append(" & ".join(cells) + "\\\\")
-    if r in ("always_apply", "output_probe_then_rule", "probe_then_rule"): L.append("\\midrule")
-L += ["\\bottomrule", "\\end{tabular}"]; write("table_tweets_write.tex", L)
+TRV = js("tweets_trivial_rules.json"); ONE = js("tweets_writes_one_protocol.json")
+if ONE:
+    rng = lambda e: f"{100 * e['right_mean']:.1f} [{100 * e['right_min']:.0f},\\,{100 * e['right_max']:.0f}]"; one = lambda e: f"{100 * e['right']:.1f}"
+    rowsO = [("\\emph{trivial:} classifier unchanged", "nothing", one), ("\\emph{trivial:} the change applied to every tweet", "always_apply", one), ("affine map of, or network on, the three logits", "outputs_refit", rng),
+             ("gain and offset on $a$ (convex write)", "fixed", rng), ("the same, gated by a probe of $a$ (convex)", "gated", rng), ("probe of $a$, then the rule", "probe_then_rule", one)]
+    L = ["\\begin{tabular}{l rr}", "\\toprule", " & sarcasm & moderate\\\\", "\\midrule"]
+    for lab, key, f in rowsO:
+        L.append(f"{lab} & {f(ONE['sarcasm'][key])} & {f(ONE['moderate'][key])}\\\\")
+        if key == "always_apply": L.append("\\midrule")
+    L += ["\\midrule", "\\emph{rule with the true property} & 100.0 & 100.0\\\\", "\\bottomrule", "\\end{tabular}"]; write("table_tweets_write.tex", L)
+    for k in ("sarcasm", "moderate"):
+        K = k.title(); e = ONE[k]
+        M.update({f"vwOne{K}Nothing": pcs(e["nothing"]["right"]), f"vwOne{K}Outputs": pcs(e["outputs_refit"]["right_mean"]), f"vwOne{K}Fixed": pcs(e["fixed"]["right_mean"]), f"vwOne{K}Gated": pcs(e["gated"]["right_mean"]),
+                  f"vwOne{K}Rule": pcs(e["probe_then_rule"]["right"]), f"vwOne{K}GatedGain": f"{100 * e['gated_minus_fixed']['mean']:.1f}"})
 for k in ("moderate", "sarcasm"):
     K = k.title()
     for tag, r in (("Gated", "gated_by_probe_of_a"), ("GatedOut", "gated_by_probe_of_outputs"), ("GatedLow", "rehead_soft_gate_by_probe_of_a"), ("Write", "hidden_gain_offset"), ("Affine", "output_affine"), ("Net", "output_network"), ("Pipe", "probe_then_rule"), ("OutPipe", "output_probe_then_rule"), ("Offset", "output_offset")):

@@ -48,42 +48,32 @@ A fitted in-tower write, multiplied by a factor, moves the band whose players th
 \label{tab:strength}
 \end{table}
 
-\paragraph{Behaviours conditional on a hidden property (tweets).}
-The tweet classifier allows behaviours that no function of its outputs can implement exactly, because they depend on a property its three logits do not carry.
-\emph{Moderate}: an offensive tweet is labelled negative and every other tweet keeps its label.
+\paragraph{Behaviours conditional on a property of the input (tweets).}
+The tweet classifier allows behaviours that depend on a property its three logits carry only in part.
 \emph{Sarcasm}: an ironic tweet has its polarity reversed and every other tweet keeps its label.
-Table~\ref{tab:tweetwrite} compares the convex write with the best affine map of the outputs, a small network on the outputs, and two pipelines that first read the property with a linear probe (of the outputs, or of $a$) and then apply the rule.
+\emph{Moderate}: an offensive tweet is labelled negative and every other tweet keeps its label.
+An earlier version of this section reported that a fixed write fails on \emph{sarcasm} and that gating it by a probe repairs it.
+Both statements were artefacts, and two outside checks were needed to show it.
+First, our score (the mean of ``changed where asked'' and ``kept elsewhere'') gave 72\% to a rule that reverses every tweet; we now report the share of all test tweets that receive the requested label, together with both property-blind rules.
+Second, the fixed write had been fitted with soft targets and a penalty grid that did not contain zero; fitted to the requested labels with the penalty chosen on held-out tweets it does not fail.
+Table~\ref{tab:tweetwrite} gives every family the same protocol: targets soft or hard, penalty from zero to $10^{-2}$, both chosen by the share of requested labels on a held-out fifth of the fitting tweets, five resplits, scored on the official test set.
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{4pt}
 \pending{table_tweets_write.tex}
-\caption{Two behaviours of the tweet classifier that are conditional on a property of the tweet (offensive language, which its outputs largely carry, and irony, which they carry in part), on the TweetEval test sets. ``Changed'': share of the tweets on which the behaviour asks for another label that receive it (\vwModerateNChange{} of \vwModerateN{} for \emph{moderate}, \vwSarcasmNChange{} of \vwSarcasmN{} for \emph{sarcasm}). ``Kept'': share of the others that keep the classifier's label. ``Mean'': mean of the two. ``Right'': share of all test tweets that receive the requested label. The two trivial rows ignore the property; a tweet whose own label already equals the changed one counts as kept, which is why applying the change everywhere scores well on the mean. A method does something only if it beats both trivial rows on both scores. No intervals are shown; in the \emph{moderate} columns a few points of ``changed'' are one or two tweets.}
+\caption{Two conditional behaviours of the tweet classifier under one fitting protocol: share (\%) of test tweets that receive the requested label, mean over five resplits of the fitting tweets with the range in brackets. \vwSarcasmNChange{} of \vwSarcasmN{} test tweets require a change for \emph{sarcasm} and \vwModerateNChange{} of \vwModerateN{} for \emph{moderate}. The gated write is $a\mapsto a+(\gamma_0\odot a+\delta_0)+p(a)\,(\gamma_1\odot a+\delta_1)$ with $p$ a probe of $a$ (out-of-fold on the fitting tweets). Most unpenalised fits stop at the iteration limit. Source: \texttt{experiments/64}.}
 \label{tab:tweetwrite}
 \end{table}
 
-The two trivial rows of Table~\ref{tab:tweetwrite} set the bar, and a reviewer of this paper had to point the second one out to us.
-Leaving the classifier alone is right on \vwModerateNothingRight{} of tweets for \emph{moderate} and \vwSarcasmNothingRight{} for \emph{sarcasm}; applying the change to every tweet scores \vwModerateAlwaysMean{} and \vwSarcasmAlwaysMean{} on the mean of the two rates.
-For \emph{moderate} no method we tried beats both: every one of them is right less often than doing nothing and has a lower mean than changing everything. With 35 tweets that require a change and a probe of offensive language at 78\% balanced accuracy this behaviour is out of reach of all our interfaces, and we draw no conclusion from it.
-For \emph{sarcasm} the fixed hidden write fails outright: it is right on \vwSarcasmWriteRight{} of tweets, below doing nothing, with a mean of \vwSarcasmWrite{}.
-The reason is structural.
-The requested label is the classifier's own label, reversed if the tweet is ironic: an exclusive-or of two features, and a fixed gain and offset is one linear re-reading of $a$.
-The pipeline that reads irony from $a$ with a probe and then reverses the label is right on \vwSarcasmPipeRight{} (mean \vwSarcasmPipe{}), the only method well above both trivial rows on both scores.
-The same pipeline restricted to the outputs is right on \vwSarcasmOutPipeRight{} and a network on the outputs on \vwSarcasmNetRight{}, both below doing nothing.
-So hidden access does buy this behaviour, by fourteen points of accuracy over doing nothing and ten points of the mean over the best trivial rule, and it buys it through the read path, not through a fixed write.
-
-\paragraph{Gating the write by a probe.}
-The failure has a remedy that stays convex.
-Multiply the write by the output $p(a)\in[0,1]$ of a probe that reads the property from the expert's own activation: $a\mapsto a+(\gamma_0\odot a+\delta_0)+p(a)\,(\gamma_1\odot a+\delta_1)$.
-With the probe fixed the logits are still affine in $(\gamma_0,\delta_0,\gamma_1,\delta_1)$, so Proposition~\ref{prop:convex} applies unchanged; the family contains the fixed write and can express a conditional.
-This is conditional activation steering \citep{lee2025cast} with the steering term solved for instead of chosen.
-On \emph{sarcasm} the gated write is right on \vwSarcasmGatedRight{} of tweets, where the fixed write has \vwSarcasmWriteRight{}, doing nothing \vwSarcasmNothingRight{} and the same write gated by a probe of the \emph{outputs} \vwSarcasmGatedOutRight{}: within this family the gain comes from what the gate reads in the hidden layer (probe probabilities for the fitting tweets are out-of-fold). On the mean of the two rates it reaches \vwSarcasmGated{}, which is no better than reversing every tweet (\vwSarcasmAlwaysMean{}); its claim rests on accuracy, where it is seven points above doing nothing.
-A gated write of 24 numbers, an affine map of the three logits multiplied by the same probe, does as well (\vwSarcasmGatedLow{}).
-The gated write stays below reading and then applying the rule (\vwSarcasmPipeRight{} right): the rule acts on the label and commits, whereas the write is fitted by cross-entropy under a gate that is wrong for a quarter of the tweets.
-Its advantage over the pipeline is that no rule has to be written, only targets given.
+For \emph{sarcasm} the methods are ordered as one would guess and are close together.
+Doing nothing is right on \vwOneSarcasmNothing{} of tweets; a network on the three logits on \vwOneSarcasmOutputs{}; the fixed gain and offset on $a$ on \vwOneSarcasmFixed{}; the same write gated by a probe of $a$ on \vwOneSarcasmGated{}; and reading irony from $a$ with a probe and then reversing the label on \vwOneSarcasmRule{}.
+The gated write is a convex problem like the fixed one (with the probe fixed the logits are affine in $(\gamma_0,\delta_0,\gamma_1,\delta_1)$, so Proposition~\ref{prop:convex} applies; it is conditional activation steering \citep{lee2025cast} with the steering term solved for instead of chosen), and it is ahead of the fixed write in each of the five resplits, by \vwOneSarcasmGatedGain{} points on average.
+That is a small gain, not a repair.
+Reading the property and applying the rule is six points better than any write: the rule acts on the label and commits, whereas a write is fitted by cross-entropy.
+For \emph{moderate}, with 35 test tweets that require a change, no method beats doing nothing (\vwOneModerateNothing{}; fixed \vwOneModerateFixed{}, gated \vwOneModerateGated{}, rule \vwOneModerateRule{}), and we draw no conclusion from it.
 \vwGatedCfour{}
 
 \paragraph{Summary.}
 A fixed affine write at the last layer is a re-ranking that is linear in the expert's features.
-It is exact for a reversal, useful for a behaviour without an output rule on a low-rank head, partial and dominated by the rule for styles, and insufficient for behaviours that need a different computation (strength) or a conditional one (sarcasm); for the last, gating the write by a probe of the hidden layer recovers most of what a hand-written rule achieves.
+It is exact for a reversal, useful for a behaviour without an output rule on a low-rank head, a few points ahead of an output-side map and far behind the rule for styles, and half of the way for playing strength. For a behaviour conditional on a property of the input it is a few points better than a reader of the outputs, a probe-gated write a few points better again, and reading the property and applying a rule better than both.
 Because each optimum is computed, a trained steering method on these experts can be judged against it directly.

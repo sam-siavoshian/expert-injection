@@ -1,0 +1,16 @@
+Sana9__distilbert-vuln2cwe-flat emotion K 713 logits 0.631 {'logits_mlp': 0.614, 'overlap_raw': 0.927, 'overlap_std': 0.919, 'var_in_head': 0.947, 'kernelW': 0.554, 'rowW': 0.662}
+Sana9__distilbert-vuln2cwe-flat irony K 713 logits 0.629 {'logits_mlp': 0.614, 'overlap_raw': 0.927, 'overlap_std': 0.921, 'var_in_head': 0.946, 'kernelW': 0.608, 'rowW': 0.61}
+Sana9__distilbert-vuln2cwe-flat offensive K 713 logits 0.737 {'logits_mlp': 0.726, 'overlap_raw': 0.927, 'overlap_std': 0.92, 'var_in_head': 0.946, 'kernelW': 0.67, 'rowW': 0.73}
+Sana9__distilbert-vuln2cwe-flat agnews K 713 logits 0.832 {'logits_mlp': 0.838, 'overlap_raw': 0.927, 'overlap_std': 0.921, 'var_in_head': 0.942, 'kernelW': 0.766, 'rowW': 0.862}
+Sana9__distilbert-vuln2cwe-flat length K 713 logits 0.625 {'logits_mlp': 0.574, 'overlap_raw': 0.927, 'overlap_std': 0.919, 'var_in_head': 0.947, 'kernelW': 0.568, 'rowW': 0.624}
+cybersectony__phishing-email-detection-distilbert_v2.4.1 emotion K 4 logits 0.418 {'logits_mlp': 0.374, 'overlap_raw': 0.335, 'overlap_std': 0.24, 'var_in_head': 0.43, 'kernelW': 0.514, 'rowW': 0.414}
+cybersectony__phishing-email-detection-distilbert_v2.4.1 irony K 4 logits 0.553 {'logits_mlp': 0.566, 'overlap_raw': 0.332, 'overlap_std': 0.244, 'var_in_head': 0.429, 'kernelW': 0.606, 'rowW': 0.56}
+cybersectony__phishing-email-detection-distilbert_v2.4.1 offensive K 4 logits 0.658 {'logits_mlp': 0.638, 'overlap_raw': 0.33, 'overlap_std': 0.242, 'var_in_head': 0.433, 'kernelW': 0.688, 'rowW': 0.638}
+cybersectony__phishing-email-detection-distilbert_v2.4.1 agnews K 4 logits 0.470 {'logits_mlp': 0.476, 'overlap_raw': 0.338, 'overlap_std': 0.285, 'var_in_head': 0.391, 'kernelW': 0.808, 'rowW': 0.452}
+cybersectony__phishing-email-detection-distilbert_v2.4.1 length K 4 logits 0.468 {'logits_mlp': 0.462, 'overlap_raw': 0.335, 'overlap_std': 0.24, 'var_in_head': 0.43, 'kernelW': 0.572, 'rowW': 0.482}
+optimum__distilbert-base-uncased-finetuned-banking77 emotion K 77 logits 0.565 {'logits_mlp': 0.494, 'overlap_raw': 0.461, 'overlap_std': 0.433, 'var_in_head': 0.712, 'kernelW': 0.594, 'rowW': 0.586}
+optimum__distilbert-base-uncased-finetuned-banking77 irony K 77 logits 0.590 {'logits_mlp': 0.57, 'overlap_raw': 0.469, 'overlap_std': 0.442, 'var_in_head': 0.716, 'kernelW': 0.596, 'rowW': 0.586}
+optimum__distilbert-base-uncased-finetuned-banking77 offensive K 77 logits 0.702 {'logits_mlp': 0.656, 'overlap_raw': 0.46, 'overlap_std': 0.426, 'var_in_head': 0.706, 'kernelW': 0.684, 'rowW': 0.686}
+optimum__distilbert-base-uncased-finetuned-banking77 agnews K 77 logits 0.814 {'logits_mlp': 0.786, 'overlap_raw': 0.452, 'overlap_std': 0.421, 'var_in_head': 0.702, 'kernelW': 0.836, 'rowW': 0.816}
+optimum__distilbert-base-uncased-finetuned-banking77 length K 77 logits 0.463 {'logits_mlp': 0.414, 'overlap_raw': 0.461, 'overlap_std': 0.433, 'var_in_head': 0.712, 'kernelW': 0.53, 'rowW': 0.48}
+chunk done

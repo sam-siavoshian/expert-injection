@@ -1,0 +1,18 @@
+REGISTERED BEFORE ANY RUN OF THIS PILOT (controlled-sweep / "K-1 law"). Written 2026-12-25 before sweep2.py, zoo_extract.py, zoo_predict.py were executed.
+
+Claim under test: acc(linear reader of logits) ~= T(K-1) := acc(linear reader of the top K-1 principal components of the last hidden layer).
+PRIMARY predictor: PCs of the RAW centred hidden layer (reader-train items), reader = standardise scores + multinomial LR, C in {0.01,0.1,1,10} picked on an inner 20% split.
+Observed: same reader on the K logits.
+Scaling control (confounds critic): the same with PCs of the per-unit STANDARDISED hidden layer, T_std(K-1). Reported next to the primary; not allowed to replace it after the fact.
+Baselines for predicting the logit read (all head-free):
+  B0 "no gain": predict = hidden-read accuracy.   B1 "chance": predict = majority rate.
+  B2 random sketch: K-1 random directions of the whitened hidden layer (mean over draws).
+  B3 fitted curve in log K: retention r=(logits-chance)/(hidden-chance) = clip(a_concept + b*log K, 0, 1.2), least squares, fitted leaving the whole expert (all its concepts; in the sweep the whole seed) out; predict = chance + r*(hidden-chance).
+Informative points (rule taken from the proposal, fixed here): logits read > chance + 5 points AND < hidden read - 5 points.
+Families analysed separately: (S) EuroSAT CNN from scratch; (F) same CNN, trunk pretrained 10-way on a disjoint split then fine-tuned to K (2 and 6 epochs);
+  (Z) public zoo: 12 DistilBERT fine-tunes chosen earlier by pilots/census/select_models.py (K = 2,2,2,4,5,5,9,28,30,77,232,713), 5 concepts (emotion, irony, offensive, AG-news topic, word-count tertile), 600 fit / 500 test, mean of 3 resamples.
+  For (Z) the predictions T(K-1) are computed by zoo_predict.py from hidden-layer files only and frozen in out/zoo_predictions.json before zoo_read.py opens any logits file.
+  Non-blind add-ons (already looked at by the proposer, reported separately): tweet RoBERTa (K=3) and moderation ViT (K=2) from the repo caches.
+KILL (from the proposal): on informative points, MAE of T(K-1) > 5 points, OR MAE of T(K-1) not clearly below B3 (paired bootstrap over points, 95% interval of MAE(T)-MAE(B3) must exclude 0).
+Additional verdict lines fixed now: (i) sign test of logits - T(K-1) (systematic bias); (ii) mean |T_raw - T_std| on informative points > 5 => law is parametrisation-dependent;
+  (iii) family (F) and (Z) are the ones that count: (S) alone is a neural-collapse corollary.

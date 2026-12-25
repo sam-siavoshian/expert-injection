@@ -1,0 +1,137 @@
+models analysed: 12; resamples: 5; test n = 500
+
+== shared readers, accuracy %, mean over resamples (r0 in brackets)
+prop              majority       wordcount           tfidf          random            base       base/cls6      base/mean6          minilm          qwen15
+emotion        40.4 (40.0)     40.1 (41.2)     60.7 (62.0)     45.7 (47.4)     69.1 (68.8)     68.8 (68.8)     68.2 (67.4)     68.9 (70.2)     67.8 (67.4)
+irony          56.8 (55.6)     54.8 (54.2)     69.1 (71.8)     59.6 (58.4)     66.8 (66.0)     66.8 (66.0)     67.1 (67.2)     67.5 (68.4)     72.1 (72.2)
+offensive      67.5 (64.0)     67.4 (64.0)     70.3 (65.8)     67.7 (64.4)     74.8 (76.4)     74.6 (75.8)     75.4 (76.4)     72.8 (71.4)     75.7 (73.2)
+agnews         24.0 (22.0)     36.1 (36.2)     82.6 (82.6)     55.4 (56.6)     85.0 (85.6)     84.5 (85.4)     85.4 (85.6)     84.6 (84.2)     86.8 (86.8)
+length         38.4 (37.4)    100.0 (100.0)     60.7 (61.6)     80.5 (81.8)     74.4 (74.4)     69.2 (66.8)     75.9 (74.4)     60.9 (60.8)     84.5 (85.2)
+taps chosen on validation (counts over all fits): {'base': {'cls6': 11, 'mean6': 14}, 'qwen15': {'mean8': 11, 'last20': 2, 'mean14': 6, 'mean20': 4, 'last14': 2}, 'hidden': {'cls6': 65, 'feed': 37, 'mean6': 198}}
+
+== per model x property, mean over resamples: logits / hidden(3 taps, val-chosen) / hidden_sym(2 taps) / feed  | base | qwen
+
+eliasalbouzidi/distilbert-nsfw-text-classifier  labels=2 drift=0.019 embcorr=0.9999
+  emotion    logits  44.2  hidden  68.8  sym  68.8  feed  65.3 cls6  68.1 mean6  69.5 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  56.1  hidden  65.5  sym  66.3  feed  64.5 cls6  66.0 mean6  64.7 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  78.2  hidden  79.2  sym  79.2  feed  79.2 cls6  79.0 mean6  80.4 | base  74.8 qwen  75.7 tfidf  70.3 ADJ
+  agnews     logits  31.8  hidden  85.2  sym  85.2  feed  80.2 cls6  82.0 mean6  85.2 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  37.1  hidden  67.2  sym  67.2  feed  55.4 cls6  60.8 mean6  67.2 | base  74.4 qwen  84.5 tfidf  60.7 
+
+rasbt/ai-text-detector-distilbert  labels=2 drift=0.049 embcorr=0.9995
+  emotion    logits  40.4  hidden  57.6  sym  59.6  feed  50.9 cls6  50.6 mean6  59.6 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  56.7  hidden  65.0  sym  65.4  feed  63.3 cls6  65.1 mean6  65.6 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  67.2  hidden  72.0  sym  73.1  feed  67.0 cls6  66.6 mean6  73.1 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  23.8  hidden  76.6  sym  76.6  feed  48.8 cls6  59.7 mean6  76.6 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  49.3  hidden  74.1  sym  74.1  feed  66.0 cls6  70.3 mean6  73.9 | base  74.4 qwen  84.5 tfidf  60.7 
+
+ele-sage/distilbert-base-uncased-name-classifier  labels=2 drift=0.058 embcorr=0.9980
+  emotion    logits  40.0  hidden  60.4  sym  60.4  feed  57.0 cls6  60.1 mean6  62.0 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  56.8  hidden  63.2  sym  64.4  feed  62.0 cls6  64.6 mean6  63.7 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  67.5  hidden  71.7  sym  71.7  feed  69.9 cls6  71.3 mean6  72.3 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  35.9  hidden  77.0  sym  77.0  feed  74.6 cls6  77.0 mean6  77.6 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  39.3  hidden  69.2  sym  69.2  feed  63.0 cls6  67.3 mean6  69.2 | base  74.4 qwen  84.5 tfidf  60.7 
+
+cybersectony/phishing-email-detection-distilbert_v2.4.1  labels=4 drift=0.039 embcorr=0.9998
+  emotion    logits  38.6  hidden  63.4  sym  63.4  feed  51.1 cls6  58.1 mean6  63.4 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  57.6  hidden  59.4  sym  60.4  feed  56.3 cls6  59.6 mean6  61.2 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  67.5  hidden  73.6  sym  73.6  feed  68.6 cls6  71.5 mean6  73.6 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  48.7  hidden  81.6  sym  81.6  feed  76.2 cls6  81.0 mean6  81.6 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  46.5  hidden  65.6  sym  65.6  feed  55.8 cls6  59.4 mean6  65.6 | base  74.4 qwen  84.5 tfidf  60.7 
+
+tabularisai/robust-sentiment-analysis  labels=5 drift=0.021 embcorr=0.9999
+  emotion    logits  53.2  hidden  66.2  sym  66.9  feed  64.7 cls6  67.3 mean6  66.8 | base  69.1 qwen  67.8 tfidf  60.7 ADJ
+  irony      logits  55.9  hidden  66.8  sym  67.3  feed  66.0 cls6  66.9 mean6  66.6 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  70.6  hidden  75.1  sym  75.4  feed  73.4 cls6  74.4 mean6  75.6 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  41.3  hidden  81.9  sym  81.9  feed  72.9 cls6  75.0 mean6  81.9 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  39.8  hidden  66.4  sym  66.4  feed  58.0 cls6  63.6 mean6  68.2 | base  74.4 qwen  84.5 tfidf  60.7 
+
+WealthFromAI/empire-content-distilbert  labels=5 drift=0.012 embcorr=1.0000
+  emotion    logits  41.4  hidden  63.8  sym  63.8  feed  59.6 cls6  62.4 mean6  63.8 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  58.7  hidden  62.5  sym  63.8  feed  60.3 cls6  62.4 mean6  65.0 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  66.6  hidden  72.8  sym  72.8  feed  71.6 cls6  72.0 mean6  73.0 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  71.0  hidden  85.0  sym  85.0  feed  83.9 cls6  85.0 mean6  85.2 | base  85.0 qwen  86.8 tfidf  82.6 ADJ
+  length     logits  43.6  hidden  71.2  sym  71.2  feed  57.4 cls6  63.6 mean6  71.2 | base  74.4 qwen  84.5 tfidf  60.7 
+
+Vrandan/Comment-Moderation  labels=9 drift=0.013 embcorr=1.0000
+  emotion    logits  55.8  hidden  68.0  sym  68.0  feed  66.1 cls6  68.0 mean6  68.5 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  55.9  hidden  64.4  sym  64.4  feed  62.7 cls6  63.7 mean6  66.6 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  74.4  hidden  75.8  sym  76.3  feed  75.8 cls6  76.2 mean6  77.2 | base  74.8 qwen  75.7 tfidf  70.3 ADJ
+  agnews     logits  62.2  hidden  84.7  sym  84.7  feed  81.6 cls6  83.8 mean6  84.6 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  43.5  hidden  73.2  sym  73.2  feed  61.9 cls6  67.9 mean6  73.2 | base  74.4 qwen  84.5 tfidf  60.7 
+
+Xtiphyn/News-classification  labels=30 drift=0.095 embcorr=0.9973
+  emotion    logits  54.9  hidden  58.9  sym  58.9  feed  54.8 cls6  57.8 mean6  59.0 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  58.6  hidden  64.1  sym  64.1  feed  59.8 cls6  61.6 mean6  64.1 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  68.4  hidden  71.2  sym  71.9  feed  69.4 cls6  70.1 mean6  71.9 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  84.6  hidden  85.5  sym  85.6  feed  85.4 cls6  85.4 mean6  85.3 | base  85.0 qwen  86.8 tfidf  82.6 ADJ
+  length     logits  63.8  hidden  71.2  sym  71.2  feed  65.8 cls6  70.2 mean6  71.9 | base  74.4 qwen  84.5 tfidf  60.7 
+
+Hemg/EMOTION-AI-distilbert  labels=28 drift=0.023 embcorr=0.9999
+  emotion    logits  71.5  hidden  73.3  sym  74.6  feed  72.1 cls6  73.4 mean6  74.6 | base  69.1 qwen  67.8 tfidf  60.7 ADJ
+  irony      logits  65.9  hidden  66.0  sym  66.4  feed  66.1 cls6  65.8 mean6  66.0 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  73.7  hidden  75.3  sym  76.5  feed  74.4 cls6  75.8 mean6  76.3 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  55.2  hidden  81.6  sym  81.6  feed  70.1 cls6  73.4 mean6  81.6 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  42.0  hidden  62.4  sym  62.4  feed  51.2 cls6  56.7 mean6  62.4 | base  74.4 qwen  84.5 tfidf  60.7 
+
+Sana9/distilbert-vuln2cwe-flat  labels=713 drift=0.048 embcorr=1.0000
+  emotion    logits  63.2  hidden  66.6  sym  68.1  feed  66.2 cls6  67.3 mean6  67.8 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  64.1  hidden  65.1  sym  65.2  feed  64.9 cls6  65.4 mean6  65.8 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  73.1  hidden  74.5  sym  75.4  feed  74.0 cls6  74.8 mean6  75.6 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  81.8  hidden  84.9  sym  85.0  feed  83.8 cls6  84.2 mean6  85.5 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  59.1  hidden  73.8  sym  73.8  feed  61.8 cls6  66.0 mean6  73.8 | base  74.4 qwen  84.5 tfidf  60.7 
+
+optimum/distilbert-base-uncased-finetuned-banking77  labels=77 drift=0.047 embcorr=1.0000
+  emotion    logits  54.5  hidden  61.2  sym  61.2  feed  58.1 cls6  58.7 mean6  61.5 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  57.0  hidden  60.6  sym  61.8  feed  59.9 cls6  60.3 mean6  61.8 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  68.6  hidden  72.1  sym  72.2  feed  70.9 cls6  70.2 mean6  72.4 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  79.3  hidden  83.5  sym  83.5  feed  81.5 cls6  83.4 mean6  83.7 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  47.5  hidden  61.3  sym  61.3  feed  54.0 cls6  56.3 mean6  61.3 | base  74.4 qwen  84.5 tfidf  60.7 
+
+mulliken/cwe-predictor  labels=232 drift=0.037 embcorr=0.9999
+  emotion    logits  58.4  hidden  64.5  sym  64.5  feed  63.6 cls6  64.2 mean6  66.1 | base  69.1 qwen  67.8 tfidf  60.7 
+  irony      logits  60.1  hidden  62.9  sym  62.9  feed  61.1 cls6  61.0 mean6  64.6 | base  66.8 qwen  72.1 tfidf  69.1 
+  offensive  logits  71.1  hidden  72.8  sym  73.2  feed  73.6 cls6  72.5 mean6  74.1 | base  74.8 qwen  75.7 tfidf  70.3 
+  agnews     logits  74.8  hidden  82.8  sym  82.8  feed  79.5 cls6  81.8 mean6  82.8 | base  85.0 qwen  86.8 tfidf  82.6 
+  length     logits  55.2  hidden  65.2  sym  65.2  feed  55.7 cls6  58.1 mean6  65.2 | base  74.4 qwen  84.5 tfidf  60.7 
+
+== expert-specific surplus pairs (hidden beats every control by > 2 paired SE), real properties, 48 pairs
+  rule(ii): vs logits, base, qwen [registered taps]    r0:  0/48 =  0.0%   per-resample %: 0 0 0 0 4   in >=4/5 resamples: 0
+       r0 pairs: []
+  registered: + tfidf                                  r0:  0/48 =  0.0%   per-resample %: 0 0 0 0 4   in >=4/5 resamples: 0
+       r0 pairs: []
+  symmetric taps vs logits, base, qwen                 r0:  1/48 =  2.1%   per-resample %: 2 2 0 0 4   in >=4/5 resamples: 0
+  vs logits only                                       r0: 33/48 = 68.8%   per-resample %: 69 67 65 75 65   in >=4/5 resamples: 28
+  vs base only                                         r0:  0/48 =  0.0%   per-resample %: 0 4 2 6 4   in >=4/5 resamples: 0
+  vs qwen only                                         r0:  1/48 =  2.1%   per-resample %: 2 2 2 2 4   in >=4/5 resamples: 1
+  vs logits+base                                       r0:  0/48 =  0.0%   per-resample %: 0 0 0 2 4   in >=4/5 resamples: 0
+  base beats hidden by >2SE (r0): 17/48; hidden beats base by >2SE: 0; within 2SE: 31
+  paired SE of hidden-base (r0): median 1.87, range 0.75-2.52 points -> a pair needs > 3.7 points over each control
+
+== retention relative to base (points, mean over 4 real properties and resamples)
+  eliasalbouzidi/distilbert-nsfw-text-classifier          L=  2 drift=0.019  ret(reg)  +0.7  sym  +0.9  mean6-mean6  +0.9  cls6-cls6  +0.1  feed-cls  -1.5  hid-logits +22.1  hid-qwen  -0.9  length-ret  -7.2
+  rasbt/ai-text-detector-distilbert                       L=  2 drift=0.049  ret(reg)  -6.2  sym  -5.3  mean6-mean6  -5.3  cls6-cls6 -13.2  feed-cls  -3.0  hid-logits +20.8  hid-qwen  -7.8  length-ret  -0.3
+  ele-sage/distilbert-base-uncased-name-classifier        L=  2 drift=0.058  ret(reg)  -5.8  sym  -5.5  mean6-mean6  -5.1  cls6-cls6  -5.4  feed-cls  -2.4  hid-logits +18.1  hid-qwen  -7.5  length-ret  -5.2
+  cybersectony/phishing-email-detection-distilbert_v2.4.1 L=  4 drift=0.039  ret(reg)  -4.4  sym  -4.2  mean6-mean6  -4.1  cls6-cls6  -6.1  feed-cls  -4.5  hid-logits +16.4  hid-qwen  -6.1  length-ret  -8.8
+  tabularisai/robust-sentiment-analysis                   L=  5 drift=0.021  ret(reg)  -1.4  sym  -1.1  mean6-mean6  -1.3  cls6-cls6  -2.8  feed-cls  -1.6  hid-logits +17.3  hid-qwen  -3.1  length-ret  -8.0
+  WealthFromAI/empire-content-distilbert                  L=  5 drift=0.012  ret(reg)  -2.9  sym  -2.6  mean6-mean6  -2.3  cls6-cls6  -3.2  feed-cls  -1.6  hid-logits +11.6  hid-qwen  -4.6  length-ret  -3.2
+  Vrandan/Comment-Moderation                              L=  9 drift=0.013  ret(reg)  -0.7  sym  -0.6  mean6-mean6  +0.2  cls6-cls6  -0.7  feed-cls  -1.4  hid-logits +11.2  hid-qwen  -2.4  length-ret  -1.2
+  Xtiphyn/News-classification                             L= 30 drift=0.095  ret(reg)  -4.0  sym  -3.8  mean6-mean6  -3.9  cls6-cls6  -5.0  feed-cls  -1.4  hid-logits  +3.3  hid-qwen  -5.7  length-ret  -3.2
+  Hemg/EMOTION-AI-distilbert                              L= 28 drift=0.023  ret(reg)  +0.1  sym  +0.8  mean6-mean6  +0.6  cls6-cls6  -1.6  feed-cls  -1.4  hid-logits  +7.4  hid-qwen  -1.6  length-ret -12.0
+  Sana9/distilbert-vuln2cwe-flat                          L=713 drift=0.048  ret(reg)  -1.1  sym  -0.5  mean6-mean6  -0.4  cls6-cls6  -0.8  feed-cls  -0.7  hid-logits  +2.2  hid-qwen  -2.8  length-ret  -0.6
+  optimum/distilbert-base-uncased-finetuned-banking77     L= 77 drift=0.047  ret(reg)  -4.6  sym  -4.2  mean6-mean6  -4.2  cls6-cls6  -5.5  feed-cls  -0.6  hid-logits  +4.5  hid-qwen  -6.2  length-ret -13.1
+  mulliken/cwe-predictor                                  L=232 drift=0.037  ret(reg)  -3.2  sym  -3.1  mean6-mean6  -2.1  cls6-cls6  -3.8  feed-cls  -0.4  hid-logits  +4.7  hid-qwen  -4.8  length-ret  -9.2
+  retention[reg]: mean -2.8, between-model SD 2.3, min -6.2, max +0.7 | Spearman vs log labels +0.20 [-0.53, 0.83]; vs drift(transformer) -0.67 [-0.91, -0.19]; vs drift(all) -0.67 [-0.92, -0.17]
+  retention[sym]: mean -2.4, between-model SD 2.3, min -5.5, max +0.9 | Spearman vs log labels +0.24 [-0.49, 0.84]; vs drift(transformer) -0.63 [-0.94, -0.09]; vs drift(all) -0.63 [-0.94, -0.08]
+  retention[mean6]: mean -2.3, between-model SD 2.3, min -5.3, max +0.9 | Spearman vs log labels +0.24 [-0.50, 0.85]; vs drift(transformer) -0.64 [-0.91, -0.10]; vs drift(all) -0.64 [-0.90, -0.11]
+  retention[cls6]: mean -4.0, between-model SD 3.6, min -13.2, max +0.1 | Spearman vs log labels +0.19 [-0.52, 0.80]; vs drift(transformer) -0.61 [-0.88, -0.07]; vs drift(all) -0.61 [-0.88, -0.08]
+  hidden - logits: mean +11.6; Spearman vs log labels -0.95 [-0.99, -0.77]; by stratum: {'2': 20.3, '3-6': 15.1, '7-30': 7.3, '>30': 3.8}
+  Spearman drift vs log labels: +0.09
+  adjacent pairs (n=6): hidden-base mean +1.2 (each: -2.9 +0.4 +0.0 +0.9 +4.4 +4.2); non-adjacent (n=42): mean -3.4, SD 3.0
+
+== input reader: distilbert-base fine-tuned end-to-end on the same 600 labels (resample 0, ONE seed, untuned)
+  emotion    ft-reader 79.6 | base probe 68.8 | qwen probe 67.4 | hidden probes: median 66.0, best 70.4 (EMOTION-AI-distilbert) | hidden - ft-reader: min -29.4 max -9.2
+  irony      ft-reader 70.0 | base probe 66.0 | qwen probe 72.2 | hidden probes: median 65.2, best 67.8 (distilbert-nsfw-text-cla) | hidden - ft-reader: min -11.0 max -2.2
+  offensive  ft-reader 78.2 | base probe 76.4 | qwen probe 73.2 | hidden probes: median 73.5, best 80.0 (distilbert-nsfw-text-cla) | hidden - ft-reader: min -12.2 max +1.8
+  agnews     ft-reader 86.4 | base probe 85.6 | qwen probe 86.8 | hidden probes: median 84.0, best 86.6 (News-classification) | hidden - ft-reader: min -11.2 max +0.2
+  pairs where hidden beats ft-reader by >2 paired SE: 0/48; ft-reader beats hidden by >2 SE: 33/48

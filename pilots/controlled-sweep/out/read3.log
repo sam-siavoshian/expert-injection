@@ -1,0 +1,16 @@
+WealthFromAI__empire-content-distilbert emotion K 5 logits 0.417 {'logits_mlp': 0.446, 'overlap_raw': 0.525, 'overlap_std': 0.426, 'var_in_head': 0.451, 'kernelW': 0.632, 'rowW': 0.412}
+WealthFromAI__empire-content-distilbert irony K 5 logits 0.581 {'logits_mlp': 0.562, 'overlap_raw': 0.508, 'overlap_std': 0.431, 'var_in_head': 0.46, 'kernelW': 0.592, 'rowW': 0.584}
+WealthFromAI__empire-content-distilbert offensive K 5 logits 0.658 {'logits_mlp': 0.642, 'overlap_raw': 0.469, 'overlap_std': 0.416, 'var_in_head': 0.432, 'kernelW': 0.716, 'rowW': 0.638}
+WealthFromAI__empire-content-distilbert agnews K 5 logits 0.629 {'logits_mlp': 0.692, 'overlap_raw': 0.576, 'overlap_std': 0.509, 'var_in_head': 0.458, 'kernelW': 0.856, 'rowW': 0.616}
+WealthFromAI__empire-content-distilbert length K 5 logits 0.431 {'logits_mlp': 0.436, 'overlap_raw': 0.525, 'overlap_std': 0.426, 'var_in_head': 0.451, 'kernelW': 0.574, 'rowW': 0.406}
+eliasalbouzidi__distilbert-nsfw-text-classifier emotion K 2 logits 0.437 {'logits_mlp': 0.43, 'overlap_raw': 0.606, 'overlap_std': 0.572, 'var_in_head': 0.473, 'kernelW': 0.682, 'rowW': 0.424}
+eliasalbouzidi__distilbert-nsfw-text-classifier irony K 2 logits 0.547 {'logits_mlp': 0.546, 'overlap_raw': 0.593, 'overlap_std': 0.563, 'var_in_head': 0.452, 'kernelW': 0.67, 'rowW': 0.546}
+eliasalbouzidi__distilbert-nsfw-text-classifier offensive K 2 logits 0.773 {'logits_mlp': 0.806, 'overlap_raw': 0.593, 'overlap_std': 0.543, 'var_in_head': 0.47, 'kernelW': 0.826, 'rowW': 0.744}
+eliasalbouzidi__distilbert-nsfw-text-classifier agnews K 2 logits 0.277 {'logits_mlp': 0.364, 'overlap_raw': 0.539, 'overlap_std': 0.466, 'var_in_head': 0.28, 'kernelW': 0.834, 'rowW': 0.28}
+eliasalbouzidi__distilbert-nsfw-text-classifier length K 2 logits 0.367 {'logits_mlp': 0.322, 'overlap_raw': 0.606, 'overlap_std': 0.572, 'var_in_head': 0.473, 'kernelW': 0.56, 'rowW': 0.348}
+tabularisai__robust-sentiment-analysis emotion K 5 logits 0.547 {'logits_mlp': 0.56, 'overlap_raw': 0.309, 'overlap_std': 0.363, 'var_in_head': 0.291, 'kernelW': 0.668, 'rowW': 0.522}
+tabularisai__robust-sentiment-analysis irony K 5 logits 0.537 {'logits_mlp': 0.538, 'overlap_raw': 0.308, 'overlap_std': 0.346, 'var_in_head': 0.27, 'kernelW': 0.686, 'rowW': 0.538}
+tabularisai__robust-sentiment-analysis offensive K 5 logits 0.704 {'logits_mlp': 0.688, 'overlap_raw': 0.292, 'overlap_std': 0.33, 'var_in_head': 0.284, 'kernelW': 0.726, 'rowW': 0.698}
+tabularisai__robust-sentiment-analysis agnews K 5 logits 0.391 {'logits_mlp': 0.418, 'overlap_raw': 0.281, 'overlap_std': 0.343, 'var_in_head': 0.247, 'kernelW': 0.716, 'rowW': 0.4}
+tabularisai__robust-sentiment-analysis length K 5 logits 0.407 {'logits_mlp': 0.384, 'overlap_raw': 0.309, 'overlap_std': 0.363, 'var_in_head': 0.291, 'kernelW': 0.564, 'rowW': 0.394}
+chunk done
