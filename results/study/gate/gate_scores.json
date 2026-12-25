@@ -1,0 +1,73 @@
+{
+ "split": "test",
+ "images": 5000,
+ "tokenizer": "ptb",
+ "arms": {
+  "none": {
+   "cider": 9.017110554478228,
+   "nll_per_caption": 34.46977310985243,
+   "nll_per_token": 2.7002725849696465,
+   "distinct_captions": 2,
+   "mean_words": 11.0016
+  },
+  "nsfw_hidden": {
+   "cider": 79.24655317853465,
+   "nll_per_caption": 26.969169586231974,
+   "nll_per_token": 2.1126947671229144,
+   "distinct_captions": 3351,
+   "mean_words": 9.7708
+  },
+  "nsfw_hidden@shuffled_at_test": {
+   "cider": 4.187169402078235,
+   "nll_per_caption": 43.569007620397734,
+   "nll_per_token": 3.4130830062837414,
+   "distinct_captions": 3351,
+   "mean_words": 9.7712
+  },
+  "nsfw_outputs": {
+   "cider": 6.369779362117152,
+   "nll_per_caption": 32.802187213951086,
+   "nll_per_token": 2.569638232853839,
+   "distinct_captions": 61,
+   "mean_words": 12.2128
+  },
+  "nsfw_outputs@shuffled_at_test": {
+   "cider": 5.193803933376602,
+   "nll_per_caption": 33.282259068266,
+   "nll_per_token": 2.607245816254253,
+   "distinct_captions": 61,
+   "mean_words": 12.2128
+  },
+  "nsfw_shuffled": {
+   "cider": 6.032408739316279,
+   "nll_per_caption": 32.788836543324564,
+   "nll_per_token": 2.5685923759586147,
+   "distinct_captions": 16,
+   "mean_words": 11.5706
+  },
+  "nsfw_text": {
+   "cider": 8.993879874952265,
+   "nll_per_caption": 34.573913671607166,
+   "nll_per_token": 2.708430686358752,
+   "distinct_captions": 7,
+   "mean_words": 10.0002
+  }
+ },
+ "comparisons": {},
+ "gate": {
+  "verdict": "PASS",
+  "hidden_arm": "nsfw_hidden",
+  "hidden_cider": 79.24655317853465,
+  "best_non_hidden_arm": "none",
+  "best_non_hidden_cider": 9.017110554478228,
+  "lead": {
+   "diff": 70.22944262405642,
+   "ci95": [
+    68.43674174362361,
+    72.01267397454339
+   ]
+  },
+  "margin_required": 20.0,
+  "ci_floor_required": 10.0
+ }
+}

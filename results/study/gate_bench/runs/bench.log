@@ -1,0 +1,5 @@
+arm nsfw_hidden | lm Qwen/Qwen3-4B | device cuda | train images 113287 | steps 60 | trained parameters 22,849,536 | soft tokens 8
+step 20/60 loss 4.8349 lr 8.03e-04 123.6 examples/s
+step 40/60 loss 2.9838 lr 2.90e-04 127.6 examples/s
+step 60/60 loss 2.8135 lr 7.33e-07 137.0 examples/s
+benchmark: 60 steps of 64, peak GPU memory 32.2 GiB
