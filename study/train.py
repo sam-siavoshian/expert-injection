@@ -80,7 +80,7 @@ def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None
     if arm.text is not None:
         with open(os.path.join(feats, arm.text, "meta.json")) as f:
             id2label = {int(key): v for key, v in json.load(f)["head"]["id2label"].items()}
-        post = [lm.post_ids(facts_text(z, id2label)) for z in feature(arm.text, "z")]
+        post = [lm.post_ids(facts_text(z, id2label, arm.text_top_k, arm.text_digits)) for z in feature(arm.text, "z")]
     else:
         post = [lm.post_ids()] * n
     use_shuffle = arm.shuffle if shuffled is None else shuffled

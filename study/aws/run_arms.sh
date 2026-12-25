@@ -17,7 +17,7 @@ bash "$WORK/study/aws/setup.sh"
 cd "$WORK"
 mkdir -p "$RUNS" "$KEEP"
 [ -f "$FEATS/.done" ] || { echo "no stored features in $FEATS" >&2; exit 1; }
-cd "$FEATS"; sha256sum -c --quiet sha256.txt; cd "$WORK"          # a mismatch stops the job here
+cd "$FEATS"; cat sha256*.txt | sha256sum -c --quiet; cd "$WORK"   # a mismatch stops the job here
 echo "stored features match their checksums"
 if [ -n "${HF_HUB_OFFLINE:-}" ]; then
   cd "$HF_HOME"; sha256sum -c --quiet sha256.txt; cd "$WORK"

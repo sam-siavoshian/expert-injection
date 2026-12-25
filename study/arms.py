@@ -27,6 +27,8 @@ class Arm:
     shuffle: bool = False
     reduce: tuple[str, int] | None = None
     pixels: str | None = None
+    text_top_k: int = 5            # classes listed by a text arm (all of them if the expert has no more than this)
+    text_digits: int = 2           # decimals of each probability
 
 
 ARMS: dict[str, Arm] = {
@@ -57,7 +59,28 @@ ARMS["nsfw_hidden_pca2"] = Arm(vector=("nsfw", "a"), reduce=("pca", 2))        #
 ARMS["pixels_scratch"] = Arm(pixels="scratch")
 ARMS["pixels_in21k"] = Arm(pixels="in21k")
 
-TEXT_TOP_K = 5
+# Further narrow experts (study/extract.py): name -> number of classes.  For each: its hidden state, its logits, its
+# outputs as text with every class listed, and the best k numbers of its hidden state for k = number of classes.
+EXPERTS = {"emotion": 7, "gender": 2, "leaf": 8, "aigen": 2, "cells": 6, "defect": 3}
+for _n, _k in EXPERTS.items():
+    ARMS[f"{_n}_hidden"] = Arm(vector=(_n, "a"))
+    ARMS[f"{_n}_outputs"] = Arm(vector=(_n, "z"))
+    ARMS[f"{_n}_text"] = Arm(text=_n, text_top_k=10)
+    ARMS[f"{_n}_hidden_pca{_k}"] = Arm(vector=(_n, "a"), reduce=("pca", _k))
+
+# Reference points: a wide convolutional classifier, two general encoders, and earlier layers of the expert.
+ARMS["resnet50_hidden"] = Arm(vector=("resnet50", "a"))
+ARMS["resnet50_outputs"] = Arm(vector=("resnet50", "z"))
+ARMS["resnet50_text"] = Arm(text="resnet50")
+ARMS["dinov2_hidden"] = Arm(vector=("dinov2", "a"))
+ARMS["clip_hidden"] = Arm(vector=("clip", "a"))
+ARMS["clip_grid"] = Arm(grid="clip")
+for _layer in (6, 9):
+    ARMS[f"nsfw_hidden_l{_layer}"] = Arm(vector=("nsfw", f"a{_layer}"))
+    ARMS[f"in21k_hidden_l{_layer}"] = Arm(vector=("in21k", f"a{_layer}"))
+
+# A text interface that passes more: the 20 most probable classes with four decimals.
+ARMS["in1k_text_top20"] = Arm(text="in1k", text_top_k=20, text_digits=4)
 
 
 def short_label(name: str) -> str:
@@ -65,7 +88,7 @@ def short_label(name: str) -> str:
     return name.split(",")[0].strip().replace("_", " ")
 
 
-def facts_text(logits: np.ndarray, id2label: dict[int, str], top_k: int = TEXT_TOP_K) -> str:
+def facts_text(logits: np.ndarray, id2label: dict[int, str], top_k: int = 5, digits: int = 2) -> str:
     """The expert's outputs as a tool call would return them: labels with probabilities.
 
     With at most ``top_k`` classes every class is listed in its own order; otherwise the ``top_k`` most probable.
@@ -74,7 +97,7 @@ def facts_text(logits: np.ndarray, id2label: dict[int, str], top_k: int = TEXT_T
     p = np.exp(z - z.max())
     p /= p.sum()
     order = range(len(p)) if len(p) <= top_k else np.argsort(-p, kind="stable")[:top_k]
-    items = "; ".join(f"{short_label(id2label[int(i)])} {p[int(i)]:.2f}" for i in order)
+    items = "; ".join(f"{short_label(id2label[int(i)])} {p[int(i)]:.{digits}f}" for i in order)
     return f"An image classifier reports: {items}."
 
 

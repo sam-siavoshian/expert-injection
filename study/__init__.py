@@ -14,6 +14,17 @@ REVISIONS = {
     "google/vit-base-patch16-224-in21k": "b4569560a39a0f1af58e3ddaf17facf20ab919b0",
     "google/vit-base-patch16-224": "3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3",
     "HuggingFaceTB/SmolLM2-135M-Instruct": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    # further experts and reference encoders (commits checked against the hub on 25 Dec 2026)
+    "dima806/facial_emotions_image_detection": "747cf16692eea925b54b7b543cf436848128b68d",
+    "NTQAI/pedestrian_gender_recognition": "5bbae752fe1c7793c43f727b94198f385e53e2a6",
+    "cvmil/dinov2-base_rice-leaf-disease-augmented_fft": "f80ba1b9970dce5aa7583be5fd57f6c49f61e407",
+    "Ateeqq/ai-vs-human-image-detector": "60e82406916921b823616bee33397baab38af3f0",
+    "rukundob451/convnext-tiny-224-finetuned-papsmear": "61e609039ac5d7b5dec2889b92b3d1b4b3b198ef",
+    "varcoder/resnet-101-CivilEng11k_3Classes": "294ea30676e381b8069a9856ae4ffe636e296a3b",
+    "microsoft/resnet-50": "34c2154c194f829b11125337b98c8f5f9965ff19",
+    "facebook/dinov2-base": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    # the conversion pull request that adds safetensors weights; the main branch has pickled weights only
+    "openai/clip-vit-base-patch16": "5ef227a78de3f75873f373246dac80def63b0003",
 }
 
 

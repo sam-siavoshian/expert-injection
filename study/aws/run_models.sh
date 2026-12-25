@@ -14,7 +14,7 @@ from study import REVISIONS
 keep = ["*.json", "*.safetensors", "*.txt", "*.jinja", "*.parquet"]           # no pickled weights, no other frameworks
 for repo, rev in REVISIONS.items():
     kind = "dataset" if repo == "yerevann/coco-karpathy" else "model"
-    path = snapshot_download(repo, revision=rev, repo_type=kind, allow_patterns=keep)
+    path = snapshot_download(repo, revision=rev, repo_type=kind, allow_patterns=keep, ignore_patterns=["checkpoint-*", "runs/*"])
     print("fetched", repo, rev, path, flush=True)
 PYEOF
 STORE="$SCRATCH/hf_store"

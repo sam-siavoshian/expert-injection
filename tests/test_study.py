@@ -480,3 +480,30 @@ def test_lora_baseline_starts_as_the_frozen_model_and_trains_only_the_adapters(f
 def test_benchmark_mode_writes_no_result(feats, tmp_path, lm):
     assert T.run(_args(feats, tmp_path, "none", bench=2), lm) is None
     assert not (tmp_path / "none_s0" / "result.json").exists()
+
+
+def test_final_linear_input_is_caught_for_any_architecture():
+    """A classifier that is not a ViT: the stored activation is what its last linear layer reads."""
+    from transformers import ResNetConfig, ResNetForImageClassification
+
+    from study.extract import final_linear, run_auto
+
+    torch.manual_seed(0)
+    net = ResNetForImageClassification(ResNetConfig(embedding_size=8, hidden_sizes=[8, 16], depths=[1, 1], num_labels=3)).eval()
+    x = torch.randn(2, 3, 64, 64)
+    out = run_auto(net, True, x)
+    assert out["a"].shape == (2, 16) and out["z"].shape == (2, 3)
+    assert torch.allclose(final_linear(net)(out["a"]), net(pixel_values=x).logits, atol=1e-5)
+    assert not final_linear(net)._forward_pre_hooks                       # the hook is gone
+
+
+def test_text_arm_can_list_more_classes_with_more_digits():
+    from study.arms import ARMS, facts_text
+
+    labels = {i: f"c{i}" for i in range(7)}
+    z = np.arange(7.0)
+    assert facts_text(z, labels).count(";") == 4                           # the registered default: five classes
+    wide = facts_text(z, labels, ARMS["emotion_text"].text_top_k)
+    assert wide.count(";") == 6 and wide.startswith("An image classifier reports: c0 0.00; c1")
+    assert "c5 0.2328; c6 0.6327." in facts_text(z, labels, 20, 4)       # softmax of 0..6, four decimals
+    assert ARMS["nsfw_text"].text_top_k == 5 and ARMS["nsfw_text"].text_digits == 2

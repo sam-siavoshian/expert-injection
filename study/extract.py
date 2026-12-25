@@ -6,10 +6,15 @@ Networks (all ViT-B/16 at 224 pixels, same preprocessing):
     in21k      the public encoder both were fine-tuned from (no task head)
     untrained  the expert's architecture with freshly initialised weights (seed 0)
 
+Further networks (``auto`` in NETS) may have any architecture.  Each is run with the image processor its own
+repository declares, and its ``a`` is whatever feeds its final linear layer (for encoders without a task head: the
+pooled output).
+
 Stored per network and split, in ``<feats>/<net>/<split>_<kind>.npy``:
     a     activation that feeds the final linear layer (CLS token after the last layer norm), 768 numbers
     z     output logits (classifiers only)
     grid  CLS token plus the 14x14 patch tokens averaged in 2x2 blocks, 50 x 768, float16 (only with --grid)
+    aL    CLS token after block L, before the final layer norm (only with --layers L ..., first four networks)
 
     python -m study.extract --images /data/coco --feats /data/feats --grid nsfw
 """
@@ -33,6 +38,17 @@ NETS = {
     "in1k": {"repo": "google/vit-base-patch16-224", "head": True},
     "in21k": {"repo": "google/vit-base-patch16-224-in21k", "head": False},
     "untrained": {"like": "nsfw", "head": True},
+    # Narrow experts on other tasks, with other architectures and other pretraining.
+    "emotion": {"repo": "dima806/facial_emotions_image_detection", "head": True, "auto": True},          # ViT-B/16, 7 classes
+    "gender": {"repo": "NTQAI/pedestrian_gender_recognition", "head": True, "auto": True},               # BEiT-B/16, 2
+    "leaf": {"repo": "cvmil/dinov2-base_rice-leaf-disease-augmented_fft", "head": True, "auto": True},   # DINOv2-B/14, 8
+    "aigen": {"repo": "Ateeqq/ai-vs-human-image-detector", "head": True, "auto": True},                  # SigLIP-B/16, 2
+    "cells": {"repo": "rukundob451/convnext-tiny-224-finetuned-papsmear", "head": True, "auto": True},   # ConvNeXt-T, 6
+    "defect": {"repo": "varcoder/resnet-101-CivilEng11k_3Classes", "head": True, "auto": True},          # ResNet-101, 3
+    # Reference points: a wide convolutional classifier and two general encoders without a task head.
+    "resnet50": {"repo": "microsoft/resnet-50", "head": True, "auto": True},
+    "dinov2": {"repo": "facebook/dinov2-base", "head": False, "auto": True},
+    "clip": {"repo": "openai/clip-vit-base-patch16", "head": False, "auto": True, "clip": True},
 }
 SIZE = 224
 GRID_TOKENS = 50
@@ -70,15 +86,27 @@ def check_preprocessing(repo: str) -> None:
 
 
 class ImageSet(torch.utils.data.Dataset):
-    def __init__(self, images: list[Image], root: str):
-        self.images, self.root = images, root
+    """Images as network inputs: the fixed preprocessing above, or a repository's own image processor."""
+
+    def __init__(self, images: list[Image], root: str, processor=None):
+        self.images, self.root, self.processor = images, root, processor
 
     def __len__(self) -> int:
         return len(self.images)
 
     def __getitem__(self, i: int) -> torch.Tensor:
         with PILImage.open(os.path.join(self.root, self.images[i].relpath)) as im:
-            return preprocess(im)
+            if self.processor is None:
+                return preprocess(im)
+            return self.processor(images=im.convert("RGB"), return_tensors="pt")["pixel_values"][0]
+
+
+def load_processor(name: str):
+    """The image processor an ``auto`` network's repository declares, at the pinned revision."""
+    from transformers import AutoImageProcessor
+
+    repo = NETS[name]["repo"]
+    return AutoImageProcessor.from_pretrained(repo, revision=revision(repo))
 
 
 def load_net(name: str, device: torch.device):
@@ -86,7 +114,12 @@ def load_net(name: str, device: torch.device):
     from transformers import ViTConfig, ViTForImageClassification, ViTModel
 
     spec = NETS[name]
-    if "like" in spec:                                           # same architecture, fresh weights
+    if spec.get("auto"):
+        from transformers import AutoModel, AutoModelForImageClassification, CLIPVisionModel
+
+        cls = AutoModelForImageClassification if spec["head"] else CLIPVisionModel if spec.get("clip") else AutoModel
+        net = cls.from_pretrained(spec["repo"], revision=revision(spec["repo"]), use_safetensors=True)
+    elif "like" in spec:                                         # same architecture, fresh weights
         repo = NETS[spec["like"]]["repo"]
         torch.manual_seed(0)
         net = ViTForImageClassification(ViTConfig.from_pretrained(repo, revision=revision(repo)))
@@ -113,18 +146,50 @@ def grid_tokens(tokens: torch.Tensor) -> torch.Tensor:
 
 
 @torch.no_grad()
-def run_net(net, has_head: bool, x: torch.Tensor) -> dict[str, torch.Tensor]:
-    """What the network exposes for a batch of images: ``a`` and ``grid`` always, ``z`` if it has a head."""
+def run_net(net, has_head: bool, x: torch.Tensor, layers: tuple[int, ...] = ()) -> dict[str, torch.Tensor]:
+    """What the network exposes for a batch of images: ``a`` and ``grid`` always, ``z`` if it has a head, and the
+    CLS token after each block in ``layers`` as ``a<L>``."""
     body = net.vit if has_head else net
-    tokens = body(pixel_values=x).last_hidden_state            # after the final layer norm
+    res = body(pixel_values=x, output_hidden_states=bool(layers))
+    tokens = res.last_hidden_state                              # after the final layer norm
     out = {"a": tokens[:, 0], "grid": grid_tokens(tokens)}
     if has_head:
         out["z"] = net.classifier(tokens[:, 0])
+    for layer in layers:
+        out[f"a{layer}"] = res.hidden_states[layer][:, 0]
+    return out
+
+
+def final_linear(net) -> torch.nn.Linear:
+    """The last linear layer of a classifier's head (the head is that layer, or a short sequence ending in it)."""
+    linears = [m for m in net.classifier.modules() if isinstance(m, torch.nn.Linear)]
+    if not linears:
+        raise ValueError(f"{type(net).__name__} has no linear output layer")
+    return linears[-1]
+
+
+@torch.no_grad()
+def run_auto(net, has_head: bool, x: torch.Tensor, want_grid: bool = False) -> dict[str, torch.Tensor]:
+    """The same for a network of any architecture.  With a head: ``a`` is the input of its final linear layer,
+    caught on the way through, and ``z`` its logits.  Without: ``a`` is the pooled output."""
+    if has_head:
+        caught = []
+        handle = final_linear(net).register_forward_pre_hook(lambda module, args: caught.append(args[0]))
+        try:
+            z = net(pixel_values=x).logits
+        finally:
+            handle.remove()
+        return {"a": caught[0].flatten(1), "z": z}
+    res = net(pixel_values=x)
+    pooled = getattr(res, "pooler_output", None)
+    out = {"a": res.last_hidden_state[:, 0] if pooled is None else pooled}
+    if want_grid:
+        out["grid"] = grid_tokens(res.last_hidden_state)
     return out
 
 
 def head_info(net) -> dict:
-    w = net.classifier.weight.detach().cpu().double()          # to the CPU first: Apple GPUs have no float64
+    w = final_linear(net).weight.detach().cpu().double()       # to the CPU first: Apple GPUs have no float64
     s = torch.linalg.svdvals(w)
     return {"outputs": int(w.shape[0]), "dim_a": int(w.shape[1]), "rank": int(torch.linalg.matrix_rank(w)),
             "singular_max": float(s.max()), "singular_min": float(s.min()),
@@ -132,31 +197,47 @@ def head_info(net) -> dict:
 
 
 def extract(images_root: str, feats_root: str, nets: list[str], grid_nets: list[str], splits: dict[str, list[Image]],
-            device: torch.device, batch: int = 128, workers: int = 4, log=print) -> None:
+            device: torch.device, batch: int = 128, workers: int = 4, layers: tuple[int, ...] = (), log=print) -> None:
+    os.makedirs(feats_root, exist_ok=True)
+    for split, images in splits.items():
+        with open(os.path.join(feats_root, f"{split}_ids.json"), "w") as f:
+            json.dump([im.cocoid for im in images], f)
+    shared = [n for n in nets if not NETS[n].get("auto")]        # one pass over the images serves all of these
+    for group in ([shared] if shared else []) + [[n] for n in nets if NETS[n].get("auto")]:
+        extract_group(images_root, feats_root, group, grid_nets, splits, device, batch, workers, layers, log)
+
+
+def extract_group(images_root: str, feats_root: str, nets: list[str], grid_nets: list[str], splits: dict[str, list[Image]],
+                  device: torch.device, batch: int, workers: int, layers: tuple[int, ...], log) -> None:
+    """Networks that read the same preprocessed images: the first four together, any ``auto`` network alone."""
+    auto = bool(NETS[nets[0]].get("auto"))
+    processor = load_processor(nets[0]) if auto else None
     models = {n: load_net(n, device) for n in nets}
     for n, net in models.items():
         os.makedirs(os.path.join(feats_root, n), exist_ok=True)
         meta = {"net": n, "repo": NETS[n].get("repo"), "like": NETS[n].get("like"), "revision": revision(NETS[n]["repo"]) if "repo" in NETS[n] else None}
+        if auto:
+            meta["architecture"], meta["processor"] = type(net).__name__, type(processor).__name__
         if NETS[n]["head"]:
             meta["head"] = head_info(net)
         with open(os.path.join(feats_root, n, "meta.json"), "w") as f:
             json.dump(meta, f, indent=1)
     t0 = time.time()
     for split, images in splits.items():
-        with open(os.path.join(feats_root, f"{split}_ids.json"), "w") as f:
-            json.dump([im.cocoid for im in images], f)
-        loader = torch.utils.data.DataLoader(ImageSet(images, images_root), batch_size=batch, num_workers=workers, shuffle=False)
+        loader = torch.utils.data.DataLoader(ImageSet(images, images_root, processor), batch_size=batch, num_workers=workers, shuffle=False)
         sinks: dict[tuple[str, str], np.ndarray] = {}
         done = 0
         for x in loader:
             x = x.to(device)
             for n, net in models.items():
-                out = run_net(net, NETS[n]["head"], x)
-                if done == 0 and NETS[n]["head"]:               # the stored logits are the network's own outputs
+                has_head = NETS[n]["head"]
+                out = run_auto(net, has_head, x, n in grid_nets) if auto else run_net(net, has_head, x, layers)
+                if done == 0 and has_head:                      # the stored logits are the network's own outputs
                     ref = net(pixel_values=x).logits
-                    if not torch.allclose(out["z"], ref, atol=1e-4, rtol=1e-4):
+                    again = final_linear(net)(out["a"]) if auto else out["z"]
+                    if not (torch.allclose(out["z"], ref, atol=1e-4, rtol=1e-4) and torch.allclose(again, ref, atol=1e-3, rtol=1e-3)):
                         raise RuntimeError(f"{n}: logits from the stored activation differ from the network's output")
-                kinds = ["a"] + (["z"] if NETS[n]["head"] else []) + (["grid"] if n in grid_nets else [])
+                kinds = ["a"] + (["z"] if has_head else []) + (["grid"] if n in grid_nets else []) + ([] if auto else [f"a{k}" for k in layers])
                 for kind in kinds:
                     v = out[kind].float().cpu().numpy()
                     if (n, kind) not in sinks:
@@ -166,17 +247,21 @@ def extract(images_root: str, feats_root: str, nets: list[str], grid_nets: list[
                     sinks[(n, kind)][done:done + len(v)] = v
             done += len(x)
             if (done // batch) % 20 == 0 or done == len(images):
-                log(f"{split}: {done}/{len(images)} images, {time.time() - t0:.0f}s")
+                log(f"{'+'.join(nets)} {split}: {done}/{len(images)} images, {time.time() - t0:.0f}s")
         for sink in sinks.values():
             sink.flush()
+    del models
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--images", required=True, help="directory holding train2014/ and val2014/")
     ap.add_argument("--feats", required=True, help="output directory")
-    ap.add_argument("--nets", nargs="+", default=list(NETS), choices=list(NETS))
+    ap.add_argument("--nets", nargs="+", default=["nsfw", "in1k", "in21k", "untrained"], choices=list(NETS))
     ap.add_argument("--grid", nargs="*", default=[], choices=list(NETS), help="networks whose token grid is stored too")
+    ap.add_argument("--layers", type=int, nargs="*", default=[], help="blocks whose CLS token is stored too (first four networks)")
     ap.add_argument("--splits", nargs="+", default=["train", "val", "test"])
     ap.add_argument("--limit", type=int, nargs="*", default=None, help="images per split, in the order of --splits (small runs)")
     ap.add_argument("--fetch", action="store_true", help="download missing images one by one (small runs)")
@@ -191,7 +276,7 @@ def main() -> None:
         for s, images in splits.items():
             print(f"{s}: downloaded {fetch_images(images, args.images)} images", flush=True)
     extract(args.images, args.feats, args.nets, args.grid, splits, pick_device(args.device), args.batch, args.workers,
-            log=lambda *a: print(*a, flush=True))
+            tuple(args.layers), log=lambda *a: print(*a, flush=True))
 
 
 if __name__ == "__main__":
