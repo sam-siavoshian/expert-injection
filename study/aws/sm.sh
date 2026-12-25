@@ -96,7 +96,7 @@ PY
       aws sagemaker describe-training-job --training-job-name "$2" \
         --query '[TrainingJobStatus,SecondaryStatus,ResourceConfig.InstanceType,BillableTimeInSeconds,FailureReason]' --output text
     else
-      aws sagemaker list-training-jobs --name-contains "" --sort-by CreationTime --sort-order Descending --max-results 20 \
+      aws sagemaker list-training-jobs --name-contains "bridge" --sort-by CreationTime --sort-order Descending --max-results 20 \
         --query 'TrainingJobSummaries[].[TrainingJobName,TrainingJobStatus,CreationTime,TrainingEndTime]' --output text
     fi
     ;;
