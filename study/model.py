@@ -61,6 +61,38 @@ class Conditioner(nn.Module):
         return soft
 
 
+class LoRALinear(nn.Module):
+    """A frozen linear layer plus a trained low-rank update, ``base(x) + (alpha / r) * B A x``.
+
+    The update is kept in float32 whatever the precision of the base layer, and starts at zero (B = 0).
+    """
+
+    def __init__(self, base: nn.Linear, r: int, alpha: float):
+        super().__init__()
+        self.base, self.scale = base, alpha / r
+        self.A = nn.Parameter(torch.empty(r, base.in_features, device=base.weight.device))
+        self.B = nn.Parameter(torch.zeros(base.out_features, r, device=base.weight.device))
+        nn.init.kaiming_uniform_(self.A, a=5 ** 0.5)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        update = (x.float() @ self.A.T) @ self.B.T
+        return self.base(x) + (self.scale * update).to(x.dtype)
+
+
+def add_lora(model: nn.Module, r: int, alpha: float, targets: tuple[str, ...] = ("q_proj", "v_proj")) -> nn.ParameterList:
+    """Wrap every linear layer whose name ends in one of ``targets``; returns the new trainable parameters."""
+    params = nn.ParameterList()
+    for parent in list(model.modules()):
+        for name, child in list(parent.named_children()):
+            if name in targets and isinstance(child, nn.Linear):
+                wrapped = LoRALinear(child, r, alpha)
+                setattr(parent, name, wrapped)
+                params.extend([wrapped.A, wrapped.B])
+    if not len(params):
+        raise ValueError(f"no linear layer named {targets} to adapt")
+    return params
+
+
 class BridgedLM:
     """A frozen causal language model that accepts soft tokens inside the user turn of its own chat template.
 
@@ -68,7 +100,8 @@ class BridgedLM:
     token by token.  ``facts`` is text (empty in arms that give the model no text about the image).
     """
 
-    def __init__(self, name: str, device: torch.device, dtype: torch.dtype | None = None, instruction: str = INSTRUCTION):
+    def __init__(self, name: str, device: torch.device, dtype: torch.dtype | None = None, instruction: str = INSTRUCTION,
+                 lora_rank: int = 0, lora_alpha: float = 32.0):
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.name, self.device = name, device
@@ -79,6 +112,8 @@ class BridgedLM:
         self.lm.eval().to(device)
         for p in self.lm.parameters():
             p.requires_grad_(False)
+        # Optional baseline in which the language model is adapted too (low-rank updates of its attention layers).
+        self.lora = add_lora(self.lm, lora_rank, lora_alpha) if lora_rank > 0 else nn.ParameterList()
         self.embed, self.head, self.body = self.lm.get_input_embeddings(), self.lm.get_output_embeddings(), self.lm.base_model
         self.d = self.embed.weight.shape[1]
         self.emb_rms = float(self.embed.weight.float().pow(2).mean().sqrt())

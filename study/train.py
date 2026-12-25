@@ -147,7 +147,7 @@ def parse_eval(spec: list[str]) -> list[tuple[str, int | None]]:
 def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
     """Train and evaluate one arm.  Returns the result (None for a throughput benchmark)."""
     arm = ARMS[args.arm]
-    run_dir = os.path.join(args.out, f"{args.arm}_s{args.seed}")
+    run_dir = os.path.join(args.out, f"{args.arm}{'_lora' if args.lora else ''}_s{args.seed}")
     result_path = os.path.join(run_dir, "result.json")
     if os.path.exists(result_path) and not args.force and not args.bench:
         with open(result_path) as f:
@@ -155,7 +155,9 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
             return json.load(f)
     os.makedirs(run_dir, exist_ok=True)
     device = pick_device(args.device)
-    lm = lm or BridgedLM(args.lm, device)
+    lm = lm or BridgedLM(args.lm, device, lora_rank=args.lora)
+    if bool(args.lora) != bool(len(lm.lora)):
+        raise ValueError("the language model's adapters do not match --lora")
     log_file = open(os.path.join(run_dir, "log.txt"), "a")
 
     def log(*a) -> None:
@@ -166,8 +168,8 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
 
     train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed)
     cond = make_conditioner(arm, lm, train, args.m, args.hidden, args.seed)
-    params = [p for p in cond.parameters() if p.requires_grad]
-    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
+    params = [p for p in cond.parameters() if p.requires_grad] + list(lm.lora)
+    opt = torch.optim.AdamW([{"params": list(cond.parameters()), "base": args.lr}, {"params": list(lm.lora), "base": args.lora_lr}], lr=args.lr, weight_decay=0.0)
     steps_per_epoch = len(train) // args.bs
     if steps_per_epoch < 1:
         raise ValueError(f"{len(train)} training images are fewer than one batch of {args.bs}")
@@ -177,6 +179,7 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
     if os.path.exists(ckpt_path) and not args.force and not args.bench:
         state = torch.load(ckpt_path, map_location=device, weights_only=True)
         cond.load_state_dict(state["cond"])
+        lm.lora.load_state_dict(state["lora"])
         opt.load_state_dict(state["opt"])
         step, curve, seen_s = state["step"], state["curve"], state["seconds"]
         log(f"resumed at step {step}")
@@ -192,7 +195,7 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         idx = order[0][k * args.bs:(k + 1) * args.bs]
         caps = [train.cap_ids[i][order[1][i] % len(train.cap_ids[i])] for i in idx]
         for group in opt.param_groups:
-            group["lr"] = lr_at(step, total, args.lr)
+            group["lr"] = lr_at(step, total, group["base"])
         nll, ntok = lm.nll(soft_tokens(cond, train, idx, device), [train.post[i] for i in idx], caps)
         loss = nll.sum() / ntok.sum()
         if not torch.isfinite(loss):
@@ -212,15 +215,15 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
             if device.type == "mps":                               # Apple's allocator keeps a block per batch shape
                 torch.mps.empty_cache()
         if not args.bench and (step % args.ckpt_every == 0) and step < total:
-            torch.save({"cond": cond.state_dict(), "opt": opt.state_dict(), "step": step, "curve": curve, "seconds": seen_s}, ckpt_path + ".tmp")
+            torch.save({"cond": cond.state_dict(), "lora": lm.lora.state_dict(), "opt": opt.state_dict(), "step": step, "curve": curve, "seconds": seen_s}, ckpt_path + ".tmp")
             os.replace(ckpt_path + ".tmp", ckpt_path)
     if args.bench:
         peak = torch.cuda.max_memory_allocated() / 2 ** 30 if device.type == "cuda" else float("nan")
         log(f"benchmark: {args.bench} steps of {args.bs}, peak GPU memory {peak:.1f} GiB")
         return None
 
-    result = {"arm": args.arm, "lm": args.lm, "seed": args.seed, "commit": os.environ.get("STUDY_COMMIT", ""),
-              "settings": {k: getattr(args, k) for k in ("epochs", "bs", "lr", "m", "hidden", "clip", "limit_train", "max_new_tokens")},
+    result = {"arm": args.arm + ("_lora" if args.lora else ""), "lm": args.lm, "seed": args.seed, "commit": os.environ.get("STUDY_COMMIT", ""),
+              "settings": {k: getattr(args, k) for k in ("epochs", "bs", "lr", "m", "hidden", "clip", "limit_train", "max_new_tokens", "lora", "lora_lr")},
               "train_images": len(train), "steps": total, "trained_parameters": sum(p.numel() for p in params),
               "train_seconds": seen_s, "loss_curve": curve, "torch": torch.__version__,
               "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else str(device), "eval": {}}
@@ -233,6 +236,8 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
             atomic_json({str(k): v for k, v in gens.items()}, os.path.join(run_dir, f"gens_{split}{suffix}.json"))
             log(f"{split}{suffix}: {scores['images']} images, nll per caption {scores['nll_per_caption']:.3f}, per token {scores['nll_per_token']:.4f}")
     torch.save(cond.state_dict(), os.path.join(run_dir, "cond.pt"))
+    if len(lm.lora):
+        torch.save(lm.lora.state_dict(), os.path.join(run_dir, "lora.pt"))
     atomic_json(result, result_path)
     if os.path.exists(ckpt_path):
         os.remove(ckpt_path)
@@ -253,6 +258,8 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--m", type=int, default=8, help="soft tokens produced by the prefix and the vector projection")
     ap.add_argument("--hidden", type=int, default=1024)
     ap.add_argument("--clip", type=float, default=1.0)
+    ap.add_argument("--lora", type=int, default=0, help="rank of low-rank adapters on the language model's attention (0: frozen model)")
+    ap.add_argument("--lora_lr", type=float, default=1e-4)
     ap.add_argument("--limit_train", type=int, default=None)
     ap.add_argument("--eval", nargs="*", default=["val:1000", "test"], help="splits to evaluate, optionally name:images")
     ap.add_argument("--eval_bs", type=int, default=128)

@@ -257,7 +257,7 @@ def test_prefix_init_and_caption_truncation(lm):
 def _args(feats, out, arm, **kw):
     base = dict(arm=arm, lm=LM, feats=str(feats), out=str(out), seed=0, epochs=3.0, bs=4, lr=1e-3, m=4, hidden=32, clip=1.0,
                 limit_train=None, eval=["val"], eval_bs=4, eval_shuffled=False, max_new_tokens=6, log_every=2, ckpt_every=3,
-                bench=0, force=False, device="cpu")
+                bench=0, force=False, device="cpu", lora=0, lora_lr=1e-3)
     base.update(kw)
     return argparse.Namespace(**base)
 
@@ -384,6 +384,27 @@ def test_toolkit_tokenizer_lowercases_and_drops_punctuation():
 def test_training_and_evaluation_run_on_an_apple_gpu(feats, tmp_path):
     result = T.run(_args(feats, tmp_path, "nsfw_hidden", device="mps", epochs=1.0))      # no float64 anywhere on the device
     assert np.isfinite(result["eval"]["val"]["nll_per_caption"])
+
+
+def test_lora_baseline_starts_as_the_frozen_model_and_trains_only_the_adapters(feats, tmp_path, lm):
+    torch.manual_seed(0)
+    adapted = BridgedLM(LM, torch.device("cpu"), lora_rank=4)
+    assert len(adapted.lora) == 2 * 2 * adapted.lm.config.num_hidden_layers          # A and B for two layers per block
+    soft, post, caps = lm.prefix_init(4)[None], [lm.post_ids()], lm.caption_ids(["A red bus."])
+    assert adapted.nll(soft, post, caps)[0].item() == pytest.approx(lm.nll(soft, post, caps)[0].item(), rel=1e-5)
+    before = {n: p.detach().clone() for n, p in adapted.lm.named_parameters() if not p.requires_grad}
+    b_before = adapted.lora[1].detach().clone()
+    result = T.run(_args(feats, tmp_path, "nsfw_text", lora=4), adapted)
+    assert result["arm"] == "nsfw_text_lora" and (tmp_path / "nsfw_text_lora_s0" / "lora.pt").exists()
+    assert not torch.equal(adapted.lora[1], b_before)                               # the adapters moved
+    assert all(torch.equal(p, before[n]) for n, p in adapted.lm.named_parameters() if n in before)   # nothing else did
+    with pytest.raises(ValueError):
+        T.run(_args(feats, tmp_path / "x", "none", lora=0), adapted)                # adapted model, frozen-model run
+    with pytest.raises(ValueError):
+        T.run(_args(feats, tmp_path / "y", "none", lora=4), lm)
+    with pytest.raises(ValueError):
+        from study.model import add_lora
+        add_lora(torch.nn.Linear(2, 2), 2, 4.0)
 
 
 def test_benchmark_mode_writes_no_result(feats, tmp_path, lm):
