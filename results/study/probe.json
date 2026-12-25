@@ -1,0 +1,277 @@
+{
+ "train_images": 20000,
+ "categories": 80,
+ "chance_map": 0.03579,
+ "arms": {
+  "nsfw_hidden": {
+   "width": 768,
+   "penalty": 0.01,
+   "val_map": 0.5926549532690715,
+   "test_map": 0.569174385339186
+  },
+  "nsfw_outputs": {
+   "width": 2,
+   "penalty": 0.1,
+   "val_map": 0.06127350553950948,
+   "test_map": 0.051613432386294164
+  },
+  "in21k_hidden": {
+   "width": 768,
+   "penalty": 0.1,
+   "val_map": 0.7269361575324574,
+   "test_map": 0.721442069630466
+  },
+  "untrained_hidden": {
+   "width": 768,
+   "penalty": 0.01,
+   "val_map": 0.13655672556821355,
+   "test_map": 0.12397875544573192
+  },
+  "in1k_hidden": {
+   "width": 768,
+   "penalty": 0.01,
+   "val_map": 0.7427572197131959,
+   "test_map": 0.7412452873300276
+  },
+  "in1k_outputs": {
+   "width": 1000,
+   "penalty": 0.001,
+   "val_map": 0.7425866970078847,
+   "test_map": 0.7407443530340185
+  },
+  "in1k_outputs_k2": {
+   "width": 2,
+   "penalty": 0.1,
+   "val_map": 0.10546344598906518,
+   "test_map": 0.0962172663041136
+  },
+  "in1k_hidden_pca2": {
+   "width": 2,
+   "penalty": 10.0,
+   "val_map": 0.15377318066978327,
+   "test_map": 0.12841950646630115
+  },
+  "in1k_hidden_rand2": {
+   "width": 2,
+   "penalty": 10.0,
+   "val_map": 0.07293083931938353,
+   "test_map": 0.0667691284107653
+  },
+  "in1k_outputs_k10": {
+   "width": 10,
+   "penalty": 0.001,
+   "val_map": 0.22691936343127078,
+   "test_map": 0.20087280223510717
+  },
+  "in1k_hidden_pca10": {
+   "width": 10,
+   "penalty": 1.0,
+   "val_map": 0.33763065150573296,
+   "test_map": 0.3133377849802246
+  },
+  "in1k_hidden_rand10": {
+   "width": 10,
+   "penalty": 0.1,
+   "val_map": 0.2522880309320997,
+   "test_map": 0.22115159931383435
+  },
+  "in1k_outputs_k100": {
+   "width": 100,
+   "penalty": 0.001,
+   "val_map": 0.6390862236899975,
+   "test_map": 0.6193135616546787
+  },
+  "in1k_hidden_pca100": {
+   "width": 100,
+   "penalty": 1.0,
+   "val_map": 0.7075473826617455,
+   "test_map": 0.6933089675557974
+  },
+  "in1k_hidden_rand100": {
+   "width": 100,
+   "penalty": 0.01,
+   "val_map": 0.6458117461479169,
+   "test_map": 0.6378126420323288
+  },
+  "nsfw_hidden_pca2": {
+   "width": 2,
+   "penalty": 10.0,
+   "val_map": 0.069485964894561,
+   "test_map": 0.06281230835108269
+  },
+  "emotion_hidden": {
+   "width": 768,
+   "penalty": 0.1,
+   "val_map": 0.6851466064527131,
+   "test_map": 0.6793443691609891
+  },
+  "emotion_outputs": {
+   "width": 7,
+   "penalty": 0.001,
+   "val_map": 0.10156756410536119,
+   "test_map": 0.09517780692168744
+  },
+  "emotion_hidden_pca7": {
+   "width": 7,
+   "penalty": 10.0,
+   "val_map": 0.23063851320163123,
+   "test_map": 0.20767980163078392
+  },
+  "emotion_hidden_rand7": {
+   "width": 7,
+   "penalty": 0.001,
+   "val_map": 0.13058700725128897,
+   "test_map": 0.11010324999809067
+  },
+  "gender_hidden": {
+   "width": 768,
+   "penalty": 0.01,
+   "val_map": 0.7285721465321304,
+   "test_map": 0.7231275658337485
+  },
+  "gender_outputs": {
+   "width": 2,
+   "penalty": 0.1,
+   "val_map": 0.06934627126980578,
+   "test_map": 0.0585732066807209
+  },
+  "gender_hidden_pca2": {
+   "width": 2,
+   "penalty": 1.0,
+   "val_map": 0.12107951272214183,
+   "test_map": 0.10349454135762362
+  },
+  "gender_hidden_rand2": {
+   "width": 2,
+   "penalty": 10.0,
+   "val_map": 0.06284123376253886,
+   "test_map": 0.054588721234720985
+  },
+  "leaf_hidden": {
+   "width": 1536,
+   "penalty": 0.01,
+   "val_map": 0.7598520631898171,
+   "test_map": 0.7563578326101584
+  },
+  "leaf_outputs": {
+   "width": 8,
+   "penalty": 0.1,
+   "val_map": 0.15506800413511274,
+   "test_map": 0.13475269009783997
+  },
+  "leaf_hidden_pca8": {
+   "width": 8,
+   "penalty": 10.0,
+   "val_map": 0.2486529087694988,
+   "test_map": 0.23924540028426797
+  },
+  "leaf_hidden_rand8": {
+   "width": 8,
+   "penalty": 0.001,
+   "val_map": 0.17849796408109492,
+   "test_map": 0.16204305299004482
+  },
+  "aigen_hidden": {
+   "width": 768,
+   "penalty": 0.001,
+   "val_map": 0.6301273610019341,
+   "test_map": 0.6196759395559029
+  },
+  "aigen_outputs": {
+   "width": 2,
+   "penalty": 0.01,
+   "val_map": 0.06283263058364645,
+   "test_map": 0.05646707701668639
+  },
+  "aigen_hidden_pca2": {
+   "width": 2,
+   "penalty": 1.0,
+   "val_map": 0.06016269366726958,
+   "test_map": 0.05458280149660533
+  },
+  "aigen_hidden_rand2": {
+   "width": 2,
+   "penalty": 0.1,
+   "val_map": 0.06023597626460718,
+   "test_map": 0.051803397138911966
+  },
+  "cells_hidden": {
+   "width": 768,
+   "penalty": 0.01,
+   "val_map": 0.7060614627132348,
+   "test_map": 0.6960042454870276
+  },
+  "cells_outputs": {
+   "width": 6,
+   "penalty": 0.001,
+   "val_map": 0.12152605968325245,
+   "test_map": 0.10448685688753448
+  },
+  "cells_hidden_pca6": {
+   "width": 6,
+   "penalty": 10.0,
+   "val_map": 0.2286886833113547,
+   "test_map": 0.21188884313163028
+  },
+  "cells_hidden_rand6": {
+   "width": 6,
+   "penalty": 0.1,
+   "val_map": 0.10692313151769355,
+   "test_map": 0.08043328167725819
+  },
+  "defect_hidden": {
+   "width": 2048,
+   "penalty": 0.1,
+   "val_map": 0.37648309228849397,
+   "test_map": 0.3549010182897258
+  },
+  "defect_outputs": {
+   "width": 3,
+   "penalty": 0.001,
+   "val_map": 0.056996992683418145,
+   "test_map": 0.05352474286636026
+  },
+  "defect_hidden_pca3": {
+   "width": 3,
+   "penalty": 10.0,
+   "val_map": 0.057254620860277626,
+   "test_map": 0.05100985681840111
+  },
+  "defect_hidden_rand3": {
+   "width": 3,
+   "penalty": 0.1,
+   "val_map": 0.05854581521844502,
+   "test_map": 0.05503605303709649
+  },
+  "nsfw_hidden_rand2": {
+   "width": 2,
+   "penalty": 1.0,
+   "val_map": 0.054674140028864116,
+   "test_map": 0.04803191494435884
+  },
+  "resnet50_hidden": {
+   "width": 2048,
+   "penalty": 0.1,
+   "val_map": 0.705203041788815,
+   "test_map": 0.6935975569014913
+  },
+  "resnet50_outputs": {
+   "width": 1000,
+   "penalty": 0.01,
+   "val_map": 0.7010589642029194,
+   "test_map": 0.6864244023946668
+  },
+  "dinov2_hidden": {
+   "width": 768,
+   "penalty": 0.001,
+   "val_map": 0.7519228871715908,
+   "test_map": 0.7570396379909533
+  },
+  "clip_hidden": {
+   "width": 768,
+   "penalty": 0.001,
+   "val_map": 0.7770164041898898,
+   "test_map": 0.7714974174672243
+  }
+ }
+}

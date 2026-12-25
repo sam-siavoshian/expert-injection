@@ -176,3 +176,18 @@ holds for narrow heads.
 
 18. **Prediction.**  For each of the seven narrow experts, `outputs` is within 8 points of `hidden_rand<k>` (the
     tolerance of prediction 8).  No direction is predicted.
+
+## Addendum, 25 Dec 2026, 13:30 UTC: a probe's predictions for arms not yet scored
+
+Added after results, as an analysis; it starts no training run.  `study/probe.py` fits, for every arm that passes
+a vector, a ridge regression from that vector to the presence of the 80 COCO object categories (20,000 training
+images) and scores it by mean average precision on the test images.  On the 18 vector arms whose bridges had been
+scored when this was written, a quadratic from probe score to CIDEr-D had a leave-one-out error of 3.5 points on
+average and 10.5 at most (rank correlation 0.98).  `study/REGISTERED_probe_predictions.json`, committed with this
+note, holds that curve and its predictions for the 27 vector arms that were stored but not yet scored (the
+experts' `outputs`, reduced and four remaining `hidden` arms, and the reference encoders).  No result of those
+arms had been pulled or read.  The four parents of block K and the depth arms get predictions when their features
+exist, from the same frozen curve.
+
+19. **Prediction.**  Over the arms in that file, the mean absolute error of the predicted CIDEr-D is below 6
+    points and the rank correlation between predicted and measured scores is above 0.9.
