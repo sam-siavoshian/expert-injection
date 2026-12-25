@@ -82,6 +82,21 @@ We had predicted at least 5; the prediction failed, in the direction of the widt
 \label{tab:experts}
 \end{table}
 
+Table~\ref{tab:experts} repeats the comparison for six further narrow experts, chosen before any was run: a BEiT, a SigLIP~2, a ResNet, a ConvNeXt, a DINOv2 and a second ViT, with 2 to 8 classes.
+The pattern of the moderation expert holds for each.
+The logits pass little, as a vector or as text.
+% CHECK numbers once the block is complete
+The hidden state passes a great deal: \cid{aigen_hidden} to \cid{leaf_hidden} for five of the six, and \cid{defect_hidden} for the defect classifier.
+And at the width of the head, the hidden state is not special either: its $k$ leading principal components and $k$ random directions of it land near the $k$ logits, far from the full vector.
+What separates \arm{hidden} from \arm{outputs} in a narrow expert is the 700 or more values the head never passes.
+
+\paragraph{What fine-tuning cost.}
+The last columns of Table~\ref{tab:experts} set each expert beside the public checkpoint it was fine-tuned from, read at the same place (the four parents outside the registration are marked in Table~\ref{tab:predictions}; each lineage is confirmed on the weights in Appendix~\ref{app:lineage}).
+The experts keep \fact{kept_min} to \fact{kept_max}\% of their parents' scores.
+No narrow expert beats its parent by more than seed noise: nothing a moderation, emotion or defect fine-tune adds helps to describe a scene, and some of what the parent knew is gone.
+The 1,000-class fine-tune, which is on-task for naming objects, loses nothing (\cid{in1k_hidden} against \cid{in21k_hidden}).
+The ranking of experts follows their parents, not their tasks: the two highest hidden states belong to a rice-leaf disease classifier and a pedestrian gender classifier, because their parents are DINOv2 and BEiT.
+
 \subsection{Outputs as text and outputs as a vector}\label{sec:text}
 
 \begin{table}[t]
@@ -91,6 +106,13 @@ We had predicted at least 5; the prediction failed, in the direction of the widt
 \label{tab:text}
 \end{table}
 
+Table~\ref{tab:text} takes the 1,000-class expert's outputs and changes only their form.
+As text, five labels with probabilities give \cid{in1k_text}.
+That is \cdiff{in1k_outputs}{in1k_text} points below all 1,000 logits as a vector, and it is above ten logits as a vector (\cid{in1k_outputs_k10}): the five labels are the five most probable of a thousand, chosen per image, and their names are words the language model already knows, so a short text can carry more than a short vector.
+Passing twenty labels with four decimals gives \cid{in1k_text_top20}.
+With LoRA on the language model the text arm reaches \cid{in1k_text[lora]} and the vector of logits \cid{in1k_outputs[lora]}.
+So text is not a bad interface for what it carries; a tool call simply carries little of a wide head, and for a narrow head there is little to carry in any form (Table~\ref{tab:experts}, columns ``text'' and ``logits'').
+
 \subsection{A linear probe predicts the bridge}\label{sec:probe}
 
 \begin{figure}[t]
@@ -99,6 +121,16 @@ We had predicted at least 5; the prediction failed, in the direction of the widt
 \caption{Each point is one vector interface. Horizontal: mean average precision of a ridge probe for the 80 COCO object categories, computed from the values the interface passes. Vertical: test CIDEr-D of the bridge trained on that interface.}
 \label{fig:probe}
 \end{figure}
+
+If what matters is how much of the image an interface passes, and not where in the expert it is read, a measurement of the interface alone should predict the bridge.
+We tried the simplest one after the first results were in: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images.
+It needs no language model and runs in about a second per arm.
+
+On the \fact{probe_calibration_arms} vector arms scored at that point, a quadratic in the probe score fitted the bridge's CIDEr-D with a leave-one-out error of \fact{probe_loo} points.
+We then froze the curve and committed its predictions for the vector arms whose bridges had not been scored.
+Figure~\ref{fig:probe} shows the outcome for the \fact{probe_new_arms} of them that have been scored since: mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
+The points mix hidden states, logits, principal components and random directions from eleven networks; one curve serves them all.
+The probe is biased where it should be: it scores object presence, and the arms it underestimates are the ones whose features carry more than object presence.
 
 \subsection{Do the orderings survive other settings?}\label{sec:robust}
 
@@ -110,3 +142,19 @@ We had predicted at least 5; the prediction failed, in the direction of the widt
 4B and 0.6B: mean and standard deviation over three seeds. Other columns: seed 0 with Qwen3-4B unless the column is a model size.}
 \label{tab:core}
 \end{table}
+
+Table~\ref{tab:core} runs the six core arms under every change we registered.
+
+\emph{Seeds.} Over three seeds the standard deviation is at most \fact{seed_sd_max} points for the seven arms tested (Appendix~\ref{app:seeds}).
+
+\emph{Model size.} A language model seven times smaller gives nearly the same numbers: \cmean{nsfw_hidden[0.6b]} against \cmean{nsfw_hidden} for the moderation expert's hidden state and \cmean{in1k_hidden[0.6b]} against \cmean{in1k_hidden} for the wide expert's.
+The 8B model gives \cid{nsfw_hidden[8b]} and \cid{in1k_hidden[8b]}.
+With a pooled vector and 8 tokens the interface is the bottleneck, not the reader.
+
+\emph{Learning rate.} At $3\cdot10^{-4}$ and $3\cdot10^{-3}$ the arms keep their order.
+
+\emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points; we had predicted less than 5.
+
+\emph{A trained reader.} With LoRA on the language model the order of the arms is unchanged (Table~\ref{tab:text}).
+
+\emph{Second task.} On VQAv2 the two logits are worth \vqdiff{nsfw_outputs}{none} points of accuracy over nothing, the narrow expert's hidden state \vqdiff{nsfw_hidden}{none}, and the wide expert's logits and hidden state \vq{in1k_outputs} and \vq{in1k_hidden} against \vq{none} for nothing.

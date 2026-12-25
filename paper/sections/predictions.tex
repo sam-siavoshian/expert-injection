@@ -1,3 +1,19 @@
 \section{Predictions and failures}\label{sec:predictions}
 
-Table~\ref{tab:predictions} in the appendix lists every registered prediction with its outcome: \fact{pred_held} held and \fact{pred_failed} failed.
+Every prediction was written with a threshold before its runs; Table~\ref{tab:predictions} in the appendix gives all \fact{pred_parts} clauses with the numbers.
+\fact{pred_held} held and \fact{pred_failed} failed.
+The failures, in the order of what they cost our account:
+
+\paragraph{Token grids did not beat the pooled vector.}
+We predicted that 50 tokens of the expert's last layer would beat its pooled state.
+They scored \cid{nsfw_grid} against \cid{nsfw_hidden}.
+% CHECK clip_grid and grid at lower rate
+With this bridge and budget, more tokens were not used well; we do not claim the pooled state is the better interface in general.
+
+\paragraph{A linear projection is not enough.}
+We predicted that one linear map would stay within 5 points of the MLP for hidden states.
+It lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points for the moderation expert and \cdiff{in1k_hidden}{in1k_hidden[linear]} for the wide one.
+
+\paragraph{Two principal components of the narrow expert.}
+Predicted at least 5 points above its two logits; measured \cdiff{nsfw_hidden_pca2}{nsfw_outputs}.
+The failure favours the width account: no two numbers do much.

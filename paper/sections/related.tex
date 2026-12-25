@@ -6,7 +6,7 @@ ClipCap~\citep{mokady2021clipcap} and LiMBeR~\citep{merullo2022limber} freeze bo
 BLIP-2 places a querying transformer between frozen models~\citep{li2023blip2}, Flamingo uses cross-attention~\citep{alayrac2022flamingo}, and LLaVA trains the language model behind a linear or MLP projector~\citep{liu2023llava,liu2024llava15}.
 Our hidden arm is this known construction.
 For scale, ClipCap reports COCO CIDEr 92.38 on the Karpathy split with an MLP mapper and a frozen GPT-2, and 113.08 with a transformer mapper; LiMBeR, trained on CC3M, reports COCO CIDEr-D 54.9 from CLIP and 36.2 from an ImageNet-1k classifier.
-Our hidden arms score 79 to 96 CIDEr-D from one pooled vector and 8 tokens, below systems built for captioning, as expected.
+Our hidden arms score \fact{hidden_min} to \fact{hidden_max} CIDEr-D from one pooled vector and 8 tokens, below systems built for captioning, as expected.
 
 \paragraph{Closest work.}
 LLAMIA~\citep{si2026llamia} gives a language model a frozen chess engine as projected latent tokens or as text, and reports a gap for latents that widens during training and persists from 4B to 14B parameters.
@@ -21,11 +21,11 @@ Tool use hands a language model an expert's outputs as text: Toolformer~\citep{s
 \citet{jiao2024training} give detector outputs to multimodal models as text, with no latent arm.
 Between language models the evidence is mixed: several papers report gains for embeddings, activations or caches over text~\citep{pham2024cipher,ramesh2025communicating,fu2025c2c,flamant2026bicameral}, while a benchmark finds no latent method above text on average, the best learned interface 11.81 points behind~\citep{tao2026latentcommbench}.
 None of these sends an expert's output head through the projector used for its hidden layer.
-Our text arm prices that step for one expert: 52.6 for five labels with probabilities, 89.2 for all 1,000 logits as a vector.
+Our text arm prices that step for one expert: \cid{in1k_text} for five labels with probabilities, \cid{in1k_outputs} for all 1,000 logits as a vector.
 
 \paragraph{What fine-tuned features keep, and what logits carry.}
 Higher layers specialise to their training task at a cost in transfer~\citep{yosinski2014transferable}, and regularisers or class separation that raise accuracy on the original task give features that transfer worse~\citep{kornblith2019better,kornblith2021why}.
 On fine-tuning the reports disagree: \citet{mukhoti2023finetuning} find that recognition of concepts outside the new task falls, while \citet{mai2024finetuning} find the features for other classes intact and the damage in logit scales.
-We measure the loss through a bridge: 13 points for a moderation fine-tune, 5 for an emotion classifier, none for ImageNet-1k.
+We measure the loss through a bridge: \fact{lost_nsfw} points for a moderation fine-tune, \fact{lost_emotion} for an emotion classifier, none for ImageNet-1k.
 On outputs, images can be partly reconstructed from ImageNet class probabilities or logits~\citep{dosovitskiy2016inverting,teterwak2021understanding}, and distillation transfers more when classes are many~\citep{muller2020subclass}.
 These concern wide heads, and our width result agrees: $k$ logits of a 1,000-class head score like $k$ random directions of its hidden state, and a two-logit head passes almost nothing.

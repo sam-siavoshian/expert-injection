@@ -69,6 +69,7 @@ def pairs_wanted() -> list[tuple[str, str]]:
               (f"in1k_hidden[{v}]", f"in1k_outputs[{v}]"), (f"in1k_outputs[{v}]", f"in1k_text[{v}]"),
               (f"in1k_text[{v}]", f"none[{v}]")]
         p += [(f"{arm}[{v}]", arm) for arm in ("nsfw_hidden", "in1k_hidden", "in1k_outputs", "in1k_text", "none")]
+    p += [(arm, f"{arm}[linear]") for arm in ("nsfw_hidden", "in1k_hidden", "in1k_outputs")]      # what one linear map costs
     for layer in (6, 9):
         p.append((f"in21k_hidden_l{layer}", f"nsfw_hidden_l{layer}"))
     return list(dict.fromkeys(p))
@@ -271,6 +272,10 @@ def numbers(D: Data) -> str:
         if h is not None and p is not None:
             put("fact", f"kept_{n}", f"{100 * h / p:.0f}")
             put("fact", f"lost_{n}", f1(p - h))
+    hidden = [h for _, h, _ in kept if h is not None]
+    if hidden:
+        put("fact", "hidden_min", f"{min(hidden):.0f}")
+        put("fact", "hidden_max", f"{max(hidden):.0f}")
     shares = [100 * h / p for n, h, p in kept if n != "in1k" and h is not None and p is not None]
     if shares:
         put("fact", "kept_min", f"{min(shares):.0f}")
