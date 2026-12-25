@@ -85,11 +85,22 @@ We had predicted at least 5; the prediction failed, in the direction of the widt
 
 Table~\ref{tab:experts} repeats the comparison for six further narrow experts, chosen before any was run: a BEiT, a SigLIP~2, a ResNet, a ConvNeXt, a DINOv2 and a second ViT, with 2 to 8 classes.
 The pattern of the moderation expert holds for each.
-The logits pass little, as a vector or as text.
-% CHECK numbers once the block is complete
-The hidden state passes a great deal: \cid{aigen_hidden} to \cid{leaf_hidden} for five of the six, and \cid{defect_hidden} for the defect classifier.
-And at the width of the head, the hidden state is not special either: its $k$ leading principal components and $k$ random directions of it land near the $k$ logits, far from the full vector.
+
+\emph{The hidden state passes a great deal}: \cid{aigen_hidden} to \cid{leaf_hidden} for five of the six, and \cid{defect_hidden} for the defect classifier, whose weights have moved furthest from its parent's (Appendix~\ref{app:lineage}).
+
+\emph{The logits pass little.}
+With two or three classes they are worth nothing (\cid{gender_outputs}, \cid{aigen_outputs} and \cid{defect_outputs}, against \cid{none} for no input at all).
+With six to eight classes they give \cid{cells_outputs}, \cid{emotion_outputs} and \cid{leaf_outputs}.
+
+\emph{At the width of the head, the hidden state is not special either.}
+$k$ random directions of it score within \fact{narrow_rand_max} points of the $k$ logits for every expert, and its $k$ leading principal components are \fact{narrow_pca_min} to \fact{narrow_pca_max} points above them: better chosen directions, still far from the full vector.
 What separates \arm{hidden} from \arm{outputs} in a narrow expert is the 700 or more values the head never passes.
+
+\emph{As text, the same outputs give nothing at all}, also where the vector gives something: \cid{cells_text}, \cid{emotion_text} and \cid{leaf_text} for the three experts with six to eight classes.
+We had predicted that text would stay within 5 points of the vector, because with every class listed the prompt holds the same numbers.
+The numbers are there: the 5,000 test images get \fact{sentences_cells_text}, \fact{sentences_emotion_text} and \fact{sentences_leaf_text} different sentences from these three experts.
+The frozen language model, with eight trained tokens in front of the sentence, does not use them.
+Section~\ref{sec:text} returns to this: text passed what was in the labels' names and not what was in the numbers.
 
 \paragraph{What fine-tuning cost.}
 The last columns of Table~\ref{tab:experts} set each expert beside the public checkpoint it was fine-tuned from, read at the same place (the four parents outside the registration are marked in Table~\ref{tab:predictions}; each lineage is confirmed on the weights in Appendix~\ref{app:lineage}).

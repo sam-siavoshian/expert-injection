@@ -335,6 +335,16 @@ def numbers(D: Data) -> str:
         if h is not None and p is not None:
             put("fact", f"kept_{n}", f"{100 * h / p:.0f}")
             put("fact", f"lost_{n}", f1(p - h))
+    rand = [abs(D.sc(f"{n}_outputs") - D.sc(f"{n}_hidden_rand{k}")) for n, k in NARROW
+            if D.sc(f"{n}_outputs") is not None and D.sc(f"{n}_hidden_rand{k}") is not None]
+    pca = [D.sc(f"{n}_hidden_pca{k}") - D.sc(f"{n}_outputs") for n, k in NARROW
+           if D.sc(f"{n}_outputs") is not None and D.sc(f"{n}_hidden_pca{k}") is not None]
+    if rand:
+        put("fact", "narrow_rand_max", f1(max(rand)))
+        put("fact", "narrow_rand_count", str(len(rand)))
+    if pca:
+        put("fact", "narrow_pca_min", f1(min(pca)))
+        put("fact", "narrow_pca_max", f1(max(pca)))
     hidden = [h for _, h, _ in kept if h is not None]
     if hidden:
         put("fact", "hidden_min", f"{min(hidden):.0f}")
