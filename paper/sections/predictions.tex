@@ -3,24 +3,20 @@
 Every prediction was committed with a threshold before the results it concerns were read (Section~\ref{sec:setup}); Tables~\ref{tab:predictions_a} and~\ref{tab:predictions} in the appendix give all \fact{pred_parts} clauses with their numbers.
 \fact{pred_held} held and \fact{pred_failed} failed.
 Several were close to certain (5, 6, 9b), so the count says little; the failures say more.
-The failures, in the order of what they cost the account above:
 
 \emph{Text did not match the vector for narrow experts (9d).}
-We predicted that a narrow expert's outputs would score within 5 points as text and as a vector.
-For the three experts with six to eight classes the vector is \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better: a sentence that holds the numbers did not pass them to a frozen reader. A trained reader read them (21a) and stayed \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points below the vector (21b).
+Predicted within 5 points; for the three experts with six to eight classes the vector was \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better.
+A frozen reader did not read the numbers; a trained one did (21a) and stayed below the vector (21b).
 
 \emph{A linear projection is not enough (11e).}
-Predicted within 5 points of the MLP for hidden states; it lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]}, and \cdiff{in1k_outputs}{in1k_outputs[linear]} for the 1,000 logits, where we had predicted the larger loss.
+Predicted within 5 points of the MLP for hidden states; it lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]}.
 A bridge needs more than a linear map to use what a linear probe finds.
 
 \emph{Token grids did not beat the pooled vector (7, 11b).}
 Fifty tokens of the last layer scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP; a lower learning rate did not help (\cid{nsfw_grid[lr3e-4]}, the one run outside the registration and its addenda).
-More values scored less here, which is a limit of this conditioner and not a finding about grids.
+More values scored less, which is a limit of this conditioner and not a finding about grids.
 
 \emph{Three small margins (8d, 14b, 16).}
-Two principal components of the moderation expert are \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits (predicted: at least 5).
-With LoRA the hidden state leads the 1,000 logits by \cdiff{in1k_hidden[lora]}{in1k_outputs[lora]} points [\cci{in1k_hidden[lora]}{in1k_outputs[lora]}] (predicted: at most 5).
-On the second task the two logits are \vqdiff{nsfw_outputs}{none} points above nothing (predicted: at most 1); with another image's logits the run still scores \vq{nsfw_outputs@shuffled_at_test}, so most of that margin is not about the image.
+Two principal components of the moderation expert are \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits (predicted: at least 5); with LoRA the hidden state leads the 1,000 logits by \cdiff{in1k_hidden[lora]}{in1k_outputs[lora]} (predicted: at most 5); on the second task the two logits are \vqdiff{nsfw_outputs}{none} above nothing (predicted: at most 1).
 
-\emph{What held and could have failed.}
-That 1,000 logits would come within 5 points of the hidden state (3: \cdiff{in1k_hidden}{in1k_outputs}); that $k$ logits would stay near $k$ random directions (8b, 18, 20); that every narrow expert's hidden state would lead its logits by 20 points or more (9a); that no narrow expert would beat its parent (1, 10a, 17: by a hair for the leaf expert, \cid{leaf_hidden} against \cid{dinov2_hidden} for its parent's CLS token); and the probe's predictions (19, 20d).
+\emph{What held and could have failed:} 1,000 logits within 5 points of the hidden state (3); $k$ logits near $k$ random directions (8b, 18, 20); every narrow expert's hidden state 20 points or more above its logits (9a); no narrow expert above its parent (1, 10a, 17; by a hair for the leaf expert, \cid{leaf_hidden} against \cid{dinov2_hidden} for its parent's CLS token); the probe (19, 20d).

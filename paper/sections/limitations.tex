@@ -1,30 +1,27 @@
 \section{Limitations}\label{sec:limits}
 
-\emph{One family of language model, one kind of input, and no task for the expert.}
-All runs use Qwen3 at three sizes, and every expert is an image classifier.
-Whether $k$ outputs behave like $k$ random directions for experts on audio, molecules or game states is untested.
-No task here needs what a narrow expert was trained for, so ``nothing the fine-tune added helps'' is measured only where it could hardly help; whether a specialist's hidden state beats its parent on the specialist's own subject is open.
+\emph{One family of language model, one kind of input, no task for the expert.}
+All runs use Qwen3, and every expert is an image classifier; audio, molecules or game states are untested.
+No task here needs what a narrow expert was trained for, so ``nothing the fine-tune added helps'' is measured only where it could hardly help.
 
 \emph{A small bridge and a simple task.}
-The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors, and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
-Captioning and question answering on COCO reward naming common objects; a task that needs counts, positions or text in the image would stress an interface differently.
-The scores are far below systems that feed a language model hundreds of image tokens.
+The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
+COCO captioning and question answering reward naming common objects; counts, positions or text in the image would stress an interface differently.
 
 \emph{Expected results.}
 A 1,000-by-768 head of rank 768 loses no information, so the wide expert's near-equality tests the optimisation more than the content; that two logits carry little and that pretrained features survive a light fine-tune are not surprises.
-The parts with room to fail were the equal-width comparisons and the probe's predictions.
+The parts with room to fail were the equal-width comparisons and the probe.
 
 \emph{The probe is near its target.}
-It scores COCO objects and predicts a metric that rewards naming them, on the same images; it was calibrated on trained bridges of this study, and it is untested on other tasks beyond the order of \fact{vqa_probe_arms} arms on question answering.
+It scores COCO objects and predicts a metric that rewards naming them, on the same images; it was calibrated on bridges of this study, and beyond captioning we have only the order of \fact{vqa_probe_arms} arms on question answering.
 
-\emph{One text arm.}
-Labels with probabilities in one sentence format, read by a frozen model with 8 trained tokens or with LoRA (four experts); the sentence rounds to two decimals where the vector holds logits, and no arm separates that, or the names of classes, from the form.
+\emph{One text format.}
+Labels with probabilities in one sentence, rounded to two decimals where the vector holds logits; no arm separates the rounding, or the names of classes, from the form.
 
-\emph{Seeds, draws and public experts.}
-Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points and random draws by at most \fact{draw_sd_max}, small beside the effects we report and not beside differences of two or three points, which we do not interpret.
-The narrow experts are community checkpoints: we verified each parent on the weights, and not their training data or their accuracy on their own tasks.
+\emph{Seeds, draws, public experts.}
+Most arms have one seed; three seeds vary by at most \fact{seed_sd_max} points and three random draws by at most \fact{draw_sd_max}, so we do not interpret differences of two or three points.
+The narrow experts are community checkpoints: we verified each parent on the weights, not their training data or their accuracy on their own tasks.
 
 \emph{Registration without a third party.}
-The registration is a set of files in our own repository, written within one day of the runs; its time stamps are our commits.
-The main stage was written with the go/no-go scores known.
-Predictions 17 to 19 and the probe came after the first results, predictions 20 and 21 after review (marked in Table~\ref{tab:predictions}); the probe's curve is a quadratic fitted to \fact{probe_calibration_arms} points, and the category-by-category analysis has no prediction at all.
+The registration is files in our own repository, written within a day of the runs and stamped by our commits; the main stage was written with the go/no-go scores known.
+Predictions 17 to 19 and the probe came after the first results and predictions 20 and 21 after review (marked in Table~\ref{tab:predictions}); the probe's curve is a quadratic fitted to \fact{probe_calibration_arms} points, and the category analysis has no prediction.
