@@ -23,7 +23,9 @@ At a fixed width of 768 values, \fact{same_width_count} interfaces score from \f
 A ridge probe for object presence, computed from the interface's values, predicted the CIDEr-D of \fact{probe_new_arms} bridges before their results were read, with a mean error of \fact{probe_new_mae} points against \fact{width_only_mae} for a predictor that knows only the width (Section~\ref{sec:probe}).
 \item \textbf{A narrow expert passes what its parent left in it.}
 Across seven narrow experts on six architectures the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint it was fine-tuned from; nothing the fine-tune added helps to describe a scene (Section~\ref{sec:experts}).
-\item \textbf{TEXTFINDING}
+\item \textbf{Text needs a trained reader, and still passes less.}
+Five labels with probabilities, as text, score \cid{in1k_text} for the 1,000-class expert with a frozen language model and \cid{in1k_text[lora]} with LoRA, against \cid{in1k_outputs} for its logits as a vector.
+For narrow experts with six to eight classes the sentence gives a frozen reader nothing, and a trained one \cid{cells_text[lora]} to \cid{leaf_text[lora]} (no input: \cid{none[lora]}), \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points below the same logits as a vector (Section~\ref{sec:text}).
 \end{itemize}
 
 \noindent
@@ -31,4 +33,4 @@ The orderings hold at 0.6, 4 and 8 billion parameters, at three learning rates, 
 \fact{pred_failed} of the \fact{pred_parts} clauses of the predictions failed; they are listed with the rest in Section~\ref{sec:predictions}.
 
 We do not propose an architecture, and the trained projection is not ours.
-The practical reading, for anyone about to wire an expert into a language model: if its head is wide, its outputs through a projection are nearly as good as its hidden state; if its head is narrow, its hidden state buys back its parent encoder at a discount, and the parent itself is the better source; a probe that runs in seconds says in advance which case applies.
+The practical reading, for anyone about to wire an expert into a language model: if its head is wide, its outputs through a projection are nearly as good as its hidden state; if its head is narrow, its hidden state buys back its parent encoder at a discount, and the parent itself is the better source; a probe that runs in seconds says in advance which case applies; and outputs handed over as text need a reader trained to read them.

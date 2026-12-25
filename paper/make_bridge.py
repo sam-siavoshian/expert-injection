@@ -431,6 +431,12 @@ def numbers(D: Data) -> str:
         for n, k in NARROW:
             if n in READ:
                 put("fact", f"draw_gap_{n}", signed(D.sc(f"{n}_outputs") - np.mean(cells[f"{n}_hidden_rand{k}"])))
+    floor = D.sc("none[lora]")
+    share = [100 * (D.sc(f"{n}_text[lora]") - floor) / (D.sc(f"{n}_outputs[lora]") - floor) for n in READ
+             if floor is not None and D.sc(f"{n}_text[lora]") is not None and D.sc(f"{n}_outputs[lora]") is not None]
+    if len(share) == len(READ):                           # of what the vector passes above no input, with adapters
+        put("fact", "read_share_min", f"{min(share):.0f}")
+        put("fact", "read_share_max", f"{max(share):.0f}")
     par = D.d.get("parameters", {})
     for key, label in (("text", "in1k_text"), ("vector", "in1k_hidden"), ("grid", "nsfw_grid"), ("lora", "in1k_text_lora")):
         if label in par:

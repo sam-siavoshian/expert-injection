@@ -7,7 +7,7 @@ The failures, in the order of what they cost the account above:
 
 \emph{Text did not match the vector for narrow experts (9d).}
 We predicted that a narrow expert's outputs would score within 5 points as text and as a vector.
-For the three experts with six to eight classes the vector is \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better: a sentence that holds the numbers did not pass the numbers.
+For the three experts with six to eight classes the vector is \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better: a sentence that holds the numbers did not pass them to a frozen reader. A trained reader read them (21a) and stayed \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points below the vector (21b).
 
 \emph{A linear projection is not enough (11e).}
 Predicted within 5 points of the MLP for hidden states; it lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]}, and \cdiff{in1k_outputs}{in1k_outputs[linear]} for the 1,000 logits, where we had predicted the larger loss.

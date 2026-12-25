@@ -6,5 +6,5 @@ At equal width the output layer is not a worse place to read: over three random 
 Width is not what orders interfaces, since the same 768 values score \cid{in21k_hidden_l6}, \cid{in21k_hidden_l9} and \cid{in21k_hidden} at three depths of one network.
 A linear probe for object presence does order them: with its curve frozen in advance it predicted the scores of \fact{probe_new_arms} bridges with a mean error of \fact{probe_new_mae} points, against \fact{width_only_mae} for width alone.
 Across seven narrow experts on six architectures the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint the expert was fine-tuned from.
-TEXTSENTENCE
+As text the same outputs need a trained reader: a frozen language model gets nothing from a narrow expert's sentence, and with LoRA it gets \cid{cells_text[lora]} to \cid{leaf_text[lora]} (no input: \cid{none[lora]}), still \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points below the logits as a vector.
 \fact{pred_failed} of the \fact{pred_parts} clauses failed, and we report each.

@@ -105,11 +105,10 @@ For the four experts with two or three classes that says little, since both sit 
 The $k$ leading principal components are \fact{narrow_pca_min} to \fact{narrow_pca_max} points above the logits: better chosen directions, still far from the full vector.
 What separates \arm{hidden} from \arm{outputs} in a narrow expert is the 700 or more values the head never passes.
 
-\emph{As text, the same outputs give nothing at all}, also where the vector gives something: \cid{cells_text}, \cid{emotion_text} and \cid{leaf_text} for the three experts with six to eight classes.
+\emph{As text, the same outputs give a frozen reader nothing}, also where the vector gives something: \cid{cells_text}, \cid{emotion_text} and \cid{leaf_text} for the three experts with six to eight classes.
 We had predicted that text would stay within 5 points of the vector, because with every class listed the prompt holds the same numbers.
 The numbers are there: the 5,000 test images get \fact{sentences_cells_text}, \fact{sentences_emotion_text} and \fact{sentences_leaf_text} different sentences from these three experts.
-The frozen language model, with eight trained tokens in front of the sentence, does not use them.
-Section~\ref{sec:text} returns to this: text passed what was in the labels' names and not what was in the numbers.
+The frozen language model, with eight trained tokens in front of the sentence, does not use them; Section~\ref{sec:text} shows that a trained reader does.
 
 \paragraph{What fine-tuning cost.}
 The last columns of Table~\ref{tab:experts} set each expert beside the public checkpoint it was fine-tuned from, read at the same place.
@@ -125,16 +124,18 @@ The ranking of the experts is therefore the ranking of their parents less these 
 \subsection{Outputs as text and outputs as a vector}\label{sec:text}
 
 
-Take the 1,000-class expert's outputs and change only their form.
+Take the 1,000-class expert's outputs and change their form.
 As text, five labels with probabilities give \cid{in1k_text}.
-That is \cdiff{in1k_outputs}{in1k_text} points below all 1,000 logits as a vector, and it is above ten logits as a vector (\cid{in1k_outputs_k10}): the five labels are the five most probable of a thousand, chosen per image, and their names are words the language model already knows, so a short text can carry more than a short vector.
+That is \cdiff{in1k_outputs}{in1k_text} points below all 1,000 logits as a vector, and above ten logits as a vector (\cid{in1k_outputs_k10}): the five labels are the five most probable of a thousand, chosen per image, and their names are words the language model already knows.
 Twenty labels with four decimals add little (\cid{in1k_text_top20}).
-A reader trained to read the sentence gets more from it: with LoRA on the language model the text arm reaches \cid{in1k_text[lora]}, while the vector of logits stays where it was (\cid{in1k_outputs[lora]}), still \cdiff{in1k_outputs[lora]}{in1k_text[lora]} points ahead.
-A larger frozen reader helps text as well and the vector arms not at all (Section~\ref{sec:robust}).
 
-Set beside the narrow experts of Section~\ref{sec:experts}, where text gave nothing although the sentences differed for nearly every image, this says what a text interface passed here: the names of classes, and not the numbers attached to them.
-A tool call is worth reading when the expert's classes are things the task is about.
-It carries a small part of a wide head, and of a narrow head it carried nothing.
+The two forms do not have the same reader.
+A vector arm trains \fact{params_vector} parameters that see the image's values; a text arm trains \fact{params_text} that do not, and reads the sentence with frozen weights.
+With LoRA on the language model (\fact{params_lora} parameters) the wide expert's text arm reaches \cid{in1k_text[lora]}, while its logits as a vector stay where they were (\cid{in1k_outputs[lora]}), \cdiff{in1k_outputs[lora]}{in1k_text[lora]} points ahead.
+For the narrow experts the trained reader settles what the frozen one left open (runs added after review; prediction 21, which held).
+Their sentences, which gave a frozen reader nothing, give a trained one \cid{cells_text[lora]}, \cid{emotion_text[lora]} and \cid{leaf_text[lora]}, against \cid{none[lora]} for no input with the same adapters; their logits as a vector give \cid{cells_outputs[lora]}, \cid{emotion_outputs[lora]} and \cid{leaf_outputs[lora]}.
+So the frozen language model read the names of classes and not the numbers beside them, and that was the reader's limit, not the text's: a trained reader recovers \fact{read_share_min} to \fact{read_share_max}\% of what the vector passes above no input.
+Text still costs \cdiff{cells_outputs[lora]}{cells_text[lora]}, \cdiff{emotion_outputs[lora]}{emotion_text[lora]} and \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points [\cci{cells_outputs[lora]}{cells_text[lora]}; \cci{emotion_outputs[lora]}{emotion_text[lora]}; \cci{leaf_outputs[lora]}{leaf_text[lora]}]; the sentence rounds each probability to two decimals where the vector holds the logits, and we did not separate that from the form.
 
 \subsection{A linear probe predicts the bridge}\label{sec:probe}
 

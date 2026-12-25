@@ -248,6 +248,32 @@
     "nll_per_token": 2.7165246965173777,
     "distinct_captions": 715
    },
+   "cells_outputs[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     20.960711714835504
+    ],
+    "mean": 20.960711714835504,
+    "sd": null,
+    "nll_per_caption": 30.557441163167912,
+    "nll_per_token": 2.393790651791109,
+    "distinct_captions": 516
+   },
+   "cells_outputs[lora]@shuffled_at_test": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     5.289838475660308
+    ],
+    "mean": 5.289838475660308,
+    "sd": null,
+    "nll_per_caption": 33.05203368174749,
+    "nll_per_token": 2.5892105568517967,
+    "distinct_captions": 516
+   },
    "cells_text": {
     "seeds": [
      0
@@ -260,6 +286,19 @@
     "nll_per_caption": 34.54404324135366,
     "nll_per_token": 2.7060907143590027,
     "distinct_captions": 22
+   },
+   "cells_text[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     13.913407801032095
+    ],
+    "mean": 13.913407801032095,
+    "sd": null,
+    "nll_per_caption": 31.108509746907664,
+    "nll_per_token": 2.4369599347558752,
+    "distinct_captions": 178
    },
    "clip_grid": {
     "seeds": [
@@ -612,6 +651,32 @@
     "nll_per_token": 2.700994237505956,
     "distinct_captions": 775
    },
+   "emotion_outputs[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     23.05138278898549
+    ],
+    "mean": 23.05138278898549,
+    "sd": null,
+    "nll_per_caption": 30.51487631795884,
+    "nll_per_token": 2.390456232262578,
+    "distinct_captions": 711
+   },
+   "emotion_outputs[lora]@shuffled_at_test": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     6.010775009072554
+    ],
+    "mean": 6.010775009072554,
+    "sd": null,
+    "nll_per_caption": 33.06586061204638,
+    "nll_per_token": 2.5902937226939797,
+    "distinct_captions": 711
+   },
    "emotion_text": {
     "seeds": [
      0
@@ -624,6 +689,19 @@
     "nll_per_caption": 34.61054410682779,
     "nll_per_token": 2.711300219607101,
     "distinct_captions": 38
+   },
+   "emotion_text[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     16.224604921624028
+    ],
+    "mean": 16.224604921624028,
+    "sd": null,
+    "nll_per_caption": 31.06818296101893,
+    "nll_per_token": 2.433800838987294,
+    "distinct_captions": 315
    },
    "gender_hidden": {
     "seeds": [
@@ -1661,6 +1739,32 @@
     "nll_per_token": 2.739772197494215,
     "distinct_captions": 985
    },
+   "leaf_outputs[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     27.464318459618895
+    ],
+    "mean": 27.464318459618895,
+    "sd": null,
+    "nll_per_caption": 30.246122065337836,
+    "nll_per_token": 2.3694027214624422,
+    "distinct_captions": 783
+   },
+   "leaf_outputs[lora]@shuffled_at_test": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     5.616085144741217
+    ],
+    "mean": 5.616085144741217,
+    "sd": null,
+    "nll_per_caption": 33.41777453064108,
+    "nll_per_token": 2.6178617459479216,
+    "distinct_captions": 783
+   },
    "leaf_text": {
     "seeds": [
      0
@@ -1673,6 +1777,19 @@
     "nll_per_caption": 34.741455630272306,
     "nll_per_token": 2.7215554886710214,
     "distinct_captions": 8
+   },
+   "leaf_text[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     19.594293609373498
+    ],
+    "mean": 19.594293609373498,
+    "sd": null,
+    "nll_per_caption": 30.920841057936414,
+    "nll_per_token": 2.422258456615266,
+    "distinct_captions": 398
    },
    "none": {
     "seeds": [
@@ -2541,6 +2658,13 @@
      9.725255536262996
     ]
    },
+   "in1k_outputs_k100 - in1k_outputs_k10": {
+    "diff": 39.14450832303962,
+    "ci95": [
+     37.452116274544835,
+     40.844359193472044
+    ]
+   },
    "in1k_hidden_pca2 - in1k_outputs_k2": {
     "diff": 11.280391758834714,
     "ci95": [
@@ -3302,6 +3426,90 @@
     "ci95": [
      4.3057177077193165,
      6.9027360609318364
+    ]
+   },
+   "cells_outputs[lora] - cells_text[lora]": {
+    "diff": 7.0473039138034075,
+    "ci95": [
+     6.060423747548985,
+     8.061241479037186
+    ]
+   },
+   "cells_text[lora] - none[lora]": {
+    "diff": 8.853842351102875,
+    "ci95": [
+     7.988619194489579,
+     9.749606709148125
+    ]
+   },
+   "cells_text[lora] - cells_text": {
+    "diff": 9.60170787687488,
+    "ci95": [
+     8.724408703498112,
+     10.508458808502844
+    ]
+   },
+   "cells_outputs[lora] - cells_outputs": {
+    "diff": 0.982163614275063,
+    "ci95": [
+     0.1895399642051771,
+     1.776608750093407
+    ]
+   },
+   "emotion_outputs[lora] - emotion_text[lora]": {
+    "diff": 6.826777867361458,
+    "ci95": [
+     5.824708352288617,
+     7.847748428328594
+    ]
+   },
+   "emotion_text[lora] - none[lora]": {
+    "diff": 11.165039471694806,
+    "ci95": [
+     10.203008398857829,
+     12.13595226390469
+    ]
+   },
+   "emotion_text[lora] - emotion_text": {
+    "diff": 8.475418443681653,
+    "ci95": [
+     7.472442702533016,
+     9.489471594322042
+    ]
+   },
+   "emotion_outputs[lora] - emotion_outputs": {
+    "diff": 0.41228562533313323,
+    "ci95": [
+     -0.3723993202612979,
+     1.2008921666386825
+    ]
+   },
+   "leaf_outputs[lora] - leaf_text[lora]": {
+    "diff": 7.870024850245395,
+    "ci95": [
+     6.870731901094943,
+     8.906124329908634
+    ]
+   },
+   "leaf_text[lora] - none[lora]": {
+    "diff": 14.53472815944428,
+    "ci95": [
+     13.430135349078702,
+     15.657442170107675
+    ]
+   },
+   "leaf_text[lora] - leaf_text": {
+    "diff": 12.240736802330495,
+    "ci95": [
+     11.114217255375394,
+     13.393690265855472
+    ]
+   },
+   "leaf_outputs[lora] - leaf_outputs": {
+    "diff": 0.876935264860585,
+    "ci95": [
+     0.08830359916907893,
+     1.6979042839539482
     ]
    },
    "in21k_hidden_l6 - nsfw_hidden_l6": {
@@ -9937,6 +10145,32 @@
     "nll_per_token": 2.694415670908426,
     "distinct_captions": 326
    },
+   "cells_outputs[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     22.878348609714923
+    ],
+    "mean": 22.878348609714923,
+    "sd": null,
+    "nll_per_caption": 30.292064499002016,
+    "nll_per_token": 2.361566969310111,
+    "distinct_captions": 274
+   },
+   "cells_outputs[lora]@shuffled_at_test": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     6.013199902126742
+    ],
+    "mean": 6.013199902126742,
+    "sd": null,
+    "nll_per_caption": 32.94286161838664,
+    "nll_per_token": 2.568222904553064,
+    "distinct_captions": 268
+   },
    "cells_text": {
     "seeds": [
      0
@@ -9949,6 +10183,19 @@
     "nll_per_caption": 34.42576384634917,
     "nll_per_token": 2.683829845783104,
     "distinct_captions": 14
+   },
+   "cells_text[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     14.31737306301898
+    ],
+    "mean": 14.31737306301898,
+    "sd": null,
+    "nll_per_caption": 30.936919377609275,
+    "nll_per_token": 2.411839805001702,
+    "distinct_captions": 114
    },
    "clip_grid": {
     "seeds": [
@@ -10301,6 +10548,32 @@
     "nll_per_token": 2.688799992954645,
     "distinct_captions": 352
    },
+   "emotion_outputs[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     26.090237242362715
+    ],
+    "mean": 26.090237242362715,
+    "sd": null,
+    "nll_per_caption": 30.34643844297212,
+    "nll_per_token": 2.3658059577116823,
+    "distinct_captions": 325
+   },
+   "emotion_outputs[lora]@shuffled_at_test": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     6.15852373116747
+    ],
+    "mean": 6.15852373116747,
+    "sd": null,
+    "nll_per_caption": 33.03743779542516,
+    "nll_per_token": 2.5755960558873077,
+    "distinct_captions": 328
+   },
    "emotion_text": {
     "seeds": [
      0
@@ -10313,6 +10586,19 @@
     "nll_per_caption": 34.52309402017481,
     "nll_per_token": 2.6914176984905813,
     "distinct_captions": 23
+   },
+   "emotion_text[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     16.429250884895197
+    ],
+    "mean": 16.429250884895197,
+    "sd": null,
+    "nll_per_caption": 30.922990122342764,
+    "nll_per_token": 2.410753881355079,
+    "distinct_captions": 187
    },
    "gender_hidden": {
     "seeds": [
@@ -11350,6 +11636,32 @@
     "nll_per_token": 2.714510403971735,
     "distinct_captions": 405
    },
+   "leaf_outputs[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     28.042076194933887
+    ],
+    "mean": 28.042076194933887,
+    "sd": null,
+    "nll_per_caption": 30.041934241253497,
+    "nll_per_token": 2.3420668340603865,
+    "distinct_captions": 330
+   },
+   "leaf_outputs[lora]@shuffled_at_test": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     6.1334780020369974
+    ],
+    "mean": 6.1334780020369974,
+    "sd": null,
+    "nll_per_caption": 33.20551832509046,
+    "nll_per_token": 2.588699600779561,
+    "distinct_captions": 323
+   },
    "leaf_text": {
     "seeds": [
      0
@@ -11362,6 +11674,19 @@
     "nll_per_caption": 34.61788544053439,
     "nll_per_token": 2.6988076301772295,
     "distinct_captions": 8
+   },
+   "leaf_text[lora]": {
+    "seeds": [
+     0
+    ],
+    "by_seed": [
+     18.539644634920933
+    ],
+    "mean": 18.539644634920933,
+    "sd": null,
+    "nll_per_caption": 30.753088000105212,
+    "nll_per_token": 2.3975083252489537,
+    "distinct_captions": 199
    },
    "none": {
     "seeds": [
@@ -18460,6 +18785,8 @@
   ]
  },
  "parameters": {
+  "leaf_outputs_lora": 27969536,
+  "leaf_text_lora": 5918720,
   "defect_text": 20480,
   "cells_text": 20480,
   "aigen_hidden_rand2": 22065152,
@@ -18531,10 +18858,20 @@
   "siglip2_hidden": 22849536,
   "convnext_hidden": 22849536,
   "resnet101_hidden": 24160256,
+  "cells_outputs_lora": 27967488,
+  "cells_text_lora": 5918720,
   "nsfw_grid": 8550400,
-  "in1k_text": 20480
+  "in1k_text": 20480,
+  "emotion_text_lora": 5918720,
+  "emotion_outputs_lora": 27968512
  },
  "arm_jobs": {
+  "leaf_outputs_lora": [
+   "bridge-s3-n-leaf"
+  ],
+  "leaf_text_lora": [
+   "bridge-s3-n-leaf"
+  ],
   "defect_text": [
    "bridge-s3-cf-txt"
   ],
@@ -18748,11 +19085,23 @@
   "resnet101_hidden": [
    "bridge-s3-k-parents"
   ],
+  "cells_outputs_lora": [
+   "bridge-s3-n-cells"
+  ],
+  "cells_text_lora": [
+   "bridge-s3-n-cells"
+  ],
   "nsfw_grid": [
    "bridge-s3-a2"
   ],
   "in1k_text": [
    "bridge-s3-a2"
+  ],
+  "emotion_text_lora": [
+   "bridge-s3-n-emotion"
+  ],
+  "emotion_outputs_lora": [
+   "bridge-s3-n-emotion"
   ]
  },
  "job_times": {

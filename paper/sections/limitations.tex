@@ -18,7 +18,7 @@ The parts with room to fail were the equal-width comparisons and the probe's pre
 It scores COCO objects and predicts a metric that rewards naming them, on the same images; it was calibrated on trained bridges of this study, and it is untested on other tasks beyond the order of \fact{vqa_probe_arms} arms on question answering.
 
 \emph{One text arm.}
-Labels with probabilities in one sentence format, read by a frozen model with 8 trained tokens or with LoRA; no arm separates the names of classes from the numbers.
+Labels with probabilities in one sentence format, read by a frozen model with 8 trained tokens or with LoRA (four experts); the sentence rounds to two decimals where the vector holds logits, and no arm separates that, or the names of classes, from the form.
 
 \emph{Seeds, draws and public experts.}
 Most arms have one seed; the seven arms with three seeds vary by at most \fact{seed_sd_max} points and random draws by at most \fact{draw_sd_max}, small beside the effects we report and not beside differences of two or three points, which we do not interpret.

@@ -48,8 +48,14 @@
 \expandafter\def\csname br@mean@\detokenize{cells_outputs}\endcsname{20.0}
 \expandafter\def\csname br@sc@\detokenize{cells_outputs@shuffled_at_test}\endcsname{5.3}
 \expandafter\def\csname br@mean@\detokenize{cells_outputs@shuffled_at_test}\endcsname{5.3}
+\expandafter\def\csname br@sc@\detokenize{cells_outputs[lora]}\endcsname{21.0}
+\expandafter\def\csname br@mean@\detokenize{cells_outputs[lora]}\endcsname{21.0}
+\expandafter\def\csname br@sc@\detokenize{cells_outputs[lora]@shuffled_at_test}\endcsname{5.3}
+\expandafter\def\csname br@mean@\detokenize{cells_outputs[lora]@shuffled_at_test}\endcsname{5.3}
 \expandafter\def\csname br@sc@\detokenize{cells_text}\endcsname{4.3}
 \expandafter\def\csname br@mean@\detokenize{cells_text}\endcsname{4.3}
+\expandafter\def\csname br@sc@\detokenize{cells_text[lora]}\endcsname{13.9}
+\expandafter\def\csname br@mean@\detokenize{cells_text[lora]}\endcsname{13.9}
 \expandafter\def\csname br@sc@\detokenize{clip_grid}\endcsname{96.5}
 \expandafter\def\csname br@mean@\detokenize{clip_grid}\endcsname{96.5}
 \expandafter\def\csname br@sc@\detokenize{clip_grid@shuffled_at_test}\endcsname{4.0}
@@ -104,8 +110,14 @@
 \expandafter\def\csname br@mean@\detokenize{emotion_outputs}\endcsname{22.6}
 \expandafter\def\csname br@sc@\detokenize{emotion_outputs@shuffled_at_test}\endcsname{6.5}
 \expandafter\def\csname br@mean@\detokenize{emotion_outputs@shuffled_at_test}\endcsname{6.5}
+\expandafter\def\csname br@sc@\detokenize{emotion_outputs[lora]}\endcsname{23.1}
+\expandafter\def\csname br@mean@\detokenize{emotion_outputs[lora]}\endcsname{23.1}
+\expandafter\def\csname br@sc@\detokenize{emotion_outputs[lora]@shuffled_at_test}\endcsname{6.0}
+\expandafter\def\csname br@mean@\detokenize{emotion_outputs[lora]@shuffled_at_test}\endcsname{6.0}
 \expandafter\def\csname br@sc@\detokenize{emotion_text}\endcsname{7.7}
 \expandafter\def\csname br@mean@\detokenize{emotion_text}\endcsname{7.7}
+\expandafter\def\csname br@sc@\detokenize{emotion_text[lora]}\endcsname{16.2}
+\expandafter\def\csname br@mean@\detokenize{emotion_text[lora]}\endcsname{16.2}
 \expandafter\def\csname br@sc@\detokenize{gender_hidden}\endcsname{96.0}
 \expandafter\def\csname br@mean@\detokenize{gender_hidden}\endcsname{96.0}
 \expandafter\def\csname br@sc@\detokenize{gender_hidden@shuffled_at_test}\endcsname{4.2}
@@ -270,8 +282,14 @@
 \expandafter\def\csname br@mean@\detokenize{leaf_outputs}\endcsname{26.6}
 \expandafter\def\csname br@sc@\detokenize{leaf_outputs@shuffled_at_test}\endcsname{5.5}
 \expandafter\def\csname br@mean@\detokenize{leaf_outputs@shuffled_at_test}\endcsname{5.5}
+\expandafter\def\csname br@sc@\detokenize{leaf_outputs[lora]}\endcsname{27.5}
+\expandafter\def\csname br@mean@\detokenize{leaf_outputs[lora]}\endcsname{27.5}
+\expandafter\def\csname br@sc@\detokenize{leaf_outputs[lora]@shuffled_at_test}\endcsname{5.6}
+\expandafter\def\csname br@mean@\detokenize{leaf_outputs[lora]@shuffled_at_test}\endcsname{5.6}
 \expandafter\def\csname br@sc@\detokenize{leaf_text}\endcsname{7.4}
 \expandafter\def\csname br@mean@\detokenize{leaf_text}\endcsname{7.4}
+\expandafter\def\csname br@sc@\detokenize{leaf_text[lora]}\endcsname{19.6}
+\expandafter\def\csname br@mean@\detokenize{leaf_text[lora]}\endcsname{19.6}
 \expandafter\def\csname br@sc@\detokenize{none}\endcsname{9.0}
 \expandafter\def\csname br@mean@\detokenize{none}\endcsname{8.6}
 \expandafter\def\csname br@sd@\detokenize{none}\endcsname{0.66}
@@ -406,8 +424,16 @@
 \expandafter\def\csname br@ci@\detokenize{cells_outputs - cells_text}\endcsname{14.6 to 16.8}
 \expandafter\def\csname br@diff@\detokenize{cells_outputs - none}\endcsname{11.0}
 \expandafter\def\csname br@ci@\detokenize{cells_outputs - none}\endcsname{9.9 to 12.1}
+\expandafter\def\csname br@diff@\detokenize{cells_outputs[lora] - cells_outputs}\endcsname{1.0}
+\expandafter\def\csname br@ci@\detokenize{cells_outputs[lora] - cells_outputs}\endcsname{0.2 to 1.8}
+\expandafter\def\csname br@diff@\detokenize{cells_outputs[lora] - cells_text[lora]}\endcsname{7.0}
+\expandafter\def\csname br@ci@\detokenize{cells_outputs[lora] - cells_text[lora]}\endcsname{6.1 to 8.1}
 \expandafter\def\csname br@diff@\detokenize{cells_text - none}\endcsname{$-$4.7}
 \expandafter\def\csname br@ci@\detokenize{cells_text - none}\endcsname{$-$5.0 to $-$4.4}
+\expandafter\def\csname br@diff@\detokenize{cells_text[lora] - cells_text}\endcsname{9.6}
+\expandafter\def\csname br@ci@\detokenize{cells_text[lora] - cells_text}\endcsname{8.7 to 10.5}
+\expandafter\def\csname br@diff@\detokenize{cells_text[lora] - none[lora]}\endcsname{8.9}
+\expandafter\def\csname br@ci@\detokenize{cells_text[lora] - none[lora]}\endcsname{8.0 to 9.7}
 \expandafter\def\csname br@diff@\detokenize{clip_grid - clip_hidden}\endcsname{$-$9.4}
 \expandafter\def\csname br@ci@\detokenize{clip_grid - clip_hidden}\endcsname{$-$10.8 to $-$7.9}
 \expandafter\def\csname br@diff@\detokenize{clip_hidden - in21k_hidden}\endcsname{13.3}
@@ -440,8 +466,16 @@
 \expandafter\def\csname br@ci@\detokenize{emotion_outputs - emotion_text}\endcsname{13.7 to 16.1}
 \expandafter\def\csname br@diff@\detokenize{emotion_outputs - none}\endcsname{13.6}
 \expandafter\def\csname br@ci@\detokenize{emotion_outputs - none}\endcsname{12.5 to 14.8}
+\expandafter\def\csname br@diff@\detokenize{emotion_outputs[lora] - emotion_outputs}\endcsname{0.4}
+\expandafter\def\csname br@ci@\detokenize{emotion_outputs[lora] - emotion_outputs}\endcsname{$-$0.4 to 1.2}
+\expandafter\def\csname br@diff@\detokenize{emotion_outputs[lora] - emotion_text[lora]}\endcsname{6.8}
+\expandafter\def\csname br@ci@\detokenize{emotion_outputs[lora] - emotion_text[lora]}\endcsname{5.8 to 7.8}
 \expandafter\def\csname br@diff@\detokenize{emotion_text - none}\endcsname{$-$1.3}
 \expandafter\def\csname br@ci@\detokenize{emotion_text - none}\endcsname{$-$1.7 to $-$0.9}
+\expandafter\def\csname br@diff@\detokenize{emotion_text[lora] - emotion_text}\endcsname{8.5}
+\expandafter\def\csname br@ci@\detokenize{emotion_text[lora] - emotion_text}\endcsname{7.5 to 9.5}
+\expandafter\def\csname br@diff@\detokenize{emotion_text[lora] - none[lora]}\endcsname{11.2}
+\expandafter\def\csname br@ci@\detokenize{emotion_text[lora] - none[lora]}\endcsname{10.2 to 12.1}
 \expandafter\def\csname br@diff@\detokenize{gender_hidden - gender_outputs}\endcsname{86.9}
 \expandafter\def\csname br@ci@\detokenize{gender_hidden - gender_outputs}\endcsname{85.0 to 88.8}
 \expandafter\def\csname br@diff@\detokenize{gender_hidden_pca2 - gender_outputs}\endcsname{11.6}
@@ -534,6 +568,8 @@
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs_k10 - in1k_hidden_rand10}\endcsname{1.2 to 4.4}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs_k100 - in1k_hidden_rand100}\endcsname{$-$3.3}
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs_k100 - in1k_hidden_rand100}\endcsname{$-$4.7 to $-$1.9}
+\expandafter\def\csname br@diff@\detokenize{in1k_outputs_k100 - in1k_outputs_k10}\endcsname{39.1}
+\expandafter\def\csname br@ci@\detokenize{in1k_outputs_k100 - in1k_outputs_k10}\endcsname{37.5 to 40.8}
 \expandafter\def\csname br@diff@\detokenize{in1k_outputs_k2 - in1k_hidden_rand2}\endcsname{2.1}
 \expandafter\def\csname br@ci@\detokenize{in1k_outputs_k2 - in1k_hidden_rand2}\endcsname{1.3 to 2.9}
 \expandafter\def\csname br@diff@\detokenize{in1k_text - none}\endcsname{43.6}
@@ -580,8 +616,16 @@
 \expandafter\def\csname br@ci@\detokenize{leaf_outputs - leaf_text}\endcsname{17.9 to 20.6}
 \expandafter\def\csname br@diff@\detokenize{leaf_outputs - none}\endcsname{17.6}
 \expandafter\def\csname br@ci@\detokenize{leaf_outputs - none}\endcsname{16.2 to 18.9}
+\expandafter\def\csname br@diff@\detokenize{leaf_outputs[lora] - leaf_outputs}\endcsname{0.9}
+\expandafter\def\csname br@ci@\detokenize{leaf_outputs[lora] - leaf_outputs}\endcsname{0.1 to 1.7}
+\expandafter\def\csname br@diff@\detokenize{leaf_outputs[lora] - leaf_text[lora]}\endcsname{7.9}
+\expandafter\def\csname br@ci@\detokenize{leaf_outputs[lora] - leaf_text[lora]}\endcsname{6.9 to 8.9}
 \expandafter\def\csname br@diff@\detokenize{leaf_text - none}\endcsname{$-$1.7}
 \expandafter\def\csname br@ci@\detokenize{leaf_text - none}\endcsname{$-$2.1 to $-$1.2}
+\expandafter\def\csname br@diff@\detokenize{leaf_text[lora] - leaf_text}\endcsname{12.2}
+\expandafter\def\csname br@ci@\detokenize{leaf_text[lora] - leaf_text}\endcsname{11.1 to 13.4}
+\expandafter\def\csname br@diff@\detokenize{leaf_text[lora] - none[lora]}\endcsname{14.5}
+\expandafter\def\csname br@ci@\detokenize{leaf_text[lora] - none[lora]}\endcsname{13.4 to 15.7}
 \expandafter\def\csname br@diff@\detokenize{none[0.6b] - none}\endcsname{$-$1.3}
 \expandafter\def\csname br@ci@\detokenize{none[0.6b] - none}\endcsname{$-$1.8 to $-$0.8}
 \expandafter\def\csname br@diff@\detokenize{none[8b] - none}\endcsname{$-$3.4}
@@ -721,7 +765,7 @@
 \expandafter\def\csname br@objP@\detokenize{untrained_hidden}\endcsname{32.6}
 \expandafter\def\csname br@objR@\detokenize{untrained_hidden}\endcsname{22.3}
 \expandafter\def\csname br@objF@\detokenize{untrained_hidden}\endcsname{26.5}
-\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{132}
+\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{138}
 \expandafter\def\csname br@fact@\detokenize{logit_rand_max}\endcsname{3.3}
 \expandafter\def\csname br@fact@\detokenize{none_same_caption}\endcsname{99.8}
 \expandafter\def\csname br@fact@\detokenize{probe_calibration_arms}\endcsname{18}
@@ -790,9 +834,9 @@
 \expandafter\def\csname br@fact@\detokenize{named_pair_high}\endcsname{0.33}
 \expandafter\def\csname br@fact@\detokenize{pred_parts}\endcsname{38}
 \expandafter\def\csname br@fact@\detokenize{pred_count}\endcsname{21}
-\expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{25}
+\expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{27}
 \expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{7}
-\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{6}
+\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{4}
 \expandafter\def\csname br@fact@\detokenize{kept_nsfw}\endcsname{86}
 \expandafter\def\csname br@fact@\detokenize{lost_nsfw}\endcsname{13.3}
 \expandafter\def\csname br@fact@\detokenize{kept_gender}\endcsname{96}
