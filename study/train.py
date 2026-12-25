@@ -1,0 +1,270 @@
+"""Train the conditioner of one arm in front of a frozen language model, then evaluate it.
+
+    python -m study.train --arm nsfw_hidden --lm Qwen/Qwen3-4B --feats /data/feats --out /data/runs/gate
+
+The order of training examples depends only on the seed, so all arms of a seed see the same images and captions
+in the same order.  Writes ``<out>/<arm>_s<seed>/result.json`` (scores, settings, loss curve) and
+``gens_<split>.json`` (one greedy caption per image).  A run that is interrupted resumes from its last checkpoint.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import time
+from dataclasses import dataclass
+
+import numpy as np
+import torch
+
+from .arms import ARMS, Arm, derangement, facts_text
+from .coco import Image, load_split
+from .extract import pick_device
+from .model import BridgedLM, Conditioner
+
+
+@dataclass
+class SplitData:
+    images: list[Image]
+    cap_ids: list[list[list[int]]]            # per image, per caption, token ids
+    vector: torch.Tensor | None                # (N, width) on the device
+    grid: np.ndarray | None                    # (N, tokens, width), memory-mapped
+    post: list[list[int]]                      # per image, token ids after the soft tokens
+    source: np.ndarray                         # image i reads the expert's state of image source[i]
+
+    def __len__(self) -> int:
+        return len(self.images)
+
+
+def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None, seed: int, shuffled: bool | None = None) -> SplitData:
+    """Captions and expert features of a split, aligned by image id."""
+    with open(os.path.join(feats, f"{split}_ids.json")) as f:
+        ids = json.load(f)
+    by_id = {im.cocoid: im for im in load_split(split)}
+    if any(i not in by_id for i in ids):
+        raise ValueError(f"{split}: stored features are for images that are not in the split")
+    n = len(ids) if limit is None else min(limit, len(ids))
+    images = [by_id[i] for i in ids[:n]]
+    flat = lm.caption_ids([c for im in images for c in im.captions])
+    cap_ids, k = [], 0
+    for im in images:
+        cap_ids.append(flat[k:k + len(im.captions)])
+        k += len(im.captions)
+
+    def feature(net: str, kind: str, mmap: bool = False) -> np.ndarray:
+        arr = np.load(os.path.join(feats, net, f"{split}_{kind}.npy"), mmap_mode="r")
+        if arr.shape[0] != len(ids):
+            raise ValueError(f"{net}/{split}_{kind}: {arr.shape[0]} rows for {len(ids)} images")
+        return arr if mmap else np.asarray(arr[:n], dtype=np.float32)
+
+    vector = grid = None
+    if arm.vector is not None:
+        vector = torch.from_numpy(feature(*arm.vector)).to(lm.device)
+    if arm.grid is not None:
+        grid = feature(arm.grid, "grid", mmap=True)
+    if arm.text is not None:
+        with open(os.path.join(feats, arm.text, "meta.json")) as f:
+            id2label = {int(key): v for key, v in json.load(f)["head"]["id2label"].items()}
+        post = [lm.post_ids(facts_text(z, id2label)) for z in feature(arm.text, "z")]
+    else:
+        post = [lm.post_ids()] * n
+    use_shuffle = arm.shuffle if shuffled is None else shuffled
+    source = derangement(n, seed) if use_shuffle else np.arange(n)
+    return SplitData(images, cap_ids, vector, grid, post, source)
+
+
+def make_conditioner(arm: Arm, lm: BridgedLM, train: SplitData, m: int, hidden: int, seed: int) -> Conditioner:
+    torch.manual_seed(seed)
+    kw = {}
+    if train.vector is not None:
+        kw.update(in_dim=train.vector.shape[1], in_mean=train.vector.mean(0), in_std=train.vector.std(0))
+    if train.grid is not None:
+        kw.update(grid_dim=train.grid.shape[-1])
+    return Conditioner(lm.d, lm.prefix_init(m), lm.emb_rms, hidden=hidden, **kw).to(lm.device)
+
+
+def soft_tokens(cond: Conditioner, data: SplitData, idx: np.ndarray, device: torch.device) -> torch.Tensor:
+    src = data.source[idx]
+    x = data.vector[torch.as_tensor(src, device=device)] if data.vector is not None else None
+    grid = torch.from_numpy(np.asarray(data.grid[src], dtype=np.float32)).to(device) if data.grid is not None else None
+    return cond(len(idx), x=x, grid=grid)
+
+
+def epoch_order(n: int, seed: int, epoch: int) -> tuple[np.ndarray, np.ndarray]:
+    """Image order and a caption draw for one epoch; a function of (n, seed, epoch) only."""
+    rs = np.random.RandomState([seed, epoch])
+    return rs.permutation(n), rs.randint(0, 2 ** 31 - 1, size=n)
+
+
+def lr_at(step: int, total: int, base: float, warmup_frac: float = 0.03) -> float:
+    """Linear warm-up, then cosine decay to zero."""
+    warm = max(1, int(round(warmup_frac * total)))
+    if step < warm:
+        return base * (step + 1) / warm
+    return base * 0.5 * (1.0 + math.cos(math.pi * (step - warm) / max(1, total - warm)))
+
+
+@torch.no_grad()
+def evaluate(lm: BridgedLM, cond: Conditioner, data: SplitData, batch: int, max_new_tokens: int) -> tuple[dict, dict[int, str]]:
+    """Likelihood of every reference caption, and one greedy caption per image."""
+    cond.eval()
+    n = len(data)
+    pairs = [(i, c) for i in range(n) for c in range(len(data.cap_ids[i]))]
+    nll_sum, tok_sum, caps_n = np.zeros(n), np.zeros(n), np.zeros(n)
+    for k in range(0, len(pairs), batch):
+        chunk = pairs[k:k + batch]
+        idx = np.array([i for i, _ in chunk])
+        nll, ntok = lm.nll(soft_tokens(cond, data, idx, lm.device), [data.post[i] for i in idx], [data.cap_ids[i][c] for i, c in chunk])
+        np.add.at(nll_sum, idx, nll.cpu().double().numpy())    # to the CPU first: Apple GPUs have no float64
+        np.add.at(tok_sum, idx, ntok.cpu().numpy())
+        np.add.at(caps_n, idx, 1)
+    gens: dict[int, str] = {}
+    for k in range(0, n, batch):
+        idx = np.arange(k, min(n, k + batch))
+        out = lm.generate(soft_tokens(cond, data, idx, lm.device), [data.post[i] for i in idx], max_new_tokens)
+        gens.update({data.images[i].cocoid: text for i, text in zip(idx, out)})
+    scores = {"images": n, "captions": int(caps_n.sum()), "tokens": int(tok_sum.sum()),
+              "nll_per_caption": float(nll_sum.sum() / caps_n.sum()), "nll_per_token": float(nll_sum.sum() / tok_sum.sum()),
+              "nll_per_caption_by_image": [float(v) for v in nll_sum / caps_n]}
+    return scores, gens
+
+
+def atomic_json(obj, path: str) -> None:
+    with open(path + ".tmp", "w") as f:
+        json.dump(obj, f, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+def parse_eval(spec: list[str]) -> list[tuple[str, int | None]]:
+    out = []
+    for s in spec:
+        name, _, n = s.partition(":")
+        out.append((name, int(n) if n else None))
+    return out
+
+
+def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
+    """Train and evaluate one arm.  Returns the result (None for a throughput benchmark)."""
+    arm = ARMS[args.arm]
+    run_dir = os.path.join(args.out, f"{args.arm}_s{args.seed}")
+    result_path = os.path.join(run_dir, "result.json")
+    if os.path.exists(result_path) and not args.force and not args.bench:
+        with open(result_path) as f:
+            print(f"{run_dir}: already finished", flush=True)
+            return json.load(f)
+    os.makedirs(run_dir, exist_ok=True)
+    device = pick_device(args.device)
+    lm = lm or BridgedLM(args.lm, device)
+    log_file = open(os.path.join(run_dir, "log.txt"), "a")
+
+    def log(*a) -> None:
+        line = " ".join(str(x) for x in a)
+        print(line, flush=True)
+        log_file.write(line + "\n")
+        log_file.flush()
+
+    train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed)
+    cond = make_conditioner(arm, lm, train, args.m, args.hidden, args.seed)
+    params = [p for p in cond.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
+    steps_per_epoch = len(train) // args.bs
+    if steps_per_epoch < 1:
+        raise ValueError(f"{len(train)} training images are fewer than one batch of {args.bs}")
+    total = args.bench or int(round(args.epochs * steps_per_epoch))
+    step, curve, seen_s = 0, [], 0.0
+    ckpt_path = os.path.join(run_dir, "ckpt.pt")
+    if os.path.exists(ckpt_path) and not args.force and not args.bench:
+        state = torch.load(ckpt_path, map_location=device, weights_only=True)
+        cond.load_state_dict(state["cond"])
+        opt.load_state_dict(state["opt"])
+        step, curve, seen_s = state["step"], state["curve"], state["seconds"]
+        log(f"resumed at step {step}")
+    log(f"arm {args.arm} | lm {args.lm} | device {device} | train images {len(train)} | steps {total} | "
+        f"trained parameters {sum(p.numel() for p in params):,} | soft tokens {cond.n_soft(train.grid.shape[1] if train.grid is not None else 0)}")
+
+    cond.train()
+    t0, window, epoch_now, order = time.time(), [], -1, None
+    while step < total:
+        epoch, k = divmod(step, steps_per_epoch)
+        if epoch != epoch_now:
+            order, epoch_now = epoch_order(len(train), args.seed, epoch), epoch
+        idx = order[0][k * args.bs:(k + 1) * args.bs]
+        caps = [train.cap_ids[i][order[1][i] % len(train.cap_ids[i])] for i in idx]
+        for group in opt.param_groups:
+            group["lr"] = lr_at(step, total, args.lr)
+        nll, ntok = lm.nll(soft_tokens(cond, train, idx, device), [train.post[i] for i in idx], caps)
+        loss = nll.sum() / ntok.sum()
+        if not torch.isfinite(loss):
+            raise RuntimeError(f"loss is not finite at step {step}")
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, args.clip)
+        opt.step()
+        window.append(float(loss))
+        step += 1
+        if step % args.log_every == 0 or step == total:
+            rate = len(window) * args.bs / (time.time() - t0)
+            curve.append([step, float(np.mean(window))])
+            log(f"step {step}/{total} loss {curve[-1][1]:.4f} lr {lr_at(step - 1, total, args.lr):.2e} {rate:.1f} examples/s")
+            seen_s += time.time() - t0
+            t0, window = time.time(), []
+            if device.type == "mps":                               # Apple's allocator keeps a block per batch shape
+                torch.mps.empty_cache()
+        if not args.bench and (step % args.ckpt_every == 0) and step < total:
+            torch.save({"cond": cond.state_dict(), "opt": opt.state_dict(), "step": step, "curve": curve, "seconds": seen_s}, ckpt_path + ".tmp")
+            os.replace(ckpt_path + ".tmp", ckpt_path)
+    if args.bench:
+        peak = torch.cuda.max_memory_allocated() / 2 ** 30 if device.type == "cuda" else float("nan")
+        log(f"benchmark: {args.bench} steps of {args.bs}, peak GPU memory {peak:.1f} GiB")
+        return None
+
+    result = {"arm": args.arm, "lm": args.lm, "seed": args.seed, "commit": os.environ.get("STUDY_COMMIT", ""),
+              "settings": {k: getattr(args, k) for k in ("epochs", "bs", "lr", "m", "hidden", "clip", "limit_train", "max_new_tokens")},
+              "train_images": len(train), "steps": total, "trained_parameters": sum(p.numel() for p in params),
+              "train_seconds": seen_s, "loss_curve": curve, "torch": torch.__version__,
+              "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else str(device), "eval": {}}
+    variants = [("", None)] + ([("_shuffled_at_test", True)] if args.eval_shuffled and (arm.vector or arm.grid) and not arm.shuffle else [])
+    for split, limit in parse_eval(args.eval):
+        for suffix, shuffled in variants:
+            data = load_data(arm, lm, args.feats, split, limit, args.seed, shuffled)
+            scores, gens = evaluate(lm, cond, data, args.eval_bs, args.max_new_tokens)
+            result["eval"][split + suffix] = scores
+            atomic_json({str(k): v for k, v in gens.items()}, os.path.join(run_dir, f"gens_{split}{suffix}.json"))
+            log(f"{split}{suffix}: {scores['images']} images, nll per caption {scores['nll_per_caption']:.3f}, per token {scores['nll_per_token']:.4f}")
+    torch.save(cond.state_dict(), os.path.join(run_dir, "cond.pt"))
+    atomic_json(result, result_path)
+    if os.path.exists(ckpt_path):
+        os.remove(ckpt_path)
+    log_file.close()
+    return result
+
+
+def parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--arm", required=True, choices=list(ARMS))
+    ap.add_argument("--lm", required=True)
+    ap.add_argument("--feats", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--epochs", type=float, default=2.0, help="passes over the training images (one caption per image per pass)")
+    ap.add_argument("--bs", type=int, default=64)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--m", type=int, default=8, help="soft tokens produced by the prefix and the vector projection")
+    ap.add_argument("--hidden", type=int, default=1024)
+    ap.add_argument("--clip", type=float, default=1.0)
+    ap.add_argument("--limit_train", type=int, default=None)
+    ap.add_argument("--eval", nargs="*", default=["val:1000", "test"], help="splits to evaluate, optionally name:images")
+    ap.add_argument("--eval_bs", type=int, default=128)
+    ap.add_argument("--eval_shuffled", action="store_true", help="also evaluate with the expert's state taken from another image")
+    ap.add_argument("--max_new_tokens", type=int, default=30)
+    ap.add_argument("--log_every", type=int, default=50)
+    ap.add_argument("--ckpt_every", type=int, default=500)
+    ap.add_argument("--bench", type=int, default=0, help="run this many training steps, report speed and memory, write nothing")
+    ap.add_argument("--force", action="store_true", help="ignore an existing result or checkpoint")
+    ap.add_argument("--device", default="auto")
+    return ap
+
+
+if __name__ == "__main__":
+    run(parser().parse_args())

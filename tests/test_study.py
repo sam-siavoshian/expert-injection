@@ -1,0 +1,391 @@
+"""Tests of the GPU study code.  Run with:  python -m pytest tests/test_study.py -q
+
+Downloads a 135M-parameter language model and the caption index (25 MB) once.  No image is needed: the
+end-to-end tests use made-up expert features.
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+
+import numpy as np
+import pytest
+import torch
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from study import revision                                                      # noqa: E402
+from study.arms import ARMS, Arm, derangement, facts_text, short_label         # noqa: E402
+from study.cider import CiderD, ngram_counts, simple_tokens                    # noqa: E402
+from study.coco import clean_caption, load_split                               # noqa: E402
+from study.extract import grid_tokens, preprocess                              # noqa: E402
+from study.model import BridgedLM, Conditioner, first_line                     # noqa: E402
+from study.score import GATE_NON_HIDDEN, gate_verdict, paired_bootstrap        # noqa: E402
+from study import train as T                                                    # noqa: E402
+
+LM = "HuggingFaceTB/SmolLM2-135M-Instruct"
+
+
+@pytest.fixture(scope="module")
+def lm():
+    torch.manual_seed(0)
+    return BridgedLM(LM, torch.device("cpu"))
+
+
+# ---------------------------------------------------------------- small pure functions
+
+def test_unpinned_repository_is_an_error():
+    with pytest.raises(KeyError):
+        revision("someone/unpinned-model")
+
+
+def test_derangement_is_a_permutation_without_fixed_points():
+    for n in (2, 3, 10, 1000):
+        d = derangement(n, seed=n)
+        assert sorted(d) == list(range(n)) and not (d == np.arange(n)).any()
+    with pytest.raises(ValueError):
+        derangement(1, 0)
+
+
+def test_facts_text_lists_all_classes_of_a_narrow_expert_in_order():
+    text = facts_text(np.array([0.0, np.log(3.0)]), {0: "normal", 1: "nsfw"})
+    assert text == "An image classifier reports: normal 0.25; nsfw 0.75."
+
+
+def test_facts_text_gives_the_top_five_of_a_wide_expert():
+    z = np.zeros(1000)
+    z[[7, 3, 500]] = [5.0, 9.0, 7.0]
+    text = facts_text(z, {i: f"thing{i}, synonym" for i in range(1000)})
+    names = [item.split()[0] for item in text.split(": ")[1].rstrip(".").split("; ")]
+    assert names[:3] == ["thing3", "thing500", "thing7"] and len(names) == 5 and "synonym" not in text
+    assert short_label("tabby, tabby cat") == "tabby"
+
+
+def test_clean_caption_and_first_line():
+    assert clean_caption("  A  man\n rides. ") == "A man rides."
+    assert first_line("\n  A dog. \nSecond line") == "A dog." and first_line("  \n") == ""
+
+
+def test_lr_schedule_warms_up_peaks_and_ends_near_zero():
+    total = 1000
+    lrs = [T.lr_at(s, total, 1e-3) for s in range(total)]
+    assert lrs[0] == pytest.approx(1e-3 / 30) and max(lrs) == pytest.approx(1e-3) and np.argmax(lrs) == 29
+    assert lrs[-1] < 1e-8 + 1e-3 * 1e-4 and all(a >= b for a, b in zip(lrs[29:], lrs[30:]))
+
+
+def test_epoch_order_depends_only_on_seed_and_epoch():
+    a, b = T.epoch_order(100, 0, 1), T.epoch_order(100, 0, 1)
+    assert (a[0] == b[0]).all() and (a[1] == b[1]).all() and sorted(a[0]) == list(range(100))
+    assert (T.epoch_order(100, 0, 2)[0] != a[0]).any() and (T.epoch_order(100, 1, 1)[0] != a[0]).any()
+
+
+def test_parse_eval():
+    assert T.parse_eval(["val:1000", "test"]) == [("val", 1000), ("test", None)]
+
+
+def test_preprocess_scales_to_minus_one_one():
+    from PIL import Image
+    x = preprocess(Image.fromarray(np.full((10, 20, 3), 255, dtype=np.uint8)))
+    assert x.shape == (3, 224, 224) and torch.allclose(x, torch.ones_like(x))
+    assert torch.allclose(preprocess(Image.fromarray(np.zeros((5, 5), dtype=np.uint8))), -torch.ones(3, 224, 224))
+
+
+def test_grid_tokens_keeps_cls_and_averages_patches_in_blocks():
+    tokens = torch.randn(2, 197, 8)
+    g = grid_tokens(tokens)
+    assert g.shape == (2, 50, 8) and torch.equal(g[:, 0], tokens[:, 0])
+    patches = tokens[:, 1:].reshape(2, 14, 14, 8)
+    assert torch.allclose(g[:, 1], patches[:, :2, :2].mean((1, 2)), atol=1e-6)          # first block
+    assert torch.allclose(g[:, 2], patches[:, :2, 2:4].mean((1, 2)), atol=1e-6)         # row-major order
+    with pytest.raises(ValueError):
+        grid_tokens(torch.randn(1, 10, 4))
+
+
+# ---------------------------------------------------------------- scoring
+
+def test_cider_matches_the_coco_toolkit():
+    scorer_mod = pytest.importorskip("pycocoevalcap.cider.cider_scorer")
+    rs = np.random.RandomState(0)
+    vocab = [f"w{i}" for i in range(30)]
+    sent = lambda: " ".join(rs.choice(vocab, rs.randint(1, 12)))
+    refs = {str(i): [sent() for _ in range(rs.randint(1, 6))] for i in range(40)}
+    cands = {k: (v[0] if i % 3 == 0 else sent()) for i, (k, v) in enumerate(refs.items())}
+    cands["0"] = ""                                                            # an empty caption must not crash either scorer
+    theirs = scorer_mod.CiderScorer(n=4, sigma=6.0)
+    for k in refs:
+        theirs += (cands[k], refs[k])
+    mean, per_image = theirs.compute_score()
+    ours = CiderD({k: [r.split() for r in v] for k, v in refs.items()}).scores({k: c.split() for k, c in cands.items()})
+    assert np.allclose([ours[k] for k in refs], per_image, atol=1e-10) and np.mean(list(ours.values())) == pytest.approx(mean)
+
+
+def test_cider_is_highest_for_a_reference_and_zero_without_overlap():
+    refs = {"a": [["a", "cat", "on", "a", "mat"]], "b": [["two", "dogs", "run", "fast"]], "c": [["a", "red", "bus"]]}
+    s = CiderD(refs)
+    assert s.score("a", ["a", "cat", "on", "a", "mat"]) > s.score("a", ["a", "cat"]) > 0
+    assert s.score("a", ["zebra", "stripes"]) == 0.0
+    with pytest.raises(ValueError):
+        s.scores({"a": ["x"]})
+    with pytest.raises(ValueError):
+        CiderD({})
+
+
+def test_tokens_and_ngrams():
+    assert simple_tokens("A man's dog, running!  2 cats.") == ["a", "man's", "dog", "running", "2", "cats"]
+    counts = ngram_counts(["a", "b", "a", "b"])
+    assert counts[("a", "b")] == 2 and counts[("a",)] == 2 and counts[("a", "b", "a", "b")] == 1 and len(ngram_counts([])) == 0
+
+
+def test_paired_bootstrap_interval_contains_a_known_difference():
+    rs = np.random.RandomState(0)
+    b = rs.randn(2000)
+    out = paired_bootstrap(b + 0.5 + 0.1 * rs.randn(2000), b, draws=500)
+    assert out["ci95"][0] < 0.5 < out["ci95"][1] and out["ci95"][1] - out["ci95"][0] < 0.05
+
+
+def _scores(hidden: float, others: dict[str, float], n: int = 400) -> dict:
+    rs = np.random.RandomState(0)
+    arms = {"nsfw_hidden": hidden, **others}
+    return {"arms": {a: {"cider": v} for a, v in arms.items()},
+            "_per_image": {a: {"cider": v + rs.randn(n) - rs.randn(n).mean() * 0 } for a, v in arms.items()}}
+
+
+def test_gate_rule():
+    base = {a: 8.0 for a in GATE_NON_HIDDEN}
+    assert gate_verdict(_scores(60.0, base))["verdict"] == "PASS"
+    assert gate_verdict(_scores(20.0, base))["verdict"] == "FAIL"                      # leads by 12 < 20
+    strong = dict(base, nsfw_text=45.0)
+    v = gate_verdict(_scores(60.0, strong))
+    assert v["verdict"] == "FAIL" and v["best_non_hidden_arm"] == "nsfw_text"          # the best baseline is the reference
+    assert gate_verdict(_scores(60.0, {"none": 8.0}))["verdict"] == "INCOMPLETE"
+
+
+def test_gate_needs_the_interval_above_the_floor():
+    n = 50
+    rs = np.random.RandomState(1)
+    per = {a: {"cider": np.zeros(n)} for a in GATE_NON_HIDDEN}
+    per["nsfw_hidden"] = {"cider": np.where(np.arange(n) < 3, 400.0, 0.0) + rs.rand(n)}   # mean lead about 24, driven by 3 images
+    scores = {"arms": {a: {"cider": float(v["cider"].mean())} for a, v in per.items()}, "_per_image": per}
+    v = gate_verdict(scores)
+    assert v["lead"]["diff"] >= 20.0 and v["lead"]["ci95"][0] < 10.0 and v["verdict"] == "FAIL"
+
+
+# ---------------------------------------------------------------- the conditioner
+
+def test_every_conditioner_starts_as_the_prefix_alone():
+    torch.manual_seed(0)
+    prefix = torch.randn(8, 16)
+    plain = Conditioner(16, prefix, emb_rms=0.1)
+    with_vector = Conditioner(16, prefix, emb_rms=0.1, in_dim=5, in_mean=torch.zeros(5), in_std=torch.ones(5))
+    x = torch.randn(3, 5)
+    assert torch.equal(plain(3), with_vector(3, x=x)) and plain(3).shape == (3, 8, 16)
+    assert plain.n_soft() == 8 and with_vector.n_soft(50) == 8
+    with pytest.raises(ValueError):
+        with_vector(3)
+
+
+def test_vector_input_is_standardised_and_gets_gradient():
+    torch.manual_seed(0)
+    c = Conditioner(16, torch.zeros(4, 16), emb_rms=0.1, in_dim=3, in_mean=torch.tensor([10.0, 0, 0]), in_std=torch.tensor([2.0, 1, 0.0]))
+    assert c.in_std[2] > 0                                                     # a constant feature does not divide by zero
+    torch.nn.init.normal_(c.mlp[-1].weight, std=0.1)
+    a, b = c(1, x=torch.tensor([[10.0, 0, 0]])), c(1, x=torch.tensor([[12.0, 0, 0]]))
+    assert not torch.allclose(a, b)
+    b.sum().backward()
+    assert c.mlp[0].weight.grad.abs().sum() > 0 and c.prefix.grad.abs().sum() > 0
+
+
+def test_grid_conditioner_appends_one_token_per_grid_position_at_embedding_scale():
+    torch.manual_seed(0)
+    c = Conditioner(32, torch.zeros(4, 32), emb_rms=0.05, grid_dim=12)
+    out = c(2, grid=torch.randn(2, 50, 12))
+    assert out.shape == (2, 54, 32) and c.n_soft(50) == 54
+    assert out[:, 4:].pow(2).mean().sqrt().item() == pytest.approx(0.05, rel=0.05)
+    with pytest.raises(ValueError):
+        c(2)
+
+
+# ---------------------------------------------------------------- the frozen language model
+
+def test_language_model_is_frozen_and_template_is_split(lm):
+    assert not any(p.requires_grad for p in lm.lm.parameters())
+    assert lm.tok.decode([lm.eos_id]) == "<|im_end|>"
+    assert lm.tok.decode(lm.post_ids()).startswith("Write a one-sentence caption")
+    with_facts = lm.tok.decode(lm.post_ids("An image classifier reports: normal 0.90; nsfw 0.10."))
+    assert with_facts.startswith("An image classifier reports: normal 0.90; nsfw 0.10.\nWrite a one-sentence")
+    with pytest.raises(ValueError):
+        lm.post_ids("<<SOFT>>")
+
+
+def test_soft_tokens_equal_to_word_embeddings_reproduce_the_text_model(lm):
+    """If the soft tokens are the embeddings of real words, the bridge is the plain model on that text."""
+    words = lm.tok(" a red bus", add_special_tokens=False).input_ids
+    soft = lm.embed.weight[torch.tensor(words)][None]
+    cap = lm.caption_ids(["A red bus on a street."])
+    nll, ntok = lm.nll(soft, [lm.post_ids()], cap)
+    ids = torch.tensor([lm.pre_ids + words + lm.post_ids() + cap[0] + [lm.eos_id]])
+    logits = lm.lm(input_ids=ids).logits[0].float()
+    start = ids.shape[1] - len(cap[0]) - 1
+    want = torch.nn.functional.cross_entropy(logits[start - 1:-1], ids[0, start:], reduction="sum")
+    assert ntok.item() == len(cap[0]) + 1 and nll.item() == pytest.approx(want.item(), rel=1e-4)
+
+
+def test_padding_does_not_change_likelihood_or_greedy_output(lm):
+    torch.manual_seed(0)
+    soft = lm.prefix_init(4)[None].repeat(2, 1, 1) + 0.01 * torch.randn(2, 4, lm.d)
+    post = [lm.post_ids(), lm.post_ids("An image classifier reports: tabby 0.61; tiger cat 0.20; lynx 0.05.")]
+    caps = lm.caption_ids(["A cat.", "A tabby cat sleeping on a sofa next to a remote control."])
+    together, _ = lm.nll(soft, post, caps)
+    alone = [lm.nll(soft[i:i + 1], post[i:i + 1], caps[i:i + 1])[0].item() for i in range(2)]
+    assert together.tolist() == pytest.approx(alone, rel=2e-4)
+    emb, mask, labels, lp = lm.build(soft, post, caps)
+    assert mask[0, 0] == 0 and mask[1, 0] == 1 and (labels[0] == -100).sum() > 0 and labels[0, len(caps[0])] == lm.eos_id
+    assert emb.shape[1] == lp + len(caps[1]) + 1
+    both = lm.generate(soft, post, max_new_tokens=8)
+    assert both == [lm.generate(soft[i:i + 1], post[i:i + 1], max_new_tokens=8)[0] for i in range(2)]
+    with pytest.raises(ValueError):
+        lm.build(soft, post[:1])
+
+
+def test_prefix_init_and_caption_truncation(lm):
+    assert lm.prefix_init(8).shape == (8, lm.d) and lm.prefix_init(3).shape == (3, lm.d)
+    assert len(lm.caption_ids(["word " * 200], max_tokens=48)[0]) == 48
+
+
+# ---------------------------------------------------------------- end to end, with made-up expert features
+
+def _args(feats, out, arm, **kw):
+    base = dict(arm=arm, lm=LM, feats=str(feats), out=str(out), seed=0, epochs=3.0, bs=4, lr=1e-3, m=4, hidden=32, clip=1.0,
+                limit_train=None, eval=["val"], eval_bs=4, eval_shuffled=False, max_new_tokens=6, log_every=2, ckpt_every=3,
+                bench=0, force=False, device="cpu")
+    base.update(kw)
+    return argparse.Namespace(**base)
+
+
+@pytest.fixture(scope="module")
+def feats(tmp_path_factory):
+    root = tmp_path_factory.mktemp("feats")
+    rs = np.random.RandomState(0)
+    for split, n in (("train", 8), ("val", 4)):
+        ids = [im.cocoid for im in load_split(split, n)]
+        json.dump(ids, open(root / f"{split}_ids.json", "w"))
+        for net, kinds in (("nsfw", {"a": 6, "z": 2, "grid": (5, 6)}), ("in1k", {"z": 12})):
+            os.makedirs(root / net, exist_ok=True)
+            for kind, shape in kinds.items():
+                shape = (n,) + (shape if isinstance(shape, tuple) else (shape,))
+                np.save(root / net / f"{split}_{kind}.npy", rs.randn(*shape).astype(np.float16 if kind == "grid" else np.float32))
+    json.dump({"head": {"id2label": {"0": "normal", "1": "nsfw"}}}, open(root / "nsfw" / "meta.json", "w"))
+    json.dump({"head": {"id2label": {str(i): f"thing{i}, alias" for i in range(12)}}}, open(root / "in1k" / "meta.json", "w"))
+    return root
+
+
+@pytest.mark.parametrize("arm", ["nsfw_hidden", "nsfw_outputs", "nsfw_text", "nsfw_shuffled", "none", "nsfw_grid", "in1k_text"])
+def test_every_kind_of_arm_trains_and_evaluates(arm, feats, tmp_path, lm):
+    result = T.run(_args(feats, tmp_path, arm, eval_shuffled=True), lm)
+    run_dir = tmp_path / f"{arm}_s0"
+    gens = json.load(open(run_dir / "gens_val.json"))
+    assert result["steps"] == 6 and len(gens) == 4 and all(isinstance(v, str) for v in gens.values())
+    assert np.isfinite(result["eval"]["val"]["nll_per_caption"]) and len(result["eval"]["val"]["nll_per_caption_by_image"]) == 4
+    assert result["eval"]["val"]["captions"] == sum(len(im.captions) for im in load_split("val", 4))
+    assert (run_dir / "cond.pt").exists() and not (run_dir / "ckpt.pt").exists()
+    reads_expert = ARMS[arm].vector is not None or ARMS[arm].grid is not None
+    assert ("val_shuffled_at_test" in result["eval"]) == (reads_expert and not ARMS[arm].shuffle)
+    again = T.run(_args(feats, tmp_path, arm), lm)                              # a finished run is not repeated
+    assert again["loss_curve"] == result["loss_curve"]
+
+
+def test_arms_of_a_seed_see_the_same_examples_and_start_from_the_same_loss(feats, tmp_path, lm):
+    first = {arm: T.run(_args(feats, tmp_path, arm, epochs=0.5, log_every=1, eval=[]), lm)["loss_curve"][0][1] for arm in ("none", "nsfw_hidden", "nsfw_outputs")}
+    assert first["none"] == pytest.approx(first["nsfw_hidden"], rel=1e-5) == pytest.approx(first["nsfw_outputs"], rel=1e-5)
+
+
+def test_resume_from_a_checkpoint_gives_the_same_conditioner(feats, tmp_path, lm, monkeypatch):
+    straight = tmp_path / "straight"
+    T.run(_args(feats, straight, "nsfw_hidden", eval=[]), lm)
+    resumed = tmp_path / "resumed"
+    real_save, kept = torch.save, {}
+
+    def save_and_keep(obj, path, *a, **k):
+        real_save(obj, path, *a, **k)
+        if str(path).endswith("ckpt.pt.tmp") and "ckpt" not in kept:
+            kept["ckpt"] = str(tmp_path / "kept.pt")
+            shutil.copy(path, kept["ckpt"])
+
+    monkeypatch.setattr(torch, "save", save_and_keep)
+    T.run(_args(feats, tmp_path / "donor", "nsfw_hidden", eval=[]), lm)          # leaves a copy of its step-3 checkpoint
+    monkeypatch.setattr(torch, "save", real_save)
+    os.makedirs(resumed / "nsfw_hidden_s0")
+    shutil.copy(kept["ckpt"], resumed / "nsfw_hidden_s0" / "ckpt.pt")
+    T.run(_args(feats, resumed, "nsfw_hidden", eval=[]), lm)
+    a = torch.load(straight / "nsfw_hidden_s0" / "cond.pt", weights_only=True)
+    b = torch.load(resumed / "nsfw_hidden_s0" / "cond.pt", weights_only=True)
+    assert a.keys() == b.keys() and all(torch.allclose(a[k], b[k], atol=1e-6) for k in a)
+
+
+def test_shuffled_arm_reads_another_image_and_text_arm_reads_the_logits(feats, lm):
+    shuffled = T.load_data(ARMS["nsfw_shuffled"], lm, str(feats), "train", None, seed=0)
+    assert not (shuffled.source == np.arange(len(shuffled))).any()
+    plain = T.load_data(ARMS["nsfw_hidden"], lm, str(feats), "train", 5, seed=0)
+    assert (plain.source == np.arange(5)).all() and plain.vector.shape == (5, 6) and len(plain.cap_ids) == 5
+    text = T.load_data(ARMS["in1k_text"], lm, str(feats), "val", None, seed=0)
+    z = np.load(feats / "in1k" / "val_z.npy")
+    assert f"thing{int(z[0].argmax())} " in lm.tok.decode(text.post[0]) and text.vector is None
+    assert T.load_data(ARMS["none"], lm, str(feats), "val", None, seed=0).post[0] == lm.post_ids()
+
+
+def test_misaligned_features_are_rejected(feats, tmp_path, lm):
+    bad = tmp_path / "bad"
+    shutil.copytree(feats, bad)
+    json.dump([1, 2, 3, 4], open(bad / "val_ids.json", "w"))
+    with pytest.raises(ValueError):
+        T.load_data(ARMS["none"], lm, str(bad), "val", None, seed=0)
+    ids = json.load(open(feats / "val_ids.json"))
+    json.dump(ids[:3], open(bad / "val_ids.json", "w"))
+    with pytest.raises(ValueError):
+        T.load_data(ARMS["nsfw_hidden"], lm, str(bad), "val", None, seed=0)
+
+
+def test_too_few_images_for_a_batch_is_an_error(feats, tmp_path, lm):
+    with pytest.raises(ValueError):
+        T.run(_args(feats, tmp_path, "none", bs=64), lm)
+
+
+def test_scoring_finished_runs_end_to_end(feats, tmp_path, lm):
+    from study.score import load_runs, score_runs
+    for arm in ("nsfw_hidden", "none"):
+        T.run(_args(feats, tmp_path, arm, eval_shuffled=True), lm)
+    os.makedirs(tmp_path / "unfinished_s0")                                      # a run without a result is skipped
+    runs = load_runs(str(tmp_path), "val", seed=0)
+    assert set(runs) == {"nsfw_hidden", "nsfw_hidden@shuffled_at_test", "none"} and load_runs(str(tmp_path), "val", seed=1) == {}
+    scores = score_runs(runs, "val", "simple")
+    assert scores["images"] == 4 and set(scores["arms"]) == set(runs)
+    for arm, s in scores["arms"].items():
+        assert s["cider"] >= 0 and len(scores["_per_image"][arm]["cider"]) == 4 and len(scores["_per_image"][arm]["nll"]) == 4
+    hidden, shuffled = scores["arms"]["nsfw_hidden"], scores["arms"]["nsfw_hidden@shuffled_at_test"]
+    assert hidden["nll_per_caption"] != shuffled["nll_per_caption"]              # each variant reports its own likelihood
+    assert gate_verdict(scores)["verdict"] == "INCOMPLETE"
+    with pytest.raises(ValueError):
+        score_runs({}, "val", "simple")
+    runs["none"]["gens"].pop(next(iter(runs["none"]["gens"])))
+    with pytest.raises(ValueError):
+        score_runs(runs, "val", "simple")
+
+
+def test_toolkit_tokenizer_lowercases_and_drops_punctuation():
+    pytest.importorskip("pycocoevalcap")
+    if shutil.which("java") is None:
+        pytest.skip("needs Java")
+    from study.cider import ptb_tokens
+    out = ptb_tokens({"1": ["A man's dog, running!"], "2": ["Two cats.", ""]})
+    assert out["1"] == [["a", "man", "'s", "dog", "running"]] and out["2"] == [["two", "cats"], []]
+
+
+@pytest.mark.skipif(not torch.backends.mps.is_available(), reason="needs an Apple GPU")
+def test_training_and_evaluation_run_on_an_apple_gpu(feats, tmp_path):
+    result = T.run(_args(feats, tmp_path, "nsfw_hidden", device="mps", epochs=1.0))      # no float64 anywhere on the device
+    assert np.isfinite(result["eval"]["val"]["nll_per_caption"])
+
+
+def test_benchmark_mode_writes_no_result(feats, tmp_path, lm):
+    assert T.run(_args(feats, tmp_path, "none", bench=2), lm) is None
+    assert not (tmp_path / "none_s0" / "result.json").exists()

@@ -1,0 +1,11 @@
+# Versions the study code was written and tested against (Python 3.12).
+torch==2.16.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface-hub==2.8.0
+numpy==2.5.5
+pillow==13.0.0
+pyarrow==27.0.0
+pycocoevalcap==1.2
+pytest==9.2.0
