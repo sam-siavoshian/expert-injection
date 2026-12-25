@@ -183,3 +183,8 @@ minutes for one arm); the choice it makes is reported with the pilot's numbers.
 * The rule, the arms, the settings and the predictions above are unchanged.
 * Added 09:25 UTC, still before any score: `nsfw_text` ran out of GPU memory at step 50 on the 48 GB card (its
   prompts are longer), so that arm is run with the same settings on `ml.g7e.2xlarge` (one 96 GB card).
+* Added 09:50 UTC.  At this time the validation losses of `nsfw_hidden` and `nsfw_outputs` had been printed (no
+  caption score yet).  The 96 GB instance types had no capacity for 25 minutes, so those two requests were
+  cancelled and `nsfw_text` is run on a 48 GB card with `--accum 2`: each batch of 64 is computed as two halves
+  whose gradients are added before the one optimiser step.  This is the same gradient (a test in
+  `tests/test_study.py` checks that the trained weights agree), and it is the only arm run this way.
