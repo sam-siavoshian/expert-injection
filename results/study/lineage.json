@@ -1,0 +1,66 @@
+{
+ "nsfw<-in21k": {
+  "expert": "Falconsai/nsfw_image_detection",
+  "parent": "google/vit-base-patch16-224-in21k",
+  "shared_tensors": 198,
+  "shared_values": 85798656,
+  "relative_distance": 0.04797561779351972,
+  "cosine": 0.9988515409440993
+ },
+ "in1k<-in21k": {
+  "expert": "google/vit-base-patch16-224",
+  "parent": "google/vit-base-patch16-224-in21k",
+  "shared_tensors": 198,
+  "shared_values": 85798656,
+  "relative_distance": 0.03445763203873544,
+  "cosine": 0.9994076310742299
+ },
+ "emotion<-in21k": {
+  "expert": "dima806/facial_emotions_image_detection",
+  "parent": "google/vit-base-patch16-224-in21k",
+  "shared_tensors": 198,
+  "shared_values": 85798656,
+  "relative_distance": 0.019949301130593282,
+  "cosine": 0.9998050543893966
+ },
+ "gender<-beit22k": {
+  "expert": "NTQAI/pedestrian_gender_recognition",
+  "parent": "microsoft/beit-base-patch16-224-pt22k-ft22k",
+  "shared_tensors": 221,
+  "shared_values": 85761984,
+  "relative_distance": 0.011408384352009547,
+  "cosine": 0.9999349344594488
+ },
+ "leaf<-dinov2": {
+  "expert": "cvmil/dinov2-base_rice-leaf-disease-augmented_fft",
+  "parent": "facebook/dinov2-base",
+  "shared_tensors": 223,
+  "shared_values": 86580480,
+  "relative_distance": 0.003660213229157892,
+  "cosine": 0.9999933015908867
+ },
+ "aigen<-siglip2": {
+  "expert": "Ateeqq/ai-vs-human-image-detector",
+  "parent": "google/siglip2-base-patch16-224",
+  "shared_tensors": 208,
+  "shared_values": 92884224,
+  "relative_distance": 0.01024861354729405,
+  "cosine": 0.9999475845205945
+ },
+ "cells<-convnext": {
+  "expert": "rukundob451/convnext-tiny-224-finetuned-papsmear",
+  "parent": "facebook/convnext-tiny-224",
+  "shared_tensors": 180,
+  "shared_values": 27820128,
+  "relative_distance": 0.011304926830878328,
+  "cosine": 0.9999360988008121
+ },
+ "defect<-resnet101": {
+  "expert": "varcoder/resnet-101-CivilEng11k_3Classes",
+  "parent": "microsoft/resnet-101",
+  "shared_tensors": 520,
+  "shared_values": 42605504,
+  "relative_distance": 0.3228710477908278,
+  "cosine": 0.9576403735397939
+ }
+}

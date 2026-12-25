@@ -36,11 +36,27 @@ def spearman(a: np.ndarray, b: np.ndarray) -> float:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--probe", required=True)
-    ap.add_argument("--scored", required=True, help="paper/generated/bridge_data.json")
+    ap.add_argument("--scored", default=None, help="paper/generated/bridge_data.json")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--extend", default=None, help="a committed prediction file: keep its curve, add predictions for "
+                                                   "probed arms it does not list, and write it back")
     args = ap.parse_args(argv)
     with open(args.probe) as f:
         probe = {k: 100 * v["test_map"] for k, v in json.load(f)["arms"].items()}
+    if args.extend:
+        with open(args.extend) as f:
+            report = json.load(f)
+        new = {k: float(np.polyval(report["coefficients_high_to_low"], v)) for k, v in sorted(probe.items())
+               if k not in report["calibrated_on"] and k not in report["predictions"]}
+        report["predictions"].update(new)
+        report.setdefault("added_with_the_same_curve", []).extend(new)
+        for k, v in new.items():
+            print(f"  {k:26s} probe {probe[k]:5.1f} -> predicted CIDEr-D {v:5.1f}")
+        with open(args.extend, "w") as f:
+            json.dump(report, f, indent=1)
+        return
+    if not args.scored:
+        ap.error("--scored is needed to fit the curve")
     with open(args.scored) as f:
         rows = json.load(f)["caption"]["rows"]
     scored = {k: r["by_seed"][r["seeds"].index(0)] for k, r in rows.items() if k in probe and 0 in r["seeds"]}

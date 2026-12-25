@@ -55,6 +55,16 @@
   "leaf_outputs": 23.59976993803205,
   "nsfw_hidden_rand2": 4.854890936013402,
   "resnet50_hidden": 89.43105793087078,
-  "resnet50_outputs": 89.18896011145716
- }
+  "resnet50_outputs": 89.18896011145716,
+  "beit22k_hidden": 90.98539045285864,
+  "convnext_hidden": 89.87815234211999,
+  "resnet101_hidden": 89.83030790510087,
+  "siglip2_hidden": 91.17620695624917
+ },
+ "added_with_the_same_curve": [
+  "beit22k_hidden",
+  "convnext_hidden",
+  "resnet101_hidden",
+  "siglip2_hidden"
+ ]
 }

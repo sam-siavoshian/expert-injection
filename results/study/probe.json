@@ -272,6 +272,30 @@
    "penalty": 0.001,
    "val_map": 0.7770164041898898,
    "test_map": 0.7714974174672243
+  },
+  "beit22k_hidden": {
+   "width": 768,
+   "penalty": 0.001,
+   "val_map": 0.7644576640185219,
+   "test_map": 0.7649295582964373
+  },
+  "siglip2_hidden": {
+   "width": 768,
+   "penalty": 0.001,
+   "val_map": 0.794723825129064,
+   "test_map": 0.7950757815121057
+  },
+  "convnext_hidden": {
+   "width": 768,
+   "penalty": 0.01,
+   "val_map": 0.7199605728109515,
+   "test_map": 0.708295714665313
+  },
+  "resnet101_hidden": {
+   "width": 2048,
+   "penalty": 0.1,
+   "val_map": 0.7184606774627115,
+   "test_map": 0.7066131513512925
   }
  }
 }
