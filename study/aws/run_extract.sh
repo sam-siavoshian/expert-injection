@@ -11,12 +11,26 @@ OUT="$SCRATCH/feats"
 echo "started $(date -u +%FT%TZ), commit ${STUDY_COMMIT:-unknown}"
 bash "$WORK/study/aws/setup.sh"
 cd "$WORK"
-# NETS, GRID and LAYERS choose what is stored (default: the registered four networks with the expert's grid);
+# NETS and GRID choose what is stored (default: the registered four networks with the expert's token grid).
+# LAYERS adds the CLS token after those blocks for LAYER_NETS, without touching anything stored before.
 # TAG names this job's checksum list, so that several extraction jobs can add to the same stored directory.
 TAG="${TAG:-base}"
-# shellcheck disable=SC2086
-"$PY" -m study.extract --images "$SCRATCH/coco" --feats "$OUT" --nets ${NETS:-nsfw in1k in21k untrained} --grid ${GRID-nsfw} \
-  ${LAYERS:+--layers $LAYERS} --batch 256 --workers "$(( $(nproc) - 1 ))"
+NETS="${NETS-nsfw in1k in21k untrained}"
+WORKERS="$(( $(nproc) - 1 ))"
+mkdir -p "$OUT"
+if [ -n "$NETS" ]; then
+  # shellcheck disable=SC2086
+  "$PY" -m study.extract --images "$SCRATCH/coco" --feats "$OUT" --nets $NETS --grid ${GRID-nsfw} --batch 256 --workers "$WORKERS"
+fi
+if [ -n "${LAYERS:-}" ]; then
+  # shellcheck disable=SC2086
+  "$PY" -m study.extract --images "$SCRATCH/coco" --feats "$SCRATCH/feats_layers" --nets ${LAYER_NETS:-nsfw in21k} --grid \
+    --layers $LAYERS --batch 256 --workers "$WORKERS"
+  for net in ${LAYER_NETS:-nsfw in21k}; do
+    mkdir -p "$OUT/$net"
+    cp "$SCRATCH/feats_layers/$net"/*_a[0-9]*.npy "$OUT/$net/"
+  done
+fi
 touch "$OUT/.done"
 ( cd "$OUT" && find . -type f ! -name 'sha256*.txt' -print0 | sort -z | xargs -0 sha256sum > "sha256_$TAG.txt" )
 du -sh "$OUT"
