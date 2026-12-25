@@ -26,6 +26,7 @@ class Arm:
     text: str | None = None
     shuffle: bool = False
     reduce: tuple[str, int] | None = None
+    draw: int = 0                  # which random choice a 'cols' or 'rand' reduction makes (0: the registered one)
     pixels: str | None = None
     text_top_k: int = 5            # classes listed by a text arm (all of them if the expert has no more than this)
     text_digits: int = 2           # decimals of each probability
@@ -69,6 +70,14 @@ for _n, _k in EXPERTS.items():
     ARMS[f"{_n}_hidden_pca{_k}"] = Arm(vector=(_n, "a"), reduce=("pca", _k))
     ARMS[f"{_n}_hidden_rand{_k}"] = Arm(vector=(_n, "a"), reduce=("rand", _k))      # block L (added after registration)
 ARMS["nsfw_hidden_rand2"] = Arm(vector=("nsfw", "a"), reduce=("rand", 2))
+
+# Other random choices for the arms that have one (blocks M: added after the referee round): `_d1` and `_d2` are
+# the same arm with a second and a third choice of classes or of directions.
+DRAWN = ("in1k_outputs_k10", "in1k_hidden_rand10", "in1k_outputs_k100", "in1k_hidden_rand100",
+         "cells_hidden_rand6", "emotion_hidden_rand7", "leaf_hidden_rand8")
+for _a in DRAWN:
+    for _d in (1, 2):
+        ARMS[f"{_a}_d{_d}"] = Arm(vector=ARMS[_a].vector, reduce=ARMS[_a].reduce, draw=_d)
 
 # Reference points: a wide convolutional classifier, two general encoders, and earlier layers of the expert.
 ARMS["resnet50_hidden"] = Arm(vector=("resnet50", "a"))

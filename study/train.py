@@ -94,7 +94,7 @@ def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None
         values = feature(*arm.vector)
         if arm.reduce is not None:                                # fitted on all training vectors, whatever the split or limit
             train_all = np.load(os.path.join(feats, arm.vector[0], f"train_{arm.vector[1]}.npy"), mmap_mode="r")
-            values = reducer(*arm.reduce, train_all)(values)
+            values = reducer(*arm.reduce, train_all, arm.draw)(values)
         vector = torch.from_numpy(values).to(lm.device)
     if arm.grid is not None:
         grid = feature(arm.grid, "grid", mmap=True)

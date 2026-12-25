@@ -33,7 +33,7 @@ def arm_vectors(feats: str, arm: Arm, split: str, n: int | None = None) -> np.nd
     values = np.asarray(np.load(os.path.join(feats, net, f"{split}_{kind}.npy"), mmap_mode="r")[:n], dtype=np.float32)
     if arm.reduce is not None:
         train_all = np.load(os.path.join(feats, net, f"train_{kind}.npy"), mmap_mode="r")
-        values = reducer(*arm.reduce, train_all)(values)
+        values = reducer(*arm.reduce, train_all, arm.draw)(values)
     return values
 
 

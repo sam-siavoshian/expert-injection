@@ -61,6 +61,21 @@ def test_facts_text_gives_the_top_five_of_a_wide_expert():
     assert short_label("tabby, tabby cat") == "tabby"
 
 
+def test_other_draws_are_other_choices_of_the_same_kind():
+    rs = np.random.RandomState(1)
+    train, x = rs.randn(300, 40), rs.randn(5, 40)
+    for kind in ("cols", "rand"):
+        first, again, other = (reducer(kind, 6, train, d)(x) for d in (0, 0, 1))
+        assert np.array_equal(first, again) and first.shape == other.shape == (5, 6)
+        assert not np.allclose(first, other)
+    assert np.allclose(reducer("pca", 6, train, 0)(x), reducer("pca", 6, train, 3)(x))     # nothing random to draw
+    for base in ("in1k_outputs_k10", "leaf_hidden_rand8"):
+        for d in (1, 2):
+            arm = ARMS[f"{base}_d{d}"]
+            assert (arm.vector, arm.reduce, arm.draw) == (ARMS[base].vector, ARMS[base].reduce, d)
+        assert ARMS[base].draw == 0
+
+
 def test_reducers_cut_vectors_to_k_numbers_with_one_fixed_map():
     rs = np.random.RandomState(0)
     train = rs.randn(500, 12) * np.array([1.0] * 10 + [4.0, 12.0])              # the last coordinate varies most

@@ -201,3 +201,46 @@ like for like.  One arm is added, `dinov2cat_hidden`: the public DINOv2 checkpoi
 reads it.  The registered comparison is still reported as registered; the share of the parent's score that the
 leaf expert kept is computed against `dinov2cat_hidden`.  Its probe prediction is added to
 `REGISTERED_probe_predictions.json` from the frozen curve before the run.
+
+## Addendum, 25 Dec 2026, 19:15 UTC: blocks M and N, after an independent review of the paper
+
+**What was known.**  Every result above, and three independent referee reports on the nine-page paper.  Two of
+their points can be tested with runs and are tested here.  (i) Each "k logits against k random directions"
+comparison rests on one random choice of classes and one of directions, and the four experts with two or three
+classes sit at the score of no input, so only the 1,000-class expert at k = 10 and 100 and the experts with six
+to eight classes say anything.  (ii) The text arms train 20,480 parameters (8 soft tokens) and the vector arms
+about 23 million, so "text gave nothing for narrow experts" may be the frozen reader and not the text; adapters
+on the language model were run for the 1,000-class expert only.
+
+**M. Other random choices (14 runs).**  `<arm>_d1` and `<arm>_d2`: the same arm with a second and a third random
+choice (`study/arms.py`, `DRAWN`), for `in1k_outputs_k10`, `in1k_hidden_rand10`, `in1k_outputs_k100`,
+`in1k_hidden_rand100`, `cells_hidden_rand6`, `emotion_hidden_rand7`, `leaf_hidden_rand8`.  Qwen3-4B, seed 0,
+everything else as in block B.  With the registered choice that makes three draws per cell.
+
+**N. Narrow experts with a trained reader (6 runs).**  `cells_text`, `emotion_text`, `leaf_text`, `cells_outputs`,
+`emotion_outputs`, `leaf_outputs` with rank-16 adapters on the language model, the settings of block G
+(`--lora 16 --accum 4`).  The comparison arm with no input exists (`none` with adapters, 5.1).
+
+20. **Prediction (block M).**
+    (a) At k = 10 and at k = 100, the mean over three draws of `in1k_outputs_k<k>` is within 5 points of the mean
+    over three draws of `in1k_hidden_rand<k>`.
+    (b) For each of `cells`, `emotion`, `leaf`, `outputs` is within 5 points of the mean over three draws of
+    `hidden_rand<k>`.
+    (c) The standard deviation over the three draws is at most 5 points in each of the seven cells.
+    (d) The frozen probe curve's predictions for the 14 new arms, added to
+    `REGISTERED_probe_predictions.json` in the commit that holds this note, have a mean absolute error below 6.
+    If (a) or (b) fails the paper says that a head's directions differ from random ones by that much; if (c)
+    fails it says single draws cannot carry the comparison.
+
+21. **Prediction (block N).**
+    (a) With adapters, `text` is at least 5 points above `none` with adapters for each of the three experts: a
+    trained reader does read the numbers.
+    (b) With adapters, `text` is still below `outputs` for each of the three.
+    If (a) holds, the paper's statement that text passed names and not numbers is rewritten as a statement about
+    a frozen reader.  If (a) fails, it stands with the reader's capacity controlled.  We hold (a) at about 60%.
+
+**Cost.**  About $48 on single-GPU machines (ml.g6e.xlarge at $2.61 per hour, ml.g6e.2xlarge at $2.80), which
+brings the total to about $382.  The stop rule above is unchanged: nothing is started that would take the total
+past $400, and block N is started first.
+
+Results from both blocks are marked in the paper as added after the first results and after review.

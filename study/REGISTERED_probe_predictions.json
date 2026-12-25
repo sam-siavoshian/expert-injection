@@ -64,7 +64,21 @@
   "in21k_hidden_l9": 82.32476960471067,
   "nsfw_hidden_l6": 70.63821345023705,
   "nsfw_hidden_l9": 78.08576985792315,
-  "dinov2cat_hidden": 91.15181814351018
+  "dinov2cat_hidden": 91.15181814351018,
+  "cells_hidden_rand6_d1": 17.730251746572744,
+  "cells_hidden_rand6_d2": 16.141586725850225,
+  "emotion_hidden_rand7_d1": 17.63948041483317,
+  "emotion_hidden_rand7_d2": 20.291132243045112,
+  "in1k_hidden_rand100_d1": 86.96825347526571,
+  "in1k_hidden_rand100_d2": 86.81672256870766,
+  "in1k_hidden_rand10_d1": 33.02717992813039,
+  "in1k_hidden_rand10_d2": 40.89559580277473,
+  "in1k_outputs_k100_d1": 86.35311517437594,
+  "in1k_outputs_k100_d2": 85.88279308204254,
+  "in1k_outputs_k10_d1": 32.605919023362546,
+  "in1k_outputs_k10_d2": 35.80677329353721,
+  "leaf_hidden_rand8_d1": 30.143830469450183,
+  "leaf_hidden_rand8_d2": 24.77148044689307
  },
  "added_with_the_same_curve": [
   "beit22k_hidden",
@@ -75,6 +89,20 @@
   "in21k_hidden_l9",
   "nsfw_hidden_l6",
   "nsfw_hidden_l9",
-  "dinov2cat_hidden"
+  "dinov2cat_hidden",
+  "cells_hidden_rand6_d1",
+  "cells_hidden_rand6_d2",
+  "emotion_hidden_rand7_d1",
+  "emotion_hidden_rand7_d2",
+  "in1k_hidden_rand100_d1",
+  "in1k_hidden_rand100_d2",
+  "in1k_hidden_rand10_d1",
+  "in1k_hidden_rand10_d2",
+  "in1k_outputs_k100_d1",
+  "in1k_outputs_k100_d2",
+  "in1k_outputs_k10_d1",
+  "in1k_outputs_k10_d2",
+  "leaf_hidden_rand8_d1",
+  "leaf_hidden_rand8_d2"
  ]
 }
