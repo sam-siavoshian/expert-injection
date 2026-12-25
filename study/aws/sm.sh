@@ -3,6 +3,7 @@
 # A job is billed per second while it runs and the service stops it at its time limit.
 #
 #   study/aws/sm.sh init                               private bucket and a role that can touch only that bucket
+#                                                      (once per REGION: each region has its own bucket and policy)
 #   study/aws/sm.sh submit <job> <script> [KEY=VAL..]  start run_<script>; extra KEY=VAL go to its environment
 #   study/aws/sm.sh status [job]                       state, seconds billed
 #   study/aws/sm.sh logs <job> [since]                 the job's output (default: last 10 minutes)
@@ -42,7 +43,7 @@ case "${1:-}" in
         --description "Training jobs of the bridge study: one bucket, logs, the AWS PyTorch image" \
         --assume-role-policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"sagemaker.amazonaws.com\"},\"Action\":\"sts:AssumeRole\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"$ACCOUNT\"}}}]}" >/dev/null
     fi
-    aws iam put-role-policy --role-name "$NAME-sagemaker" --policy-name "$NAME" --policy-document "{
+    aws iam put-role-policy --role-name "$NAME-sagemaker" --policy-name "$NAME-$REGION" --policy-document "{
       \"Version\":\"2012-10-17\",\"Statement\":[
        {\"Effect\":\"Allow\",\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Resource\":\"arn:aws:s3:::$BUCKET\"},
        {\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\",\"s3:AbortMultipartUpload\"],\"Resource\":\"arn:aws:s3:::$BUCKET/*\"},
