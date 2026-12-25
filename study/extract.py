@@ -55,6 +55,9 @@ NETS = {
     "siglip2": {"repo": "google/siglip2-base-patch16-224", "head": True, "auto": True},
     "convnext": {"repo": "facebook/convnext-tiny-224", "head": True, "auto": True},
     "resnet101": {"repo": "microsoft/resnet-101", "head": True, "auto": True},
+    # DINOv2 read where its fine-tuned classifier reads it: the CLS token joined to the mean patch token (1,536
+    # numbers), not the CLS token alone as in "dinov2" above.  The head is fresh and unused.
+    "dinov2cat": {"repo": "facebook/dinov2-base", "head": True, "auto": True},
 }
 # expert -> the network it was fine-tuned from (model cards; checked on the weights by study/lineage.py)
 PARENTS = {"nsfw": "in21k", "in1k": "in21k", "emotion": "in21k", "gender": "beit22k", "leaf": "dinov2",

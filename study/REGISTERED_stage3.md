@@ -191,3 +191,13 @@ exist, from the same frozen curve.
 
 19. **Prediction.**  Over the arms in that file, the mean absolute error of the predicted CIDEr-D is below 6
     points and the rank correlation between predicted and measured scores is above 0.9.
+
+## Addendum, 25 Dec 2026, 14:35 UTC: the DINOv2 parent read at the expert's place
+
+Known when written: `leaf_hidden` 100.3 (the highest score so far); `dinov2_hidden` not yet scored.  The leaf
+expert's head reads 1,536 numbers (the CLS token joined to the mean patch token), while the registered
+`dinov2_hidden` arm passes the 768-number CLS token only, so prediction 10's comparison for this expert is not
+like for like.  One arm is added, `dinov2cat_hidden`: the public DINOv2 checkpoint read where its classifier
+reads it.  The registered comparison is still reported as registered; the share of the parent's score that the
+leaf expert kept is computed against `dinov2cat_hidden`.  Its probe prediction is added to
+`REGISTERED_probe_predictions.json` from the frozen curve before the run.
