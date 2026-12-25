@@ -117,8 +117,7 @@ No narrow expert beats its parent.
 The cell, gender, leaf and emotion classifiers keep \fact{kept_cells}, \fact{kept_gender}, \fact{kept_leaf} and \fact{kept_emotion}\% of the parent's score, the moderation classifier \fact{kept_nsfw}\%, the detector of generated images \fact{kept_aigen}\% and the defect classifier \fact{kept_defect}\%.
 Nothing a narrow fine-tune adds helps to describe a scene, and some of what the parent knew is gone; how much is not ordered by how far the weights moved (rank correlation \fact{moved_kept_rho} over eight experts).
 For the moderation expert the loss sits in the last layers: read after block 6 it is \cdiff{in21k_hidden_l6}{nsfw_hidden_l6} points below its parent read at the same place, after block 9 \cdiff{in21k_hidden_l9}{nsfw_hidden_l9}, and at the head's input \cdiff{in21k_hidden}{nsfw_hidden} (Appendix~\ref{app:reference}).
-The 1,000-class fine-tune, which is on-task for naming objects, loses nothing (\cid{in1k_hidden} against \cid{in21k_hidden}).
-The ranking of the experts is the ranking of their parents less these losses, not of their tasks: the two highest hidden states belong to a rice-leaf disease classifier and a pedestrian gender classifier, whose parents are DINOv2 and BEiT.
+The experts rank as their parents less these losses, not by task: the two highest hidden states belong to a rice-leaf disease classifier and a pedestrian gender classifier (parents DINOv2 and BEiT), and the on-task 1,000-class fine-tune loses nothing.
 
 \begin{figure}[t]
 \centering
@@ -147,8 +146,7 @@ Text still costs \cdiff{cells_outputs[lora]}{cells_text[lora]}, \cdiff{emotion_o
 
 
 Width does not order the interfaces, so we looked for a measurement of an interface that does.
-We tried the simplest one after the first results were in: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images.
-It needs the stored features and object labels, no language model, and about a second per arm.
+We tried the simplest one after the first results were in: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images (no language model; about a second per arm).
 
 On the \fact{probe_calibration_arms} vector arms scored at that point, a quadratic in the probe score fitted the bridge's CIDEr-D with a leave-one-out error of \fact{probe_loo} points.
 We then froze the curve and committed its predictions for the \fact{probe_first_arms} vector arms whose results we had not read (the jobs of \fact{probe_waiting_arms} of them had not started), with a prediction about the predictions: mean error below 6 points and rank correlation above 0.9.
@@ -156,7 +154,7 @@ It held (\fact{probe_first_mae} and \fact{probe_first_rho}).
 \fact{probe_later_arms} further arms were predicted from the same frozen curve before their runs started.
 Figure~\ref{fig:probe} shows all \fact{probe_new_arms}: mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
 A line in the logarithm of the width, fitted on the same \fact{probe_calibration_arms} arms, has a mean error of \fact{width_only_mae} and a rank correlation of \fact{width_only_rho} on these \fact{probe_new_arms}.
-The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks, and the \fact{probe_depth_count} arms read at earlier layers (mean error \fact{probe_depth_mae}): one curve serves them all.
+The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks, and the \fact{probe_depth_count} arms read at earlier layers (mean error \fact{probe_depth_mae}).
 The \fact{probe_draws_arms} arms of the later random draws were predicted the same way (mean error \fact{probe_draws_mae}).
 
 Three cautions.
