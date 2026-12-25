@@ -7,11 +7,11 @@
 \setlength{\tabcolsep}{5pt}
 \input{generated/bridge_table_gate.tex}
 \caption{Test CIDEr-D ($\times 100$) on COCO, Qwen3-4B frozen, seed 0.
-Top block: the registered go/no-go arms for the two-logit moderation expert, and its token grid.
-Middle: the same architecture with fresh weights, and the encoder the expert was fine-tuned from.
+Top: the go/no-go arms for the two-logit moderation expert, and its token grid.
+Middle: the same architecture with fresh weights, and the expert's parent.
 Bottom: the 1,000-class expert.
 ``Other image'': the same run given another image's features at test time (arms that pass a vector).
-``Objects'': precision and recall (\%) of the COCO object categories a caption mentions, against the image's instance labels; a human reference caption scores \obj{P}{human_first_reference} / \obj{R}{human_first_reference}.}
+``Objects'': precision and recall (\%) of the object categories a caption names, against the image's instance labels (a human reference: \obj{P}{human_first_reference} / \obj{R}{human_first_reference}).}
 \label{tab:gate}
 \end{table}
 
@@ -170,21 +170,13 @@ The bridge behaves like a reader of what is linearly present in the interface.
 \end{table}
 
 Table~\ref{tab:core} runs the six core arms under every change we registered.
-
 \emph{Seeds.} Over three seeds the standard deviation is at most \fact{seed_sd_max} points for the seven arms tested (Appendix~\ref{app:seeds}).
-
 \emph{Model size.} A language model seven times smaller gives nearly the same numbers (\cmean{nsfw_hidden[0.6b]} against \cmean{nsfw_hidden} for the moderation expert's hidden state, \cmean{in1k_hidden[0.6b]} against \cmean{in1k_hidden} for the wide expert's), and so does one twice as large (\cid{nsfw_hidden[8b]} and \cid{in1k_hidden[8b]}).
-With a pooled vector and 8 tokens the interface is the bottleneck, not the reader.
-Only the text arm moves with the size of the reader: \cmean{in1k_text[0.6b]}, \cmean{in1k_text} and \cid{in1k_text[8b]}.
-
-\emph{Learning rate.} With each arm at the best of three rates on the validation images ($3\cdot10^{-3}$ for every arm that is given something), the order of the arms is the order at $10^{-3}$, and the scores move little: \cid{nsfw_hidden[lr3e-3]}, \cid{in1k_text[lr3e-3]}, \cid{in1k_outputs[lr3e-3]} and \cid{in1k_hidden[lr3e-3]}.
-
+The interface is the bottleneck, not the reader; only the text arm moves with the reader's size (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
+\emph{Learning rate.} With each arm at the best of three rates on the validation images ($3\cdot10^{-3}$ for every arm that is given something), the order of the arms is the order at $10^{-3}$, and the scores move little.
 \emph{Projection.} A single linear map in place of the MLP costs the hidden arms \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points (we had predicted less than 5) and leaves the order of the arms as it was.
-
 \emph{A trained reader.} With LoRA on the language model the order of the arms is unchanged, and only the text arm gains much (Section~\ref{sec:text}).
-
 \emph{Another architecture.} A ResNet-50 trained on ImageNet-1k repeats the wide expert: its 1,000 logits give \cid{resnet50_outputs} and its pooled features \cid{resnet50_hidden} (Appendix~\ref{app:reference}).
-
 \emph{Second task.} On VQAv2 (accuracy; \vq{none} with no input) the order of the arms is the order on captioning: the wide expert's hidden state \vq{in1k_hidden}, its logits \vq{in1k_outputs}, the narrow expert's hidden state \vq{nsfw_hidden}, five labels as text \vq{in1k_text}, the two logits \vq{nsfw_outputs}.
 The two logits are \vqdiff{nsfw_outputs}{none} points above nothing [\vqci{nsfw_outputs}{none}], where we had predicted at most 1.
 Little of that is about the image: with another image's logits at test time the same run scores \vq{nsfw_outputs@shuffled_at_test}.

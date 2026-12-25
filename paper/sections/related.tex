@@ -1,9 +1,7 @@
 \section{Related work}\label{sec:related}
 
 \paragraph{Trained bridges into frozen language models.}
-Frozen~\citep{tsimpoukelli2021frozen} and MAGMA~\citep{eichenberg2021magma} train a vision encoder in front of a frozen language model.
-ClipCap~\citep{mokady2021clipcap} and LiMBeR~\citep{merullo2022limber} freeze both sides and train only a mapping network or a single linear projection, as in prefix and prompt tuning~\citep{li2021prefix,lester2021prompt}.
-BLIP-2 places a querying transformer between frozen models~\citep{li2023blip2}, Flamingo uses cross-attention~\citep{alayrac2022flamingo}, and LLaVA trains the language model behind a linear or MLP projector~\citep{liu2023llava,liu2024llava15}.
+Frozen~\citep{tsimpoukelli2021frozen} and MAGMA~\citep{eichenberg2021magma} train a vision encoder in front of a frozen language model; ClipCap~\citep{mokady2021clipcap} and LiMBeR~\citep{merullo2022limber} freeze both sides and train only a mapping network or a linear projection, as in prefix and prompt tuning~\citep{li2021prefix,lester2021prompt}; BLIP-2, Flamingo and LLaVA use a querying transformer, cross-attention, or a projector with a trained language model~\citep{li2023blip2,alayrac2022flamingo,liu2023llava,liu2024llava15}.
 Our hidden arm is this known construction.
 For scale, ClipCap reports COCO CIDEr 113.08 with a transformer mapper into a frozen GPT-2; our hidden arms score \fact{hidden_min} to \fact{hidden_max} from one pooled vector and 8 tokens, below systems built for captioning, as expected.
 
