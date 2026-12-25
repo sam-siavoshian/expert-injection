@@ -6,6 +6,7 @@ images each.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import urllib.request
@@ -18,6 +19,7 @@ REPO = "yerevann/coco-karpathy"
 PARTS = {"train": ("train", "restval"), "val": ("validation",), "test": ("test",)}
 _FILENAME = re.compile(r"^COCO_(train|val)2014_\d{12}\.jpg$")
 _FOLDERS = {"train2014", "val2014"}
+MAX_IMAGE_BYTES = 30 * 2 ** 20
 
 
 @dataclass(frozen=True)
@@ -33,7 +35,8 @@ class Image:
 
     @property
     def url(self) -> str:
-        return f"http://images.cocodataset.org/{self.folder}/{self.filename}"
+        # The COCO bucket through the S3 endpoint, which has a valid certificate (the bucket's own host name does not).
+        return f"https://s3.amazonaws.com/images.cocodataset.org/{self.folder}/{self.filename}"
 
 
 def clean_caption(text: str) -> str:
@@ -77,9 +80,17 @@ def fetch_images(images: list[Image], root: str, workers: int = 16) -> int:
         if os.path.exists(dest) and os.path.getsize(dest) > 0:
             return 0
         os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with urllib.request.urlopen(im.url, timeout=60) as resp:  # noqa: S310 (fixed https host)
+            data = resp.read(MAX_IMAGE_BYTES + 1)
+            etag = (resp.headers.get("ETag") or "").strip('"')
+        if len(data) > MAX_IMAGE_BYTES:
+            raise ValueError(f"{im.filename}: larger than {MAX_IMAGE_BYTES} bytes")
+        # For a single-part object the storage service's ETag is the MD5 of the content: a transfer check.
+        if re.fullmatch(r"[0-9a-f]{32}", etag) and hashlib.md5(data, usedforsecurity=False).hexdigest() != etag:
+            raise ValueError(f"{im.filename}: content does not match the server's checksum")
         tmp = dest + ".part"
-        with urllib.request.urlopen(im.url, timeout=60) as resp, open(tmp, "wb") as f:  # noqa: S310 (fixed http host)
-            f.write(resp.read())
+        with open(tmp, "wb") as f:
+            f.write(data)
         os.replace(tmp, dest)
         return 1
 

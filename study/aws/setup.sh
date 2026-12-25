@@ -19,12 +19,20 @@ if [ ! -d "$WORK/.venv" ]; then
   uv venv --python 3.12 "$WORK/.venv"
 fi
 uv pip install -q --python "$WORK/.venv/bin/python" -r "$WORK/study/requirements.txt"
-command -v java >/dev/null || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq default-jre-headless >/dev/null
+if ! command -v java >/dev/null || ! command -v unzip >/dev/null; then
+  sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq default-jre-headless unzip >/dev/null
+fi
 
+# The official archives, over HTTPS from the storage endpoint (the bucket's own host name has no valid certificate).
+# Sizes are those the endpoint reported on 25 Dec 2026; a different size means a truncated or changed archive.
 mkdir -p "$COCO"
-for part in train2014 val2014; do
+for spec in train2014:13510573713 val2014:6645013297; do
+  part="${spec%%:*}"; bytes="${spec##*:}"
   if [ ! -f "$COCO/$part.done" ]; then
-    wget -q -c -O "/scratch/$part.zip" "http://images.cocodataset.org/zips/$part.zip"
+    wget -q -c -O "/scratch/$part.zip" "https://s3.amazonaws.com/images.cocodataset.org/zips/$part.zip"
+    [ "$(stat -c %s "/scratch/$part.zip")" = "$bytes" ] || { echo "$part.zip has an unexpected size" >&2; exit 1; }
+    echo "sha256 $(sha256sum "/scratch/$part.zip")"
     unzip -q -o "/scratch/$part.zip" -d "$COCO"
     rm "/scratch/$part.zip"
     touch "$COCO/$part.done"
