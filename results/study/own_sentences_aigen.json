@@ -1,0 +1,8 @@
+{
+ "domain": "aigen",
+ "arm": "aigen_text",
+ "test_images": 2800,
+ "distinct_test_sentences": 60,
+ "test_sentences_seen": 100.0,
+ "table_accuracy": 81.67857142857143
+}

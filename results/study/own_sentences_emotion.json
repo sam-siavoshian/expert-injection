@@ -1,0 +1,8 @@
+{
+ "domain": "emotion",
+ "arm": "emotion_text",
+ "test_images": 4043,
+ "distinct_test_sentences": 2316,
+ "test_sentences_seen": 58.42196388820183,
+ "table_accuracy": 64.08607469700718
+}

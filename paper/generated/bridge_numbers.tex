@@ -1086,7 +1086,246 @@
 \expandafter\def\csname br@objP@\detokenize{untrained_hidden}\endcsname{32.6}
 \expandafter\def\csname br@objR@\detokenize{untrained_hidden}\endcsname{22.3}
 \expandafter\def\csname br@objF@\detokenize{untrained_hidden}\endcsname{26.5}
-\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{152}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_hidden}\endcsname{99.0}
+\expandafter\def\csname br@ownmean@\detokenize{aigen:aigen_hidden}\endcsname{99.0}
+\expandafter\def\csname br@ownsd@\detokenize{aigen:aigen_hidden}\endcsname{0.04}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_hidden@shuffled_at_test}\endcsname{62.7}
+\expandafter\def\csname br@ownmean@\detokenize{aigen:aigen_hidden@shuffled_at_test}\endcsname{63.1}
+\expandafter\def\csname br@ownsd@\detokenize{aigen:aigen_hidden@shuffled_at_test}\endcsname{0.97}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_hidden_rand2}\endcsname{95.6}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_hidden_rand2@shuffled_at_test}\endcsname{63.4}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_outputs}\endcsname{97.0}
+\expandafter\def\csname br@ownmean@\detokenize{aigen:aigen_outputs}\endcsname{96.9}
+\expandafter\def\csname br@ownsd@\detokenize{aigen:aigen_outputs}\endcsname{0.08}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_outputs@shuffled_at_test}\endcsname{63.2}
+\expandafter\def\csname br@ownmean@\detokenize{aigen:aigen_outputs@shuffled_at_test}\endcsname{63.8}
+\expandafter\def\csname br@ownsd@\detokenize{aigen:aigen_outputs@shuffled_at_test}\endcsname{1.12}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_outputs[lora]}\endcsname{96.8}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_outputs[lora]@shuffled_at_test}\endcsname{63.4}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_shuffled}\endcsname{76.0}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_text}\endcsname{81.8}
+\expandafter\def\csname br@own@\detokenize{aigen:aigen_text[lora]}\endcsname{81.8}
+\expandafter\def\csname br@own@\detokenize{aigen:clip_hidden}\endcsname{99.7}
+\expandafter\def\csname br@own@\detokenize{aigen:clip_hidden@shuffled_at_test}\endcsname{62.2}
+\expandafter\def\csname br@own@\detokenize{aigen:none}\endcsname{76.0}
+\expandafter\def\csname br@own@\detokenize{aigen:none[lora]}\endcsname{76.0}
+\expandafter\def\csname br@own@\detokenize{aigen:siglip2_hidden}\endcsname{99.7}
+\expandafter\def\csname br@ownmean@\detokenize{aigen:siglip2_hidden}\endcsname{99.7}
+\expandafter\def\csname br@ownsd@\detokenize{aigen:siglip2_hidden}\endcsname{0.04}
+\expandafter\def\csname br@own@\detokenize{aigen:siglip2_hidden@shuffled_at_test}\endcsname{62.4}
+\expandafter\def\csname br@ownmean@\detokenize{aigen:siglip2_hidden@shuffled_at_test}\endcsname{63.0}
+\expandafter\def\csname br@ownsd@\detokenize{aigen:siglip2_hidden@shuffled_at_test}\endcsname{0.91}
+\expandafter\def\csname br@ownread@\detokenize{aigen:aigen_hidden}\endcsname{99.1}
+\expandafter\def\csname br@ownread@\detokenize{aigen:aigen_hidden_rand2}\endcsname{93.6}
+\expandafter\def\csname br@ownread@\detokenize{aigen:aigen_outputs}\endcsname{96.9}
+\expandafter\def\csname br@ownread@\detokenize{aigen:clip_hidden}\endcsname{99.8}
+\expandafter\def\csname br@ownread@\detokenize{aigen:siglip2_hidden}\endcsname{99.5}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_hidden - aigen_outputs}\endcsname{2.0}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_hidden - aigen_outputs}\endcsname{1.4 to 2.6}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_hidden - siglip2_hidden}\endcsname{$-$0.7}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_hidden - siglip2_hidden}\endcsname{$-$1.1 to $-$0.4}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs - aigen_hidden_rand2}\endcsname{1.4}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs - aigen_hidden_rand2}\endcsname{0.8 to 2.0}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs - aigen_text}\endcsname{15.2}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs - aigen_text}\endcsname{13.8 to 16.8}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs - clip_hidden}\endcsname{$-$2.7}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs - clip_hidden}\endcsname{$-$3.4 to $-$2.1}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs - none}\endcsname{21.0}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs - none}\endcsname{19.5 to 22.6}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs - siglip2_hidden}\endcsname{$-$2.7}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs - siglip2_hidden}\endcsname{$-$3.4 to $-$2.1}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs[lora] - aigen_outputs}\endcsname{$-$0.2}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs[lora] - aigen_outputs}\endcsname{$-$0.5 to 0.0}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs[lora] - aigen_text[lora]}\endcsname{15.0}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs[lora] - aigen_text[lora]}\endcsname{13.5 to 16.6}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_outputs[lora] - none[lora]}\endcsname{20.8}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_outputs[lora] - none[lora]}\endcsname{19.3 to 22.4}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_shuffled - none}\endcsname{0.0}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_shuffled - none}\endcsname{0.0 to 0.0}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_text - none}\endcsname{5.8}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_text - none}\endcsname{3.5 to 8.2}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_text[lora] - aigen_text}\endcsname{0.0}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_text[lora] - aigen_text}\endcsname{0.0 to 0.0}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:aigen_text[lora] - none[lora]}\endcsname{5.8}
+\expandafter\def\csname br@ownci@\detokenize{aigen:aigen_text[lora] - none[lora]}\endcsname{3.5 to 8.2}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:clip_hidden - aigen_outputs}\endcsname{2.7}
+\expandafter\def\csname br@ownci@\detokenize{aigen:clip_hidden - aigen_outputs}\endcsname{2.1 to 3.4}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:siglip2_hidden - aigen_hidden}\endcsname{0.7}
+\expandafter\def\csname br@ownci@\detokenize{aigen:siglip2_hidden - aigen_hidden}\endcsname{0.4 to 1.1}
+\expandafter\def\csname br@owndiff@\detokenize{aigen:siglip2_hidden - aigen_outputs}\endcsname{2.7}
+\expandafter\def\csname br@ownci@\detokenize{aigen:siglip2_hidden - aigen_outputs}\endcsname{2.1 to 3.4}
+\expandafter\def\csname br@fact@\detokenize{own_majority_aigen}\endcsname{76.0}
+\expandafter\def\csname br@fact@\detokenize{own_train_aigen}\endcsname{9{,}799}
+\expandafter\def\csname br@fact@\detokenize{own_val_aigen}\endcsname{1{,}400}
+\expandafter\def\csname br@fact@\detokenize{own_test_aigen}\endcsname{2{,}800}
+\expandafter\def\csname br@fact@\detokenize{own_images_aigen}\endcsname{13{,}999}
+\expandafter\def\csname br@fact@\detokenize{own_sentences_aigen}\endcsname{60}
+\expandafter\def\csname br@fact@\detokenize{own_table_aigen}\endcsname{81.7}
+\expandafter\def\csname br@fact@\detokenize{own_seen_aigen}\endcsname{100}
+\expandafter\def\csname br@fact@\detokenize{own_sd_max_aigen}\endcsname{0.1}
+\expandafter\def\csname br@own@\detokenize{emotion:clip_hidden}\endcsname{81.7}
+\expandafter\def\csname br@own@\detokenize{emotion:clip_hidden@shuffled_at_test}\endcsname{24.8}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_hidden}\endcsname{92.3}
+\expandafter\def\csname br@ownmean@\detokenize{emotion:emotion_hidden}\endcsname{92.4}
+\expandafter\def\csname br@ownsd@\detokenize{emotion:emotion_hidden}\endcsname{0.18}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_hidden@shuffled_at_test}\endcsname{24.9}
+\expandafter\def\csname br@ownmean@\detokenize{emotion:emotion_hidden@shuffled_at_test}\endcsname{25.9}
+\expandafter\def\csname br@ownsd@\detokenize{emotion:emotion_hidden@shuffled_at_test}\endcsname{1.28}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_hidden_rand7}\endcsname{87.8}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_hidden_rand7@shuffled_at_test}\endcsname{24.4}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_outputs}\endcsname{92.4}
+\expandafter\def\csname br@ownmean@\detokenize{emotion:emotion_outputs}\endcsname{92.3}
+\expandafter\def\csname br@ownsd@\detokenize{emotion:emotion_outputs}\endcsname{0.09}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_outputs@shuffled_at_test}\endcsname{24.6}
+\expandafter\def\csname br@ownmean@\detokenize{emotion:emotion_outputs@shuffled_at_test}\endcsname{25.7}
+\expandafter\def\csname br@ownsd@\detokenize{emotion:emotion_outputs@shuffled_at_test}\endcsname{1.38}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_outputs[lora]}\endcsname{92.3}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_outputs[lora]@shuffled_at_test}\endcsname{24.6}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_shuffled}\endcsname{28.7}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_text}\endcsname{91.7}
+\expandafter\def\csname br@own@\detokenize{emotion:emotion_text[lora]}\endcsname{92.0}
+\expandafter\def\csname br@own@\detokenize{emotion:in21k_hidden}\endcsname{76.5}
+\expandafter\def\csname br@ownmean@\detokenize{emotion:in21k_hidden}\endcsname{76.0}
+\expandafter\def\csname br@ownsd@\detokenize{emotion:in21k_hidden}\endcsname{0.55}
+\expandafter\def\csname br@own@\detokenize{emotion:in21k_hidden@shuffled_at_test}\endcsname{25.3}
+\expandafter\def\csname br@ownmean@\detokenize{emotion:in21k_hidden@shuffled_at_test}\endcsname{26.3}
+\expandafter\def\csname br@ownsd@\detokenize{emotion:in21k_hidden@shuffled_at_test}\endcsname{1.16}
+\expandafter\def\csname br@own@\detokenize{emotion:none}\endcsname{28.9}
+\expandafter\def\csname br@own@\detokenize{emotion:none[lora]}\endcsname{28.9}
+\expandafter\def\csname br@ownread@\detokenize{emotion:clip_hidden}\endcsname{81.6}
+\expandafter\def\csname br@ownread@\detokenize{emotion:emotion_hidden}\endcsname{92.2}
+\expandafter\def\csname br@ownread@\detokenize{emotion:emotion_hidden_rand7}\endcsname{85.7}
+\expandafter\def\csname br@ownread@\detokenize{emotion:emotion_outputs}\endcsname{92.2}
+\expandafter\def\csname br@ownread@\detokenize{emotion:in21k_hidden}\endcsname{74.6}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:clip_hidden - emotion_outputs}\endcsname{$-$10.6}
+\expandafter\def\csname br@ownci@\detokenize{emotion:clip_hidden - emotion_outputs}\endcsname{$-$11.8 to $-$9.5}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_hidden - emotion_outputs}\endcsname{$-$0.1}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_hidden - emotion_outputs}\endcsname{$-$0.5 to 0.2}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_hidden - in21k_hidden}\endcsname{15.8}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_hidden - in21k_hidden}\endcsname{14.5 to 17.1}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs - clip_hidden}\endcsname{10.6}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs - clip_hidden}\endcsname{9.5 to 11.8}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs - emotion_hidden_rand7}\endcsname{4.6}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs - emotion_hidden_rand7}\endcsname{3.7 to 5.4}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs - emotion_text}\endcsname{0.7}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs - emotion_text}\endcsname{0.3 to 1.1}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs - in21k_hidden}\endcsname{15.9}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs - in21k_hidden}\endcsname{14.6 to 17.2}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs - none}\endcsname{63.5}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs - none}\endcsname{61.9 to 65.1}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs[lora] - emotion_outputs}\endcsname{$-$0.1}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs[lora] - emotion_outputs}\endcsname{$-$0.3 to 0.1}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs[lora] - emotion_text[lora]}\endcsname{0.3}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs[lora] - emotion_text[lora]}\endcsname{$-$0.1 to 0.7}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_outputs[lora] - none[lora]}\endcsname{63.4}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_outputs[lora] - none[lora]}\endcsname{61.8 to 65.0}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_shuffled - none}\endcsname{$-$0.2}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_shuffled - none}\endcsname{$-$0.5 to 0.2}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_text - none}\endcsname{62.8}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_text - none}\endcsname{61.1 to 64.4}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_text[lora] - emotion_text}\endcsname{0.3}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_text[lora] - emotion_text}\endcsname{0.0 to 0.7}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:emotion_text[lora] - none[lora]}\endcsname{63.1}
+\expandafter\def\csname br@ownci@\detokenize{emotion:emotion_text[lora] - none[lora]}\endcsname{61.5 to 64.7}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:in21k_hidden - emotion_hidden}\endcsname{$-$15.8}
+\expandafter\def\csname br@ownci@\detokenize{emotion:in21k_hidden - emotion_hidden}\endcsname{$-$17.1 to $-$14.5}
+\expandafter\def\csname br@owndiff@\detokenize{emotion:in21k_hidden - emotion_outputs}\endcsname{$-$15.9}
+\expandafter\def\csname br@ownci@\detokenize{emotion:in21k_hidden - emotion_outputs}\endcsname{$-$17.2 to $-$14.6}
+\expandafter\def\csname br@fact@\detokenize{own_majority_emotion}\endcsname{28.9}
+\expandafter\def\csname br@fact@\detokenize{own_train_emotion}\endcsname{14{,}150}
+\expandafter\def\csname br@fact@\detokenize{own_val_emotion}\endcsname{2{,}021}
+\expandafter\def\csname br@fact@\detokenize{own_test_emotion}\endcsname{4{,}043}
+\expandafter\def\csname br@fact@\detokenize{own_images_emotion}\endcsname{20{,}214}
+\expandafter\def\csname br@fact@\detokenize{own_sentences_emotion}\endcsname{2{,}316}
+\expandafter\def\csname br@fact@\detokenize{own_table_emotion}\endcsname{64.1}
+\expandafter\def\csname br@fact@\detokenize{own_seen_emotion}\endcsname{58}
+\expandafter\def\csname br@fact@\detokenize{own_sd_max_emotion}\endcsname{0.5}
+\expandafter\def\csname br@own@\detokenize{leaf:clip_hidden}\endcsname{100.0}
+\expandafter\def\csname br@own@\detokenize{leaf:clip_hidden@shuffled_at_test}\endcsname{28.0}
+\expandafter\def\csname br@own@\detokenize{leaf:dinov2cat_hidden}\endcsname{100.0}
+\expandafter\def\csname br@ownmean@\detokenize{leaf:dinov2cat_hidden}\endcsname{100.0}
+\expandafter\def\csname br@ownsd@\detokenize{leaf:dinov2cat_hidden}\endcsname{0.00}
+\expandafter\def\csname br@own@\detokenize{leaf:dinov2cat_hidden@shuffled_at_test}\endcsname{28.0}
+\expandafter\def\csname br@ownmean@\detokenize{leaf:dinov2cat_hidden@shuffled_at_test}\endcsname{25.9}
+\expandafter\def\csname br@ownsd@\detokenize{leaf:dinov2cat_hidden@shuffled_at_test}\endcsname{2.35}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_hidden}\endcsname{100.0}
+\expandafter\def\csname br@ownmean@\detokenize{leaf:leaf_hidden}\endcsname{100.0}
+\expandafter\def\csname br@ownsd@\detokenize{leaf:leaf_hidden}\endcsname{0.00}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_hidden@shuffled_at_test}\endcsname{28.0}
+\expandafter\def\csname br@ownmean@\detokenize{leaf:leaf_hidden@shuffled_at_test}\endcsname{25.9}
+\expandafter\def\csname br@ownsd@\detokenize{leaf:leaf_hidden@shuffled_at_test}\endcsname{2.35}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_hidden_rand8}\endcsname{94.6}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_hidden_rand8@shuffled_at_test}\endcsname{27.7}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_outputs}\endcsname{98.4}
+\expandafter\def\csname br@ownmean@\detokenize{leaf:leaf_outputs}\endcsname{98.7}
+\expandafter\def\csname br@ownsd@\detokenize{leaf:leaf_outputs}\endcsname{0.25}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_outputs@shuffled_at_test}\endcsname{27.5}
+\expandafter\def\csname br@ownmean@\detokenize{leaf:leaf_outputs@shuffled_at_test}\endcsname{25.9}
+\expandafter\def\csname br@ownsd@\detokenize{leaf:leaf_outputs@shuffled_at_test}\endcsname{2.03}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_outputs[lora]}\endcsname{98.7}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_outputs[lora]@shuffled_at_test}\endcsname{27.7}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_shuffled}\endcsname{26.3}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_text}\endcsname{79.8}
+\expandafter\def\csname br@own@\detokenize{leaf:leaf_text[lora]}\endcsname{82.5}
+\expandafter\def\csname br@own@\detokenize{leaf:none}\endcsname{27.4}
+\expandafter\def\csname br@own@\detokenize{leaf:none[lora]}\endcsname{27.3}
+\expandafter\def\csname br@ownread@\detokenize{leaf:clip_hidden}\endcsname{100.0}
+\expandafter\def\csname br@ownread@\detokenize{leaf:dinov2cat_hidden}\endcsname{100.0}
+\expandafter\def\csname br@ownread@\detokenize{leaf:leaf_hidden}\endcsname{100.0}
+\expandafter\def\csname br@ownread@\detokenize{leaf:leaf_hidden_rand8}\endcsname{77.7}
+\expandafter\def\csname br@ownread@\detokenize{leaf:leaf_outputs}\endcsname{82.8}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:clip_hidden - leaf_outputs}\endcsname{1.6}
+\expandafter\def\csname br@ownci@\detokenize{leaf:clip_hidden - leaf_outputs}\endcsname{0.9 to 2.4}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:dinov2cat_hidden - leaf_hidden}\endcsname{0.0}
+\expandafter\def\csname br@ownci@\detokenize{leaf:dinov2cat_hidden - leaf_hidden}\endcsname{0.0 to 0.0}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:dinov2cat_hidden - leaf_outputs}\endcsname{1.6}
+\expandafter\def\csname br@ownci@\detokenize{leaf:dinov2cat_hidden - leaf_outputs}\endcsname{0.9 to 2.4}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_hidden - dinov2cat_hidden}\endcsname{0.0}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_hidden - dinov2cat_hidden}\endcsname{0.0 to 0.0}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_hidden - leaf_outputs}\endcsname{1.6}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_hidden - leaf_outputs}\endcsname{0.9 to 2.4}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs - clip_hidden}\endcsname{$-$1.6}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs - clip_hidden}\endcsname{$-$2.4 to $-$0.9}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs - dinov2cat_hidden}\endcsname{$-$1.6}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs - dinov2cat_hidden}\endcsname{$-$2.4 to $-$0.9}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs - leaf_hidden_rand8}\endcsname{3.8}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs - leaf_hidden_rand8}\endcsname{2.4 to 5.3}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs - leaf_text}\endcsname{18.5}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs - leaf_text}\endcsname{16.2 to 20.8}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs - none}\endcsname{71.0}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs - none}\endcsname{68.5 to 73.5}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs[lora] - leaf_outputs}\endcsname{0.3}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs[lora] - leaf_outputs}\endcsname{$-$0.3 to 1.0}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs[lora] - leaf_text[lora]}\endcsname{16.2}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs[lora] - leaf_text[lora]}\endcsname{14.1 to 18.4}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_outputs[lora] - none[lora]}\endcsname{71.4}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_outputs[lora] - none[lora]}\endcsname{68.8 to 74.0}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_shuffled - none}\endcsname{$-$1.1}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_shuffled - none}\endcsname{$-$4.6 to 2.4}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_text - none}\endcsname{52.4}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_text - none}\endcsname{49.3 to 55.6}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_text[lora] - leaf_text}\endcsname{2.7}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_text[lora] - leaf_text}\endcsname{0.9 to 4.5}
+\expandafter\def\csname br@owndiff@\detokenize{leaf:leaf_text[lora] - none[lora]}\endcsname{55.2}
+\expandafter\def\csname br@ownci@\detokenize{leaf:leaf_text[lora] - none[lora]}\endcsname{51.9 to 58.4}
+\expandafter\def\csname br@fact@\detokenize{own_majority_leaf}\endcsname{27.4}
+\expandafter\def\csname br@fact@\detokenize{own_train_leaf}\endcsname{4{,}153}
+\expandafter\def\csname br@fact@\detokenize{own_val_leaf}\endcsname{593}
+\expandafter\def\csname br@fact@\detokenize{own_test_leaf}\endcsname{1{,}186}
+\expandafter\def\csname br@fact@\detokenize{own_images_leaf}\endcsname{5{,}932}
+\expandafter\def\csname br@fact@\detokenize{own_sentences_leaf}\endcsname{529}
+\expandafter\def\csname br@fact@\detokenize{own_table_leaf}\endcsname{63.2}
+\expandafter\def\csname br@fact@\detokenize{own_seen_leaf}\endcsname{75}
+\expandafter\def\csname br@fact@\detokenize{own_sd_max_leaf}\endcsname{0.3}
+\expandafter\def\csname br@fact@\detokenize{own_arms}\endcsname{15}
+\expandafter\def\csname br@fact@\detokenize{own_mae}\endcsname{2.6}
+\expandafter\def\csname br@fact@\detokenize{own_max}\endcsname{16.9}
+\expandafter\def\csname br@fact@\detokenize{own_worst}\endcsname{leaf\_hidden\_rand8 on rice leaves}
+\expandafter\def\csname br@fact@\detokenize{own_rho}\endcsname{0.89}
+\expandafter\def\csname br@fact@\detokenize{own_under}\endcsname{2}
+\expandafter\def\csname br@fact@\detokenize{own_bias}\endcsname{$+$2.6}
+\expandafter\def\csname br@fact@\detokenize{own_runs}\endcsname{51}
+\expandafter\def\csname br@fact@\detokenize{runs}\endcsname{203}
 \expandafter\def\csname br@fact@\detokenize{logit_rand_max}\endcsname{3.3}
 \expandafter\def\csname br@fact@\detokenize{none_same_caption}\endcsname{99.8}
 \expandafter\def\csname br@fact@\detokenize{probe_calibration_arms}\endcsname{18}
@@ -1209,10 +1448,10 @@
 \expandafter\def\csname br@fact@\detokenize{named_pair_high}\endcsname{0.33}
 \expandafter\def\csname br@fact@\detokenize{pred_parts}\endcsname{44}
 \expandafter\def\csname br@fact@\detokenize{pred_count}\endcsname{22}
-\expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{30}
-\expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{8}
-\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{6}
-\expandafter\def\csname br@fact@\detokenize{pred_failed_count}\endcsname{7}
+\expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{32}
+\expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{12}
+\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{0}
+\expandafter\def\csname br@fact@\detokenize{pred_failed_count}\endcsname{8}
 \expandafter\def\csname br@fact@\detokenize{lr_arms}\endcsname{5}
 \expandafter\def\csname br@fact@\detokenize{lr_edge}\endcsname{4}
 \expandafter\def\csname br@fact@\detokenize{kept_nsfw}\endcsname{86}
@@ -1245,5 +1484,5 @@
 \expandafter\def\csname br@fact@\detokenize{kept_above_min}\endcsname{48}
 \expandafter\def\csname br@fact@\detokenize{kept_above_max}\endcsname{99}
 \expandafter\def\csname br@fact@\detokenize{seed_sd_max}\endcsname{0.8}
-\expandafter\def\csname br@fact@\detokenize{dollars}\endcsname{373}
+\expandafter\def\csname br@fact@\detokenize{dollars}\endcsname{387}
 \makeatother

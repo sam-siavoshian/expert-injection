@@ -655,3 +655,23 @@ def test_domain_arms_and_linear_read_out(own_feats):
     assert arms("emotion")["parent"] == ["in21k_hidden"] and arms("aigen")["vector"][2] == "aigen_hidden_rand2"
     with pytest.raises(FileNotFoundError):                                       # the fixture stores the expert's features only
         probe(str(own_feats))
+
+
+def test_sentence_table_answers_from_the_rounded_sentence(tmp_path):
+    """Two classes whose rounded probabilities take two values: the table reads the label off the sentence when the
+    label follows it, and the count of sentences is the count of different rounded outputs."""
+    from study.domain import sentences
+    json.dump({"domain": "aigen", "question": "Is this image real or generated?", "answers": ["generated", "real"]},
+              open(tmp_path / "domain.json", "w"))
+    os.makedirs(tmp_path / "aigen")
+    json.dump({"head": {"id2label": {"0": "ai", "1": "hum"}}}, open(tmp_path / "aigen" / "meta.json", "w"))
+    for split, n in (("train", 8), ("val", 4), ("test", 6)):
+        z = np.array([[4.0, -4.0] if i % 2 else [-4.0, 4.0] for i in range(n)], dtype=np.float32)
+        z += 1e-4 * np.arange(n)[:, None]                                        # differences the rounding removes
+        np.save(tmp_path / "aigen" / f"{split}_z.npy", z)
+        json.dump(list(range(n)), open(tmp_path / f"{split}_ids.json", "w"))
+        json.dump([("real", "generated")[i % 2] for i in range(n)], open(tmp_path / f"{split}_answers.json", "w"))
+    got = sentences(str(tmp_path))
+    assert got["distinct_test_sentences"] == 2 and got["test_sentences_seen"] == 100.0 and got["table_accuracy"] == 100.0
+    json.dump(["real"] * 6, open(tmp_path / "test_answers.json", "w"))             # labels the sentence does not follow
+    assert sentences(str(tmp_path))["table_accuracy"] == 50.0

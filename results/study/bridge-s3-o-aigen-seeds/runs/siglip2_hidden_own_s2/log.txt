@@ -1,0 +1,15 @@
+arm siglip2_hidden | lm Qwen/Qwen3-4B | device cuda | train images 9799 | steps 500 | trained parameters 22,849,536 | soft tokens 8
+step 50/500 loss 1.5585 lr 9.88e-04 159.6 examples/s
+step 100/500 loss 0.0309 lr 9.28e-04 163.9 examples/s
+step 150/500 loss 0.0124 lr 8.23e-04 161.9 examples/s
+step 200/500 loss 0.0078 lr 6.85e-04 162.3 examples/s
+step 250/500 loss 0.0072 lr 5.28e-04 164.2 examples/s
+step 300/500 loss 0.0068 lr 3.67e-04 164.8 examples/s
+step 350/500 loss 0.0025 lr 2.21e-04 164.3 examples/s
+step 400/500 loss 0.0022 lr 1.03e-04 164.1 examples/s
+step 450/500 loss 0.0011 lr 2.70e-05 164.9 examples/s
+step 500/500 loss 0.0008 lr 1.05e-08 164.5 examples/s
+val: 1000 questions, accuracy 99.80, nll per answer 0.023
+val_shuffled_at_test: 1000 questions, accuracy 59.00, nll per answer 5.805
+test: 2800 questions, accuracy 99.71, nll per answer 0.013
+test_shuffled_at_test: 2800 questions, accuracy 64.00, nll per answer 5.348

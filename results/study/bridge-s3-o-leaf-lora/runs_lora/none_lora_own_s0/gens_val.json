@@ -1,0 +1,3560 @@
+[
+ {
+  "question_id": 4,
+  "image_id": 4,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 19,
+  "image_id": 19,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 23,
+  "image_id": 23,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 29,
+  "image_id": 29,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 31,
+  "image_id": 31,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 56,
+  "image_id": 56,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 63,
+  "image_id": 63,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 83,
+  "image_id": 83,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 89,
+  "image_id": 89,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 105,
+  "image_id": 105,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 131,
+  "image_id": 131,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 134,
+  "image_id": 134,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 147,
+  "image_id": 147,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 222,
+  "image_id": 222,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 230,
+  "image_id": 230,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 236,
+  "image_id": 236,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 242,
+  "image_id": 242,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 249,
+  "image_id": 249,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 260,
+  "image_id": 260,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 263,
+  "image_id": 263,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 310,
+  "image_id": 310,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 315,
+  "image_id": 315,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 340,
+  "image_id": 340,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 346,
+  "image_id": 346,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 361,
+  "image_id": 361,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 378,
+  "image_id": 378,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 384,
+  "image_id": 384,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 404,
+  "image_id": 404,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 418,
+  "image_id": 418,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 423,
+  "image_id": 423,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 425,
+  "image_id": 425,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 440,
+  "image_id": 440,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 441,
+  "image_id": 441,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 443,
+  "image_id": 443,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 466,
+  "image_id": 466,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 469,
+  "image_id": 469,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 475,
+  "image_id": 475,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 497,
+  "image_id": 497,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 499,
+  "image_id": 499,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 501,
+  "image_id": 501,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 507,
+  "image_id": 507,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 509,
+  "image_id": 509,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 510,
+  "image_id": 510,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 523,
+  "image_id": 523,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 534,
+  "image_id": 534,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 538,
+  "image_id": 538,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 544,
+  "image_id": 544,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 561,
+  "image_id": 561,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 587,
+  "image_id": 587,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 604,
+  "image_id": 604,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 611,
+  "image_id": 611,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 613,
+  "image_id": 613,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 617,
+  "image_id": 617,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 673,
+  "image_id": 673,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 688,
+  "image_id": 688,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 694,
+  "image_id": 694,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 695,
+  "image_id": 695,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 696,
+  "image_id": 696,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 697,
+  "image_id": 697,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 698,
+  "image_id": 698,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 702,
+  "image_id": 702,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 703,
+  "image_id": 703,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 704,
+  "image_id": 704,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 712,
+  "image_id": 712,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 715,
+  "image_id": 715,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 725,
+  "image_id": 725,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 758,
+  "image_id": 758,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 761,
+  "image_id": 761,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 780,
+  "image_id": 780,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 796,
+  "image_id": 796,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 797,
+  "image_id": 797,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 800,
+  "image_id": 800,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 819,
+  "image_id": 819,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 827,
+  "image_id": 827,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 836,
+  "image_id": 836,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 844,
+  "image_id": 844,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 859,
+  "image_id": 859,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 860,
+  "image_id": 860,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 862,
+  "image_id": 862,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 869,
+  "image_id": 869,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 897,
+  "image_id": 897,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 911,
+  "image_id": 911,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 925,
+  "image_id": 925,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 949,
+  "image_id": 949,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 952,
+  "image_id": 952,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 959,
+  "image_id": 959,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 978,
+  "image_id": 978,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 996,
+  "image_id": 996,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 997,
+  "image_id": 997,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1022,
+  "image_id": 1022,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1029,
+  "image_id": 1029,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1031,
+  "image_id": 1031,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1053,
+  "image_id": 1053,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1060,
+  "image_id": 1060,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1063,
+  "image_id": 1063,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1076,
+  "image_id": 1076,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1079,
+  "image_id": 1079,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1090,
+  "image_id": 1090,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1098,
+  "image_id": 1098,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1104,
+  "image_id": 1104,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1113,
+  "image_id": 1113,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1127,
+  "image_id": 1127,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1133,
+  "image_id": 1133,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1135,
+  "image_id": 1135,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1152,
+  "image_id": 1152,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1167,
+  "image_id": 1167,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1193,
+  "image_id": 1193,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1194,
+  "image_id": 1194,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1219,
+  "image_id": 1219,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1236,
+  "image_id": 1236,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1245,
+  "image_id": 1245,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1247,
+  "image_id": 1247,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1249,
+  "image_id": 1249,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1253,
+  "image_id": 1253,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1265,
+  "image_id": 1265,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1266,
+  "image_id": 1266,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1271,
+  "image_id": 1271,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1283,
+  "image_id": 1283,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1294,
+  "image_id": 1294,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1328,
+  "image_id": 1328,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1342,
+  "image_id": 1342,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1343,
+  "image_id": 1343,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1348,
+  "image_id": 1348,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1352,
+  "image_id": 1352,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1378,
+  "image_id": 1378,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1384,
+  "image_id": 1384,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1386,
+  "image_id": 1386,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1408,
+  "image_id": 1408,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1410,
+  "image_id": 1410,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1429,
+  "image_id": 1429,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1434,
+  "image_id": 1434,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1436,
+  "image_id": 1436,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1449,
+  "image_id": 1449,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1450,
+  "image_id": 1450,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1452,
+  "image_id": 1452,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1469,
+  "image_id": 1469,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1488,
+  "image_id": 1488,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1508,
+  "image_id": 1508,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1512,
+  "image_id": 1512,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1524,
+  "image_id": 1524,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1533,
+  "image_id": 1533,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1546,
+  "image_id": 1546,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1560,
+  "image_id": 1560,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1561,
+  "image_id": 1561,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1567,
+  "image_id": 1567,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1591,
+  "image_id": 1591,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1597,
+  "image_id": 1597,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1605,
+  "image_id": 1605,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1607,
+  "image_id": 1607,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1628,
+  "image_id": 1628,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1645,
+  "image_id": 1645,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1656,
+  "image_id": 1656,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1663,
+  "image_id": 1663,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1664,
+  "image_id": 1664,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1675,
+  "image_id": 1675,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1680,
+  "image_id": 1680,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1688,
+  "image_id": 1688,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1709,
+  "image_id": 1709,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1717,
+  "image_id": 1717,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1746,
+  "image_id": 1746,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1757,
+  "image_id": 1757,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1760,
+  "image_id": 1760,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1761,
+  "image_id": 1761,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1763,
+  "image_id": 1763,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1765,
+  "image_id": 1765,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1766,
+  "image_id": 1766,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1770,
+  "image_id": 1770,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1775,
+  "image_id": 1775,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1794,
+  "image_id": 1794,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1799,
+  "image_id": 1799,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1803,
+  "image_id": 1803,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1804,
+  "image_id": 1804,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1809,
+  "image_id": 1809,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1813,
+  "image_id": 1813,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1815,
+  "image_id": 1815,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1825,
+  "image_id": 1825,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1829,
+  "image_id": 1829,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1834,
+  "image_id": 1834,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1856,
+  "image_id": 1856,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1879,
+  "image_id": 1879,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1889,
+  "image_id": 1889,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1892,
+  "image_id": 1892,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1917,
+  "image_id": 1917,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1929,
+  "image_id": 1929,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1932,
+  "image_id": 1932,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1934,
+  "image_id": 1934,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1948,
+  "image_id": 1948,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1952,
+  "image_id": 1952,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1968,
+  "image_id": 1968,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1970,
+  "image_id": 1970,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1978,
+  "image_id": 1978,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2001,
+  "image_id": 2001,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2007,
+  "image_id": 2007,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2010,
+  "image_id": 2010,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2019,
+  "image_id": 2019,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2031,
+  "image_id": 2031,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2042,
+  "image_id": 2042,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2048,
+  "image_id": 2048,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2049,
+  "image_id": 2049,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2053,
+  "image_id": 2053,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2063,
+  "image_id": 2063,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2064,
+  "image_id": 2064,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2076,
+  "image_id": 2076,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2078,
+  "image_id": 2078,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2089,
+  "image_id": 2089,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2101,
+  "image_id": 2101,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2104,
+  "image_id": 2104,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2106,
+  "image_id": 2106,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2109,
+  "image_id": 2109,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2110,
+  "image_id": 2110,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2111,
+  "image_id": 2111,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2116,
+  "image_id": 2116,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2120,
+  "image_id": 2120,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2125,
+  "image_id": 2125,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2129,
+  "image_id": 2129,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2153,
+  "image_id": 2153,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2166,
+  "image_id": 2166,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2178,
+  "image_id": 2178,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2181,
+  "image_id": 2181,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2183,
+  "image_id": 2183,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2191,
+  "image_id": 2191,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2209,
+  "image_id": 2209,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2221,
+  "image_id": 2221,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2227,
+  "image_id": 2227,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2258,
+  "image_id": 2258,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2259,
+  "image_id": 2259,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2266,
+  "image_id": 2266,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2280,
+  "image_id": 2280,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2288,
+  "image_id": 2288,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2307,
+  "image_id": 2307,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2312,
+  "image_id": 2312,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2321,
+  "image_id": 2321,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2326,
+  "image_id": 2326,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2364,
+  "image_id": 2364,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2367,
+  "image_id": 2367,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2373,
+  "image_id": 2373,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2384,
+  "image_id": 2384,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2385,
+  "image_id": 2385,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2415,
+  "image_id": 2415,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2416,
+  "image_id": 2416,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2425,
+  "image_id": 2425,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2431,
+  "image_id": 2431,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2435,
+  "image_id": 2435,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2439,
+  "image_id": 2439,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2459,
+  "image_id": 2459,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2467,
+  "image_id": 2467,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2471,
+  "image_id": 2471,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2478,
+  "image_id": 2478,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2483,
+  "image_id": 2483,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2495,
+  "image_id": 2495,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2520,
+  "image_id": 2520,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2525,
+  "image_id": 2525,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2529,
+  "image_id": 2529,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2531,
+  "image_id": 2531,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2534,
+  "image_id": 2534,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2569,
+  "image_id": 2569,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2580,
+  "image_id": 2580,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2593,
+  "image_id": 2593,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2610,
+  "image_id": 2610,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2617,
+  "image_id": 2617,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2618,
+  "image_id": 2618,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2620,
+  "image_id": 2620,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2630,
+  "image_id": 2630,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2652,
+  "image_id": 2652,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2666,
+  "image_id": 2666,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2672,
+  "image_id": 2672,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2673,
+  "image_id": 2673,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2676,
+  "image_id": 2676,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2688,
+  "image_id": 2688,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2698,
+  "image_id": 2698,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2699,
+  "image_id": 2699,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2700,
+  "image_id": 2700,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2701,
+  "image_id": 2701,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2709,
+  "image_id": 2709,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2715,
+  "image_id": 2715,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2720,
+  "image_id": 2720,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2723,
+  "image_id": 2723,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2724,
+  "image_id": 2724,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2726,
+  "image_id": 2726,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2729,
+  "image_id": 2729,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2731,
+  "image_id": 2731,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2735,
+  "image_id": 2735,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2738,
+  "image_id": 2738,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2740,
+  "image_id": 2740,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2741,
+  "image_id": 2741,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2743,
+  "image_id": 2743,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2752,
+  "image_id": 2752,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2781,
+  "image_id": 2781,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2784,
+  "image_id": 2784,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2792,
+  "image_id": 2792,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2808,
+  "image_id": 2808,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2815,
+  "image_id": 2815,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2827,
+  "image_id": 2827,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2834,
+  "image_id": 2834,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2837,
+  "image_id": 2837,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2853,
+  "image_id": 2853,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2866,
+  "image_id": 2866,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2868,
+  "image_id": 2868,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2874,
+  "image_id": 2874,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2877,
+  "image_id": 2877,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2878,
+  "image_id": 2878,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2882,
+  "image_id": 2882,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2883,
+  "image_id": 2883,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2890,
+  "image_id": 2890,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2900,
+  "image_id": 2900,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2902,
+  "image_id": 2902,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2904,
+  "image_id": 2904,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2913,
+  "image_id": 2913,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2944,
+  "image_id": 2944,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2945,
+  "image_id": 2945,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2959,
+  "image_id": 2959,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2961,
+  "image_id": 2961,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2976,
+  "image_id": 2976,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2993,
+  "image_id": 2993,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2996,
+  "image_id": 2996,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2997,
+  "image_id": 2997,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3011,
+  "image_id": 3011,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3038,
+  "image_id": 3038,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3044,
+  "image_id": 3044,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3071,
+  "image_id": 3071,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3081,
+  "image_id": 3081,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3082,
+  "image_id": 3082,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3084,
+  "image_id": 3084,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3086,
+  "image_id": 3086,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3087,
+  "image_id": 3087,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3090,
+  "image_id": 3090,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3133,
+  "image_id": 3133,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3137,
+  "image_id": 3137,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3153,
+  "image_id": 3153,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3158,
+  "image_id": 3158,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3172,
+  "image_id": 3172,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3193,
+  "image_id": 3193,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3211,
+  "image_id": 3211,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3220,
+  "image_id": 3220,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3243,
+  "image_id": 3243,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3246,
+  "image_id": 3246,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3247,
+  "image_id": 3247,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3255,
+  "image_id": 3255,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3274,
+  "image_id": 3274,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3290,
+  "image_id": 3290,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3316,
+  "image_id": 3316,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3324,
+  "image_id": 3324,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3328,
+  "image_id": 3328,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3349,
+  "image_id": 3349,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3350,
+  "image_id": 3350,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3362,
+  "image_id": 3362,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3373,
+  "image_id": 3373,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3381,
+  "image_id": 3381,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3389,
+  "image_id": 3389,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3392,
+  "image_id": 3392,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3417,
+  "image_id": 3417,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3424,
+  "image_id": 3424,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3434,
+  "image_id": 3434,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3450,
+  "image_id": 3450,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3459,
+  "image_id": 3459,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3463,
+  "image_id": 3463,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3466,
+  "image_id": 3466,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3467,
+  "image_id": 3467,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3490,
+  "image_id": 3490,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3506,
+  "image_id": 3506,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3514,
+  "image_id": 3514,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3532,
+  "image_id": 3532,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3555,
+  "image_id": 3555,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3559,
+  "image_id": 3559,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3568,
+  "image_id": 3568,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3580,
+  "image_id": 3580,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3589,
+  "image_id": 3589,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3608,
+  "image_id": 3608,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3615,
+  "image_id": 3615,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3653,
+  "image_id": 3653,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3670,
+  "image_id": 3670,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3686,
+  "image_id": 3686,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3688,
+  "image_id": 3688,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3740,
+  "image_id": 3740,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3745,
+  "image_id": 3745,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3766,
+  "image_id": 3766,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3769,
+  "image_id": 3769,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3779,
+  "image_id": 3779,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3782,
+  "image_id": 3782,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3800,
+  "image_id": 3800,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3806,
+  "image_id": 3806,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3827,
+  "image_id": 3827,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3838,
+  "image_id": 3838,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3839,
+  "image_id": 3839,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3851,
+  "image_id": 3851,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3853,
+  "image_id": 3853,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3854,
+  "image_id": 3854,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3862,
+  "image_id": 3862,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3868,
+  "image_id": 3868,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3885,
+  "image_id": 3885,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3887,
+  "image_id": 3887,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3888,
+  "image_id": 3888,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3892,
+  "image_id": 3892,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3893,
+  "image_id": 3893,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3900,
+  "image_id": 3900,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3908,
+  "image_id": 3908,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3916,
+  "image_id": 3916,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3921,
+  "image_id": 3921,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3929,
+  "image_id": 3929,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3931,
+  "image_id": 3931,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3970,
+  "image_id": 3970,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3972,
+  "image_id": 3972,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3984,
+  "image_id": 3984,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3985,
+  "image_id": 3985,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4000,
+  "image_id": 4000,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4016,
+  "image_id": 4016,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4027,
+  "image_id": 4027,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4032,
+  "image_id": 4032,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4045,
+  "image_id": 4045,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4064,
+  "image_id": 4064,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4072,
+  "image_id": 4072,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4090,
+  "image_id": 4090,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4102,
+  "image_id": 4102,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4115,
+  "image_id": 4115,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4128,
+  "image_id": 4128,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4130,
+  "image_id": 4130,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4131,
+  "image_id": 4131,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4133,
+  "image_id": 4133,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4138,
+  "image_id": 4138,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4158,
+  "image_id": 4158,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4174,
+  "image_id": 4174,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4176,
+  "image_id": 4176,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4181,
+  "image_id": 4181,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4194,
+  "image_id": 4194,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4199,
+  "image_id": 4199,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4218,
+  "image_id": 4218,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4229,
+  "image_id": 4229,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4243,
+  "image_id": 4243,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4252,
+  "image_id": 4252,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4260,
+  "image_id": 4260,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4268,
+  "image_id": 4268,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4278,
+  "image_id": 4278,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4280,
+  "image_id": 4280,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4313,
+  "image_id": 4313,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4315,
+  "image_id": 4315,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4317,
+  "image_id": 4317,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4323,
+  "image_id": 4323,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4335,
+  "image_id": 4335,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4338,
+  "image_id": 4338,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4344,
+  "image_id": 4344,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4346,
+  "image_id": 4346,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4348,
+  "image_id": 4348,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4370,
+  "image_id": 4370,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4372,
+  "image_id": 4372,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4373,
+  "image_id": 4373,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4374,
+  "image_id": 4374,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4397,
+  "image_id": 4397,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4418,
+  "image_id": 4418,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4426,
+  "image_id": 4426,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4429,
+  "image_id": 4429,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4441,
+  "image_id": 4441,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4443,
+  "image_id": 4443,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4451,
+  "image_id": 4451,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4464,
+  "image_id": 4464,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4473,
+  "image_id": 4473,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4499,
+  "image_id": 4499,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4517,
+  "image_id": 4517,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4532,
+  "image_id": 4532,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4542,
+  "image_id": 4542,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4557,
+  "image_id": 4557,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4560,
+  "image_id": 4560,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4562,
+  "image_id": 4562,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4572,
+  "image_id": 4572,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4579,
+  "image_id": 4579,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4589,
+  "image_id": 4589,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4590,
+  "image_id": 4590,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4595,
+  "image_id": 4595,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4596,
+  "image_id": 4596,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4598,
+  "image_id": 4598,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4612,
+  "image_id": 4612,
+  "answer": "bacterial blight",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4626,
+  "image_id": 4626,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4646,
+  "image_id": 4646,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4651,
+  "image_id": 4651,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4680,
+  "image_id": 4680,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4682,
+  "image_id": 4682,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4691,
+  "image_id": 4691,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4693,
+  "image_id": 4693,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4698,
+  "image_id": 4698,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4726,
+  "image_id": 4726,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4727,
+  "image_id": 4727,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4736,
+  "image_id": 4736,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4747,
+  "image_id": 4747,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4774,
+  "image_id": 4774,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4799,
+  "image_id": 4799,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4807,
+  "image_id": 4807,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4814,
+  "image_id": 4814,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4826,
+  "image_id": 4826,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4828,
+  "image_id": 4828,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4835,
+  "image_id": 4835,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4839,
+  "image_id": 4839,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4842,
+  "image_id": 4842,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4852,
+  "image_id": 4852,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4866,
+  "image_id": 4866,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4898,
+  "image_id": 4898,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4899,
+  "image_id": 4899,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4903,
+  "image_id": 4903,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4904,
+  "image_id": 4904,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4931,
+  "image_id": 4931,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4936,
+  "image_id": 4936,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4937,
+  "image_id": 4937,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4949,
+  "image_id": 4949,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4984,
+  "image_id": 4984,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4988,
+  "image_id": 4988,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4989,
+  "image_id": 4989,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4990,
+  "image_id": 4990,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4991,
+  "image_id": 4991,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5006,
+  "image_id": 5006,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5037,
+  "image_id": 5037,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5044,
+  "image_id": 5044,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5055,
+  "image_id": 5055,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5071,
+  "image_id": 5071,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5093,
+  "image_id": 5093,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5094,
+  "image_id": 5094,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5100,
+  "image_id": 5100,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5104,
+  "image_id": 5104,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5115,
+  "image_id": 5115,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5116,
+  "image_id": 5116,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5117,
+  "image_id": 5117,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5118,
+  "image_id": 5118,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5119,
+  "image_id": 5119,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5121,
+  "image_id": 5121,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5125,
+  "image_id": 5125,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5126,
+  "image_id": 5126,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5129,
+  "image_id": 5129,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5141,
+  "image_id": 5141,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5157,
+  "image_id": 5157,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5162,
+  "image_id": 5162,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5172,
+  "image_id": 5172,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5208,
+  "image_id": 5208,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5236,
+  "image_id": 5236,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5245,
+  "image_id": 5245,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5260,
+  "image_id": 5260,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5280,
+  "image_id": 5280,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5306,
+  "image_id": 5306,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5309,
+  "image_id": 5309,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5311,
+  "image_id": 5311,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5313,
+  "image_id": 5313,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5329,
+  "image_id": 5329,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5345,
+  "image_id": 5345,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5348,
+  "image_id": 5348,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5350,
+  "image_id": 5350,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5357,
+  "image_id": 5357,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5361,
+  "image_id": 5361,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5378,
+  "image_id": 5378,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5386,
+  "image_id": 5386,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5396,
+  "image_id": 5396,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5399,
+  "image_id": 5399,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5403,
+  "image_id": 5403,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5434,
+  "image_id": 5434,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5440,
+  "image_id": 5440,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5441,
+  "image_id": 5441,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5443,
+  "image_id": 5443,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5467,
+  "image_id": 5467,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5471,
+  "image_id": 5471,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5474,
+  "image_id": 5474,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5480,
+  "image_id": 5480,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5500,
+  "image_id": 5500,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5506,
+  "image_id": 5506,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5511,
+  "image_id": 5511,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5513,
+  "image_id": 5513,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5519,
+  "image_id": 5519,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5592,
+  "image_id": 5592,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5594,
+  "image_id": 5594,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5608,
+  "image_id": 5608,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5633,
+  "image_id": 5633,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5676,
+  "image_id": 5676,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5684,
+  "image_id": 5684,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5705,
+  "image_id": 5705,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5714,
+  "image_id": 5714,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5724,
+  "image_id": 5724,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5737,
+  "image_id": 5737,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5746,
+  "image_id": 5746,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5747,
+  "image_id": 5747,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5755,
+  "image_id": 5755,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5759,
+  "image_id": 5759,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5775,
+  "image_id": 5775,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5777,
+  "image_id": 5777,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5783,
+  "image_id": 5783,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5786,
+  "image_id": 5786,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5792,
+  "image_id": 5792,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5795,
+  "image_id": 5795,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5811,
+  "image_id": 5811,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5819,
+  "image_id": 5819,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5828,
+  "image_id": 5828,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5844,
+  "image_id": 5844,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5860,
+  "image_id": 5860,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5870,
+  "image_id": 5870,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5873,
+  "image_id": 5873,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5892,
+  "image_id": 5892,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5894,
+  "image_id": 5894,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5896,
+  "image_id": 5896,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5897,
+  "image_id": 5897,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5927,
+  "image_id": 5927,
+  "answer": "bacterial blight",
+  "accuracy": 0.0
+ }
+]

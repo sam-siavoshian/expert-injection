@@ -1,0 +1,15 @@
+arm emotion_hidden | lm Qwen/Qwen3-4B | device cuda | train images 14150 | steps 500 | trained parameters 22,849,536 | soft tokens 8
+step 50/500 loss 0.5954 lr 9.88e-04 157.4 examples/s
+step 100/500 loss 0.2772 lr 9.28e-04 161.5 examples/s
+step 150/500 loss 0.2397 lr 8.23e-04 162.6 examples/s
+step 200/500 loss 0.1239 lr 6.85e-04 162.3 examples/s
+step 250/500 loss 0.1256 lr 5.28e-04 162.9 examples/s
+step 300/500 loss 0.1108 lr 3.67e-04 162.9 examples/s
+step 350/500 loss 0.1087 lr 2.21e-04 162.6 examples/s
+step 400/500 loss 0.1034 lr 1.03e-04 161.1 examples/s
+step 450/500 loss 0.1064 lr 2.70e-05 161.7 examples/s
+step 500/500 loss 0.0936 lr 1.05e-08 161.7 examples/s
+val: 1000 questions, accuracy 91.80, nll per answer 0.267
+val_shuffled_at_test: 1000 questions, accuracy 36.30, nll per answer 2.950
+test: 4043 questions, accuracy 92.26, nll per answer 0.244
+test_shuffled_at_test: 4043 questions, accuracy 24.86, nll per answer 3.987

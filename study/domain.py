@@ -154,6 +154,34 @@ def probe(feats: str) -> dict:
     return out
 
 
+def sentences(feats: str) -> dict:
+    """What the text arm's sentence can hold.  The sentence lists probabilities rounded to two decimals, so images
+    share sentences.  Reported: how many different sentences the test images get, the share of test images whose
+    sentence a training or validation image also has, and the accuracy of a table that answers each sentence with
+    the label most frequent among the training and validation images that have it (the most frequent label of all
+    for a sentence it has not seen).  When every test sentence was seen, no reader of the sentence does much better."""
+    from collections import Counter, defaultdict
+    from .arms import ARMS, facts_text
+
+    info = describe(feats)
+    arm = ARMS[f"{DOMAINS[info['domain']].expert}_text"]
+    with open(os.path.join(feats, arm.text, "meta.json")) as f:
+        id2label = {int(k): v for k, v in json.load(f)["head"]["id2label"].items()}
+    text = {s: [facts_text(z, id2label, arm.text_top_k, arm.text_digits)
+                for z in np.load(os.path.join(feats, arm.text, f"{s}_z.npy"))] for s in SPLITS}
+    answer = {s: load_answers(feats, s)[1] for s in SPLITS}
+    table: dict[str, Counter] = defaultdict(Counter)
+    for s in ("train", "val"):
+        for sentence, a in zip(text[s], answer[s]):
+            table[sentence][a] += 1
+    usual = Counter(answer["train"] + answer["val"]).most_common(1)[0][0]
+    said = [table[t].most_common(1)[0][0] if t in table else usual for t in text["test"]]
+    return {"domain": info["domain"], "arm": f"{arm.text}_text", "test_images": len(said),
+            "distinct_test_sentences": len(set(text["test"])),
+            "test_sentences_seen": float(100 * np.mean([t in table for t in text["test"]])),
+            "table_accuracy": float(100 * np.mean([a == b for a, b in zip(said, answer["test"])]))}
+
+
 def extract(name: str, feats: str, device, batch: int = 64, log=print) -> None:
     import torch
     from .extract import NETS, head_info, load_net, load_processor, preprocess, run_auto, run_net
@@ -213,7 +241,14 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--probe", default=None, help="skip the extraction: read the stored directory and write the linear read-out to this file")
+    ap.add_argument("--sentences", default=None, help="skip the extraction: write what the text arm's sentence can hold to this file")
     args = ap.parse_args()
+    if args.sentences:
+        report = sentences(args.feats)
+        print(json.dumps(report))
+        with open(args.sentences, "w") as f:
+            json.dump(report, f, indent=1)
+        return
     if args.probe:
         report = probe(args.feats)
         for arm, r in report["arms"].items():

@@ -1,23 +1,21 @@
 \section{Limitations}\label{sec:limits}
 
-\emph{One family of language model, one kind of input, no task for the expert.}
+\emph{One family of language model, one kind of input, small tasks for the expert.}
 All runs use Qwen3, and every expert is an image classifier; audio, molecules or game states are untested.
-No task here needs what a narrow expert was trained for, so ``nothing the fine-tune added helps'' is measured only where it could hardly help.
+The three own-domain tasks are small public sets answered by one of two to four labels, added after review; general encoders are near the ceiling on two, and the one where the expert wins may hold images it was trained on.
 
 \emph{A small bridge, a simple task, one text format.}
 The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
-COCO captioning and question answering reward naming common objects.
-The text arms use one sentence format with probabilities rounded to two decimals, and no arm separates the rounding, the names of classes or the number of trained parameters from the form; the frozen reader is eight tokens, which fit the captions worse than a projection given no information.
+The text arms use one sentence format with probabilities rounded to two decimals; only the generated-image task isolates the rounding, nothing isolates class names or the number of trained parameters, and the frozen reader is eight tokens.
 
 \emph{Expected results.}
-A 1,000-by-768 head of rank 768 loses no information, so the wide expert's near-equality tests the optimisation more than the content; that two logits carry little and that pretrained features survive a light fine-tune is no surprise.
+That a head of rank 768 loses nothing, that two logits carry little about a scene and that pretrained features survive a light fine-tune are no surprise.
 
 \emph{The probe is near its target.}
-It scores COCO objects and predicts a metric that rewards naming them; beyond captioning we have only the order of \fact{vqa_probe_arms} arms on question answering.
+It scores COCO objects and predicts a metric that rewards naming them; beyond captioning we have the order of \fact{vqa_probe_arms} arms on question answering and, on the own-domain tasks, a read-out of the very label that is asked for.
 
 \emph{Seeds, draws, public experts.}
-Most arms have one seed; seeds vary by at most \fact{seed_sd_max} points and random draws by \fact{draw_sd_max}, so we do not interpret differences of two or three points.
-The experts are community checkpoints whose accuracy on their own tasks we did not check.
+Most arms have one seed; seeds vary by at most \fact{seed_sd_max} points and random draws by \fact{draw_sd_max}, so we do not interpret differences of two or three points on captioning.
 
 \emph{Registration without a third party.}
-The registration is files in our own repository, stamped by our commits within a day of the runs, with later predictions written after earlier results (Section~\ref{sec:setup}); the category analysis (Appendix~\ref{app:category}) has no prediction.
+The registration is files in our own repository, stamped by our commits within a day of the runs, with later predictions written after earlier results; the category analysis (Appendix~\ref{app:category}) has no prediction.

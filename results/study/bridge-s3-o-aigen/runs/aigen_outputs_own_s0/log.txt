@@ -1,0 +1,15 @@
+arm aigen_outputs | lm Qwen/Qwen3-4B | device cuda | train images 9799 | steps 500 | trained parameters 22,065,152 | soft tokens 8
+step 50/500 loss 0.2624 lr 9.88e-04 159.9 examples/s
+step 100/500 loss 0.0642 lr 9.28e-04 164.7 examples/s
+step 150/500 loss 0.0591 lr 8.23e-04 164.8 examples/s
+step 200/500 loss 0.0500 lr 6.85e-04 164.7 examples/s
+step 250/500 loss 0.0498 lr 5.28e-04 164.0 examples/s
+step 300/500 loss 0.0528 lr 3.67e-04 162.9 examples/s
+step 350/500 loss 0.0541 lr 2.21e-04 160.8 examples/s
+step 400/500 loss 0.0452 lr 1.03e-04 161.5 examples/s
+step 450/500 loss 0.0423 lr 2.70e-05 162.8 examples/s
+step 500/500 loss 0.0439 lr 1.05e-08 163.0 examples/s
+val: 1000 questions, accuracy 94.60, nll per answer 0.139
+val_shuffled_at_test: 1000 questions, accuracy 59.40, nll per answer 2.547
+test: 2800 questions, accuracy 97.00, nll per answer 0.092
+test_shuffled_at_test: 2800 questions, accuracy 63.21, nll per answer 2.385

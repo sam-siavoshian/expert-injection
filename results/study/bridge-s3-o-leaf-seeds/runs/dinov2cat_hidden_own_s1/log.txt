@@ -1,0 +1,15 @@
+arm dinov2cat_hidden | lm Qwen/Qwen3-4B | device cuda | train images 4153 | steps 500 | trained parameters 23,635,968 | soft tokens 8
+step 50/500 loss 0.5426 lr 9.88e-04 148.8 examples/s
+step 100/500 loss 0.0207 lr 9.28e-04 153.4 examples/s
+step 150/500 loss 0.0083 lr 8.23e-04 152.5 examples/s
+step 200/500 loss 0.0014 lr 6.85e-04 150.9 examples/s
+step 250/500 loss 0.0014 lr 5.28e-04 153.0 examples/s
+step 300/500 loss 0.0001 lr 3.67e-04 153.7 examples/s
+step 350/500 loss 0.0001 lr 2.21e-04 154.1 examples/s
+step 400/500 loss 0.0001 lr 1.03e-04 154.1 examples/s
+step 450/500 loss 0.0001 lr 2.70e-05 153.2 examples/s
+step 500/500 loss 0.0001 lr 1.05e-08 153.4 examples/s
+val: 593 questions, accuracy 100.00, nll per answer 0.000
+val_shuffled_at_test: 593 questions, accuracy 25.97, nll per answer 13.469
+test: 1186 questions, accuracy 100.00, nll per answer 0.000
+test_shuffled_at_test: 1186 questions, accuracy 23.36, nll per answer 13.721

@@ -42,4 +42,10 @@ its inline policies ends all cost; every result the paper uses is committed unde
 After the second referee round one more paper build ran (`bridge-paper-20`, ml.m5.2xlarge at $0.46/h, 230 billable
 seconds, about $0.03); the total stays about $373.  No training run was added.
 
+After the second referee round, block O (26 Dec 2026, 00:25 to 01:45 UTC; tasks in three experts' own domains,
+51 runs in ten jobs, one of which failed on its last arm for lack of GPU memory and was rerun for that arm) cost
+$13.54: 11,149 billed seconds on ml.g6e.xlarge ($2.61/h, $8.08) and 7,020 on ml.g6e.2xlarge ($2.80/h, $5.46),
+under the $20 the registration allowed.  Features for the block were extracted on a laptop.  Total with this block
+and its paper builds: about $387, below the stop rule of $400.  Nothing is running in any of the three regions.
+
 EC2 GPU quota: zero in every region; the requests for G-family vCPUs were never needed.

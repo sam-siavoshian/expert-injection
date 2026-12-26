@@ -1,0 +1,8 @@
+{
+ "domain": "leaf",
+ "arm": "leaf_text",
+ "test_images": 1186,
+ "distinct_test_sentences": 529,
+ "test_sentences_seen": 74.95784148397976,
+ "table_accuracy": 63.153456998313665
+}

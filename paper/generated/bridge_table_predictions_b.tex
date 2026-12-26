@@ -18,11 +18,11 @@
 20d$^\dagger$ & probe: mean error below 6 on the 14 arms of the new draws & held & error 3.7; largest 8.9 \\
 21a$^\dagger$ & trained reader: text $\geq$ 5 above no input, three experts & held & cells $+$8.9; emotion $+$11.2; leaf $+$14.5 \\
 21b$^\dagger$ & trained reader: text below logits as a vector, three experts & held & cells $-$7.0; emotion $-$6.8; leaf $-$7.9 \\
-22a$^\ddagger$ & faces: the expert's logits $\geq$ 10 above its parent's hidden state & pending & pending \\
-22b$^\ddagger$ & leaves: parent's hidden state $\geq$ 5 above logits; generated: parent above logits, interval above 0 & pending & 2 of 2 parts pending \\
-22c$^\ddagger$ & three domains: logits $\geq$ 2 above $k$ random directions & pending & 3 of 3 parts pending \\
-22d$^\ddagger$ & frozen reader: text $\geq$ 20 above no input (leaves, faces), $\geq$ 10 (generated) & pending & 3 of 3 parts pending \\
-22e$^\ddagger$ & trained reader: text within 5 of logits as a vector, three domains & pending & 3 of 3 parts pending \\
-22f$^\ddagger$ & read-out against bridge, 15 vector arms: mean error below 5, rank correlation above 0.8 & pending & pending \\
+22a$^\ddagger$ & faces: the expert's logits $\geq$ 10 above its parent's hidden state & held & $+$15.9 \\
+22b$^\ddagger$ & leaves: parent's hidden state $\geq$ 5 above logits; generated: parent above logits, interval above 0 & \textbf{failed} & rice leaves $+$1.6; generated or real $+$2.7 (2.1 to 3.4) \\
+22c$^\ddagger$ & three domains: logits $\geq$ 2 above $k$ random directions & \textbf{failed} & rice leaves $+$3.8; faces $+$4.6; generated or real $+$1.4 \\
+22d$^\ddagger$ & frozen reader: text $\geq$ 20 above no input (leaves, faces), $\geq$ 10 (generated) & \textbf{failed} & rice leaves $+$52.4; faces $+$62.8; generated or real $+$5.8 \\
+22e$^\ddagger$ & trained reader: text within 5 of logits as a vector, three domains & \textbf{failed} & rice leaves $-$16.2; faces $-$0.3; generated or real $-$15.0 \\
+22f$^\ddagger$ & read-out against bridge, 15 vector arms: mean error below 5, rank correlation above 0.8 & held & error 2.6; correlation 0.89 \\
 \bottomrule
 \end{tabular}

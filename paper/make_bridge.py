@@ -46,6 +46,7 @@ EXAMPLES = 4
 EXAMPLE_ARMS = ["none", "nsfw_outputs", "nsfw_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]
 OWN = ("leaf", "emotion", "aigen")           # block O: for each of these experts, a task in its own domain
 OWN_NAMES = {"leaf": "rice leaves", "emotion": "faces", "aigen": "generated or real"}
+OWN_SHORT = {"leaf": "leaves", "emotion": "faces", "aigen": "gen.\\ or real"}
 OBJECT_ARMS = ["none", "nsfw_shuffled", "nsfw_outputs", "nsfw_text", "nsfw_hidden", "untrained_hidden", "in21k_hidden",
                "in1k_text", "in1k_outputs", "in1k_hidden", "nsfw_grid", "clip_hidden"]
 
@@ -151,7 +152,14 @@ def compute_own(root: str) -> dict:
                 comparisons[f"{a} - {b}"] = {"diff": one["diff"], "ci95": one["ci95"]}
         said = {a: Counter(g["answer"].strip().lower() for g in zero[(a, 0)]["gens"]).most_common(3)
                 for a in ("none", f"{domain.DOMAINS[name].expert}_text") if (a, 0) in zero}
+        held = os.path.join(root, f"own_sentences_{name}.json")       # python -m study.domain --sentences
+        if os.path.exists(held):
+            with open(held) as f:
+                sentence = json.load(f)
+        else:
+            sentence = None
         out[name] = {"rows": rows, "comparisons": comparisons, "registered": registered[name], "arms": domain.arms(name),
+                     "sentence": sentence,
                      "expert": domain.DOMAINS[name].expert, "said": said,
                      "questions": len(next(iter(zero.values()))["gens"]) if zero else 0}
     return out
@@ -429,7 +437,7 @@ def numbers(D: Data) -> str:
                 put("own", f"{name}:{label}", f1(D.own(name, label)))
             if len(r["seeds"]) >= 3:
                 put("ownmean", f"{name}:{label}", f1(r["mean"]))
-                put("ownsd", f"{name}:{label}", f1(r["sd"]))
+                put("ownsd", f"{name}:{label}", f"{r['sd']:.2f}")
         for label, v in sorted(o["registered"]["predicted_accuracy"].items()):
             put("ownread", f"{name}:{label}", f1(v))
         for key, c in sorted(o["comparisons"].items()):
@@ -440,7 +448,11 @@ def numbers(D: Data) -> str:
         for split, n in reg["images"].items():
             put("fact", f"own_{split}_{name}", f"{n:,}".replace(",", "{,}"))
         put("fact", f"own_images_{name}", f"{sum(reg['images'].values()):,}".replace(",", "{,}"))
-        sds = [r["sd"] for r in o["rows"].values() if len(r["seeds"]) >= 3]
+        if o.get("sentence"):                                          # what the rounded sentence can hold
+            put("fact", f"own_sentences_{name}", f"{o['sentence']['distinct_test_sentences']:,}".replace(",", "{,}"))
+            put("fact", f"own_table_{name}", f1(o["sentence"]["table_accuracy"]))
+            put("fact", f"own_seen_{name}", f"{o['sentence']['test_sentences_seen']:.0f}")
+        sds = [r["sd"] for a, r in o["rows"].items() if len(r["seeds"]) >= 3 and "@" not in a]
         if sds:
             put("fact", f"own_sd_max_{name}", f1(max(sds)))
     op = D.own_points()
@@ -460,7 +472,7 @@ def numbers(D: Data) -> str:
     if own_runs:
         put("fact", "own_runs", str(own_runs))
     rows = D.d.get("caption", {}).get("rows", {})
-    put("fact", "runs", str(sum(len(r["seeds"]) for k, r in rows.items() if "@" not in k)
+    put("fact", "runs", str(sum(len(r["seeds"]) for k, r in rows.items() if "@" not in k) + own_runs
                             + sum(len(r["seeds"]) for k, r in D.d.get("vqa", {}).get("rows", {}).items() if "@" not in k)))
     gaps = [abs(c["diff"]) for k in WIDTHS if (c := D.cmp(f"in1k_outputs_k{k}", f"in1k_hidden_rand{k}"))]
     if gaps:
@@ -763,25 +775,33 @@ def table_nll(D: Data) -> str:
     return tabular("llrrrr", ["arm", "the conditioner receives", "trained (M)", "nats", "CIDEr-D", "distinct"], rows)
 
 
-def table_own(D: Data) -> str:
-    """Block O: per domain, the read-out committed before the runs and the bridge's accuracy at seed 0."""
+def table_own(D: Data, full: bool = False) -> str:
+    """Block O: per domain, the bridge's accuracy at seed 0; with ``full`` also the read-out committed before the
+    runs and the same run given another image's values at test time."""
     own = D.d.get("own", {})
     names = [n for n in OWN if n in own]
     if not names:
         return tabular("l", ["block O"], [["n/a"]])
-    pick = lambda n, what: next((a for a in own[n]["arms"]["vector"] if what(a)), None)
+    pick = lambda n, what: next((a for a in own[n]["arms"]["vector"] if what in a), None)
     e = lambda n: own[n]["expert"]
-    lines = [("no input", lambda n: "none", False), ("another image's logits", lambda n: f"{e(n)}_shuffled", False),
-             ("logits as a sentence", lambda n: f"{e(n)}_text", False), None,
-             ("$k$ random directions", lambda n: pick(n, lambda a: "_rand" in a), True),
-             ("the expert's $k$ logits", lambda n: f"{e(n)}_outputs", True),
-             ("the expert's hidden state", lambda n: f"{e(n)}_hidden", True),
-             ("its parent's hidden state", lambda n: own[n]["arms"]["parent"][0], True),
-             ("CLIP's hidden state", lambda n: "clip_hidden", True), None,
-             ("adapters: no input", lambda n: "none[lora]", False),
-             ("adapters: logits as a sentence", lambda n: f"{e(n)}_text[lora]", False),
-             ("adapters: the expert's $k$ logits", lambda n: f"{e(n)}_outputs[lora]", False)]
-    rows = [["always the most frequent label"] + [x for n in names for x in ("", f1(own[n]["registered"]["majority_class_share_test"]))], None]
+    wide = [("no input", lambda n: "none", False), ("another image's logits", lambda n: f"{e(n)}_shuffled", False),
+            ("logits as a sentence", lambda n: f"{e(n)}_text", False), None,
+            ("$k$ random directions", lambda n: pick(n, "_rand"), True),
+            ("the expert's $k$ logits", lambda n: f"{e(n)}_outputs", True),
+            ("the expert's hidden state", lambda n: f"{e(n)}_hidden", True),
+            ("its parent's hidden state", lambda n: own[n]["arms"]["parent"][0], True),
+            ("CLIP's hidden state", lambda n: "clip_hidden", True), None,
+            ("LoRA: no input", lambda n: "none[lora]", False),
+            ("LoRA: logits as a sentence", lambda n: f"{e(n)}_text[lora]", False),
+            ("LoRA: the expert's $k$ logits", lambda n: f"{e(n)}_outputs[lora]", False)]
+    short = ["no input", "another image's logits", "logits as a sentence", None, "$k$ random directions", "expert's $k$ logits",
+             "expert's hidden state", "parent's hidden state", "CLIP's hidden state", None, "LoRA: no input",
+             "LoRA: sentence", "LoRA: $k$ logits"]
+    lines = wide if full else [None if w is None else (t,) + w[1:] for w, t in zip(wide, short)
+                               if t not in ("another image's logits", "LoRA: no input")]
+    rows = []
+    if full:
+        rows = [["most frequent label"] + [x for n in names for x in ("", f1(own[n]["registered"]["majority_class_share_test"]), "")], None]
     for line in lines:
         if line is None:
             rows.append(None)
@@ -790,11 +810,17 @@ def table_own(D: Data) -> str:
         cells = []
         for n in names:
             a = which(n)
-            cells += [f1(own[n]["registered"]["predicted_accuracy"].get(a)) if probed else "", f1(D.own(n, a))]
+            if full:
+                cells += [f1(own[n]["registered"]["predicted_accuracy"].get(a)) if probed else "", f1(D.own(n, a)),
+                          f1(D.own(n, a + "@shuffled_at_test")) if probed else ""]
+            else:
+                cells.append(f1(D.own(n, a)))
         rows.append([label] + cells)
-    k = {n: int(re.search(r"rand(\d+)", pick(n, lambda a: "_rand" in a)).group(1)) for n in names}
-    top = " & ".join([""] + [rf"\multicolumn{{2}}{{c}}{{{OWN_NAMES[n]} ($k$ = {k[n]})}}" for n in names]) + r" \\"
-    body = tabular("l" + "rr" * len(names), ["what the model is given"] + ["read-out", "bridge"] * len(names), rows)
+    k = {n: int(re.search(r"rand(\d+)", pick(n, "_rand")).group(1)) for n in names}
+    if not full:
+        return tabular("l" + "r" * len(names), ["given"] + [OWN_SHORT[n] for n in names], rows)
+    top = " & ".join([""] + [rf"\multicolumn{{3}}{{c}}{{{OWN_NAMES[n]} ($k$ = {k[n]})}}" for n in names]) + r" \\"
+    body = tabular("l" + "rrr" * len(names), ["given to the conditioner"] + ["read-out", "bridge", "other"] * len(names), rows)
     return body.replace(r"\toprule", r"\toprule" + "\n" + top, 1)
 
 
@@ -804,7 +830,7 @@ def table_own_seeds(D: Data) -> str:
     rows = []
     for n in OWN:
         for a, r in sorted(own.get(n, {}).get("rows", {}).items()):
-            if len(r["seeds"]) >= 3:
+            if len(r["seeds"]) >= 3 and "@" not in a:
                 rows.append([OWN_NAMES[n], arm(a), f1(r["mean"]), f1(r["sd"]), ", ".join(f1(v) for v in r["by_seed"])])
     return tabular("llrrl", ["domain", "arm", "mean", "s.d.", "by seed"], rows or [["n/a"] * 5])
 
@@ -1065,7 +1091,7 @@ def figure_width(D: Data) -> None:
     import matplotlib.pyplot as plt
 
     plt.rcParams.update({"font.size": 9, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
-    fig, ax = plt.subplots(figsize=(3.5, 2.35))
+    fig, ax = plt.subplots(figsize=(3.5, 1.95))
     series = [("in1k_hidden_pca{}", "k principal components", "#1b5e8a", "o"),
               ("in1k_hidden_rand{}", "k random directions", "#7a7a7a", "s"),
               ("in1k_outputs_k{}", "k logits", "#c2571a", "^")]
@@ -1183,7 +1209,7 @@ def build(data: dict) -> None:
     os.makedirs(FIG, exist_ok=True)
     write("bridge_numbers.tex", numbers(D))
     for name, fn in [("gate", table_gate), ("experts", table_experts), ("core", table_core),
-                     ("reference", table_reference), ("nll", table_nll), ("own", table_own), ("own_seeds", table_own_seeds), ("seeds", table_seeds), ("lineage", table_lineage),
+                     ("reference", table_reference), ("nll", table_nll), ("own", table_own), ("own_full", lambda D: table_own(D, True)), ("own_seeds", table_own_seeds), ("seeds", table_seeds), ("lineage", table_lineage),
                      ("predictions", table_predictions), ("examples", table_examples), ("repos", table_repos)]:
         write(f"bridge_table_{name}.tex", fn(D))
     figure_width(D)

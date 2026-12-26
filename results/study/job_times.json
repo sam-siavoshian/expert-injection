@@ -178,5 +178,55 @@
   "status": "Completed",
   "created_utc": "2026-12-25T16:46:06Z",
   "ended_utc": "2026-12-25T18:01:19Z"
+ },
+ "bridge-s3-o-leaf": {
+  "status": "Failed",
+  "created_utc": "2026-12-26T00:25:03Z",
+  "ended_utc": "2026-12-26T00:59:57Z"
+ },
+ "bridge-s3-o-leaf-seeds": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T00:38:16Z",
+  "ended_utc": "2026-12-26T01:08:14Z"
+ },
+ "bridge-s3-o-leaf-text": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T01:08:23Z",
+  "ended_utc": "2026-12-26T01:25:46Z"
+ },
+ "bridge-s3-o-leaf-lora": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T01:09:02Z",
+  "ended_utc": "2026-12-26T01:37:00Z"
+ },
+ "bridge-s3-o-emotion": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T00:25:05Z",
+  "ended_utc": "2026-12-26T01:11:40Z"
+ },
+ "bridge-s3-o-emotion-seeds": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T00:38:19Z",
+  "ended_utc": "2026-12-26T01:10:15Z"
+ },
+ "bridge-s3-o-emotion-lora": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T01:13:16Z",
+  "ended_utc": "2026-12-26T01:44:41Z"
+ },
+ "bridge-s3-o-aigen": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T00:25:07Z",
+  "ended_utc": "2026-12-26T01:05:32Z"
+ },
+ "bridge-s3-o-aigen-seeds": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T00:38:21Z",
+  "ended_utc": "2026-12-26T01:09:01Z"
+ },
+ "bridge-s3-o-aigen-lora": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T01:08:25Z",
+  "ended_utc": "2026-12-26T01:32:05Z"
  }
 }
