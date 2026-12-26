@@ -35,11 +35,11 @@ does about as well, so the matrix adds no clear advantage to someone who can run
   runs found no measurable difference (unsloth issue 14327), which lowers our interest in the merging test.
 - Tokens from gradients by the same span argument (DAGER, arXiv 2405.15586); document words from adapters by another
   route (arXiv 2611.09454).
+- Seeds rotate the input side of an update and leave the output side alone: "Weight-Space Geometry of Offline Reasoning
+  Training" (arXiv 2606.23740).
 
 **Not found in about a dozen searches:** the exact seed named for adapters across many unrelated authors; the start removed to
 expose training words (weak, see above).
-- Seeds rotate the input side of an update and leave the output side alone: "Weight-Space Geometry of Offline Reasoning
-  Training" (arXiv 2606.23740).
 
 ## Do copy detectors accuse strangers who share a default seed?  (26 Dec 2026)
 
