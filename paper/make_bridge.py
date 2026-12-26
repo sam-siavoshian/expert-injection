@@ -1114,7 +1114,7 @@ def tuned_order(D: Data) -> tuple[bool | None, str]:
 def table_predictions(D: Data) -> str:
     word = {True: "held", False: r"\textbf{failed}", None: "pending"}
     rows = [[n, s, word[v], e] for n, s, v, e in predictions(D)]
-    cut = next(i for i, r in enumerate(rows) if r[0].startswith("12"))      # two tables: one page does not hold them
+    cut = next(i for i, r in enumerate(rows) if r[0].startswith("14"))      # two tables: one page does not hold them
     spec, head = "rp{0.44\\textwidth}lp{0.29\\textwidth}", ["", "prediction", "outcome", "numbers (points)"]
     write("bridge_table_predictions_b.tex", tabular(spec, head, rows[cut:]))
     return tabular(spec, head, rows[:cut])

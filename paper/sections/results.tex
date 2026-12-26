@@ -61,7 +61,6 @@ $k$ logits are worth about as much as $k$ random directions of the hidden state:
 Each of those is one random draw.
 With two more (added after review; prediction 20) the means over three draws are \fact{draw_mean_in1k_outputs_k10} for 10 logits and \fact{draw_mean_in1k_hidden_rand10} for 10 random directions, \fact{draw_mean_in1k_outputs_k100} and \fact{draw_mean_in1k_hidden_rand100} at $k = 100$, with a standard deviation over draws of at most \fact{draw_sd_wide_max} points.
 At $k = 100$ the two agree; at $k = 10$ the logits lead by \fact{draw_gap_k10}, past the 5 points we had allowed, so that clause failed: ten classes of the head are somewhat better than ten random directions.
-Likelihood agrees: over the draws the logits lead by \fact{nll_draw_gap_k10} nats at $k = 10$ and \fact{nll_draw_gap_k100} at $k = 100$.
 And a summary chosen for variance does better than either: the $k$ leading principal components lead the $k$ logits by \cdiff{in1k_hidden_pca2}{in1k_outputs_k2}, \cdiff{in1k_hidden_pca10}{in1k_outputs_k10} and \cdiff{in1k_hidden_pca100}{in1k_outputs_k100} points.
 An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are as good as directions picked at random or a little better, far from the best $k$, and a head with few outputs passes few of them.
 
@@ -99,7 +98,7 @@ What separates \arm{hidden} from \arm{outputs} in a narrow expert is the 700 or 
 
 \emph{As text, the same outputs give a frozen reader nothing}, also where the vector gives something: \cid{cells_text}, \cid{emotion_text} and \cid{leaf_text} for the three experts with six to eight classes.
 We had predicted text within 5 points of the vector, since the prompt lists every class; the sentences do differ (at least \fact{sentences_cells_text} distinct ones over the test images).
-The frozen language model, with eight trained tokens in front of the sentence, does not use them (in likelihood these arms are \ndiff{cells_text}{none} to \ndiff{leaf_text}{none} nats worse than \arm{none}); eight tokens are a weak reader, and Section~\ref{sec:text} trains a stronger one.
+The frozen language model, with eight trained tokens in front of the sentence, does not use them; eight tokens are a weak reader, and Section~\ref{sec:text} trains a stronger one.
 
 \paragraph{What fine-tuning cost.}
 The last columns of Table~\ref{tab:experts} set each expert beside the public checkpoint it was fine-tuned from, read at the same place.
@@ -150,7 +149,7 @@ It held (\fact{probe_first_mae} and \fact{probe_first_rho}).
 \fact{probe_later_arms} further arms were predicted from the same frozen curve before their runs started.
 Figure~\ref{fig:probe} shows all \fact{probe_new_arms}: mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
 A line in the logarithm of the width, fitted on the same \fact{probe_calibration_arms} arms, has a mean error of \fact{width_only_mae} and a rank correlation of \fact{width_only_rho} on these \fact{probe_new_arms}.
-The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks, with \fact{probe_depth_count} arms read at earlier layers (mean error \fact{probe_depth_mae}); the \fact{probe_draws_arms} arms of the later draws were predicted the same way (\fact{probe_draws_mae}).
+The points mix hidden states, logits, principal components and random directions from \fact{probe_networks} networks, \fact{probe_depth_count} of them read at earlier layers (mean error \fact{probe_depth_mae}).
 
 Cautions (the probe is also close to its target, Section~\ref{sec:limits}).
 \fact{probe_floor_count} of the \fact{probe_new_arms} arms score about what no input scores and are easy; on the other \fact{probe_above_count} the mean error is \fact{probe_above_mae}.
