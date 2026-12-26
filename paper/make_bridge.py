@@ -44,6 +44,8 @@ READ = ("cells", "emotion", "leaf")           # the narrow experts whose logits 
 DRAWS = (0, 1, 2)                             # random choices of classes and of directions (block M adds 1 and 2)
 EXAMPLES = 4
 EXAMPLE_ARMS = ["none", "nsfw_outputs", "nsfw_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]
+OWN = ("leaf", "emotion", "aigen")           # block O: for each of these experts, a task in its own domain
+OWN_NAMES = {"leaf": "rice leaves", "emotion": "faces", "aigen": "generated or real"}
 OBJECT_ARMS = ["none", "nsfw_shuffled", "nsfw_outputs", "nsfw_text", "nsfw_hidden", "untrained_hidden", "in21k_hidden",
                "in1k_text", "in1k_outputs", "in1k_hidden", "nsfw_grid", "clip_hidden"]
 
@@ -115,6 +117,46 @@ def named_rates(found: dict, instances: str) -> dict:
             "arms": {a: [None if v != v else v for v in row] for a, row in rates.items()}}
 
 
+def own_pairs(name: str) -> list[tuple[str, str]]:
+    """Every paired difference of block O the paper quotes for a domain (A - B, accuracy in points)."""
+    from study import domain
+    a, e = domain.arms(name), domain.DOMAINS[name].expert
+    parent, rand = a["parent"][0], a["vector"][2]
+    return [(f"{e}_outputs", parent), (parent, f"{e}_outputs"), (f"{e}_outputs", rand), (f"{e}_text", "none"),
+            (f"{e}_outputs", "none"), (f"{e}_hidden", f"{e}_outputs"), (f"{e}_hidden", parent), (parent, f"{e}_hidden"),
+            (f"{e}_outputs", "clip_hidden"), ("clip_hidden", f"{e}_outputs"), (f"{e}_shuffled", "none"),
+            (f"{e}_outputs", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_text[lora]"), (f"{e}_text[lora]", "none[lora]"),
+            (f"{e}_outputs[lora]", "none[lora]"), (f"{e}_text[lora]", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_outputs")]
+
+
+def compute_own(root: str) -> dict:
+    """Block O: per domain, accuracy of every run, paired differences at seed 0, the read-outs committed before the
+    runs, and what the arm with no input answers."""
+    from collections import Counter
+    from study import domain, report
+
+    with open(os.path.join(os.path.dirname(HERE), "study", "REGISTERED_own_predictions.json")) as f:
+        registered = json.load(f)["domains"]
+    out = {}
+    for name in OWN:
+        found = one_mark(report.collect(root, "test", "domain", jobs=f"bridge-s3-o-{name}"))
+        if not found:
+            continue
+        rows, per, groups = report.table(found, "test", "domain", "ptb")
+        zero = {k: v for k, v in found.items() if k[1] == 0}
+        comparisons = {}
+        for a, b in own_pairs(name):
+            if (a, 0) in zero and (b, 0) in zero:
+                one = report.compare(per, groups, zero, a, b)["by_seed"]["0"]
+                comparisons[f"{a} - {b}"] = {"diff": one["diff"], "ci95": one["ci95"]}
+        said = {a: Counter(g["answer"].strip().lower() for g in zero[(a, 0)]["gens"]).most_common(3)
+                for a in ("none", f"{domain.DOMAINS[name].expert}_text") if (a, 0) in zero}
+        out[name] = {"rows": rows, "comparisons": comparisons, "registered": registered[name], "arms": domain.arms(name),
+                     "expert": domain.DOMAINS[name].expert, "said": said,
+                     "questions": len(next(iter(zero.values()))["gens"]) if zero else 0}
+    return out
+
+
 def compute(root: str, instances: str | None) -> dict:
     from study import analyze, report
     from study.score import load_runs
@@ -163,12 +205,14 @@ def compute(root: str, instances: str | None) -> dict:
         if os.path.exists(path):
             with open(path) as f:
                 data[key] = json.load(f)
+    data["own"] = compute_own(root)
     data["parameters"], data["arm_jobs"] = {}, {}
     for folder, _, files in os.walk(root):
         if "result.json" in files and os.path.basename(os.path.dirname(folder)) in ("runs", "runs_lora"):
             with open(os.path.join(folder, "result.json")) as f:
                 r = json.load(f)
-            if r.get("seed") == 0 and r.get("trained_parameters") and "_vqa" not in os.path.basename(folder):
+            if r.get("seed") == 0 and r.get("trained_parameters") and r.get("task", "caption") == "caption" \
+                    and "_vqa" not in os.path.basename(folder):
                 data["parameters"][r["arm"]] = r["trained_parameters"]
                 data["arm_jobs"].setdefault(r["arm"], []).append(os.path.relpath(folder, root).split(os.sep)[0])
     times = os.path.join(root, "job_times.json")                  # when each training job was created and ended (UTC)
@@ -201,6 +245,23 @@ class Data:
 
     def cmp(self, a: str, b: str, task: str = "caption") -> dict | None:
         return self.d.get(task, {}).get("comparisons", {}).get(f"{a} - {b}")
+
+    def own(self, name: str, arm: str) -> float | None:
+        """Block O: seed-0 accuracy of an arm on the task of a domain."""
+        r = self.d.get("own", {}).get(name, {}).get("rows", {}).get(arm)
+        return None if r is None or 0 not in r["seeds"] else r["by_seed"][r["seeds"].index(0)]
+
+    def own_cmp(self, name: str, a: str, b: str) -> dict | None:
+        return self.d.get("own", {}).get(name, {}).get("comparisons", {}).get(f"{a} - {b}")
+
+    def own_points(self) -> list[tuple[str, str, float, float]]:
+        """Block O: (domain, arm, read-out committed before the runs, bridge accuracy) for every scored vector arm."""
+        out = []
+        for name, o in self.d.get("own", {}).items():
+            for a, predicted in o["registered"]["predicted_accuracy"].items():
+                if self.own(name, a) is not None:
+                    out.append((name, a, predicted, self.own(name, a)))
+        return out
 
 
 def probe_points(D: "Data") -> dict | None:
@@ -329,7 +390,10 @@ def numbers(D: Data) -> str:
              r"\newcommand{\vqdiff}[2]{\br@get{vqdiff}{#1 - #2}}", r"\newcommand{\vqci}[2]{\br@get{vqci}{#1 - #2}}",
              r"\newcommand{\obj}[2]{\br@get{obj#1}{#2}}", r"\newcommand{\fact}[1]{\br@get{fact}{#1}}",
              r"\newcommand{\nll}[1]{\br@get{nll}{#1}}", r"\newcommand{\ndiff}[2]{\br@get{ndiff}{#1 - #2}}",
-             r"\newcommand{\nci}[2]{\br@get{nci}{#1 - #2}}"]
+             r"\newcommand{\nci}[2]{\br@get{nci}{#1 - #2}}",
+             r"\newcommand{\own}[2]{\br@get{own}{#1:#2}}", r"\newcommand{\ownread}[2]{\br@get{ownread}{#1:#2}}",
+             r"\newcommand{\ownmean}[2]{\br@get{ownmean}{#1:#2}}", r"\newcommand{\ownsd}[2]{\br@get{ownsd}{#1:#2}}",
+             r"\newcommand{\owndiff}[3]{\br@get{owndiff}{#1:#2 - #3}}", r"\newcommand{\ownci}[3]{\br@get{ownci}{#1:#2 - #3}}"]
 
     def put(kind: str, key: str, value: str) -> None:
         lines.append(rf"\expandafter\def\csname br@{kind}@\detokenize{{{key}}}\endcsname{{{value}}}")
@@ -359,6 +423,42 @@ def numbers(D: Data) -> str:
         for short, name in (("P", "precision"), ("R", "recall"), ("F", "f1")):
             if o.get(name) is not None:
                 put(f"obj{short}", label, f1(100 * o[name]))
+    for name, o in sorted(D.d.get("own", {}).items()):                # block O
+        for label, r in sorted(o["rows"].items()):
+            if 0 in r["seeds"]:
+                put("own", f"{name}:{label}", f1(D.own(name, label)))
+            if len(r["seeds"]) >= 3:
+                put("ownmean", f"{name}:{label}", f1(r["mean"]))
+                put("ownsd", f"{name}:{label}", f1(r["sd"]))
+        for label, v in sorted(o["registered"]["predicted_accuracy"].items()):
+            put("ownread", f"{name}:{label}", f1(v))
+        for key, c in sorted(o["comparisons"].items()):
+            put("owndiff", f"{name}:{key}", minus(c["diff"]))
+            put("ownci", f"{name}:{key}", f"{minus(c['ci95'][0])} to {minus(c['ci95'][1])}")
+        reg = o["registered"]
+        put("fact", f"own_majority_{name}", f1(reg["majority_class_share_test"]))
+        for split, n in reg["images"].items():
+            put("fact", f"own_{split}_{name}", f"{n:,}".replace(",", "{,}"))
+        put("fact", f"own_images_{name}", f"{sum(reg['images'].values()):,}".replace(",", "{,}"))
+        sds = [r["sd"] for r in o["rows"].values() if len(r["seeds"]) >= 3]
+        if sds:
+            put("fact", f"own_sd_max_{name}", f1(max(sds)))
+    op = D.own_points()
+    if len(op) >= 3:
+        from scipy.stats import spearmanr
+        import numpy as _np
+        errs = _np.array([abs(p - g) for _, _, p, g in op])
+        put("fact", "own_arms", str(len(op)))
+        put("fact", "own_mae", f1(float(errs.mean())))
+        put("fact", "own_max", f1(float(errs.max())))
+        worst = op[int(errs.argmax())]
+        put("fact", "own_worst", tex(worst[1]) + " on " + OWN_NAMES[worst[0]])
+        put("fact", "own_rho", f"{spearmanr([p for *_, p, _ in op], [g for *_, g in op]).statistic:.2f}".replace("-", "$-$"))
+        put("fact", "own_under", str(sum(g < p for _, _, p, g in op)))
+        put("fact", "own_bias", signed(float(_np.mean([g - p for _, _, p, g in op]))))
+    own_runs = sum(len(r["seeds"]) for o in D.d.get("own", {}).values() for k, r in o["rows"].items() if "@" not in k)
+    if own_runs:
+        put("fact", "own_runs", str(own_runs))
     rows = D.d.get("caption", {}).get("rows", {})
     put("fact", "runs", str(sum(len(r["seeds"]) for k, r in rows.items() if "@" not in k)
                             + sum(len(r["seeds"]) for k, r in D.d.get("vqa", {}).get("rows", {}).items() if "@" not in k)))
@@ -663,6 +763,52 @@ def table_nll(D: Data) -> str:
     return tabular("llrrrr", ["arm", "the conditioner receives", "trained (M)", "nats", "CIDEr-D", "distinct"], rows)
 
 
+def table_own(D: Data) -> str:
+    """Block O: per domain, the read-out committed before the runs and the bridge's accuracy at seed 0."""
+    own = D.d.get("own", {})
+    names = [n for n in OWN if n in own]
+    if not names:
+        return tabular("l", ["block O"], [["n/a"]])
+    pick = lambda n, what: next((a for a in own[n]["arms"]["vector"] if what(a)), None)
+    e = lambda n: own[n]["expert"]
+    lines = [("no input", lambda n: "none", False), ("another image's logits", lambda n: f"{e(n)}_shuffled", False),
+             ("logits as a sentence", lambda n: f"{e(n)}_text", False), None,
+             ("$k$ random directions", lambda n: pick(n, lambda a: "_rand" in a), True),
+             ("the expert's $k$ logits", lambda n: f"{e(n)}_outputs", True),
+             ("the expert's hidden state", lambda n: f"{e(n)}_hidden", True),
+             ("its parent's hidden state", lambda n: own[n]["arms"]["parent"][0], True),
+             ("CLIP's hidden state", lambda n: "clip_hidden", True), None,
+             ("adapters: no input", lambda n: "none[lora]", False),
+             ("adapters: logits as a sentence", lambda n: f"{e(n)}_text[lora]", False),
+             ("adapters: the expert's $k$ logits", lambda n: f"{e(n)}_outputs[lora]", False)]
+    rows = [["always the most frequent label"] + [x for n in names for x in ("", f1(own[n]["registered"]["majority_class_share_test"]))], None]
+    for line in lines:
+        if line is None:
+            rows.append(None)
+            continue
+        label, which, probed = line
+        cells = []
+        for n in names:
+            a = which(n)
+            cells += [f1(own[n]["registered"]["predicted_accuracy"].get(a)) if probed else "", f1(D.own(n, a))]
+        rows.append([label] + cells)
+    k = {n: int(re.search(r"rand(\d+)", pick(n, lambda a: "_rand" in a)).group(1)) for n in names}
+    top = " & ".join([""] + [rf"\multicolumn{{2}}{{c}}{{{OWN_NAMES[n]} ($k$ = {k[n]})}}" for n in names]) + r" \\"
+    body = tabular("l" + "rr" * len(names), ["what the model is given"] + ["read-out", "bridge"] * len(names), rows)
+    return body.replace(r"\toprule", r"\toprule" + "\n" + top, 1)
+
+
+def table_own_seeds(D: Data) -> str:
+    """Block O: mean and standard deviation over three seeds for the arms that have them."""
+    own = D.d.get("own", {})
+    rows = []
+    for n in OWN:
+        for a, r in sorted(own.get(n, {}).get("rows", {}).items()):
+            if len(r["seeds"]) >= 3:
+                rows.append([OWN_NAMES[n], arm(a), f1(r["mean"]), f1(r["sd"]), ", ".join(f1(v) for v in r["by_seed"])])
+    return tabular("llrrl", ["domain", "arm", "mean", "s.d.", "by seed"], rows or [["n/a"] * 5])
+
+
 def table_seeds(D: Data) -> str:
     rows = []
     for a in ["none", "nsfw_outputs", "nsfw_hidden", "in21k_hidden", "in1k_text", "in1k_outputs", "in1k_hidden"]:
@@ -856,6 +1002,34 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
         each([((f"{n}_text[lora]", "none[lora]"), n) for n in READ], lambda a, b: a - b >= 5, gap))
     add("21b$^\\dagger$", "trained reader: text below logits as a vector, three experts",
         each([((f"{n}_text[lora]", f"{n}_outputs[lora]"), n) for n in READ], lambda a, b: a < b, gap))
+
+    def own(name, a, b, test, tag=None):
+        x, y = D.own(name, a), D.own(name, b)
+        return (None, "") if None in (x, y) else (bool(test(x, y)), gap(OWN_NAMES[name] if tag is None else tag, x, y))
+
+    kind = lambda name, what: next(a for a in D.d["own"][name]["arms"]["vector"] if what in a) if name in D.d.get("own", {}) else "?"
+    parent = lambda name: D.d["own"][name]["arms"]["parent"][0] if name in D.d.get("own", {}) else "?"
+    add("22a$^\\ddagger$", "faces: the expert's logits $\\geq$ 10 above its parent's hidden state",
+        judge([own("emotion", "emotion_outputs", parent("emotion"), lambda a, b: a - b >= 10, "")]))
+    c = D.own_cmp("aigen", parent("aigen"), "aigen_outputs")
+    add("22b$^\\ddagger$", "leaves: parent's hidden state $\\geq$ 5 above logits; generated: parent above logits, interval above 0",
+        judge([own("leaf", parent("leaf"), "leaf_outputs", lambda a, b: a - b >= 5),
+               (None, "") if c is None else (c["ci95"][0] > 0, f"{OWN_NAMES['aigen']} {signed(c['diff'])} ({minus(c['ci95'][0])} to {minus(c['ci95'][1])})")]))
+    add("22c$^\\ddagger$", "three domains: logits $\\geq$ 2 above $k$ random directions",
+        judge([own(n, f"{n}_outputs", kind(n, "_rand"), lambda a, b: a - b >= 2) for n in OWN]))
+    add("22d$^\\ddagger$", "frozen reader: text $\\geq$ 20 above no input (leaves, faces), $\\geq$ 10 (generated)",
+        judge([own(n, f"{n}_text", "none", lambda a, b, m=m: a - b >= m) for n, m in (("leaf", 20), ("emotion", 20), ("aigen", 10))]))
+    add("22e$^\\ddagger$", "trained reader: text within 5 of logits as a vector, three domains",
+        judge([own(n, f"{n}_text[lora]", f"{n}_outputs[lora]", lambda a, b: abs(a - b) <= 5) for n in OWN]))
+    op, wanted = D.own_points(), sum(len(o["registered"]["predicted_accuracy"]) for o in D.d.get("own", {}).values())
+    statement = "read-out against bridge, 15 vector arms: mean error below 5, rank correlation above 0.8"
+    if len(op) == 15 and wanted == 15:
+        from scipy.stats import spearmanr
+        err = sum(abs(p - g) for _, _, p, g in op) / len(op)
+        rho = float(spearmanr([p for *_, p, _ in op], [g for *_, g in op]).statistic)
+        add("22f$^\\ddagger$", statement, (bool(err < 5 and rho > 0.8), f"error {err:.1f}; correlation {rho:.2f}"))
+    else:
+        add("22f$^\\ddagger$", statement, (None, "pending"))
     return out
 
 
@@ -1009,7 +1183,7 @@ def build(data: dict) -> None:
     os.makedirs(FIG, exist_ok=True)
     write("bridge_numbers.tex", numbers(D))
     for name, fn in [("gate", table_gate), ("experts", table_experts), ("core", table_core),
-                     ("reference", table_reference), ("nll", table_nll), ("seeds", table_seeds), ("lineage", table_lineage),
+                     ("reference", table_reference), ("nll", table_nll), ("own", table_own), ("own_seeds", table_own_seeds), ("seeds", table_seeds), ("lineage", table_lineage),
                      ("predictions", table_predictions), ("examples", table_examples), ("repos", table_repos)]:
         write(f"bridge_table_{name}.tex", fn(D))
     figure_width(D)

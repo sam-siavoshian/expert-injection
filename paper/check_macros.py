@@ -13,8 +13,10 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ONE = {"cid": "sc", "cmean": "mean", "csd": "sd", "vq": "vq", "fact": "fact"}
-TWO = {"cdiff": "diff", "cci": "ci", "vqdiff": "vqdiff", "vqci": "vqci"}
+ONE = {"cid": "sc", "cmean": "mean", "csd": "sd", "vq": "vq", "fact": "fact", "nll": "nll"}
+TWO = {"cdiff": "diff", "cci": "ci", "vqdiff": "vqdiff", "vqci": "vqci", "ndiff": "ndiff", "nci": "nci"}
+OWN_ONE = ("own", "ownread", "ownmean", "ownsd")           # \own{domain}{arm}
+OWN_TWO = ("owndiff", "ownci")                             # \owndiff{domain}{A}{B}
 
 
 def defined() -> set[tuple[str, str]]:
@@ -24,9 +26,12 @@ def defined() -> set[tuple[str, str]]:
 
 def used(text: str) -> list[tuple[str, str]]:
     text = re.sub(r"(?<!\\)%.*", "", text)                       # comments are not typeset
-    out = [(ONE[m], k) for m, k in re.findall(r"\\(cid|cmean|csd|vq|fact)\{([^{}]*)\}", text)]
-    out += [(TWO[m], f"{a} - {b}") for m, a, b in re.findall(r"\\(cdiff|cci|vqdiff|vqci)\{([^{}]*)\}\{([^{}]*)\}", text)]
+    out = [(ONE[m], k) for m, k in re.findall(r"\\(cid|cmean|csd|vq|fact|nll)\{([^{}]*)\}", text)]
+    out += [(TWO[m], f"{a} - {b}") for m, a, b in re.findall(r"\\(cdiff|cci|vqdiff|vqci|ndiff|nci)\{([^{}]*)\}\{([^{}]*)\}", text)]
     out += [(f"obj{s}", k) for s, k in re.findall(r"\\obj\{(\w)\}\{([^{}]*)\}", text)]
+    out += [(m, f"{d}:{a}") for m, d, a in re.findall(r"\\(%s)\{([^{}]*)\}\{([^{}]*)\}" % "|".join(OWN_ONE), text)]
+    out += [(m, f"{d}:{a} - {b}") for m, d, a, b in
+            re.findall(r"\\(%s)\{([^{}]*)\}\{([^{}]*)\}\{([^{}]*)\}" % "|".join(OWN_TWO), text)]
     return out
 
 

@@ -13,6 +13,12 @@
 \newcommand{\nll}[1]{\br@get{nll}{#1}}
 \newcommand{\ndiff}[2]{\br@get{ndiff}{#1 - #2}}
 \newcommand{\nci}[2]{\br@get{nci}{#1 - #2}}
+\newcommand{\own}[2]{\br@get{own}{#1:#2}}
+\newcommand{\ownread}[2]{\br@get{ownread}{#1:#2}}
+\newcommand{\ownmean}[2]{\br@get{ownmean}{#1:#2}}
+\newcommand{\ownsd}[2]{\br@get{ownsd}{#1:#2}}
+\newcommand{\owndiff}[3]{\br@get{owndiff}{#1:#2 - #3}}
+\newcommand{\ownci}[3]{\br@get{ownci}{#1:#2 - #3}}
 \expandafter\def\csname br@sc@\detokenize{aigen_hidden}\endcsname{79.4}
 \expandafter\def\csname br@mean@\detokenize{aigen_hidden}\endcsname{79.4}
 \expandafter\def\csname br@sc@\detokenize{aigen_hidden@shuffled_at_test}\endcsname{4.4}
@@ -1201,11 +1207,11 @@
 \expandafter\def\csname br@fact@\detokenize{named_pair_in1k}\endcsname{0.14}
 \expandafter\def\csname br@fact@\detokenize{named_pair_low}\endcsname{0.05}
 \expandafter\def\csname br@fact@\detokenize{named_pair_high}\endcsname{0.33}
-\expandafter\def\csname br@fact@\detokenize{pred_parts}\endcsname{38}
-\expandafter\def\csname br@fact@\detokenize{pred_count}\endcsname{21}
+\expandafter\def\csname br@fact@\detokenize{pred_parts}\endcsname{44}
+\expandafter\def\csname br@fact@\detokenize{pred_count}\endcsname{22}
 \expandafter\def\csname br@fact@\detokenize{pred_held}\endcsname{30}
 \expandafter\def\csname br@fact@\detokenize{pred_failed}\endcsname{8}
-\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{0}
+\expandafter\def\csname br@fact@\detokenize{pred_open}\endcsname{6}
 \expandafter\def\csname br@fact@\detokenize{pred_failed_count}\endcsname{7}
 \expandafter\def\csname br@fact@\detokenize{lr_arms}\endcsname{5}
 \expandafter\def\csname br@fact@\detokenize{lr_edge}\endcsname{4}
