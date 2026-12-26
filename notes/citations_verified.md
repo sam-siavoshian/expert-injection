@@ -108,6 +108,15 @@ Phenomenon in Textual Graph Soft Prompting": "a learned constant prompt that nev
 surpasses G-Retriever on all three benchmarks", a warning for any soft-prefix arm), arXiv:2610.16165, arXiv:2602.04246,
 arXiv:2611.05401, arXiv:2401.02412 (on the ICLR 2024 listing), arXiv:2305.11554.
 
+## 13. Added after the second and third reviews (26 Dec 2026)
+
+- sethy2020deep | Crossref record of doi 10.1016/j.compag.2020.105527 | Computers and Electronics in Agriculture 175:105527, 2020. The rice-leaf images of the own-domain task. Cited as the source of the data only.
+- sethy2024rice | https://data.mendeley.com/datasets/fwcj7stb8r/2 (page opened) | Mendeley Data, version 2, doi 10.17632/fwcj7stb8r.2: the published image set, CC BY 4.0. Cited as the source of the data only.
+- nguyen2020leep | https://arxiv.org/abs/2002.12462 (page opened) | Title and four authors as in the bib; the arXiv comment says "Published at the International Conference on Machine Learning (ICML) 2020". A transferability measure that needs one pass of the target data through the source classifier. The venue rests on the arXiv comment.
+- you2021logme | https://arxiv.org/abs/2102.11005 (page opened) | Title and four authors as in the bib; the arXiv comment says "ICML 2021 camera ready version". Estimates the maximum label evidence from pre-trained features to rank models without fine-tuning. The venue rests on the arXiv comment.
+
+Both transferability papers are cited for one sentence in the related work (scores that rank pretrained models for a target task without fine-tuning). carlini2024stealing and finlayson2024logits were opened again on arXiv on the same day (titles and authors match; arXiv v2 of the former lists a fourteenth author, Itay Yona, whom the proceedings page does not); they stay in the bib and are not cited in the current paper.
+
 ## UNVERIFIED
 
 None of the requested works is fully unverified. Partial failures:
