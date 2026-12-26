@@ -56,4 +56,6 @@ the three captioning runs with adapters and 1,630 on ml.g6e.2xlarge ($2.80/h, $1
 under the $10 the registration allowed.  Total with this block: about $396, below the stop rule of $400.  Nothing
 is running in any of the three regions.  No further GPU run fits under the stop rule.
 
+One paper build followed block P (`bridge-paper-23`, ml.m5.2xlarge at $0.46/h, 239 billed seconds, about $0.03).
+
 EC2 GPU quota: zero in every region; the requests for G-family vCPUs were never needed.
