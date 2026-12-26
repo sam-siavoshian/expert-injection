@@ -17,6 +17,7 @@ An arm is a choice of what the conditioner receives from the expert.
 \arm{none}: the free tokens alone.
 A vector arm trains the projection (\fact{params_vector} parameters for 768 inputs); \arm{text} and \arm{none} train the 8 free tokens only (\fact{params_text}).
 Further arms cut a vector to $k$ values before the projection: $k$ logits (a fixed random choice of classes), the $k$ leading principal components of the hidden state, or $k$ random orthogonal directions of it.
+A \arm{grid} arm passes 50 tokens instead (the CLS token and the patch tokens averaged in blocks of two by two), each through a smaller projection.
 
 \paragraph{Experts.}
 The main narrow expert is a public moderation classifier with two logits, a ViT-B/16 fine-tuned from the ImageNet-21k ViT (repositories are named in Appendix~\ref{app:details}).
@@ -33,8 +34,8 @@ Each run is also evaluated with another image's features at test time, and its c
 Numbers are from seed 0 unless a table says otherwise; the tasks of Section~\ref{sec:own} are described there.
 
 \paragraph{Registration.}
-Two files were committed before the runs they describe: a go/no-go test with a fixed bar, and the main stage with ten blocks of runs and sixteen predictions with numeric thresholds, written when the go/no-go scores were known.
+Two files were committed before the runs they describe: a go/no-go test with a fixed bar (predictions 1 to 7), and the main stage with ten blocks of runs and predictions 8 to 16, written when the go/no-go scores were known.
 Additions are in dated addenda to the second file.
 After the first results: the parents of four experts, random directions for the narrow experts, one further arm and the probe of Section~\ref{sec:probe} (predictions 17 to 19).
-After an independent review of a draft: other random draws and a trained reader for narrow experts (20, 21); after a second review, three tasks in experts' own domains (22).
+After an independent review of a draft: other random draws and a trained reader for narrow experts (20, 21); after a second review, three tasks in experts' own domains (22); after a third, the numbers of the text arm's sentence as a vector (23).
 Each addendum was committed before any result of its own runs was read; for the probe, \fact{probe_running_arms} of its \fact{probe_first_arms} arms were already training or had finished on the remote machine, unread.

@@ -2,10 +2,12 @@
 
 \emph{One family of language model, one kind of input, small tasks for the expert.}
 All runs use Qwen3, and every expert is an image classifier; audio, molecules or game states are untested.
-The three own-domain tasks are small public sets answered by one of two to four labels, added after review; general encoders are near the ceiling on two, the one where the expert wins may hold images it was trained on, and on a second set of faces, unused because its copy has no licence, a linear read-out put the expert's logits below CLIP (Appendix~\ref{app:own}).
+The three own-domain tasks are small public sets answered by one of two to four labels, added after review; general encoders are near the ceiling on two, the one where the expert wins may hold images it was trained on, and on a second set of faces, unused because its copy has no licence, a linear read-out put the expert's logits below its parent and CLIP (Appendix~\ref{app:own}).
+The splits are random, so near-duplicate images may sit on both sides, and a read-out with no language model answers these questions nearly as well as the bridge.
 
 \emph{A small bridge, a simple task, one text format.}
 The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
+A projection fed another image's vector fits the captions \ndiff{none}{nsfw_shuffled} nats better than the eight tokens alone, so the arms that train only those tokens (\arm{none}, \arm{text} with a frozen reader) are also the less well optimised.
 The text arms use one sentence format with probabilities rounded to two decimals; only the generated-image task isolates the rounding, nothing isolates class names or the number of trained parameters, and the frozen reader is eight tokens.
 
 \emph{Expected results.}
@@ -15,7 +17,7 @@ That a head of rank 768 loses nothing, that two logits carry little about a scen
 It scores COCO objects and predicts a metric that rewards naming them; beyond captioning we have the order of \fact{vqa_probe_arms} arms on question answering and, on the own-domain tasks, a read-out of the very label that is asked for.
 
 \emph{Seeds, draws, public experts.}
-Most arms have one seed; seeds vary by at most \fact{seed_sd_max} points and random draws by \fact{draw_sd_max}, so we do not interpret differences of two or three points on captioning.
+Most arms have one seed; where we have three, seeds vary by at most \fact{seed_sd_max} points with the 4B model (\fact{seed_sd_small_max} with the 0.6B) and random draws by \fact{draw_sd_max}, so we do not interpret differences of two or three points on captioning.
 
 \emph{Registration without a third party.}
 The registration is files in our own repository, stamped by our commits within a day of the runs, with later predictions written after earlier results; the category analysis (Appendix~\ref{app:category}) has no prediction.

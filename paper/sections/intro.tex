@@ -6,7 +6,7 @@ The other connects the network's internal state to the language model through a 
 Recent work reports that the second way carries more than the first~\citep{si2026llamia}, and it is tempting to conclude that hidden states hold something outputs do not.
 
 The two ways differ in three things at once: the layer the signal is read from (a hidden layer or the output layer), how many values are passed (hundreds or a handful), and in what form (a vector through a trained projection, or text).
-A comparison of a projected hidden state with outputs as text cannot say which made the difference; this paper separates them.
+A comparison of a projected hidden state with outputs as text cannot say which made the difference; this paper separates the layer from the width, and compares the two forms on the same numbers.
 
 We freeze a text-only language model and an image classifier, train only a conditioner between them, and change what the conditioner is given.
 The task is to caption an image the language model never sees.
@@ -17,18 +17,18 @@ The findings:
 \item \textbf{An output head is $k$ directions of the hidden state.}
 A moderation classifier's hidden state gives \cid{nsfw_hidden} CIDEr-D and its two logits \cid{nsfw_outputs} (nothing: \cid{none}); a 1,000-class classifier of the same architecture gives \cid{in1k_hidden} and \cid{in1k_outputs}.
 At equal width the output layer is not a worse place to read: averaged over three random draws, $k$ logits score \fact{draw_gap_low} to \fact{draw_gap_high} points against $k$ random directions of the hidden state (Sections~\ref{sec:width},~\ref{sec:experts}).
-\item \textbf{Width is not the quantity; what a linear probe reads is.}
-At a fixed width of 768 values, \fact{same_width_count} interfaces score from \fact{same_width_trained_min} to \fact{same_width_max} (an untrained network: \fact{same_width_min}).
+\item \textbf{A linear probe orders interfaces better than their width does.}
+At a fixed width of 768 values, \fact{same_width_count} interfaces of trained networks score from \fact{same_width_trained_min} to \fact{same_width_max} (an untrained network: \fact{same_width_min}).
 A ridge probe for object presence, computed from the interface's values, predicted the CIDEr-D of \fact{probe_new_arms} bridges before their results were read, with a mean error of \fact{probe_new_mae} points against \fact{width_only_mae} for a predictor that knows only the width (Section~\ref{sec:probe}).
-\item \textbf{Off its task a narrow expert passes what its parent left in it; on its task, the logits are enough.}
+\item \textbf{Off its task a narrow expert passes what its parent left in it; on its task its logits carry the answer, and a general encoder often does too.}
 Across seven narrow experts on six architectures the hidden state keeps \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint it was fine-tuned from; nothing the fine-tune added helps to describe a scene (Section~\ref{sec:experts}).
-On a question in the expert's own domain, three experts' logits answer \own{emotion}{emotion_outputs} to \own{leaf}{leaf_outputs}\%; general encoders match them on two of the tasks, and on faces the logits are \owndiff{emotion}{emotion_outputs}{in21k_hidden} points above the parent's hidden state (Section~\ref{sec:own}).
+On a question in the expert's own domain, three experts' logits answer \own{emotion}{emotion_outputs} to \own{leaf}{leaf_outputs}\%; general encoders match or beat them on two of the tasks, and on faces, which may overlap with the expert's training data, the logits are \owndiff{emotion}{emotion_outputs}{in21k_hidden} points above the parent's hidden state (Section~\ref{sec:own}).
 \item \textbf{Text needs a trained reader, and still passes less.}
 On captioning a narrow expert's outputs as a sentence give a frozen reader with eight trained tokens nothing, and a reader with LoRA \cid{cells_text[lora]} to \cid{leaf_text[lora]} (no input: \cid{none[lora]}), \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points below the same logits as a vector (Section~\ref{sec:text}).
 \end{itemize}
 
 \noindent
-The orderings hold at 0.6, 4 and 8 billion parameters, at three learning rates, over seeds, with LoRA, and on visual question answering (Section~\ref{sec:robust}).
+The order of the arms above the floor holds at 0.6, 4 and 8 billion parameters, at three learning rates, over seeds, with LoRA, and on visual question answering, for the arms run under each change (Section~\ref{sec:robust}).
 \fact{pred_failed} of the \fact{pred_parts} clauses failed, in \fact{pred_failed_count} of the \fact{pred_count} predictions (Section~\ref{sec:predictions}).
 We do not propose an architecture; the trained projection is a known construction, and parts of the picture are known for trained decoders (Section~\ref{sec:related}).
 The practical reading: off its task a narrow expert's hidden state buys back its parent encoder at a discount, and on its task its logits carry the answer; a probe that runs in seconds, once calibrated on trained bridges, ranks interfaces in advance; and outputs handed over as text need a reader trained to read them.

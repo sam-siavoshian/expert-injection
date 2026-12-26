@@ -24,5 +24,10 @@
 22d$^\ddagger$ & frozen reader: text $\geq$ 20 above no input (leaves, faces), $\geq$ 10 (generated) & \textbf{failed} & rice leaves $+$52.4; faces $+$62.8; generated or real $+$5.8 \\
 22e$^\ddagger$ & trained reader: text within 5 of logits as a vector, three domains & \textbf{failed} & rice leaves $-$16.2; faces $-$0.3; generated or real $-$15.0 \\
 22f$^\ddagger$ & read-out against bridge, 15 vector arms: mean error below 5, rank correlation above 0.8 & held & error 2.6; correlation 0.89 \\
+23a$^\S$ & trained reader, captioning: the sentence's numbers as a vector $\geq$ 3 below the logits, three experts & pending & 3 of 3 parts pending \\
+23b$^\S$ & trained reader, captioning: the sentence's numbers as a vector within 4 of the sentence, three experts & pending & 3 of 3 parts pending \\
+23c$^\S$ & probe: mean error below 6 on the three vectors of rounded probabilities & pending & pending \\
+23d$^\S$ & own tasks, frozen reader: the sentence's numbers as a vector within 3 of the sentence, three domains & pending & 3 of 3 parts pending \\
+23e$^\S$ & own tasks: that vector $\geq$ 10 below the logits (leaves, generated), within 3 of them (faces) & pending & 3 of 3 parts pending \\
 \bottomrule
 \end{tabular}

@@ -65,8 +65,8 @@ Likelihood agrees: over the draws the logits lead by \fact{nll_draw_gap_k10} nat
 And a summary chosen for variance does better than either: the $k$ leading principal components lead the $k$ logits by \cdiff{in1k_hidden_pca2}{in1k_outputs_k2}, \cdiff{in1k_hidden_pca10}{in1k_outputs_k10} and \cdiff{in1k_hidden_pca100}{in1k_outputs_k100} points.
 An output head is a set of directions in the hidden state picked for the expert's own task; for describing a scene they are as good as directions picked at random or a little better, far from the best $k$, and a head with few outputs passes few of them.
 
-Width is not the quantity that matters either.
-The principal components are one sign; depth is another: the CLS token of the expert's parent, always 768 values through the same projection, scores \cid{in21k_hidden_l6} after block 6, \cid{in21k_hidden_l9} after block 9 and \cid{in21k_hidden} at the last layer (Appendix~\ref{app:reference}), and the \fact{same_width_count} interfaces of width 768 in this study run from \fact{same_width_trained_min} to \fact{same_width_max} (\fact{same_width_min} for an untrained network).
+Width alone does not fix the score either.
+The principal components are one sign; depth is another: the CLS token of the expert's parent, always 768 values through the same projection, scores \cid{in21k_hidden_l6} after block 6, \cid{in21k_hidden_l9} after block 9 and \cid{in21k_hidden} at the last layer (Appendix~\ref{app:reference}), and the \fact{same_width_count} interfaces of width 768 from trained networks in this study run from \fact{same_width_trained_min} to \fact{same_width_max} (\fact{same_width_min} for an untrained network).
 Section~\ref{sec:probe} gives a measure that orders interfaces better.
 
 \subsection{Seven narrow experts, and what fine-tuning cost them}\label{sec:experts}
@@ -133,7 +133,7 @@ That is \cdiff{in1k_outputs}{in1k_text} points below all 1,000 logits as a vecto
 
 The two forms do not have the same reader.
 A vector arm trains \fact{params_vector} parameters that see the image's values; a text arm trains \fact{params_text} that do not, and reads the sentence with frozen weights.
-With LoRA on the language model (\fact{params_lora} parameters; a vector arm then trains these and its projection, \fact{params_lora_vector} million) the wide expert's text arm reaches \cid{in1k_text[lora]}, while its logits as a vector stay where they were (\cid{in1k_outputs[lora]}), \cdiff{in1k_outputs[lora]}{in1k_text[lora]} points ahead.
+With LoRA on the language model (\fact{params_lora} parameters; a vector arm then trains these and its projection, \fact{params_lora_vector} million for a narrow head and a million more for 1,000 logits) the wide expert's text arm reaches \cid{in1k_text[lora]}, while its logits as a vector stay where they were (\cid{in1k_outputs[lora]}), \cdiff{in1k_outputs[lora]}{in1k_text[lora]} points ahead.
 For the narrow experts (prediction 21) the sentences that gave a frozen reader nothing give a trained one \cid{cells_text[lora]}, \cid{emotion_text[lora]} and \cid{leaf_text[lora]}, against \cid{none[lora]} for no input with the same adapters; their logits as a vector give \cid{cells_outputs[lora]}, \cid{emotion_outputs[lora]} and \cid{leaf_outputs[lora]}.
 The frozen reader's failure was the reader's limit, not the text's: a trained reader recovers \fact{read_share_min} to \fact{read_share_max}\% of what the vector passes above no input.
 Text still costs \cdiff{cells_outputs[lora]}{cells_text[lora]}, \cdiff{emotion_outputs[lora]}{emotion_text[lora]} and \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points [\cci{cells_outputs[lora]}{cells_text[lora]}; \cci{emotion_outputs[lora]}{emotion_text[lora]}; \cci{leaf_outputs[lora]}{leaf_text[lora]}], and the likelihoods agree (Appendix~\ref{app:nll}).
@@ -142,7 +142,7 @@ The sentence rounds each probability to two decimals where the vector holds the 
 \subsection{A linear probe predicts the bridge}\label{sec:probe}
 
 
-Width does not order the interfaces, so after the first results we tried the simplest measurement that might: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images (no language model; about a second per arm).
+Width orders the interfaces poorly, so after the first results we tried the simplest measurement that might do better: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images (no language model; about a second per arm).
 
 On the \fact{probe_calibration_arms} vector arms scored at that point, a quadratic in the probe score fitted the bridge's CIDEr-D with a leave-one-out error of \fact{probe_loo} points.
 We then froze the curve and committed its predictions for the \fact{probe_first_arms} vector arms whose results we had not read (the jobs of \fact{probe_waiting_arms} of them had not started), with a prediction about the predictions: mean error below 6 points and rank correlation above 0.9.
@@ -161,7 +161,7 @@ It covers no token grid, and it needed \fact{probe_calibration_arms} trained bri
 \subsection{A task of the expert's own}\label{sec:own}
 
 Nothing above needs what a narrow expert was trained for.
-After a second review we gave three experts a question of their own (prediction 22): which disease a rice leaf shows~\citep{sethy2020deep}, which emotion a face shows, whether an image is generated.
+After a second review we gave three experts a question of their own (prediction 22, whose thresholds were set with linear read-outs of these sets in view): which disease a rice leaf shows~\citep{sethy2020deep}, which emotion a face shows, whether an image is generated.
 Each is a public labelled set with a fixed split; the answer is the label and the score is accuracy (Appendix~\ref{app:own}).
 One of the four leaf diseases is not a class of the expert; the faces resemble the emotion expert's training data and may overlap with it.
 
@@ -172,7 +172,8 @@ Eight logits name a disease the head has no class for.
 \emph{The parent is the better source only where general features already solve the task.}
 On leaves and generated images the parent's hidden state and CLIP's answer \own{aigen}{siglip2_hidden} to \own{leaf}{dinov2cat_hidden}\%, \owndiff{leaf}{dinov2cat_hidden}{leaf_outputs} and \owndiff{aigen}{siglip2_hidden}{aigen_outputs} points above the logits [\ownci{leaf}{dinov2cat_hidden}{leaf_outputs}; \ownci{aigen}{siglip2_hidden}{aigen_outputs}]; for leaves we had predicted at least 5.
 On faces the order of Section~\ref{sec:experts} reverses: seven logits are \owndiff{emotion}{emotion_outputs}{in21k_hidden} points above the parent's 768 values [\ownci{emotion}{emotion_outputs}{in21k_hidden}] and \owndiff{emotion}{emotion_outputs}{clip_hidden} above CLIP's.
-So the statement that the parent is the better source holds for tasks outside the expert's training; on data like its own, the fine-tune added what no general encoder here supplies, and all of it is in the logits.
+On this one set, then, the fine-tune added what neither general encoder supplies, and it is in the logits.
+That is an existence result and not a rule: the set may overlap with the expert's training data, and on a second set of faces, unused because its copy has no licence, a linear read-out put the logits below the parent and CLIP (Appendix~\ref{app:own}).
 
 \emph{A frozen reader reads the sentence here, and the sentence holds less.}
 The text arms that gave a frozen reader nothing on COCO answer \own{leaf}{leaf_text}, \own{emotion}{emotion_text} and \own{aigen}{aigen_text}\% (with LoRA \own{leaf}{leaf_text[lora]}, \own{emotion}{emotion_text[lora]} and \own{aigen}{aigen_text[lora]}): near the vector on faces, whose labels are class names of the expert, and \owndiff{leaf}{leaf_outputs}{leaf_text} and \owndiff{aigen}{aigen_outputs}{aigen_text} points below it on the other two.
@@ -181,11 +182,12 @@ For generated images the cost is the rounding: the detector is saturated on most
 \emph{A linear read-out again predicts the bridge.}
 Ridge regression from each interface to the label, committed before these bridges were trained, is within \fact{own_mae} points of the bridge on average over the \fact{own_arms} vector arms (rank correlation \fact{own_rho}; predicted: below 5, above 0.8).
 Its two large errors are the leaf expert's logits and random directions, read linearly at \ownread{leaf}{leaf_outputs} and \ownread{leaf}{leaf_hidden_rand8}\%: the label is in those eight values, but not linearly, and the conditioner's MLP reads it.
+The agreement also says what these tasks measure: a read-out with no language model answers nearly as well as the bridge, so they test what an interface holds and not what the language model adds.
 
 \subsection{Do the orderings survive other settings?}\label{sec:robust}
 
 
-Table~\ref{tab:core} in Appendix~\ref{app:core} runs the six core arms under every change we registered: three seeds (standard deviation at most \fact{seed_sd_max} points), a language model seven times smaller or twice as large, three learning rates, a linear map in place of the MLP, LoRA on the language model, a ResNet-50 as the wide expert, and VQAv2 as the task.
-The order of the arms is the same under each.
-The vector arms hardly move with the size of the language model, so for them the interface is the bottleneck; the text arm moves with the reader (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
+Table~\ref{tab:core} in Appendix~\ref{app:core} runs the six core arms under the changes we registered: three seeds (standard deviation at most \fact{seed_sd_max} points with the 4B model and \fact{seed_sd_small_max} with the 0.6B), a language model seven times smaller or twice as large, three learning rates, a linear map in place of the MLP, LoRA on the language model, and VQAv2 as the task; not every arm was run under every change (blank cells), and a ResNet-50 as the wide expert is in Table~\ref{tab:reference}.
+The four arms above the floor keep their order under each change they were run under; the two at the floor, \arm{none} and \arm{nsfw_outputs}, swap with the smaller and the larger model and on VQAv2.
+The vector arms hardly move with the size of the language model, so the reader is not what limits them; whether the interface or this conditioner does, these runs cannot say. The text arm moves with the reader (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
 \fact{lr_edge} of the \fact{lr_arms} arms chose the highest learning rate, the edge of the grid, so no arm is shown to be at its best rate.

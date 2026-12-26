@@ -305,6 +305,9 @@ are started only if the measured time per run keeps the block within that amount
 
 ## Addendum, 26 Dec 2026, 02:30 UTC: block P, the sentence's numbers as a vector, after a third review
 
+(The heading says 02:30; the commit that added this note, 3a594e5, is from 02:20 UTC, before any job of this block
+was submitted.  Nothing else in the note was changed.)
+
 **What was known.**  Every result above, and three further independent referee reports on the paper with block O.
 All three name the same gap in the comparison of text with a vector: the sentence holds each class's probability
 rounded to two decimals, the vector holds the logits, and the vector arm trains a projection that the text arm

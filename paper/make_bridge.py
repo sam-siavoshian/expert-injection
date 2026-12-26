@@ -79,7 +79,8 @@ def pairs_wanted() -> list[tuple[str, str]]:
     p += [(arm, f"{arm}[linear]") for arm in ("nsfw_hidden", "in1k_hidden", "in1k_outputs")]      # what one linear map costs
     for n in READ:                                                # block N: narrow experts with a trained reader
         p += [(f"{n}_outputs[lora]", f"{n}_text[lora]"), (f"{n}_text[lora]", "none[lora]"), (f"{n}_text[lora]", f"{n}_text"),
-              (f"{n}_outputs[lora]", f"{n}_outputs")]
+              (f"{n}_outputs[lora]", f"{n}_outputs"),
+              (f"{n}_shown[lora]", f"{n}_text[lora]"), (f"{n}_outputs[lora]", f"{n}_shown[lora]")]      # block P
     for layer in (6, 9):
         p.append((f"in21k_hidden_l{layer}", f"nsfw_hidden_l{layer}"))
     return list(dict.fromkeys(p))
@@ -93,7 +94,7 @@ def nll_pairs_wanted() -> list[tuple[str, str]]:
     for n in ("nsfw",) + READ:
         p.append((f"{n}_text", "none"))
     for n in READ:
-        p += [("none[lora]", f"{n}_text[lora]"), (f"{n}_text[lora]", f"{n}_outputs[lora]")]
+        p += [("none[lora]", f"{n}_text[lora]"), (f"{n}_text[lora]", f"{n}_outputs[lora]"), (f"{n}_text[lora]", f"{n}_shown[lora]")]
     return list(dict.fromkeys(p))
 
 
@@ -127,7 +128,8 @@ def own_pairs(name: str) -> list[tuple[str, str]]:
             (f"{e}_outputs", "none"), (f"{e}_hidden", f"{e}_outputs"), (f"{e}_hidden", parent), (parent, f"{e}_hidden"),
             (f"{e}_outputs", "clip_hidden"), ("clip_hidden", f"{e}_outputs"), (f"{e}_shuffled", "none"),
             (f"{e}_outputs", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_text[lora]"), (f"{e}_text[lora]", "none[lora]"),
-            (f"{e}_outputs[lora]", "none[lora]"), (f"{e}_text[lora]", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_outputs")]
+            (f"{e}_outputs[lora]", "none[lora]"), (f"{e}_text[lora]", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_outputs"),
+            (f"{e}_shown", f"{e}_text"), (f"{e}_outputs", f"{e}_shown")]                                # block P
 
 
 def compute_own(root: str) -> dict:
@@ -468,6 +470,15 @@ def numbers(D: Data) -> str:
         put("fact", "own_rho", f"{spearmanr([p for *_, p, _ in op], [g for *_, g in op]).statistic:.2f}".replace("-", "$-$"))
         put("fact", "own_under", str(sum(g < p for _, _, p, g in op)))
         put("fact", "own_bias", signed(float(_np.mean([g - p for _, _, p, g in op]))))
+    with open(os.path.join(os.path.dirname(HERE), "study", "REGISTERED_shown_predictions.json")) as f:
+        shown = json.load(f)                                # block P: read-outs committed before its bridges
+    for name, arms_ in shown["own"].items():
+        for label, v in arms_.items():
+            put("fact", f"readout_mlp_{name}_{label}", f1(v["mlp_test_accuracy"]))
+            put("fact", f"readout_ridge_{name}_{label}", f1(v["ridge_test_accuracy"]))
+    for label, v in shown["caption"].items():
+        put("fact", f"probe_predicted_{label}", f1(v["predicted_cider"]))
+        put("fact", f"probe_map_{label}", f1(v["probe_map"]))
     own_runs = sum(len(r["seeds"]) for o in D.d.get("own", {}).values() for k, r in o["rows"].items() if "@" not in k)
     if own_runs:
         put("fact", "own_runs", str(own_runs))
@@ -540,7 +551,7 @@ def numbers(D: Data) -> str:
             put("fact", "probe_draws_max", f1(float(derr.max())))
         full = {k: D.sc(k) for k, v in D.d.get("probe", {}).get("arms", {}).items() if v["width"] == 768 and D.sc(k) is not None}
         if full:                                            # the same number of values, very different scores
-            put("fact", "same_width_count", str(len(full)))
+            put("fact", "same_width_count", str(sum(not k.startswith("untrained") for k in full)))     # trained networks
             put("fact", "same_width_min", f1(min(full.values())))
             put("fact", "same_width_max", f1(max(full.values())))
         vq = [(100 * v["test_map"], D.sc(k, "vqa")) for k, v in D.d.get("probe", {}).get("arms", {}).items() if D.sc(k, "vqa") is not None]
@@ -673,6 +684,11 @@ def numbers(D: Data) -> str:
     sds = [r["sd"] for k, r in rows.items() if r["sd"] is not None and len(r["seeds"]) >= 3 and "[" not in k and "@" not in k]
     if sds:
         put("fact", "seed_sd_max", f"{max(sds):.1f}")
+    small = [r["sd"] for k, r in rows.items() if r["sd"] is not None and len(r["seeds"]) >= 3 and k.endswith("[0.6b]")]
+    if small:                                             # the smaller language model varies a little more
+        put("fact", "seed_sd_small_max", f"{max(small):.1f}")
+        put("fact", "seed_arms", str(len(sds)))
+        put("fact", "seed_arms_small", str(len(small)))
     if D.d.get("dollars") is not None:
         put("fact", "dollars", f"{D.d['dollars']:.0f}")
     lines.append(r"\makeatother")
@@ -785,7 +801,8 @@ def table_own(D: Data, full: bool = False) -> str:
     pick = lambda n, what: next((a for a in own[n]["arms"]["vector"] if what in a), None)
     e = lambda n: own[n]["expert"]
     wide = [("no input", lambda n: "none", False), ("another image's logits", lambda n: f"{e(n)}_shuffled", False),
-            ("logits as a sentence", lambda n: f"{e(n)}_text", False), None,
+            ("logits as a sentence", lambda n: f"{e(n)}_text", False),
+            ("the sentence's numbers as a vector$^\\S$", lambda n: f"{e(n)}_shown", False), None,
             ("$k$ random directions", lambda n: pick(n, "_rand"), True),
             ("the expert's $k$ logits", lambda n: f"{e(n)}_outputs", True),
             ("the expert's hidden state", lambda n: f"{e(n)}_hidden", True),
@@ -794,7 +811,7 @@ def table_own(D: Data, full: bool = False) -> str:
             ("LoRA: no input", lambda n: "none[lora]", False),
             ("LoRA: logits as a sentence", lambda n: f"{e(n)}_text[lora]", False),
             ("LoRA: the expert's $k$ logits", lambda n: f"{e(n)}_outputs[lora]", False)]
-    short = ["no input", "another image's logits", "logits as a sentence", None, "$k$ random directions", "expert's $k$ logits",
+    short = ["no input", "another image's logits", "logits as a sentence", "its numbers as a vector", None, "$k$ random directions", "expert's $k$ logits",
              "expert's hidden state", "parent's hidden state", "CLIP's hidden state", None, "LoRA: no input",
              "LoRA: sentence", "LoRA: $k$ logits"]
     lines = wide if full else [None if w is None else (t,) + w[1:] for w, t in zip(wide, short)
@@ -1056,6 +1073,24 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
         add("22f$^\\ddagger$", statement, (bool(err < 5 and rho > 0.8), f"error {err:.1f}; correlation {rho:.2f}"))
     else:
         add("22f$^\\ddagger$", statement, (None, "pending"))
+    with open(os.path.join(os.path.dirname(HERE), "study", "REGISTERED_shown_predictions.json")) as f:
+        shown = json.load(f)
+    add("23a$^\\S$", "trained reader, captioning: the sentence's numbers as a vector $\\geq$ 3 below the logits, three experts",
+        each([((f"{n}_outputs[lora]", f"{n}_shown[lora]"), n) for n in READ], lambda a, b: a - b >= 3, gap))
+    add("23b$^\\S$", "trained reader, captioning: the sentence's numbers as a vector within 4 of the sentence, three experts",
+        each([((f"{n}_shown[lora]", f"{n}_text[lora]"), n) for n in READ], lambda a, b: abs(a - b) <= 4, gap))
+    got = [(shown["caption"][f"{n}_shown"]["predicted_cider"], sc(f"{n}_shown[lora]")) for n in READ]
+    statement = "probe: mean error below 6 on the three vectors of rounded probabilities"
+    if all(g is not None for _, g in got):
+        err = [abs(p - g) for p, g in got]
+        add("23c$^\\S$", statement, (bool(sum(err) / len(err) < 6), f"error {sum(err) / len(err):.1f}; largest {max(err):.1f}"))
+    else:
+        add("23c$^\\S$", statement, (None, "pending"))
+    add("23d$^\\S$", "own tasks, frozen reader: the sentence's numbers as a vector within 3 of the sentence, three domains",
+        judge([own(n, f"{n}_shown", f"{n}_text", lambda a, b: abs(a - b) <= 3) for n in OWN]))
+    add("23e$^\\S$", "own tasks: that vector $\\geq$ 10 below the logits (leaves, generated), within 3 of them (faces)",
+        judge([own("leaf", "leaf_outputs", "leaf_shown", lambda a, b: a - b >= 10), own("emotion", "emotion_outputs", "emotion_shown", lambda a, b: abs(a - b) <= 3),
+               own("aigen", "aigen_outputs", "aigen_shown", lambda a, b: a - b >= 10)]))
     return out
 
 
