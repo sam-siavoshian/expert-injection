@@ -1,8 +1,8 @@
 \section{Predictions and failures}\label{sec:predictions}
 
 Tables~\ref{tab:predictions_a} and~\ref{tab:predictions} in the appendix give all \fact{pred_parts} clauses, each committed with a threshold before the results it concerns were read (Section~\ref{sec:setup}): \fact{pred_held} held and \fact{pred_failed} failed, in \fact{pred_failed_count} of the \fact{pred_count} predictions.
-Several were close to certain (5, 9b) and two held narrowly (3, 6), so the count says little; the failures say more, and three are findings.
-\emph{Text did not match the vector} (9d, 22e, 23b): for narrow experts on captioning it was \cdiff{emotion_outputs}{emotion_text} to \cdiff{leaf_outputs}{leaf_text} points behind with a frozen reader where we predicted 5 at most; with a trained reader and the same rounded numbers on both sides it is still \cdiff{leaf_shown[lora]}{leaf_text[lora]} to \cdiff{emotion_shown[lora]}{emotion_text[lora]} behind, and on the experts' own tasks it is level once the rounding is matched.
+Several were close to certain (5, 9b) and two held narrowly (3, 6), so the count says little; the failures say more.
+\emph{Text did not match the vector} (9d, 22e, 23b): for the three narrow experts with six to eight classes on captioning it was \cdiff{emotion_outputs}{emotion_text} to \cdiff{leaf_outputs}{leaf_text} points behind with a frozen reader where we predicted 5 at most; with a trained reader and the same rounded numbers on both sides it is still \cdiff{leaf_shown[lora]}{leaf_text[lora]} to \cdiff{emotion_shown[lora]}{emotion_text[lora]} behind, and on the experts' own tasks the sentence is level with or slightly ahead of its numbers as a vector.
 \emph{A linear projection is not enough} (11e): it lost \cdiff{nsfw_hidden}{nsfw_hidden[linear]} and \cdiff{in1k_hidden}{in1k_hidden[linear]} points against the MLP.
 \emph{Token grids did not beat the pooled vector} (7, 11b), a limit of this conditioner.
-Nine clauses missed by margins (8d, 14b, 16, 20a, 22b, 22c, 22d, 23a, 23c); Appendix~\ref{app:predictions} goes through each, and through what held and could have failed.
+Nine further clauses failed (8d, 14b, 16, 20a, 22b, 22c, 22d, 23a, 23c); Appendix~\ref{app:predictions} goes through each, and through what held and could have failed.

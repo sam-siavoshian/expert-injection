@@ -94,7 +94,8 @@ def nll_pairs_wanted() -> list[tuple[str, str]]:
     for n in ("nsfw",) + READ:
         p.append((f"{n}_text", "none"))
     for n in READ:
-        p += [("none[lora]", f"{n}_text[lora]"), (f"{n}_text[lora]", f"{n}_outputs[lora]"), (f"{n}_text[lora]", f"{n}_shown[lora]")]
+        p += [("none[lora]", f"{n}_text[lora]"), (f"{n}_text[lora]", f"{n}_outputs[lora]"), (f"{n}_text[lora]", f"{n}_shown[lora]"),
+              (f"{n}_shown[lora]", f"{n}_outputs[lora]")]
     return list(dict.fromkeys(p))
 
 

@@ -8,7 +8,7 @@ The splits are random, so near-duplicate images may sit on both sides.
 \emph{A small bridge, a simple task, one text format.}
 The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
 A projection fed another image's vector fits the captions \ndiff{none}{nsfw_shuffled} nats better than the eight tokens alone, so the arms that train only those tokens (\arm{none}, \arm{text} with a frozen reader) are also the less well optimised.
-The text arms use one sentence format with probabilities rounded to two decimals; the \arm{shown} arms match the numbers on both sides, and what then remains between sentence and vector on captioning is not separated into form, class names and the projection's trained parameters.
+The text arms use one sentence format with probabilities rounded to two decimals; the \arm{shown} arms match the numbers on both sides, no arm separates the softmax from the rounding, and what remains between sentence and vector on captioning is not separated into form, class names and the projection's trained parameters.
 \emph{Expected results.}
 That a head of rank 768 loses nothing, that two logits carry little about a scene and that pretrained features survive a light fine-tune are no surprise.
 

@@ -51,7 +51,7 @@ Filled marks and the table: the registered random draw, where the logits score w
 
 The wide expert has the same architecture and the same pretraining as the narrow one, and a head with 1,000 outputs.
 Given all 1,000 logits the bridge reaches \cid{in1k_outputs}; given the hidden state, \cid{in1k_hidden}.
-The difference is \cdiff{in1k_hidden}{in1k_outputs} points [\cci{in1k_hidden}{in1k_outputs}], inside the 5 points we predicted on the grounds that a full-rank head discards nothing.
+The difference is \cdiff{in1k_hidden}{in1k_outputs} points [\cci{in1k_hidden}{in1k_outputs}], inside the 5 points we predicted on the grounds that a full-rank head discards nothing (3.8 and 5.1 at the other two seeds).
 So the \cdiff{nsfw_hidden}{nsfw_outputs}-point gap of the narrow expert is not a property of hidden states against outputs.
 
 Figure~\ref{fig:width} varies the width inside this one expert.
@@ -97,7 +97,7 @@ We had predicted text within 5 points of the vector; the sentences do differ (at
 \paragraph{What fine-tuning cost.}
 The last columns of Table~\ref{tab:experts} set each expert beside the public checkpoint it was fine-tuned from, read at the same place (four of the parents were added after the first results).
 No narrow expert beats its parent: they keep \fact{kept_min} to \fact{kept_max}\% of its score (\fact{kept_above_min} to \fact{kept_above_max}\% with the score of no input taken off both).
-Nothing a narrow fine-tune adds helps to describe a scene, and some of what the parent knew is gone; how much is not ordered by how far the weights moved (rank correlation \fact{moved_kept_rho} over eight experts).
+On balance a narrow fine-tune adds nothing for describing a scene and loses some of what the parent knew; how much is not ordered by how far the weights moved (rank correlation \fact{moved_kept_rho} over eight experts).
 
 \begin{figure}[t]
 \begin{minipage}[t]{0.46\textwidth}
@@ -126,30 +126,31 @@ A vector arm trains a projection that sees the image's values; a text arm trains
 With LoRA on the language model (\fact{params_lora} parameters, to which a vector arm adds its projection) the wide expert's text arm reaches \cid{in1k_text[lora]}, while its logits as a vector stay where they were (\cid{in1k_outputs[lora]}), \cdiff{in1k_outputs[lora]}{in1k_text[lora]} points ahead.
 For the narrow experts (prediction 21) the sentences that gave a frozen reader nothing give a trained one \cid{cells_text[lora]}, \cid{emotion_text[lora]} and \cid{leaf_text[lora]}, against \cid{none[lora]} for no input with the same adapters; their logits as a vector give \cid{cells_outputs[lora]}, \cid{emotion_outputs[lora]} and \cid{leaf_outputs[lora]}.
 The frozen reader's failure was the reader's limit, not the text's: a trained reader recovers \fact{read_share_min} to \fact{read_share_max}\% of what the vector passes above no input.
-Text still costs \cdiff{cells_outputs[lora]}{cells_text[lora]}, \cdiff{emotion_outputs[lora]}{emotion_text[lora]} and \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points [\cci{cells_outputs[lora]}{cells_text[lora]}; \cci{emotion_outputs[lora]}{emotion_text[lora]}; \cci{leaf_outputs[lora]}{leaf_text[lora]}], and the likelihoods agree (Appendix~\ref{app:nll}).
-The sentence rounds each probability to two decimals where the vector holds the logits.
-After a third review we passed the sentence's own numbers, the rounded probabilities, as a vector through the projection (\arm{shown}; prediction 23; \cid{cells_shown[lora]}, \cid{emotion_shown[lora]} and \cid{leaf_shown[lora]} with LoRA).
-The rounding costs \cdiff{cells_outputs[lora]}{cells_shown[lora]}, \cdiff{emotion_outputs[lora]}{emotion_shown[lora]} and \cdiff{leaf_outputs[lora]}{leaf_shown[lora]} points [\cci{cells_outputs[lora]}{cells_shown[lora]}; \cci{emotion_outputs[lora]}{emotion_shown[lora]}; \cci{leaf_outputs[lora]}{leaf_shown[lora]}], and \cdiff{cells_shown[lora]}{cells_text[lora]}, \cdiff{emotion_shown[lora]}{emotion_text[lora]} and \cdiff{leaf_shown[lora]}{leaf_text[lora]} remain between the same numbers as a vector and as a sentence [\cci{cells_shown[lora]}{cells_text[lora]}; \cci{emotion_shown[lora]}{emotion_text[lora]}; \cci{leaf_shown[lora]}{leaf_text[lora]}].
-We had predicted at least 3 for the first and at most 4 for the second, and one expert missed each; every run here is one seed.
+Text still costs \cdiff{cells_outputs[lora]}{cells_text[lora]}, \cdiff{emotion_outputs[lora]}{emotion_text[lora]} and \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points [\cci{cells_outputs[lora]}{cells_text[lora]}; \cci{emotion_outputs[lora]}{emotion_text[lora]}; \cci{leaf_outputs[lora]}{leaf_text[lora]}].
+The sentence holds probabilities rounded to two decimals where the vector holds the logits.
+After a third review we passed the sentence's own numbers as a vector through the projection (\arm{shown}; prediction 23; \cid{cells_shown[lora]}, \cid{emotion_shown[lora]} and \cid{leaf_shown[lora]} with LoRA).
+The softmax and the rounding together cost \cdiff{cells_outputs[lora]}{cells_shown[lora]}, \cdiff{emotion_outputs[lora]}{emotion_shown[lora]} and \cdiff{leaf_outputs[lora]}{leaf_shown[lora]} points [\cci{cells_outputs[lora]}{cells_shown[lora]}; \cci{emotion_outputs[lora]}{emotion_shown[lora]}; \cci{leaf_outputs[lora]}{leaf_shown[lora]}], and \cdiff{cells_shown[lora]}{cells_text[lora]}, \cdiff{emotion_shown[lora]}{emotion_text[lora]} and \cdiff{leaf_shown[lora]}{leaf_text[lora]} remain between the same numbers as a vector and as a sentence [\cci{cells_shown[lora]}{cells_text[lora]}; \cci{emotion_shown[lora]}{emotion_text[lora]}; \cci{leaf_shown[lora]}{leaf_text[lora]}].
+We had predicted at least 3 for the first and at most 4 for the second, and one expert missed each.
+Every run here is one seed, and in likelihood the split is different: the first step is \ndiff{emotion_shown[lora]}{emotion_outputs[lora]} to \ndiff{leaf_shown[lora]}{leaf_outputs[lora]} nats and the second \ndiff{leaf_text[lora]}{leaf_shown[lora]} to \ndiff{emotion_text[lora]}{emotion_shown[lora]} (Appendix~\ref{app:nll}).
 The remainder is the form or the projection's parameters, which the text arm does not train; these runs do not separate the two.
 
 \subsection{A linear probe predicts the bridge}\label{sec:probe}
 
 
-Width orders the interfaces poorly, so after the first results we tried the simplest measurement that might do better: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images (no language model; about a second per arm).
+Width orders the interfaces only roughly, so after the first results we tried the simplest measurement that might do better: a ridge regression from the interface's values to the presence of each of the 80 COCO object categories, scored by mean average precision on the test images (no language model; about a second per arm).
 
 On the \fact{probe_calibration_arms} vector arms scored at that point, a quadratic in the probe score fitted the bridge's CIDEr-D with a leave-one-out error of \fact{probe_loo} points.
 We then froze the curve and committed its predictions for the \fact{probe_first_arms} vector arms whose results we had not read (the jobs of \fact{probe_waiting_arms} of them had not started), with a prediction about the predictions: mean error below 6 points and rank correlation above 0.9.
 It held (\fact{probe_first_mae} and \fact{probe_first_rho}).
-\fact{probe_later_arms} further arms were predicted from the same frozen curve before their runs started.
-Figure~\ref{fig:probe} shows all \fact{probe_new_arms} (hidden states, logits, principal components and random directions from \fact{probe_networks} networks): mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
+\fact{probe_later_arms} further arms were predicted from the same frozen curve before their runs started (and later \fact{probe_draws_arms} arms of other random draws and the three \arm{shown} arms, with mean errors \fact{probe_draws_mae} and \fact{shown_probe_mae}).
+Figure~\ref{fig:probe} shows all \fact{probe_new_arms} (hidden states, logits, principal components and random directions from \fact{probe_networks} networks, one of them untrained): mean absolute error \fact{probe_new_mae} points, largest error \fact{probe_new_max} (\texttt{\fact{probe_new_worst}}), rank correlation \fact{probe_new_rho}.
 A line in the logarithm of the width, fitted on the same \fact{probe_calibration_arms} arms, has a mean error of \fact{width_only_mae} and a rank correlation of \fact{width_only_rho} on these \fact{probe_new_arms}.
 
 Cautions (the probe is also close to its target, Section~\ref{sec:limits}; by category, Appendix~\ref{app:category}).
 \fact{probe_floor_count} of the \fact{probe_new_arms} arms score about what no input scores and are easy; on the other \fact{probe_above_count} the mean error is \fact{probe_above_mae}.
 The curve was fitted on arms that score 96 at most and is flat there, so the \fact{probe_top_count} interfaces that score 100 or more are all underestimated, by \fact{probe_top_min} to \fact{probe_top_max} points.
 It misses a contrast of this paper: at $k = 10$ it scores random directions above logits where the bridge has the logits \fact{draw_gap_k10} points ahead, and it underestimates all \fact{probe_pca_count} principal-component arms above the floor (by \fact{probe_pca_bias} points on average).
-It underestimated the three \arm{shown} vectors of Section~\ref{sec:text} by \fact{shown_probe_mae} points on average (predicted: below 6), it covers no token grid, and it needed \fact{probe_calibration_arms} trained bridges to calibrate.
+It covers no token grid, and it needed \fact{probe_calibration_arms} trained bridges to calibrate.
 
 \subsection{A task of the expert's own}\label{sec:own}
 
@@ -162,13 +163,13 @@ The $k$ logits that were worth \cid{leaf_outputs}, \cid{emotion_outputs} and \ci
 Eight logits name a disease the head has no class for.
 \emph{The parent is the better source only where general features already solve the task.}
 On leaves and generated images the parent's hidden state and CLIP's answer \own{aigen}{siglip2_hidden} to \own{leaf}{dinov2cat_hidden}\%, \owndiff{leaf}{dinov2cat_hidden}{leaf_outputs} and \owndiff{aigen}{siglip2_hidden}{aigen_outputs} points above the logits [\ownci{leaf}{dinov2cat_hidden}{leaf_outputs}; \ownci{aigen}{siglip2_hidden}{aigen_outputs}].
-On faces the order of Section~\ref{sec:experts} reverses: seven logits are \owndiff{emotion}{emotion_outputs}{in21k_hidden} points above the parent's 768 values [\ownci{emotion}{emotion_outputs}{in21k_hidden}] and \owndiff{emotion}{emotion_outputs}{clip_hidden} above CLIP's.
+On faces the order of Section~\ref{sec:experts} reverses: seven logits are \owndiff{emotion}{emotion_outputs}{in21k_hidden} points above the parent's 768 values [\ownci{emotion}{emotion_outputs}{in21k_hidden}] and \owndiff{emotion}{emotion_outputs}{clip_hidden} above CLIP's (seven random directions of the expert's hidden state also beat both).
 On this one set, then, the fine-tune added what neither general encoder supplies, and it is in the logits.
 That is an existence result and not a rule: the set may overlap with the expert's training data, and on a second set of faces, unused because its copy has no licence, a linear read-out put the logits below the parent and CLIP (Appendix~\ref{app:own}).
 
-\emph{A frozen reader reads the sentence here, and what the sentence loses is its rounding.}
+\emph{A frozen reader reads the sentence here, and what the sentence loses is in its numbers.}
 The text arms that gave a frozen reader nothing on COCO answer \own{leaf}{leaf_text}, \own{emotion}{emotion_text} and \own{aigen}{aigen_text}\%: near the logits on faces, and \owndiff{leaf}{leaf_outputs}{leaf_text} and \owndiff{aigen}{aigen_outputs}{aigen_text} points below them on the other two.
-The sentence's rounded probabilities passed as a vector (\arm{shown}; prediction 23) answer \own{leaf}{leaf_shown}, \own{emotion}{emotion_shown} and \own{aigen}{aigen_shown}\%, within \owndiff{leaf}{leaf_text}{leaf_shown} points of the sentence in each domain: the loss is in the rounding, not in the form.
+The sentence's rounded probabilities passed as a vector (\arm{shown}; prediction 23) answer \own{leaf}{leaf_shown}, \own{emotion}{emotion_shown} and \own{aigen}{aigen_shown}\%, no better than the sentence in any domain (\owndiff{leaf}{leaf_text}{leaf_shown} and \owndiff{aigen}{aigen_text}{aigen_shown} points worse on leaves and generated images): the loss against the logits is in the softmax and the rounding, not in the form.
 \emph{A linear read-out again predicts the bridge.}
 Ridge regression from each interface to the label, committed before these bridges were trained, is within \fact{own_mae} points of the bridge on average over the \fact{own_arms} vector arms (rank correlation \fact{own_rho}).
 Its two large errors are the leaf expert's logits and random directions, read linearly at \ownread{leaf}{leaf_outputs} and \ownread{leaf}{leaf_hidden_rand8}\%: the label is in those eight values, but not linearly, and the conditioner's MLP reads it.

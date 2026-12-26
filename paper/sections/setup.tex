@@ -29,7 +29,7 @@ For each expert we also run the public checkpoint it was fine-tuned from, with t
 COCO captions on the Karpathy split: 113,287 training images, 5,000 test images.
 Each run makes two passes over the training images with one reference caption drawn per image per pass (batch 64, AdamW at $10^{-3}$); all arms see the same examples in the same order.
 Captions are decoded greedily and scored with CIDEr-D ($\times 100$) against the five references; the registered second measure, the negative log-likelihood of the references in nats per caption, is in Appendix~\ref{app:nll}.
-Differences are paired bootstraps over the 5,000 test images with 95\% intervals in brackets.
+Differences are computed from unrounded scores, with 95\% intervals from paired bootstraps over the 5,000 test images in brackets.
 Each run is also evaluated with another image's features at test time, and its captions are checked against the COCO instance labels.
 Numbers are from seed 0 unless a table says otherwise.
 
