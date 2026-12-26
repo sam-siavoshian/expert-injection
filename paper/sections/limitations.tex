@@ -2,7 +2,7 @@
 
 \emph{One family of language model, one kind of input, small tasks for the expert.}
 All runs use Qwen3, and every expert is an image classifier; audio, molecules or game states are untested.
-The three own-domain tasks are small public sets answered by one of two to four labels, added after review; general encoders are near the ceiling on two, and the one where the expert wins may hold images it was trained on.
+The three own-domain tasks are small public sets answered by one of two to four labels, added after review; general encoders are near the ceiling on two, the one where the expert wins may hold images it was trained on, and on a second set of faces, unused because its copy has no licence, a linear read-out put the expert's logits below CLIP (Appendix~\ref{app:own}).
 
 \emph{A small bridge, a simple task, one text format.}
 The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.

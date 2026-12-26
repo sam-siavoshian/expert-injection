@@ -176,11 +176,11 @@ So the statement that the parent is the better source holds for tasks outside th
 
 \emph{A frozen reader reads the sentence here, and the sentence holds less.}
 The text arms that gave a frozen reader nothing on COCO answer \own{leaf}{leaf_text}, \own{emotion}{emotion_text} and \own{aigen}{aigen_text}\% (with LoRA \own{leaf}{leaf_text[lora]}, \own{emotion}{emotion_text[lora]} and \own{aigen}{aigen_text[lora]}): near the vector on faces, whose labels are class names of the expert, and \owndiff{leaf}{leaf_outputs}{leaf_text} and \owndiff{aigen}{aigen_outputs}{aigen_text} points below it on the other two.
-For generated images the cost is the rounding: the detector is saturated on these images, the test set gets \fact{own_sentences_aigen} distinct sentences, and a table from sentence to most frequent label answers \fact{own_table_aigen}\%, which is what both text arms reach.
+For generated images the cost is the rounding: the detector is saturated on most of these images, the test set gets \fact{own_sentences_aigen} distinct sentences, and a table from sentence to most frequent label answers \fact{own_table_aigen}\%, which is what both text arms reach.
 
 \emph{A linear read-out again predicts the bridge.}
 Ridge regression from each interface to the label, committed before these bridges were trained, is within \fact{own_mae} points of the bridge on average over the \fact{own_arms} vector arms (rank correlation \fact{own_rho}; predicted: below 5, above 0.8).
-Its two large errors are the leaf expert's logits and random directions, read linearly at \ownread{leaf}{leaf_outputs} and \ownread{leaf}{leaf_hidden_rand8}\%: the conditioner's MLP reads a class the head lacks out of the other classes' logits, which a linear map cannot.
+Its two large errors are the leaf expert's logits and random directions, read linearly at \ownread{leaf}{leaf_outputs} and \ownread{leaf}{leaf_hidden_rand8}\%: the label is in those eight values, but not linearly, and the conditioner's MLP reads it.
 
 \subsection{Do the orderings survive other settings?}\label{sec:robust}
 
