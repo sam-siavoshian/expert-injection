@@ -301,3 +301,50 @@ seed 0 (9 runs).  Features were extracted on a laptop GPU with `python -m study.
 **Cost.**  At most $20 on ml.g6e.xlarge ($2.61 per hour) and ml.g6e.2xlarge ($2.80), which keeps the total below
 the stop rule of $400.  The seed-0 runs with the frozen model start first; the other seeds and the adapter runs
 are started only if the measured time per run keeps the block within that amount.
+
+
+## Addendum, 26 Dec 2026, 02:30 UTC: block P, the sentence's numbers as a vector, after a third review
+
+**What was known.**  Every result above, and three further independent referee reports on the paper with block O.
+All three name the same gap in the comparison of text with a vector: the sentence holds each class's probability
+rounded to two decimals, the vector holds the logits, and the vector arm trains a projection that the text arm
+does not, so the 7 to 8 points that text costs with a trained reader (block N) and the 15 to 16 points it costs on
+two of the own-domain tasks (block O) are not shown to be a cost of the form.
+
+This block adds one arm per expert, `E_shown` (`study/arms.py`): the numbers the sentence of `E_text` shows, every
+class's probability rounded to two decimals and formatted by the same code, as a vector through the same
+projection as `E_outputs`.  It holds what the sentence holds and has the form, and the trained parameters, of the
+vector arm.
+
+Also known, computed before this note and committed with it in `study/REGISTERED_shown_predictions.json`: the
+object probe of the new arms on COCO with the CIDEr-D the frozen curve gives for them (14.4, 11.9 and 12.8 for
+cells, emotion and leaf), and on the three own-domain sets a ridge read-out and a small MLP read-out of the label
+from the rounded values (MLP: 80.4, 91.6 and 81.4% for leaves, faces and generated images, where the frozen text
+arms of block O scored 79.8, 91.7 and 81.8).  The thresholds below were set with these read-outs in view; they are
+blind to the bridges only.
+
+**P. Runs (6).**  Captioning with adapters on the language model, the settings of block N (`--lora 16 --accum 4`,
+Qwen3-4B, seed 0, two passes): `cells_shown`, `emotion_shown`, `leaf_shown`.  The own-domain tasks with the frozen
+model, the settings of block O (`--task domain --steps 500`, seed 0): `leaf_shown`, `emotion_shown`, `aigen_shown`.
+
+23. **Prediction (block P).**  Seed 0; captioning in CIDEr-D points, own-domain tasks in points of accuracy.
+    (a) Captioning, with adapters: `E_shown` is at least 3 points below `E_outputs` for each of the three experts.
+    Rounding costs a vector too.
+    (b) Captioning, with adapters: `E_shown` is within 4 points of `E_text` for each of the three.  With the same
+    numbers and a trained reader, the form makes little difference.  We hold this at about one half.
+    (c) The frozen probe curve's predictions for the three captioning arms have a mean absolute error below 6
+    (the curve was calibrated on runs with a frozen model; with adapters `E_outputs` moved by at most 1.0).
+    (d) Own-domain tasks: `E_shown` is within 3 points of `E_text` (frozen) in each of the three domains.
+    (e) Own-domain tasks: `E_shown` is at least 10 points below `E_outputs` for leaves and for generated images,
+    and within 3 points of it for faces.
+    If (a) and (b) hold, the paper says that what text cost with a trained reader was the rounding of the
+    sentence and not its form.  If `E_shown` is more than 4 points above `E_text`, the paper says a vector passes
+    the same numbers better than a sentence, with the projection's parameters not separated from the form.  If
+    it is more than 4 points below, the paper says the sentence is the better carrier of these numbers.
+
+**Cost.**  At most $10: three captioning runs of about 45 minutes on ml.g6e.xlarge ($2.61 per hour) and three
+own-domain runs of about 12 minutes on ml.g6e.2xlarge ($2.80 per hour).  The total stays below the stop rule of
+$400; the own-domain runs start only if the captioning runs leave room for them under that rule, and no run is
+repeated if repeating it would pass it.
+
+Results from this block are marked in the paper as added after a third review.

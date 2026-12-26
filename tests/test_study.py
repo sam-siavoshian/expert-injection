@@ -76,6 +76,23 @@ def test_other_draws_are_other_choices_of_the_same_kind():
         assert ARMS[base].draw == 0
 
 
+def test_shown_values_are_the_numbers_in_the_sentence():
+    import re
+    rng = np.random.RandomState(3)
+    z = (rng.randn(40, 7) * 4).astype(np.float32)
+    labels = {i: f"c{i}" for i in range(7)}
+    arm = ARMS["emotion_shown"]
+    assert arm.vector == ("emotion", "z") and arm.reduce == ("shown", ARMS["emotion_text"].text_digits)
+    values = reducer(*arm.reduce, z)(z)
+    assert values.shape == z.shape and values.dtype == np.float32
+    for row, logits in zip(values, z):
+        said = [float(v) for v in re.findall(r"c\d (\d\.\d\d)", facts_text(logits, labels, ARMS["emotion_text"].text_top_k))]
+        assert len(said) == 7
+        assert np.array_equal(row, np.array(said, dtype=np.float32))
+    with pytest.raises(ValueError):
+        reducer("shown", 9, z)
+
+
 def test_reducers_cut_vectors_to_k_numbers_with_one_fixed_map():
     rs = np.random.RandomState(0)
     train = rs.randn(500, 12) * np.array([1.0] * 10 + [4.0, 12.0])              # the last coordinate varies most

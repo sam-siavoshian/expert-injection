@@ -11,6 +11,7 @@ reduce   the vector is cut down to k numbers before the projection, to vary the 
          ('cols', k)  k of the logits, a fixed random choice of classes (what a k-way head would expose)
          ('pca', k)   the k leading principal components of the vector (the best k numbers in the variance sense)
          ('rand', k)  k random orthonormal directions of the centred vector
+         ('shown', d) the class probabilities rounded to d decimals: the numbers a text arm writes into the prompt
 """
 from __future__ import annotations
 
@@ -83,6 +84,11 @@ for _a in DRAWN:
 for _n in ("emotion", "leaf", "aigen"):
     ARMS[f"{_n}_shuffled"] = Arm(vector=(_n, "a"), shuffle=True)
 
+# Block P (after a third review): the numbers the text arm's sentence shows, every class's probability rounded to
+# two decimals, as a vector through the projection.  It holds what the sentence holds and has the form of `outputs`.
+for _n in ("cells", "emotion", "leaf", "aigen"):
+    ARMS[f"{_n}_shown"] = Arm(vector=(_n, "z"), reduce=("shown", ARMS[f"{_n}_text"].text_digits))
+
 # Reference points: a wide convolutional classifier, two general encoders, and earlier layers of the expert.
 ARMS["resnet50_hidden"] = Arm(vector=("resnet50", "a"))
 ARMS["resnet50_outputs"] = Arm(vector=("resnet50", "z"))
@@ -107,17 +113,31 @@ def short_label(name: str) -> str:
     return name.split(",")[0].strip().replace("_", " ")
 
 
+def probabilities(logits: np.ndarray) -> np.ndarray:
+    """Softmax of one image's logits, in double precision."""
+    z = np.asarray(logits, dtype=np.float64)
+    p = np.exp(z - z.max())
+    return p / p.sum()
+
+
 def facts_text(logits: np.ndarray, id2label: dict[int, str], top_k: int = 5, digits: int = 2) -> str:
     """The expert's outputs as a tool call would return them: labels with probabilities.
 
     With at most ``top_k`` classes every class is listed in its own order; otherwise the ``top_k`` most probable.
     """
-    z = np.asarray(logits, dtype=np.float64)
-    p = np.exp(z - z.max())
-    p /= p.sum()
+    p = probabilities(logits)
     order = range(len(p)) if len(p) <= top_k else np.argsort(-p, kind="stable")[:top_k]
     items = "; ".join(f"{short_label(id2label[int(i)])} {p[int(i)]:.{digits}f}" for i in order)
     return f"An image classifier reports: {items}."
+
+
+def shown_values(logits: np.ndarray, digits: int = 2) -> np.ndarray:
+    """(images, classes): each class's probability as ``facts_text`` prints it when it lists every class, read back
+    as a number.  Formatted the same way, so the vector and the sentence hold the same values."""
+    rows = np.asarray(logits)
+    if rows.ndim != 2:
+        raise ValueError("expected one row of logits per image")
+    return np.array([[float(f"{v:.{digits}f}") for v in probabilities(z)] for z in rows], dtype=np.float32)
 
 
 def derangement(n: int, seed: int) -> np.ndarray:
@@ -133,6 +153,10 @@ def derangement(n: int, seed: int) -> np.ndarray:
 def reducer(kind: str, k: int, train: np.ndarray, seed: int = 0):
     """A function that cuts vectors down to ``k`` numbers.  Fitted on the training vectors only and fixed by ``seed``
     (the same for every run), so training and test data go through the same map."""
+    if kind == "shown":                                   # nothing is fitted: k is the number of decimals
+        if not 0 <= k <= 6:
+            raise ValueError("between 0 and 6 decimals")
+        return lambda x: shown_values(x, k)
     train = np.asarray(train, dtype=np.float64)
     width = train.shape[1]
     if not 1 <= k <= width:

@@ -1,0 +1,61 @@
+{
+ "note": "Read-outs of the block P arms, computed before any bridge of the block was trained. caption: mean average precision of the ridge probe of study/probe.py for the 80 COCO object categories and the CIDEr-D the curve frozen in REGISTERED_probe_predictions.json gives for it. own: accuracy on the test images of a ridge read-out of the label (study.domain.probe) and of a small MLP (two hidden layers of 256 units, scikit-learn defaults, standardised inputs, mean of three seeds) from the values the arm passes.",
+ "caption": {
+  "cells_shown": {
+   "probe_map": 9.078729985814434,
+   "predicted_cider": 14.38294271192676
+  },
+  "emotion_shown": {
+   "probe_map": 7.942697648356342,
+   "predicted_cider": 11.905628451265486
+  },
+  "leaf_shown": {
+   "probe_map": 8.360450641940794,
+   "predicted_cider": 12.82118236337628
+  }
+ },
+ "own": {
+  "leaf": {
+   "leaf_shown": {
+    "ridge_test_accuracy": 71.50084317032041,
+    "mlp_test_accuracy": 80.3822372119168,
+    "mlp_sd": 0.6246798980014803,
+    "distinct_test_rows": 529
+   },
+   "leaf_outputs": {
+    "ridge_test_accuracy": 82.79932546374368,
+    "mlp_test_accuracy": 98.73524451939291,
+    "mlp_sd": 0.13768913675003497,
+    "distinct_test_rows": 1133
+   }
+  },
+  "emotion": {
+   "emotion_shown": {
+    "ridge_test_accuracy": 91.39253029928271,
+    "mlp_test_accuracy": 91.63987138263666,
+    "mlp_sd": 0.5250781870917843,
+    "distinct_test_rows": 2316
+   },
+   "emotion_outputs": {
+    "ridge_test_accuracy": 92.15928765767994,
+    "mlp_test_accuracy": 90.44438947975925,
+    "mlp_sd": 0.3557663288052004,
+    "distinct_test_rows": 4000
+   }
+  },
+  "aigen": {
+   "aigen_shown": {
+    "ridge_test_accuracy": 79.78571428571428,
+    "mlp_test_accuracy": 81.39285714285715,
+    "mlp_sd": 0.5050762722761044,
+    "distinct_test_rows": 60
+   },
+   "aigen_outputs": {
+    "ridge_test_accuracy": 96.92857142857143,
+    "mlp_test_accuracy": 97.03571428571429,
+    "mlp_sd": 0.10514001031342698,
+    "distinct_test_rows": 2799
+   }
+  }
+ }
+}
