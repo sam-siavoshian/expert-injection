@@ -4,6 +4,19 @@ This file is for a new session that has not seen the earlier conversation. It re
 where the project stands, what was decided, and the next step. Read it together with `README.md`,
 `notes/agents_search_for_six.md` and `notes/referee_round7.md`.
 
+## State on 26 Dec 2026 (read this first; the sections below are the plan as it was written before the study)
+
+- The trained-bridge study is done and `paper/main.pdf` is written around it: 212 runs, 24 registered predictions (52
+  clauses: 35 held, 17 failed).  Registrations and addenda: `study/REGISTERED_gate.md`, `study/REGISTERED_stage3.md`.
+- Independent referees, scores as given (conference scale; significance in brackets).  Round 1: 5, 5, 4 (4, 3.5, 3.5).
+  Round 2: 5, 5, 5 (3.5 each).  Round 3: 4, 4, 4 (3.5 each).  Round 4, on commit `76da143`: 4, 5, 5 (3, 3.5, 3.5).
+  **The owner's bar of 6 is not met.**  Block Q and the corrections after round 4 have not been refereed.
+- What the referees say limits it: no result that is both surprising and secure, a small conditioner, one possibly
+  contaminated face set behind the on-task claim, a probe close to its target, mostly single seeds, and a
+  registration kept in our own repository.  More runs of the same kind do not change the first of these.
+- Spent: about $397 (`notes/spend_ledger.md`).  The registered stop rule was $400, so no further run fits under it.
+  The three buckets `bridge-study-*` still hold about 220 GB, about $0.17 per day.
+
 ## What the owner wants
 
 An architecture that injects any frozen task-specific network (the "expert") into a frozen language model as if it

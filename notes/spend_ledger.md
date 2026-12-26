@@ -65,4 +65,4 @@ runs in three jobs, none failed) cost $1.84: 2,534 billed seconds on ml.g6e.xlar
 allowed.  The read-out before it took six CPU jobs on ml.m5.2xlarge ($0.46/h), three of which failed on an import: $0.22.
 `sm.sh cost` now gives $230.37, $90.27 and $68.08 for the three regions; with the EC2 pilot ($4.50) and storage and
 transfer (about $4) the total is about $397, below the stop rule of $400.  Nothing is running in any of the three regions.
-One paper build follows (`bridge-paper-24`, ml.m5.2xlarge, about $0.03).
+Two paper builds follow (`bridge-paper-24` and `bridge-paper-25`, ml.m5.2xlarge, about $0.03 each).
