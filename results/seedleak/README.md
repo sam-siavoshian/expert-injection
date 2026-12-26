@@ -37,6 +37,31 @@ does about as well, so the matrix adds no clear advantage to someone who can run
   route (arXiv 2611.09454).
 
 **Not found in about a dozen searches:** the exact seed named for adapters across many unrelated authors; the start removed to
-expose training words (weak, see above); whether tools that trace copied models wrongly link strangers who used the same
-default seed.  MoTHer (arXiv 2405.18432) compares weight differences and, in the parts read, does not mention shared
-starts; modelDNA (arXiv 2607.10617) calls a false accusation the worst failure of such a tool.  This last question is untested.
+expose training words (weak, see above).
+- Seeds rotate the input side of an update and leave the output side alone: "Weight-Space Geometry of Offline Reasoning
+  Training" (arXiv 2606.23740).
+
+## Do copy detectors accuse strangers who share a default seed?  (26 Dec 2026)
+
+Registration and stop rule: `study/REGISTERED_falsecopy.md` (commit 973c47b, before the run).  Data: `falsecopy.json`.
+After that commit and before any result, the fetcher was fixed (it hid rate-limit errors, so five listings came back
+empty) and the pair loop was replaced by matrix products with the same maths; the design did not change.
+
+594 public adapters, 382 authors; seed named for 455 (77%).  12,765 same-seed and 17,500 different-seed stranger pairs.
+Each threshold flags 0.1% of different-seed pairs.  Eight pairs with nearly equal B (possible real copies) are left out.
+
+| detector | same-seed strangers accused |
+| --- | --- |
+| the published numbers compared directly | 88.9% |
+| overlap of input subspaces | 77.6% |
+| cosine of the update B x A | 11.9% |
+| LoRA-Hash, 128 / 1024 bits (our reimplementation) | 0.18% / 0.42% |
+
+Predictions: 1 failed (88.9%, needed 90%); 2 failed (77.6%, needed 90%); 3 held; 4 held; 5 held (swapping the shared start
+for a random one clears 1,514 of 1,560 first-layer accusations).  The detectors work: made copies were caught 95 to 100%.
+
+**Decision by the rule fixed before the run: under 5%, so this is a short note and we stop.**  The published tool is safe
+because it compares the update and not the raw numbers.  Only simple comparisons are fooled, and the remedy is already
+known practice: compare B x A.  Limits: six modules and not the whole adapter; LoRA-Hash was made for image adapters and
+its code was not found; pairs are not independent of each other, since one adapter sits in many pairs; same-seed strangers
+also share a training tool and perhaps a tutorial.  MoTHer and modelDNA were not run.

@@ -1,0 +1,88 @@
+{
+ "adapters": 594,
+ "authors": 382,
+ "seeds": {
+  "None": 139,
+  "42": 163,
+  "3407": 255,
+  "0": 12,
+  "1": 1,
+  "1234": 1,
+  "1337": 1,
+  "123": 22
+ },
+ "same_seed_pairs": 12765,
+ "different_seed_pairs": 17500,
+ "near_identical_B_pairs": 8,
+ "detectors": {
+  "joined": {
+   "threshold": 0.191112062320114,
+   "accused_same_seed": 0.8892283587935762,
+   "accused_different_seed": 0.0010285714285714286,
+   "median_same": 0.8051567077636719,
+   "median_different": -0.0002549184573581442,
+   "largest_same": 0.999923586845398,
+   "largest_different": 0.2053280472755432
+  },
+  "update": {
+   "threshold": 0.024837156583092757,
+   "accused_same_seed": 0.11946729338033686,
+   "accused_different_seed": 0.0010285714285714286,
+   "median_same": 0.0016838441396670588,
+   "median_different": 6.804044607399235e-05,
+   "largest_same": 0.810694378361223,
+   "largest_different": 0.07482081854174678
+  },
+  "subspace": {
+   "threshold": 0.4670443651378156,
+   "accused_same_seed": 0.7757148452800626,
+   "accused_different_seed": 0.0010285714285714286,
+   "median_same": 0.837466299533844,
+   "median_different": 0.00402615056373179,
+   "largest_same": 0.9999554753303528,
+   "largest_different": 0.5900455117225647
+  },
+  "hash128": {
+   "threshold": 0.6796875,
+   "accused_same_seed": 0.0017576096508748102,
+   "accused_different_seed": 0.0004185601530734274,
+   "median_same": 0.5234375,
+   "median_different": 0.5078125,
+   "largest_same": 0.7578125,
+   "largest_different": 0.71875
+  },
+  "hash1024": {
+   "threshold": 0.5732421875,
+   "accused_same_seed": 0.004234241431652952,
+   "accused_different_seed": 0.0008371203061468548,
+   "median_same": 0.5068359375,
+   "median_different": 0.505859375,
+   "largest_same": 0.69921875,
+   "largest_different": 0.603515625
+  },
+  "update_first": {
+   "threshold": 0.035690713993050106,
+   "accused_same_seed": 0.12220916568742655,
+   "accused_different_seed": 0.0010285714285714286,
+   "median_same": 0.0013544770240193089,
+   "median_different": 3.6615095352165265e-05,
+   "largest_same": 0.7950015863083976,
+   "largest_different": 0.1642545561698121
+  }
+ },
+ "start_swapped": {
+  "accused_before": 1560,
+  "still_accused": 46
+ },
+ "copies_caught": {
+  "update/noise": 1.0,
+  "hash128/noise": 1.0,
+  "hash1024/noise": 1.0,
+  "update/cut": 1.0,
+  "hash128/cut": 1.0,
+  "hash1024/cut": 1.0,
+  "update/low_rank": 1.0,
+  "hash128/low_rank": 0.95,
+  "hash1024/low_rank": 1.0
+ }
+}

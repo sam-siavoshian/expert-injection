@@ -1,6 +1,6 @@
 import numpy as np
 
-from study.false_copy import copies, decode, inner, lora_hash, update_cos
+from study.false_copy import blocks, copies, decode, inner, lora_hash, update_cos, update_table
 
 
 def pair(rng, a=None):
@@ -31,3 +31,10 @@ def test_copies_stay_close():
 def test_decode_bf16():
     x = np.array([1.0, -2.5, 0.0], "<f4")
     assert (decode((x.view("<u4") >> 16).astype("<u2").tobytes(), "BF16") == x).all()
+
+
+def test_tables_match_pair_by_pair():
+    rng = np.random.default_rng(4); p = [pair(rng) for _ in range(3)]
+    t = update_table(np.stack([a for a, _ in p]), np.stack([b for _, b in p]))
+    assert all(np.isclose(t[i, j], update_cos([p[i]], [p[j]])) for i in range(3) for j in range(3))
+    assert (blocks(np.ones((6, 6)), 3) == 4).all()

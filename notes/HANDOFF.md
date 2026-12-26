@@ -119,3 +119,7 @@ cd paper && python make_tables_chess.py && python make_tables_v2.py && latexmk -
 ```
 
 The table scripts need the result files under `results/`, which are committed.
+
+## 26 Dec 2026, later: the seed line of work is closed
+The false-accusation test was run at no cloud cost.  LoRA-Hash accuses 0.2 to 0.4% of same-seed strangers; the rule fixed before
+the run said to stop below 5%.  It stays a small finding (`results/seedleak/README.md`).  Do not reopen it without a new reason.
