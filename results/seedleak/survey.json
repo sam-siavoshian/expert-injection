@@ -1,0 +1,16 @@
+{
+ "adapters": 176,
+ "authors": 114,
+ "seed_named": 138,
+ "authors_named": 83,
+ "by_seed": {
+  "3407": 68,
+  "42": 58,
+  "123": 10,
+  "1234": 1,
+  "0": 1
+ },
+ "control_comparisons": 5280,
+ "control_hits": 0,
+ "control_largest_cosine": 0.01967087760567665
+}

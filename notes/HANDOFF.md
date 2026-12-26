@@ -17,6 +17,9 @@ where the project stands, what was decided, and the next step. Read it together 
 - Spent: about $397 (`notes/spend_ledger.md`).  The registered stop rule was $400, so no further run fits under it.
   The three buckets `bridge-study-*` still hold about 220 GB, about $0.17 per day.
 
+**New line of work (26 Dec 2026): random seeds in published LoRA adapters.**  Results and limits: `results/seedleak/README.md`.
+Next test, not run: whether strangers' adapters that share a seed interfere more when they are merged.
+
 ## What the owner wants
 
 An architecture that injects any frozen task-specific network (the "expert") into a frozen language model as if it

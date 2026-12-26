@@ -66,3 +66,6 @@ allowed.  The read-out before it took six CPU jobs on ml.m5.2xlarge ($0.46/h), t
 `sm.sh cost` now gives $230.37, $90.27 and $68.08 for the three regions; with the EC2 pilot ($4.50) and storage and
 transfer (about $4) the total is about $397, below the stop rule of $400.  Nothing is running in any of the three regions.
 Two paper builds follow (`bridge-paper-24` and `bridge-paper-25`, ml.m5.2xlarge, about $0.03 each).
+
+New question, own limit of $30 (`study/REGISTERED_seedleak.md`): job `seedleak-1`, 1,289 billed seconds on ml.g6e.xlarge
+($2.61/h), $0.93.  Total about $398 of the $500 cap.  Nothing is running.
