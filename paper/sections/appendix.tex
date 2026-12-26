@@ -4,7 +4,7 @@
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{generated/bridge_table_predictions.tex}
-\caption{Predictions 1 to 13; the rest and the legend are in Table~\ref{tab:predictions}.}
+\caption{Predictions 1 to 15; the rest and the legend are in Table~\ref{tab:predictions}.}
 \label{tab:predictions_a}
 \end{table}
 
@@ -12,8 +12,8 @@
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{generated/bridge_table_predictions_b.tex}
-\caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$) after review (marked $^\dagger$), after a second review (marked $^\ddagger$) and after a third (marked $^\S$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
-Numbers are differences in test CIDEr-D at seed 0 unless stated (predictions 16, 22, 23d and 23e: accuracy; CLIP scores \vq{clip_hidden} on the second task).}
+\caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$) after review (marked $^\dagger$), after a second review (marked $^\ddagger$), a third (marked $^\S$) and a fourth (marked $^\P$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
+Numbers are differences in test CIDEr-D at seed 0 unless stated (predictions 16, 22, 23d, 23e and 24: accuracy; CLIP scores \vq{clip_hidden} on the second task).}
 \label{tab:predictions}
 \end{table}
 
@@ -28,7 +28,7 @@ Predicted within 5 points of the MLP for hidden states; it lost \cdiff{nsfw_hidd
 \emph{Token grids did not beat the pooled vector (7, 11b).}
 Fifty tokens of the last layer scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP, also at a lower learning rate (\cid{nsfw_grid[lr3e-4]}, the one run outside the registration): a limit of this conditioner, not a finding about grids.
 
-\emph{Other failures (8d, 14b, 16, 20a, 22b, 22c, 22d, 23a, 23c).}
+\emph{Other failures (8d, 14b, 16, 20a, 22b, 22c, 22d, 23a, 23c; 24a and 24b are in Appendix~\ref{app:own}).}
 Ten logits lead ten random directions by \fact{draw_gap_k10} (predicted: within 5); two principal components of the moderation expert are \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits (at least 5); with LoRA the hidden state leads the 1,000 logits by \cdiff{in1k_hidden[lora]}{in1k_outputs[lora]} (at most 5); on the second task the two logits are \vqdiff{nsfw_outputs}{none} above nothing (at most 1).
 On the own tasks the bridge read the leaf expert's logits better than the linear read-out our thresholds came from, so the parent led them by \owndiff{leaf}{dinov2cat_hidden}{leaf_outputs} where we predicted 5 or more; on the generated-image task two logits lead two random directions by \owndiff{aigen}{aigen_outputs}{aigen_hidden_rand2} (at least 2) and the frozen text arm is \owndiff{aigen}{aigen_text}{none} above no input (at least 10).
 On captioning with LoRA the rounded probabilities are \cdiff{emotion_outputs[lora]}{emotion_shown[lora]} below the logits for the emotion expert (at least 3), and the frozen probe curve underestimated the three \arm{shown} arms by \fact{shown_probe_mae} on average (below 6; predicted \fact{probe_predicted_cells_shown}, \fact{probe_predicted_emotion_shown} and \fact{probe_predicted_leaf_shown}).
@@ -97,8 +97,8 @@ Over \fact{named_arms} vector arms and \fact{named_categories} object categories
 \centering\footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\linewidth}{!}{\input{generated/bridge_table_own_full.tex}}
-\caption{The own-domain tasks of Section~\ref{sec:own} (blocks O and P of the registration), test accuracy (\%), Qwen3-4B, seed 0.
-$^\S$Added after a third review.
+\caption{The own-domain tasks of Section~\ref{sec:own} (blocks O, P and Q of the registration), test accuracy (\%), Qwen3-4B, seed 0.
+$^\S$Added after a third review; $^\P$after a fourth.
 ``Read-out'': ridge regression from the interface's values to the label, committed before the bridges were trained.
 ``Bridge'': the trained conditioner with the language model.
 ``Other'': the same run given another test image's values.}
@@ -133,6 +133,16 @@ The test images of the three sets get \fact{own_sentences_leaf}, \fact{own_sente
 After a third review we added the \arm{shown} arms: the same rounded probabilities, formatted by the same code, as a vector through the projection of \arm{outputs}.
 Before any of these bridges was trained, a small MLP read the label from those numbers at \fact{readout_mlp_leaf_leaf_shown}, \fact{readout_mlp_emotion_emotion_shown} and \fact{readout_mlp_aigen_aigen_shown}\% (ridge: \fact{readout_ridge_leaf_leaf_shown}, \fact{readout_ridge_emotion_emotion_shown}, \fact{readout_ridge_aigen_aigen_shown}), and the thresholds of prediction 23 were set with these in view.
 The bridges answer \own{leaf}{leaf_shown}, \own{emotion}{emotion_shown} and \own{aigen}{aigen_shown}\%, against \own{leaf}{leaf_text}, \own{emotion}{emotion_text} and \own{aigen}{aigen_text} for the sentence with a frozen reader [differences \ownci{leaf}{leaf_shown}{leaf_text}; \ownci{emotion}{emotion_shown}{emotion_text}; \ownci{aigen}{aigen_shown}{aigen_text}].
+
+\paragraph{Where the sentence loses the label (block Q).}
+Block P passes probabilities rounded to two decimals, so it does not separate the softmax from the rounding.
+After a fourth review we added a read-out (no language model): a small MLP with one hidden layer of 256, inputs standardised, mean test accuracy of five initialisations, for leaves, faces and generated images.
+From the logits it reads \fact{softmax_read_leaf_logits}, \fact{softmax_read_emotion_logits} and \fact{softmax_read_aigen_logits}\%; from the centred logits (each image's logits minus their mean, which is all the softmax keeps) \fact{softmax_read_leaf_centred}, \fact{softmax_read_emotion_centred} and \fact{softmax_read_aigen_centred}; from the probabilities at full precision \fact{softmax_read_leaf_probabilities}, \fact{softmax_read_emotion_probabilities} and \fact{softmax_read_aigen_probabilities}; from four decimals \fact{softmax_read_leaf_rounded4}, \fact{softmax_read_emotion_rounded4} and \fact{softmax_read_aigen_rounded4}; from two, as the sentence prints them, \fact{softmax_read_leaf_rounded2}, \fact{softmax_read_emotion_rounded2} and \fact{softmax_read_aigen_rounded2}.
+The probabilities at full precision are a one-to-one function of the centred logits, so nothing is lost before the rounding in principle; this read-out does not use evidence squeezed towards 0 and 1, and the rounding then removes it for any reader.
+Prediction 24 was written with these numbers in view and before the three runs of the \arm{text\_logits} arm: the sentence of \arm{text} with each class's logit to two decimals in place of its probability, the same reader and the same \fact{params_text} trained parameters.
+With the frozen reader it answers \own{leaf}{leaf_text_logits}, \own{emotion}{emotion_text_logits} and \own{aigen}{aigen_text_logits}\% [against the sentence of probabilities: \ownci{leaf}{leaf_text_logits}{leaf_text}; \ownci{emotion}{emotion_text_logits}{emotion_text}; \ownci{aigen}{aigen_text_logits}{aigen_text}; against the logits as a vector: \ownci{leaf}{leaf_text_logits}{leaf_outputs}; \ownci{emotion}{emotion_text_logits}{emotion_outputs}; \ownci{aigen}{aigen_text_logits}{aigen_outputs}].
+We predicted at least 10 points above the sentence of probabilities on leaves and generated images (24a) and within 3 of the vector on both (24b), holding the second below one half; both failed on leaves and held on generated images, and 24c (faces within 3 of the sentence) held.
+On leaves the label is not linear in the eight logits (ridge reads \ownread{leaf}{leaf_outputs}\% from them), and a frozen reader with eight trained tokens does not compute it from numbers in its prompt as the projection does from a vector; these runs are one seed and have no reader with LoRA.
 
 \section{Seeds}\label{app:seeds}
 

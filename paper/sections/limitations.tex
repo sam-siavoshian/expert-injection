@@ -2,18 +2,16 @@
 
 \emph{One family of language model, one kind of input, small tasks for the expert.}
 All runs use Qwen3, and every expert is an image classifier.
-The three own-domain tasks are small public sets answered by one of two to four labels, added after review; general encoders are near the ceiling on two, and the one where the expert wins may hold images it was trained on (Section~\ref{sec:own}).
-The splits are random, so near-duplicate images may sit on both sides.
+The three own-domain tasks are small public sets with few labels, added after review; general encoders are near the ceiling on two, and the one where the expert wins may hold images it was trained on.
+Random splits may put near-duplicates on both sides.
 
 \emph{A small bridge, a simple task, one text format.}
-The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so statements about interfaces are statements about interfaces read by this conditioner.
-A projection fed another image's vector fits the captions \ndiff{none}{nsfw_shuffled} nats better than the eight tokens alone, so the arms that train only those tokens (\arm{none}, \arm{text} with a frozen reader) are also the less well optimised.
-The text arms use one sentence format with probabilities rounded to two decimals; the \arm{shown} arms match the numbers on both sides, no arm separates the softmax from the rounding, and what remains between sentence and vector on captioning is not separated into form, class names and the projection's trained parameters.
-\emph{Expected results.}
-That a head of rank 768 loses nothing, that two logits carry little about a scene and that pretrained features survive a light fine-tune are no surprise.
+The conditioner writes 8 tokens from one pooled vector, token grids scored below pooled vectors and a linear projection lost up to \cdiff{nsfw_hidden}{nsfw_hidden[linear]} points, so all statements are about interfaces read by this conditioner.
+A projection fed another image's vector fits the captions \ndiff{none}{nsfw_shuffled} nats better than the eight tokens alone, so arms that train only those tokens (\arm{none}, frozen \arm{text}) are also less well optimised.
+The text arms use one sentence format; on captioning no arm separates the softmax from the rounding, nor what remains between sentence and vector into form, class names and the projection's trained parameters.
 
 \emph{The probe is near its target.}
-It scores COCO objects and predicts a metric that rewards naming them; on the own-domain tasks it reads out the very label that is asked for.
-\emph{Seeds, draws, public experts.}
-Most arms have one seed; where we have three, seeds vary by at most \fact{seed_sd_max} points with the 4B model (\fact{seed_sd_small_max} with the 0.6B) and random draws by \fact{draw_sd_max}, so a difference of two or three points between single runs on captioning is suggestive only.
-\emph{Registration without a third party:} files in our own repository, stamped by our commits within a day of the runs, later predictions written after earlier results.
+It scores COCO objects and predicts a metric that rewards naming them.
+\emph{Seeds and draws.}
+Most arms have one seed; where we have three, seeds vary by at most \fact{seed_sd_max} points with the 4B model (\fact{seed_sd_small_max} with the 0.6B) and random draws by \fact{draw_sd_max}: two or three points between single captioning runs are suggestive only.
+\emph{Registration without a third party:} files in our own repository, committed within a day of the runs, later predictions after earlier results.

@@ -258,5 +258,50 @@
   "status": "Completed",
   "created_utc": "2026-12-26T02:36:16Z",
   "ended_utc": "2026-12-26T02:55:18Z"
+ },
+ "bridge-readout-leaf-1": {
+  "status": "Failed",
+  "created_utc": "2026-12-26T04:29:00Z",
+  "ended_utc": "2026-12-26T04:32:47Z"
+ },
+ "bridge-readout-leaf-2": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T04:35:56Z",
+  "ended_utc": "2026-12-26T04:43:31Z"
+ },
+ "bridge-s3-q-leaf-text-logits": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T04:52:35Z",
+  "ended_utc": "2026-12-26T05:09:36Z"
+ },
+ "bridge-readout-emotion-1": {
+  "status": "Failed",
+  "created_utc": "2026-12-26T04:29:03Z",
+  "ended_utc": "2026-12-26T04:32:41Z"
+ },
+ "bridge-readout-emotion-2": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T04:36:00Z",
+  "ended_utc": "2026-12-26T04:45:24Z"
+ },
+ "bridge-s3-q-emotion-text-logits": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T04:52:38Z",
+  "ended_utc": "2026-12-26T05:08:10Z"
+ },
+ "bridge-readout-aigen-1": {
+  "status": "Failed",
+  "created_utc": "2026-12-26T04:29:06Z",
+  "ended_utc": "2026-12-26T04:32:45Z"
+ },
+ "bridge-readout-aigen-2": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T04:36:02Z",
+  "ended_utc": "2026-12-26T04:41:40Z"
+ },
+ "bridge-s3-q-aigen-text-logits": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T04:52:40Z",
+  "ended_utc": "2026-12-26T05:04:37Z"
  }
 }

@@ -404,3 +404,9 @@ ml.m5.2xlarge ($0.46 per hour; three failed on an import and were run again).  T
 rule of $400; no run is repeated if repeating it would pass it.
 
 Results from this block are marked in the paper as added after a fourth review.
+
+(Added after the runs, 26 Dec 2026: an earlier version of the read-out had also been run on a laptop before this note,
+with three initialisations, and was not mentioned above.  It took one softmax over all images of a split instead of
+one per image, so its probabilities and log-probabilities were wrong and shifted between training and test images;
+its lines for logits and rounded values, which do not use that step, agree with the table within 1 point except four
+decimals on leaves (79.4 against 80.7).  Nothing else in the note was changed.)

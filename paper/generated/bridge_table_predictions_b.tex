@@ -2,10 +2,6 @@
 \toprule
  & prediction & outcome & numbers (points) \\
 \midrule
-14a & twenty labels above five; $\geq$ 10 below 1,000 logits & held & $+$2.0 over five; $-$34.6 against logits \\
-14b & with LoRA: logits above text; hidden within 5 of logits & \textbf{failed} & logits $-$ text $+$19.7; hidden $-$ logits $+$5.0 \\
-15a & 0.6B model: narrow gap $\geq$ 20; logits above text; hidden within 5 of logits & held & $+$69.2; $+$42.7; $+$3.9 \\
-15b & 8B model: narrow gap $\geq$ 20; logits above text; hidden within 5 of logits & held & $+$69.0; $+$34.0; $+$3.9 \\
 16 & second task: two logits within 1 of nothing; hidden $\geq$ 3 above; 1,000 logits above text; CLIP highest & \textbf{failed} & $+$3.4; $+$10.8; $+$5.6; highest: clip\_hidden \\
 17$^*$ & four further parents at or above their experts & held & gender $+$4.0; aigen $+$26.1; defect $+$42.4; cells $+$1.2 \\
 18$^*$ & seven narrow experts: logits within 8 of $k$ random directions & held & nsfw $-$0.8; gender $+$1.9; aigen $-$1.5; defect $-$2.3; cells $+$2.1; emotion $+$0.4; leaf $-$1.2 \\
@@ -27,5 +23,8 @@
 23c$^\S$ & probe: mean error below 6 on the three vectors of rounded probabilities & \textbf{failed} & error 6.7; largest 8.9 \\
 23d$^\S$ & own tasks, frozen reader: the sentence's numbers as a vector within 3 of the sentence, three domains & held & rice leaves $-$1.9; faces $+$0.0; generated or real $-$1.5 \\
 23e$^\S$ & own tasks: that vector $\geq$ 10 below the logits (leaves, generated), within 3 of them (faces) & held & rice leaves $+$20.5; faces $+$0.7; generated or real $+$16.8 \\
+24a$^\P$ & own tasks, frozen reader: a sentence of logits $\geq$ 10 above the sentence of probabilities (leaves, generated) & \textbf{failed} & rice leaves $+$4.5; generated or real $+$14.8 \\
+24b$^\P$ & own tasks, frozen reader: a sentence of logits within 3 of the logits as a vector (leaves, generated) & \textbf{failed} & rice leaves $-$14.1; generated or real $-$0.5 \\
+24c$^\P$ & faces, frozen reader: a sentence of logits within 3 of the sentence of probabilities & held & $-$0.2 \\
 \bottomrule
 \end{tabular}

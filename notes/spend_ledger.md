@@ -59,3 +59,10 @@ is running in any of the three regions.  No further GPU run fits under the stop 
 One paper build followed block P (`bridge-paper-23`, ml.m5.2xlarge at $0.46/h, 239 billed seconds, about $0.03).
 
 EC2 GPU quota: zero in every region; the requests for G-family vCPUs were never needed.
+
+After the fourth referee round, block Q (26 Dec 2026, 04:52 to 05:10 UTC; a sentence that prints logits, three own-domain
+runs in three jobs, none failed) cost $1.84: 2,534 billed seconds on ml.g6e.xlarge ($2.61/h), under the $3 the registration
+allowed.  The read-out before it took six CPU jobs on ml.m5.2xlarge ($0.46/h), three of which failed on an import: $0.22.
+`sm.sh cost` now gives $230.37, $90.27 and $68.08 for the three regions; with the EC2 pilot ($4.50) and storage and
+transfer (about $4) the total is about $397, below the stop rule of $400.  Nothing is running in any of the three regions.
+One paper build follows (`bridge-paper-24`, ml.m5.2xlarge, about $0.03).

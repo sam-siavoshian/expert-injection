@@ -1,0 +1,13 @@
+arm aigen_text_logits | lm Qwen/Qwen3-4B | device cuda | train images 9799 | steps 500 | trained parameters 20,480 | soft tokens 8
+step 50/500 loss 0.4737 lr 9.88e-04 113.3 examples/s
+step 100/500 loss 0.0703 lr 9.28e-04 118.9 examples/s
+step 150/500 loss 0.0680 lr 8.23e-04 118.6 examples/s
+step 200/500 loss 0.0542 lr 6.85e-04 118.1 examples/s
+step 250/500 loss 0.0530 lr 5.28e-04 118.1 examples/s
+step 300/500 loss 0.0589 lr 3.67e-04 118.1 examples/s
+step 350/500 loss 0.0608 lr 2.21e-04 117.9 examples/s
+step 400/500 loss 0.0500 lr 1.03e-04 117.9 examples/s
+step 450/500 loss 0.0493 lr 2.70e-05 117.8 examples/s
+step 500/500 loss 0.0498 lr 1.05e-08 117.9 examples/s
+val: 1000 questions, accuracy 94.00, nll per answer 0.155
+test: 2800 questions, accuracy 96.54, nll per answer 0.109

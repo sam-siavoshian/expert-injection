@@ -3,14 +3,13 @@
 A language model can use a specialised network in two ways.
 One calls the network as a tool and writes its outputs into the prompt.
 The other connects the network's internal state to the language model through a small trained projection, as most vision-language models do~\citep{tsimpoukelli2021frozen,mokady2021clipcap,merullo2022limber,liu2023llava}.
-Recent work reports that the second way carries more than the first~\citep{si2026llamia}, and it is tempting to conclude that hidden states hold something outputs do not.
+Recent work reports that the second way carries more~\citep{si2026llamia}, and it is tempting to conclude that hidden states hold something outputs do not.
 
 The two ways differ in three things at once: the layer the signal is read from (a hidden layer or the output layer), how many values are passed (hundreds or a handful), and in what form (a vector through a trained projection, or text).
-A comparison of a projected hidden state with outputs as text cannot say which made the difference; this paper separates the layer from the width, and compares the two forms on the same numbers.
+This paper separates the layer from the width, and compares the two forms on the same numbers.
 
 We freeze a text-only language model and an image classifier, train only a conditioner between them, and change what the conditioner is given.
-The task is to caption an image the language model never sees.
-\fact{runs} training runs cover eight experts on six architectures, three sizes of language model, a second task and three tasks in experts' own domains, with \fact{pred_count} predictions committed before the results they concern were read.
+The task is to caption an image the language model never sees; \fact{runs} training runs cover eight experts on six architectures, three sizes of language model, a second task and three tasks in experts' own domains, with \fact{pred_count} predictions committed before the results they concern were read.
 The findings:
 
 \begin{itemize}\setlength{\itemsep}{2pt}
@@ -23,9 +22,10 @@ A ridge probe for object presence predicted the CIDEr-D of \fact{probe_new_arms}
 \item \textbf{Off its task a narrow expert passes what its parent left in it; on its task its logits carry the answer, and a general encoder often does too.}
 The hidden states of seven narrow experts keep \fact{kept_min} to \fact{kept_max}\% of the score of the checkpoint they were fine-tuned from; no fine-tune left an expert above its parent at describing a scene (Section~\ref{sec:experts}).
 In their own domains three experts' logits answer \own{emotion}{emotion_outputs} to \own{leaf}{leaf_outputs}\% of questions; general encoders match or beat them on two of three tasks, and on faces, which may overlap with the expert's training data, the logits are \owndiff{emotion}{emotion_outputs}{in21k_hidden} points above the parent's hidden state (Section~\ref{sec:own}).
-\item \textbf{Off its task a narrow expert's text needs a trained reader, and part of its cost is in its numbers, not its form.}
+\item \textbf{Off its task a narrow expert's text needs a trained reader; on its task part of the cost of text is that it prints probabilities.}
 On captioning a narrow expert's outputs as a sentence give a frozen reader nothing, and a reader with LoRA \cdiff{emotion_outputs[lora]}{emotion_text[lora]} to \cdiff{leaf_outputs[lora]}{leaf_text[lora]} points less than the same logits as a vector.
-Of those, \cdiff{emotion_outputs[lora]}{emotion_shown[lora]} to \cdiff{leaf_outputs[lora]}{leaf_shown[lora]} separate the logits from the sentence's numbers (probabilities rounded to two decimals) as a vector, and \cdiff{leaf_shown[lora]}{leaf_text[lora]} to \cdiff{emotion_shown[lora]}{emotion_text[lora]} remain between that vector and the sentence; on the experts' own tasks a frozen reader reads the sentence as well as the projection reads its numbers (Sections~\ref{sec:text},~\ref{sec:own}).
+Of those, \cdiff{emotion_outputs[lora]}{emotion_shown[lora]} to \cdiff{leaf_outputs[lora]}{leaf_shown[lora]} separate the logits from the sentence's numbers (probabilities rounded to two decimals) as a vector, and \cdiff{leaf_shown[lora]}{leaf_text[lora]} to \cdiff{emotion_shown[lora]}{emotion_text[lora]} remain between that vector and the sentence.
+On the experts' own tasks a sentence of logits recovers \owndiff{aigen}{aigen_text_logits}{aigen_text} of the \owndiff{aigen}{aigen_outputs}{aigen_text} points the sentence of probabilities lost on generated images and \owndiff{leaf}{leaf_text_logits}{leaf_text} of \owndiff{leaf}{leaf_outputs}{leaf_text} on leaves (Sections~\ref{sec:text},~\ref{sec:own}).
 \end{itemize}
 
 \noindent

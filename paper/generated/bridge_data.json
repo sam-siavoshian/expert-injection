@@ -21304,6 +21304,19 @@
      "nll_per_token": 0.11416499817067106,
      "distinct_answers": 4
     },
+    "leaf_text_logits": {
+     "seeds": [
+      0
+     ],
+     "by_seed": [
+      84.31703204047217
+     ],
+     "mean": 84.31703204047217,
+     "sd": null,
+     "nll_per_answer": 0.3996900383450372,
+     "nll_per_token": 0.11386797633370505,
+     "distinct_answers": 4
+    },
     "none": {
      "seeds": [
       0
@@ -21471,6 +21484,27 @@
       18.128161888701516,
       22.93423271500843
      ]
+    },
+    "leaf_text_logits - leaf_text": {
+     "diff": 4.4688026981450255,
+     "ci95": [
+      2.0236087689713322,
+      6.913996627318719
+     ]
+    },
+    "leaf_outputs - leaf_text_logits": {
+     "diff": 14.080944350758854,
+     "ci95": [
+      11.97301854974705,
+      16.273187183811128
+     ]
+    },
+    "leaf_text_logits - leaf_outputs": {
+     "diff": -14.080944350758854,
+     "ci95": [
+      -16.273187183811128,
+      -11.97301854974705
+     ]
     }
    },
    "registered": {
@@ -21529,6 +21563,52 @@
     "distinct_test_sentences": 529,
     "test_sentences_seen": 74.95784148397976,
     "table_accuracy": 63.153456998313665
+   },
+   "softmax": {
+    "domain": "leaf",
+    "expert": "leaf",
+    "seeds": 5,
+    "train_images": 4153,
+    "test_images": 1186,
+    "majority": 27.403035413153457,
+    "forms": {
+     "logits": {
+      "width": 8,
+      "test_accuracy": 98.68465430016863,
+      "sd": 0.18162444543455333,
+      "distinct_test_rows": 1133
+     },
+     "centred": {
+      "width": 8,
+      "test_accuracy": 98.53288364249579,
+      "sd": 0.12619417830603755,
+      "distinct_test_rows": 1133
+     },
+     "level": {
+      "width": 1,
+      "test_accuracy": 36.27318718381113,
+      "sd": 0.23488007212789444,
+      "distinct_test_rows": 1133
+     },
+     "probabilities": {
+      "width": 8,
+      "test_accuracy": 80.6070826306914,
+      "sd": 0.35772687075204984,
+      "distinct_test_rows": 1133
+     },
+     "rounded4": {
+      "width": 8,
+      "test_accuracy": 80.65767284991568,
+      "sd": 0.47875445418476753,
+      "distinct_test_rows": 856
+     },
+     "rounded2": {
+      "width": 8,
+      "test_accuracy": 79.57841483979765,
+      "sd": 0.417858741766064,
+      "distinct_test_rows": 529
+     }
+    }
    },
    "expert": "leaf",
    "said": {
@@ -21768,6 +21848,19 @@
      "nll_per_token": 0.11227147480274988,
      "distinct_answers": 4
     },
+    "emotion_text_logits": {
+     "seeds": [
+      0
+     ],
+     "by_seed": [
+      91.49146673262429
+     ],
+     "mean": 91.49146673262429,
+     "sd": null,
+     "nll_per_answer": 0.29148289555224505,
+     "nll_per_token": 0.13279979115593044,
+     "distinct_answers": 5
+    },
     "in21k_hidden": {
      "seeds": [
       0,
@@ -21969,6 +22062,27 @@
       0.3215434083601286,
       1.0883007667573583
      ]
+    },
+    "emotion_text_logits - emotion_text": {
+     "diff": -0.17313875834776157,
+     "ci95": [
+      -0.6183527083848627,
+      0.2720751916893396
+     ]
+    },
+    "emotion_outputs - emotion_text_logits": {
+     "diff": 0.8904279000742024,
+     "ci95": [
+      0.42047984170170666,
+      1.3851100667820926
+     ]
+    },
+    "emotion_text_logits - emotion_outputs": {
+     "diff": -0.8904279000742024,
+     "ci95": [
+      -1.3851100667820926,
+      -0.42047984170170666
+     ]
     }
    },
    "registered": {
@@ -22027,6 +22141,52 @@
     "distinct_test_sentences": 2316,
     "test_sentences_seen": 58.42196388820183,
     "table_accuracy": 64.08607469700718
+   },
+   "softmax": {
+    "domain": "emotion",
+    "expert": "emotion",
+    "seeds": 5,
+    "train_images": 14150,
+    "test_images": 4043,
+    "majority": 28.91417264407618,
+    "forms": {
+     "logits": {
+      "width": 7,
+      "test_accuracy": 92.30274548602523,
+      "sd": 0.13939156867282063,
+      "distinct_test_rows": 4000
+     },
+     "centred": {
+      "width": 7,
+      "test_accuracy": 92.29779866435815,
+      "sd": 0.12861736334405122,
+      "distinct_test_rows": 4000
+     },
+     "level": {
+      "width": 1,
+      "test_accuracy": 67.73188226564432,
+      "sd": 0.08931719062709749,
+      "distinct_test_rows": 4000
+     },
+     "probabilities": {
+      "width": 7,
+      "test_accuracy": 92.13455354934455,
+      "sd": 0.13726873040328058,
+      "distinct_test_rows": 4000
+     },
+     "rounded4": {
+      "width": 7,
+      "test_accuracy": 92.15928765767994,
+      "sd": 0.14757787672694803,
+      "distinct_test_rows": 4000
+     },
+     "rounded2": {
+      "width": 7,
+      "test_accuracy": 92.23348998268612,
+      "sd": 0.13088059911276706,
+      "distinct_test_rows": 2316
+     }
+    }
    },
    "expert": "emotion",
    "said": {
@@ -22238,6 +22398,19 @@
      "sd": null,
      "nll_per_answer": 0.31713315277260595,
      "nll_per_token": 0.15856657638630298,
+     "distinct_answers": 2
+    },
+    "aigen_text_logits": {
+     "seeds": [
+      0
+     ],
+     "by_seed": [
+      96.53571428571429
+     ],
+     "mean": 96.53571428571429,
+     "sd": null,
+     "nll_per_answer": 0.10903097196906206,
+     "nll_per_token": 0.05451548598453103,
      "distinct_answers": 2
     },
     "clip_hidden": {
@@ -22467,6 +22640,27 @@
       15.214285714285714,
       18.321428571428573
      ]
+    },
+    "aigen_text_logits - aigen_text": {
+     "diff": 14.785714285714286,
+     "ci95": [
+      13.285714285714286,
+      16.285714285714285
+     ]
+    },
+    "aigen_outputs - aigen_text_logits": {
+     "diff": 0.4642857142857143,
+     "ci95": [
+      0.03571428571428571,
+      0.9285714285714286
+     ]
+    },
+    "aigen_text_logits - aigen_outputs": {
+     "diff": -0.4642857142857143,
+     "ci95": [
+      -0.9285714285714286,
+      -0.03571428571428571
+     ]
     }
    },
    "registered": {
@@ -22525,6 +22719,52 @@
     "distinct_test_sentences": 60,
     "test_sentences_seen": 100.0,
     "table_accuracy": 81.67857142857143
+   },
+   "softmax": {
+    "domain": "aigen",
+    "expert": "aigen",
+    "seeds": 5,
+    "train_images": 9799,
+    "test_images": 2800,
+    "majority": 75.96428571428571,
+    "forms": {
+     "logits": {
+      "width": 2,
+      "test_accuracy": 96.95714285714286,
+      "sd": 0.03499271061118378,
+      "distinct_test_rows": 2799
+     },
+     "centred": {
+      "width": 2,
+      "test_accuracy": 96.47142857142858,
+      "sd": 0.12657175104764037,
+      "distinct_test_rows": 2799
+     },
+     "level": {
+      "width": 1,
+      "test_accuracy": 96.97857142857143,
+      "sd": 0.02857142857142847,
+      "distinct_test_rows": 2799
+     },
+     "probabilities": {
+      "width": 2,
+      "test_accuracy": 81.0,
+      "sd": 1.2689381709258551,
+      "distinct_test_rows": 2799
+     },
+     "rounded4": {
+      "width": 2,
+      "test_accuracy": 81.0,
+      "sd": 1.2689381709258551,
+      "distinct_test_rows": 320
+     },
+     "rounded2": {
+      "width": 2,
+      "test_accuracy": 80.50714285714287,
+      "sd": 0.20995626366713055,
+      "distinct_test_rows": 60
+     }
+    }
    },
    "expert": "aigen",
    "said": {
@@ -23168,5 +23408,5 @@
    "ended_utc": "2026-12-26T01:32:05Z"
   }
  },
- "dollars": 396.0
+ "dollars": 397.0
 }

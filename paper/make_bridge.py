@@ -130,7 +130,9 @@ def own_pairs(name: str) -> list[tuple[str, str]]:
             (f"{e}_outputs", "clip_hidden"), ("clip_hidden", f"{e}_outputs"), (f"{e}_shuffled", "none"),
             (f"{e}_outputs", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_text[lora]"), (f"{e}_text[lora]", "none[lora]"),
             (f"{e}_outputs[lora]", "none[lora]"), (f"{e}_text[lora]", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_outputs"),
-            (f"{e}_shown", f"{e}_text"), (f"{e}_text", f"{e}_shown"), (f"{e}_outputs", f"{e}_shown")]     # block P
+            (f"{e}_shown", f"{e}_text"), (f"{e}_text", f"{e}_shown"), (f"{e}_outputs", f"{e}_shown"),     # block P
+            (f"{e}_text_logits", f"{e}_text"), (f"{e}_outputs", f"{e}_text_logits"),                      # block Q
+            (f"{e}_text_logits", f"{e}_outputs")]
 
 
 def compute_own(root: str) -> dict:
@@ -143,7 +145,8 @@ def compute_own(root: str) -> dict:
         registered = json.load(f)["domains"]
     out = {}
     for name in OWN:
-        found = one_mark(report.collect(root, "test", "domain", jobs=f"bridge-s3-o-{name}"))
+        found = one_mark({**report.collect(root, "test", "domain", jobs=f"bridge-s3-o-{name}"),
+                          **report.collect(root, "test", "domain", jobs=f"bridge-s3-q-{name}")})      # block Q's jobs
         if not found:
             continue
         rows, per, groups = report.table(found, "test", "domain", "ptb")
@@ -161,8 +164,14 @@ def compute_own(root: str) -> dict:
                 sentence = json.load(f)
         else:
             sentence = None
+        read = os.path.join(root, f"bridge-readout-{name}", "readout", f"softmax_{name}.json")   # study.domain --softmax
+        if os.path.exists(read):
+            with open(read) as f:
+                softmax = json.load(f)
+        else:
+            softmax = None
         out[name] = {"rows": rows, "comparisons": comparisons, "registered": registered[name], "arms": domain.arms(name),
-                     "sentence": sentence,
+                     "sentence": sentence, "softmax": softmax,
                      "expert": domain.DOMAINS[name].expert, "said": said,
                      "questions": len(next(iter(zero.values()))["gens"]) if zero else 0}
     return out
@@ -473,6 +482,9 @@ def numbers(D: Data) -> str:
         put("fact", "own_bias", signed(float(_np.mean([g - p for _, _, p, g in op]))))
     with open(os.path.join(os.path.dirname(HERE), "study", "REGISTERED_shown_predictions.json")) as f:
         shown = json.load(f)                                # block P: read-outs committed before its bridges
+    for name, o in D.d.get("own", {}).items():                # the read-out before block Q: where the label is lost
+        for form, v in ((o.get("softmax") or {}).get("forms") or {}).items():
+            put("fact", f"softmax_read_{name}_{form}", f1(v["test_accuracy"]))
     for name, arms_ in shown["own"].items():
         for label, v in arms_.items():
             put("fact", f"readout_mlp_{name}_{label}", f1(v["mlp_test_accuracy"]))
@@ -806,17 +818,19 @@ def table_own(D: Data, full: bool = False) -> str:
     pick = lambda n, what: next((a for a in own[n]["arms"]["vector"] if what in a), None)
     e = lambda n: own[n]["expert"]
     wide = [("no input", lambda n: "none", False), ("another image's logits", lambda n: f"{e(n)}_shuffled", False),
-            ("logits as a sentence", lambda n: f"{e(n)}_text", False),
-            ("the sentence's numbers as a vector$^\\S$", lambda n: f"{e(n)}_shown", False), None,
+            ("the sentence (probabilities, two decimals)", lambda n: f"{e(n)}_text", False),
+            ("the sentence's numbers as a vector$^\\S$", lambda n: f"{e(n)}_shown", False),
+            ("the sentence with logits in place of probabilities$^\\P$", lambda n: f"{e(n)}_text_logits", False), None,
             ("$k$ random directions", lambda n: pick(n, "_rand"), True),
             ("the expert's $k$ logits", lambda n: f"{e(n)}_outputs", True),
             ("the expert's hidden state", lambda n: f"{e(n)}_hidden", True),
             ("its parent's hidden state", lambda n: own[n]["arms"]["parent"][0], True),
             ("CLIP's hidden state", lambda n: "clip_hidden", True), None,
             ("LoRA: no input", lambda n: "none[lora]", False),
-            ("LoRA: logits as a sentence", lambda n: f"{e(n)}_text[lora]", False),
+            ("LoRA: the sentence", lambda n: f"{e(n)}_text[lora]", False),
             ("LoRA: the expert's $k$ logits", lambda n: f"{e(n)}_outputs[lora]", False)]
-    short = ["no input", "another image's logits", "logits as a sentence", "its numbers as a vector", None, "$k$ random directions", "expert's $k$ logits",
+    short = ["no input", "another image's logits", "probabilities as a sentence", "its numbers as a vector", "logits as a sentence", None,
+             "$k$ random directions", "expert's $k$ logits",
              "expert's hidden state", "parent's hidden state", "CLIP's hidden state", None, "LoRA: no input",
              "LoRA: sentence", "LoRA: $k$ logits"]
     lines = wide if full else [None if w is None else (t,) + w[1:] for w, t in zip(wide, short)
@@ -1096,6 +1110,12 @@ def predictions(D: Data) -> list[tuple[str, str, bool | None, str]]:
     add("23e$^\\S$", "own tasks: that vector $\\geq$ 10 below the logits (leaves, generated), within 3 of them (faces)",
         judge([own("leaf", "leaf_outputs", "leaf_shown", lambda a, b: a - b >= 10), own("emotion", "emotion_outputs", "emotion_shown", lambda a, b: abs(a - b) <= 3),
                own("aigen", "aigen_outputs", "aigen_shown", lambda a, b: a - b >= 10)]))
+    add("24a$^\\P$", "own tasks, frozen reader: a sentence of logits $\\geq$ 10 above the sentence of probabilities (leaves, generated)",
+        judge([own(n, f"{n}_text_logits", f"{n}_text", lambda a, b: a - b >= 10) for n in ("leaf", "aigen")]))
+    add("24b$^\\P$", "own tasks, frozen reader: a sentence of logits within 3 of the logits as a vector (leaves, generated)",
+        judge([own(n, f"{n}_text_logits", f"{n}_outputs", lambda a, b: abs(a - b) <= 3) for n in ("leaf", "aigen")]))
+    add("24c$^\\P$", "faces, frozen reader: a sentence of logits within 3 of the sentence of probabilities",
+        judge([own("emotion", "emotion_text_logits", "emotion_text", lambda a, b: abs(a - b) <= 3, "")]))
     return out
 
 
@@ -1119,7 +1139,7 @@ def tuned_order(D: Data) -> tuple[bool | None, str]:
 def table_predictions(D: Data) -> str:
     word = {True: "held", False: r"\textbf{failed}", None: "pending"}
     rows = [[n, s, word[v], e] for n, s, v, e in predictions(D)]
-    cut = next(i for i, r in enumerate(rows) if r[0].startswith("14"))      # two tables: one page does not hold them
+    cut = next(i for i, r in enumerate(rows) if r[0].startswith("16"))      # two tables: one page does not hold them
     spec, head = "rp{0.44\\textwidth}lp{0.29\\textwidth}", ["", "prediction", "outcome", "numbers (points)"]
     write("bridge_table_predictions_b.tex", tabular(spec, head, rows[cut:]))
     return tabular(spec, head, rows[:cut])

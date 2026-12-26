@@ -117,6 +117,12 @@ arXiv:2611.05401, arXiv:2401.02412 (on the ICLR 2024 listing), arXiv:2305.11554.
 
 Both transferability papers are cited for one sentence in the related work (scores that rank pretrained models for a target task without fine-tuning). carlini2024stealing and finlayson2024logits were opened again on arXiv on the same day (titles and authors match; arXiv v2 of the former lists a fourteenth author, Itay Yona, whom the proceedings page does not); they stay in the bib and are not cited in the current paper.
 
+## 14. Added after the fourth referee round (26 Dec 2026)
+
+- ba2014deep | https://arxiv.org/abs/1312.6184 and https://papers.nips.cc/paper_files/paper/2014/hash/b0c355a9dedccb50e5537e8f2e3f0810-Abstract.html (both pages opened; the proceedings PDF was read as text) | Title and two authors as in the bib; proceedings page says "Advances in Neural Information Processing Systems 27 (NIPS 2014)", the PDF's metadata pages 2654-2662. Section 2.2, "Mimic Learning via Regressing Logits with L2 Loss": the student is trained on the teacher's logits and not on its probabilities, "without suffering from the information loss that occurs from passing through logits to probability space". Neither abstract mentions logits; the claim we cite is in the body.
+
+Cited for one clause in Section 3.6 (students in model compression are trained on logits for the reason our read-out shows).
+
 ## UNVERIFIED
 
 None of the requested works is fully unverified. Partial failures:

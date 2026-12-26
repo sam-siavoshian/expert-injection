@@ -7,8 +7,9 @@ most frequent label &  & 27.4 &  &  & 28.9 &  &  & 76.0 &  \\
 \midrule
 no input &  & 27.4 &  &  & 28.9 &  &  & 76.0 &  \\
 another image's logits &  & 26.3 &  &  & 28.7 &  &  & 76.0 &  \\
-logits as a sentence &  & 79.8 &  &  & 91.7 &  &  & 81.8 &  \\
+the sentence (probabilities, two decimals) &  & 79.8 &  &  & 91.7 &  &  & 81.8 &  \\
 the sentence's numbers as a vector$^\S$ &  & 77.9 &  &  & 91.7 &  &  & 80.2 &  \\
+the sentence with logits in place of probabilities$^\P$ &  & 84.3 &  &  & 91.5 &  &  & 96.5 &  \\
 \midrule
 $k$ random directions & 77.7 & 94.6 & 27.7 & 85.7 & 87.8 & 24.4 & 93.6 & 95.6 & 63.4 \\
 the expert's $k$ logits & 82.8 & 98.4 & 27.5 & 92.2 & 92.4 & 24.6 & 96.9 & 97.0 & 63.2 \\
@@ -17,7 +18,7 @@ its parent's hidden state & 100.0 & 100.0 & 28.0 & 74.6 & 76.5 & 25.3 & 99.5 & 9
 CLIP's hidden state & 100.0 & 100.0 & 28.0 & 81.6 & 81.7 & 24.8 & 99.8 & 99.7 & 62.2 \\
 \midrule
 LoRA: no input &  & 27.3 &  &  & 28.9 &  &  & 76.0 &  \\
-LoRA: logits as a sentence &  & 82.5 &  &  & 92.0 &  &  & 81.8 &  \\
+LoRA: the sentence &  & 82.5 &  &  & 92.0 &  &  & 81.8 &  \\
 LoRA: the expert's $k$ logits &  & 98.7 &  &  & 92.3 &  &  & 96.8 &  \\
 \bottomrule
 \end{tabular}
