@@ -18,7 +18,7 @@ import os
 import numpy as np
 
 from .analyze import CATEGORIES, load_objects
-from .arms import ARMS, Arm, facts_text, reducer
+from .arms import ARMS, Arm, reducer, sentence
 from .coco import load_split
 
 TRAIN_IMAGES = 20_000                           # the first images of the training split, in its stored order
@@ -53,7 +53,7 @@ def text_prompts(feats: str, arm: Arm, split: str = "test") -> dict:
     with open(os.path.join(feats, arm.text, "meta.json")) as f:
         id2label = {int(key): v for key, v in json.load(f)["head"]["id2label"].items()}
     logits = np.load(os.path.join(feats, arm.text, f"{split}_z.npy"), mmap_mode="r")
-    sentences = [facts_text(z, id2label, arm.text_top_k, arm.text_digits) for z in logits]
+    sentences = [sentence(arm, z, id2label) for z in logits]
     return {"classes": int(logits.shape[1]), "images": len(sentences), "distinct_sentences": len(set(sentences))}
 
 

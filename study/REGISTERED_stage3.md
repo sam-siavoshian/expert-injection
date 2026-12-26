@@ -351,3 +351,56 @@ $400; the own-domain runs start only if the captioning runs leave room for them 
 repeated if repeating it would pass it.
 
 Results from this block are marked in the paper as added after a third review.
+
+## Addendum, 26 Dec 2026, 04:55 UTC: block Q, a sentence that prints logits, after a fourth review
+
+**What was known.**  Every result above, and three further independent referee reports on the paper with block P.
+All three say the same of block P: its arm passes probabilities rounded to two decimals, so what it measures
+against the logits is the softmax and the rounding together, and no arm separates them.
+
+Also known, computed before this note and committed with it (`results/study/bridge-readout-*/readout/`, three CPU
+jobs, `study.domain.softmax_readout`, no language model): a small MLP reads the label of the three own-domain sets
+from the expert's logits, from the centred logits (all the softmax keeps), from the probabilities at full
+precision, and from the probabilities rounded to four and to two decimals.  Test accuracy, mean of five
+initialisations, for leaves, faces and generated images:
+
+| read from | leaves | faces | generated |
+| --- | --- | --- | --- |
+| logits | 98.7 | 92.3 | 97.0 |
+| centred logits | 98.5 | 92.3 | 96.5 |
+| probabilities, full precision | 80.6 | 92.1 | 81.0 |
+| probabilities, four decimals | 80.7 | 92.2 | 81.0 |
+| probabilities, two decimals (the sentence) | 79.6 | 92.2 | 80.5 |
+
+The read-out puts the loss at the softmax and not at the rounding: the centred logits read as well as the logits,
+their softmax reads 16 to 18 points worse on leaves and generated images although it is the same information
+before rounding, and rounding it takes at most one point more.  The frozen bridges of blocks O and P scored 98.4,
+92.4 and 97.0 with `E_outputs`, 79.8, 91.7 and 81.8 with `E_text`, and 77.9, 91.7 and 80.2 with `E_shown`.
+
+This block adds one arm per own-domain expert, `E_text_logits` (`study/arms.py`): the sentence of `E_text` with
+each class's logit, to two decimals, in place of its probability ("An image classifier reports logits: ...").
+Same classes, same order, same reader, the same 20,480 trained parameters as `E_text`; no projection.
+
+**Q. Runs (3).**  The own-domain tasks with the frozen model, the settings of block O (`--task domain --steps
+500`, Qwen3-4B, seed 0), all three with `--accum 2` as `leaf_text` had (the same gradient): `leaf_text_logits`,
+`emotion_text_logits`, `aigen_text_logits`.
+
+24. **Prediction (block Q).**  Seed 0, points of accuracy, frozen language model.
+    (a) `E_text_logits` is at least 10 points above `E_text` for leaves and for generated images.  The sentence's
+    loss was in the probabilities it printed.  We hold this at about two in three.
+    (b) `E_text_logits` is within 3 points of `E_outputs` for leaves and for generated images.  We hold this
+    below one half: the frozen reader must compute the label from eight signed numbers in its prompt, and for
+    leaves the label is not linear in them (ridge reads 82.8 from the logits where the MLP reads 98.7).
+    (c) For faces `E_text_logits` is within 3 points of `E_text`.
+    If (a) and (b) hold, the paper says that on the expert's own task a sentence carries what the vector carries
+    once it prints logits, and that the cost of text there was the convention of printing probabilities.  If (a)
+    holds and (b) fails, it says part of the cost was the numbers and part remains with the form or the frozen
+    reader.  If (a) fails, it says a frozen reader does not read from printed logits what a read-out reads from
+    them, and the read-out above stands alone as the evidence about the softmax.
+
+**Cost.**  At most $3: three own-domain runs of about 16 minutes on ml.g6e.xlarge ($2.61 per hour), each stopped
+by the service after 0.38 hours at the latest.  The six read-out jobs before this note cost $0.20 on
+ml.m5.2xlarge ($0.46 per hour; three failed on an import and were run again).  The total stays below the stop
+rule of $400; no run is repeated if repeating it would pass it.
+
+Results from this block are marked in the paper as added after a fourth review.

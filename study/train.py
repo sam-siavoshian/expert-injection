@@ -22,7 +22,7 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
-from .arms import ARMS, Arm, derangement, facts_text, reducer
+from .arms import ARMS, Arm, derangement, reducer, sentence
 from .coco import Image, load_split
 from concurrent.futures import ThreadPoolExecutor
 
@@ -114,7 +114,7 @@ def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None
     if arm.text is not None:
         with open(os.path.join(feats, arm.text, "meta.json")) as f:
             id2label = {int(key): v for key, v in json.load(f)["head"]["id2label"].items()}
-        facts = [facts_text(z, id2label, arm.text_top_k, arm.text_digits) for z in feature(arm.text, "z")]
+        facts = [sentence(arm, z, id2label) for z in feature(arm.text, "z")]
     post = [lm.post_ids(f) for f in facts] if questions is None else None    # a question's prompt is built per batch
     use_shuffle = arm.shuffle if shuffled is None else shuffled
     source = derangement(n, seed) if use_shuffle else np.arange(n)

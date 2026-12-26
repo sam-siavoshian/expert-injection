@@ -1,0 +1,46 @@
+{
+ "domain": "aigen",
+ "expert": "aigen",
+ "seeds": 5,
+ "train_images": 9799,
+ "test_images": 2800,
+ "majority": 75.96428571428571,
+ "forms": {
+  "logits": {
+   "width": 2,
+   "test_accuracy": 96.95714285714286,
+   "sd": 0.03499271061118378,
+   "distinct_test_rows": 2799
+  },
+  "centred": {
+   "width": 2,
+   "test_accuracy": 96.47142857142858,
+   "sd": 0.12657175104764037,
+   "distinct_test_rows": 2799
+  },
+  "level": {
+   "width": 1,
+   "test_accuracy": 96.97857142857143,
+   "sd": 0.02857142857142847,
+   "distinct_test_rows": 2799
+  },
+  "probabilities": {
+   "width": 2,
+   "test_accuracy": 81.0,
+   "sd": 1.2689381709258551,
+   "distinct_test_rows": 2799
+  },
+  "rounded4": {
+   "width": 2,
+   "test_accuracy": 81.0,
+   "sd": 1.2689381709258551,
+   "distinct_test_rows": 320
+  },
+  "rounded2": {
+   "width": 2,
+   "test_accuracy": 80.50714285714287,
+   "sd": 0.20995626366713055,
+   "distinct_test_rows": 60
+  }
+ }
+}

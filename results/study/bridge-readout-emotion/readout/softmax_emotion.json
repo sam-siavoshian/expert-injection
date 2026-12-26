@@ -1,0 +1,46 @@
+{
+ "domain": "emotion",
+ "expert": "emotion",
+ "seeds": 5,
+ "train_images": 14150,
+ "test_images": 4043,
+ "majority": 28.91417264407618,
+ "forms": {
+  "logits": {
+   "width": 7,
+   "test_accuracy": 92.30274548602523,
+   "sd": 0.13939156867282063,
+   "distinct_test_rows": 4000
+  },
+  "centred": {
+   "width": 7,
+   "test_accuracy": 92.29779866435815,
+   "sd": 0.12861736334405122,
+   "distinct_test_rows": 4000
+  },
+  "level": {
+   "width": 1,
+   "test_accuracy": 67.73188226564432,
+   "sd": 0.08931719062709749,
+   "distinct_test_rows": 4000
+  },
+  "probabilities": {
+   "width": 7,
+   "test_accuracy": 92.13455354934455,
+   "sd": 0.13726873040328058,
+   "distinct_test_rows": 4000
+  },
+  "rounded4": {
+   "width": 7,
+   "test_accuracy": 92.15928765767994,
+   "sd": 0.14757787672694803,
+   "distinct_test_rows": 4000
+  },
+  "rounded2": {
+   "width": 7,
+   "test_accuracy": 92.23348998268612,
+   "sd": 0.13088059911276706,
+   "distinct_test_rows": 2316
+  }
+ }
+}

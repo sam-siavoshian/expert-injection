@@ -15,7 +15,7 @@ reduce   the vector is cut down to k numbers before the projection, to vary the 
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -30,7 +30,8 @@ class Arm:
     draw: int = 0                  # which random choice a 'cols' or 'rand' reduction makes (0: the registered one)
     pixels: str | None = None
     text_top_k: int = 5            # classes listed by a text arm (all of them if the expert has no more than this)
-    text_digits: int = 2           # decimals of each probability
+    text_digits: int = 2           # decimals of each number in the sentence
+    text_values: str = "probabilities"   # what the sentence prints for a class: 'probabilities' or 'logits'
 
 
 ARMS: dict[str, Arm] = {
@@ -89,6 +90,11 @@ for _n in ("emotion", "leaf", "aigen"):
 for _n in ("cells", "emotion", "leaf", "aigen"):
     ARMS[f"{_n}_shown"] = Arm(vector=(_n, "z"), reduce=("shown", ARMS[f"{_n}_text"].text_digits))
 
+# Block Q (after a fourth review): the text arm's sentence with each class's logit in place of its probability.
+# Same classes, same order, same decimals; it holds (rounded) what `outputs` holds and has the form of `text`.
+for _n in ("emotion", "leaf", "aigen"):
+    ARMS[f"{_n}_text_logits"] = replace(ARMS[f"{_n}_text"], text_values="logits")
+
 # Reference points: a wide convolutional classifier, two general encoders, and earlier layers of the expert.
 ARMS["resnet50_hidden"] = Arm(vector=("resnet50", "a"))
 ARMS["resnet50_outputs"] = Arm(vector=("resnet50", "z"))
@@ -120,15 +126,25 @@ def probabilities(logits: np.ndarray) -> np.ndarray:
     return p / p.sum()
 
 
-def facts_text(logits: np.ndarray, id2label: dict[int, str], top_k: int = 5, digits: int = 2) -> str:
+def facts_text(logits: np.ndarray, id2label: dict[int, str], top_k: int = 5, digits: int = 2,
+               values: str = "probabilities") -> str:
     """The expert's outputs as a tool call would return them: labels with probabilities.
 
     With at most ``top_k`` classes every class is listed in its own order; otherwise the ``top_k`` most probable.
+    ``values='logits'`` prints each class's logit in place of its probability and says so (block Q).
     """
+    if values not in ("probabilities", "logits"):
+        raise ValueError(f"unknown values: {values}")
     p = probabilities(logits)
+    shown = p if values == "probabilities" else np.asarray(logits, dtype=np.float64)
     order = range(len(p)) if len(p) <= top_k else np.argsort(-p, kind="stable")[:top_k]
-    items = "; ".join(f"{short_label(id2label[int(i)])} {p[int(i)]:.{digits}f}" for i in order)
-    return f"An image classifier reports: {items}."
+    items = "; ".join(f"{short_label(id2label[int(i)])} {shown[int(i)]:.{digits}f}" for i in order)
+    return f"An image classifier reports{'' if values == 'probabilities' else ' logits'}: {items}."
+
+
+def sentence(arm: Arm, logits: np.ndarray, id2label: dict[int, str]) -> str:
+    """The sentence a text arm writes into the prompt for one image."""
+    return facts_text(logits, id2label, arm.text_top_k, arm.text_digits, arm.text_values)
 
 
 def shown_values(logits: np.ndarray, digits: int = 2) -> np.ndarray:

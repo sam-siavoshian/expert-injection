@@ -1,0 +1,46 @@
+{
+ "domain": "leaf",
+ "expert": "leaf",
+ "seeds": 5,
+ "train_images": 4153,
+ "test_images": 1186,
+ "majority": 27.403035413153457,
+ "forms": {
+  "logits": {
+   "width": 8,
+   "test_accuracy": 98.68465430016863,
+   "sd": 0.18162444543455333,
+   "distinct_test_rows": 1133
+  },
+  "centred": {
+   "width": 8,
+   "test_accuracy": 98.53288364249579,
+   "sd": 0.12619417830603755,
+   "distinct_test_rows": 1133
+  },
+  "level": {
+   "width": 1,
+   "test_accuracy": 36.27318718381113,
+   "sd": 0.23488007212789444,
+   "distinct_test_rows": 1133
+  },
+  "probabilities": {
+   "width": 8,
+   "test_accuracy": 80.6070826306914,
+   "sd": 0.35772687075204984,
+   "distinct_test_rows": 1133
+  },
+  "rounded4": {
+   "width": 8,
+   "test_accuracy": 80.65767284991568,
+   "sd": 0.47875445418476753,
+   "distinct_test_rows": 856
+  },
+  "rounded2": {
+   "width": 8,
+   "test_accuracy": 79.57841483979765,
+   "sd": 0.417858741766064,
+   "distinct_test_rows": 529
+  }
+ }
+}

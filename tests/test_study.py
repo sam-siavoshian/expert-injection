@@ -93,6 +93,25 @@ def test_shown_values_are_the_numbers_in_the_sentence():
         reducer("shown", 9, z)
 
 
+def test_a_sentence_of_logits_differs_from_the_text_arm_only_in_its_numbers():
+    import re
+    from study.arms import sentence
+
+    rng = np.random.RandomState(4)
+    labels = {i: f"c{i}" for i in range(7)}
+    text, said = ARMS["emotion_text"], ARMS["emotion_text_logits"]
+    assert said.text == text.text and said.text_top_k == text.text_top_k and said.text_digits == text.text_digits
+    assert (text.text_values, said.text_values) == ("probabilities", "logits") and said.vector is None
+    for z in (rng.randn(20, 7) * 6).astype(np.float32):
+        a, b = sentence(text, z, labels), sentence(said, z, labels)
+        assert a == facts_text(z, labels, text.text_top_k) and b.startswith("An image classifier reports logits: ")
+        number = r"-?\d+\.\d\d"
+        assert re.sub(number, "#", a) == re.sub(number, "#", b).replace("reports logits:", "reports:")   # same classes, same order
+        assert np.allclose([float(v) for v in re.findall(rf"c\d ({number})", b)], z, atol=0.005 + 1e-6)
+    with pytest.raises(ValueError):
+        facts_text(np.zeros(3), {0: "a", 1: "b", 2: "c"}, values="odds")
+
+
 def test_softmax_forms_split_the_logits_into_what_the_softmax_keeps_and_the_level():
     from study.arms import probabilities, shown_values
     from study.domain import softmax_forms
