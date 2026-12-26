@@ -30,6 +30,10 @@ REVISIONS = {
     "facebook/convnext-tiny-224": "754ee4efa2810dce51a80eff8b21737c8da9a92f",
     "microsoft/resnet-101": "5b977138c80713ccee33a115e91899aea7a2f9a6",
     "google/siglip2-base-patch16-224": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    # labelled image sets in three experts' own domains (block O; study/domain.py)
+    "Project-AgML/rice_leaf_disease_classification_india": "07f0debab8a2b52f731759bf7b859ab3f10dd3b1",
+    "gabriellidenor/facial_emotion_images": "66ed6d322d737db165df2ab3059662281c6594c0",
+    "Parveshiiii/AI-vs-Real": "bce7ac5b95c36c5013389341b94c75aa44882165",
 }
 
 

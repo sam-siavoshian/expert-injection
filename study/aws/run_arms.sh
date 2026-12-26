@@ -5,6 +5,7 @@
 #
 #   ARMS="nsfw_hidden none" LM=Qwen/Qwen3-4B EPOCHS=2 [SEEDS="0 1 2"] [PAIRS="in1k_text:1 none:2"] [TASK=vqa]
 #   [EVAL="val:1000 test"] [TRAIN_FLAGS="--lr 3e-4"]
+# TASK=domain reads a stored directory of study/domain.py (FEATS_FROM names it) and trains on its question.
 set -euo pipefail
 
 : "${WORK:?}" "${RUNS:?}" "${KEEP:?}" "${FEATS:?}" "${SCRATCH:?}" "${LM:?}"
@@ -67,6 +68,7 @@ if [ "${TASK:-caption}" = "vqa" ]; then
   "$PY" -m study.vqa --root "$SCRATCH/vqa"
   TASK_FLAGS="--task vqa --vqa $SCRATCH/vqa"
 fi
+if [ "${TASK:-caption}" = "domain" ]; then TASK_FLAGS="--task domain"; fi
 GPUS="$(nvidia-smi -L | wc -l)"
 # One worker per GPU; the runs are dealt out in turn.  A failed run does not stop the others: the job ends with
 # an error after every worker has finished, and the finished runs are already saved.

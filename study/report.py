@@ -27,11 +27,12 @@ def label_of(arm: str, variant: str) -> str:
     return (base if not variant else f"{base}[{variant}]") + at + rest
 
 
-def collect(root: str, split: str, task: str = "caption") -> dict[tuple[str, int], dict]:
-    """(label, seed) -> run, from every ``runs*`` directory one level below ``root``."""
+def collect(root: str, split: str, task: str = "caption", jobs: str = "") -> dict[tuple[str, int], dict]:
+    """(label, seed) -> run, from every ``runs*`` directory one level below ``root`` (in job folders whose name starts
+    with ``jobs``)."""
     found: dict[tuple[str, int], dict] = {}
     for job in sorted(os.listdir(root)):
-        if not os.path.isdir(os.path.join(root, job)):
+        if not os.path.isdir(os.path.join(root, job)) or not job.startswith(jobs):
             continue
         for vdir in sorted(os.listdir(os.path.join(root, job))):
             path = os.path.join(root, job, vdir)
@@ -53,7 +54,7 @@ def table(found: dict[tuple[str, int], dict], split: str, task: str, tokenizer: 
     if not found:
         raise ValueError("no finished runs found")
     runs = {f"{label}#{seed}": run for (label, seed), run in found.items()}
-    if task == "vqa":
+    if task in ("vqa", "domain"):
         scores = score_vqa(runs, split)
         per, groups, metric = {k: v["accuracy"] for k, v in scores["_per_question"].items()}, scores["_image"], "accuracy"
     else:
@@ -83,14 +84,14 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", required=True)
     ap.add_argument("--split", default="test")
-    ap.add_argument("--task", default="caption", choices=["caption", "vqa"])
+    ap.add_argument("--task", default="caption", choices=["caption", "vqa", "domain"])
     ap.add_argument("--tokenizer", default="ptb", choices=["ptb", "simple"])
     ap.add_argument("--compare", nargs=2, action="append", default=[], metavar=("A", "B"))
     ap.add_argument("--out")
     args = ap.parse_args(argv)
     found = collect(args.root, args.split, args.task)
     rows, per, groups = table(found, args.split, args.task, args.tokenizer)
-    name = "accuracy" if args.task == "vqa" else "CIDEr-D"
+    name = "CIDEr-D" if args.task == "caption" else "accuracy"
     print(f"{args.split}, {args.task}: {len(found)} runs, {len(rows)} settings")
     print(f"{'arm':44s} {name:>8s} {'sd':>5s} {'seeds':>5s}  by seed")
     for label, r in sorted(rows.items(), key=lambda kv: -kv[1]["mean"]):

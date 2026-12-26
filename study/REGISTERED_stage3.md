@@ -247,3 +247,57 @@ brings the total to about $382.  The stop rule above is unchanged: nothing is st
 past $400, and block N is started first.
 
 Results from both blocks are marked in the paper as added after the first results and after review.
+
+
+## Addendum, 26 Dec 2026, 00:25 UTC: block O, tasks in an expert's own domain, after a second review
+
+**What was known.**  Every result above, and three further independent referee reports on the revised paper.
+All three name the same gap: no task in the study needs what a narrow expert was trained for, so "the parent is
+the better source" and "nothing the fine-tune added helps" are measured only where the expert's knowledge could
+hardly help.  This block measures three experts on a task of their own domain.
+
+Also known, and computed before this note was written: for each data set below, a linear read-out of the label
+from each vector interface (ridge regression to one-hot labels; `python -m study.domain --probe`).  No bridge of
+this block has been trained.  The read-outs are in `study/REGISTERED_own_predictions.json`, committed with this
+note.  Exploratory read-outs on parts of these data sets, and on one further set of faces that is not used
+because its copy on the hub states no licence, were looked at first and are what the thresholds below were set
+from; the thresholds are therefore not blind to the read-out, only to the bridge.
+
+**Data.**  Three public labelled image sets with open licences, pinned in `study/__init__.py`.
+`leaf`: 5,932 photographs of rice leaves with four diseases (CC BY 4.0); one of the four, tungro, is not a class
+of the expert.  `emotion`: 20,214 cropped grey-scale faces with four of the expert's seven classes (MIT); its
+source is not stated and it may overlap with the expert's training data.  `aigen`: 13,999 images, generated or
+photographed (MIT); 76% of the test images are photographs.  A split fixed by the name of the set: 20% test, 10%
+validation, 70% training.  The task is a fixed question ("Which disease does this rice leaf show?", "Which
+emotion does this face show?", "Is this image real or generated?") with the label as the answer; the score is the
+share of test images whose greedy answer equals the label after the normalisation of the second task.
+
+**O. Runs.**  Qwen3-4B, 500 steps of batch 64 for every arm (`--task domain --steps 500`), everything else as in
+block B.  Per domain, with E the expert and P the checkpoint it was fine-tuned from, read where the expert's head
+reads: `none`, `E_shuffled`, `E_outputs`, `E_hidden`, `E_hidden_rand<k>` (k the number of classes of the head),
+`P_hidden`, `clip_hidden`, `E_text`, at seed 0 (24 runs); seeds 1 and 2 for `E_outputs`, `E_hidden` and `P_hidden`
+(18 runs); and with adapters on the language model (`--lora 16 --accum 4`) `none`, `E_text` and `E_outputs` at
+seed 0 (9 runs).  Features were extracted on a laptop GPU with `python -m study.domain`.
+
+22. **Prediction (block O).**  Accuracy in points, seed 0, intervals by paired bootstrap over test images.
+    (a) Faces: `emotion_outputs` is at least 10 points above `in21k_hidden`.  Where the data are like the
+    expert's own, seven logits pass more than the 768 values of its parent (read-out: 92.2 against 74.6).
+    (b) Rice leaves: `dinov2cat_hidden` is at least 5 points above `leaf_outputs` (read-out: 100.0 against 82.8).
+    Generated images: `siglip2_hidden` is above `aigen_outputs` with the interval above zero (read-out: 99.5
+    against 96.9).  In its own domain but on other data, the head passes less than the parent's hidden state.
+    (c) In each of the three domains `E_outputs` is at least 2 points above `E_hidden_rand<k>`: for its own domain
+    the head's directions are better than random ones (read-outs: 82.8 and 77.7; 92.2 and 85.7; 96.9 and 93.6).
+    (d) With the frozen language model, `E_text` is at least 20 points above `none` for leaves and faces and at
+    least 10 for generated images: a frozen reader does use the sentence when the answer is close to a class
+    name in it.  We hold this at about one half; on captioning the frozen reader used nothing.
+    (e) With adapters, `E_text` is within 5 points of `E_outputs` in each domain.
+    (f) Over the 15 vector arms, the bridge's accuracy is within 5 points of the read-out on average (mean
+    absolute error below 5), and the rank correlation between the two is above 0.8.
+    If (a) and (b) hold, the paper's practical statement becomes conditional: the parent, or a general encoder,
+    is the better source unless the data are like the expert's own.  If (a) fails, the paper says the parent's
+    hidden state is enough even there.  If (f) fails, the paper says the probe's link to the bridge does not
+    carry over to these tasks.
+
+**Cost.**  At most $20 on ml.g6e.xlarge ($2.61 per hour) and ml.g6e.2xlarge ($2.80), which keeps the total below
+the stop rule of $400.  The seed-0 runs with the frozen model start first; the other seeds and the adapter runs
+are started only if the measured time per run keeps the block within that amount.

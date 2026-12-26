@@ -31,11 +31,12 @@ from PIL import Image as PILImage
 from . import revision
 from .extract import NETS, pick_device, preprocess
 from .model import BridgedLM, Conditioner
-from .vqa import EVAL_PER_IMAGE, Question, accuracy, instruction, load_vqa
+from .domain import describe, label_match, load_answers
+from .vqa import ANNOTATORS, EVAL_PER_IMAGE, Question, accuracy, instruction, load_vqa
 
 
 DTYPES = {"auto": None, "float32": torch.float32, "bfloat16": torch.bfloat16}
-MAX_NEW_TOKENS = {"caption": 30, "vqa": 8}     # longest greedy reply of each task unless --max_new_tokens is given
+MAX_NEW_TOKENS = {"caption": 30, "vqa": 8, "domain": 8}     # longest greedy reply of each task unless --max_new_tokens is given
 
 
 @dataclass
@@ -55,20 +56,31 @@ class SplitData:
 
 
 def load_data(arm: Arm, lm: BridgedLM, feats: str, split: str, limit: int | None, seed: int, shuffled: bool | None = None,
-              images_root: str | None = None, vqa_root: str | None = None) -> SplitData:
+              images_root: str | None = None, vqa_root: str | None = None, domain: bool = False) -> SplitData:
     """Captions and expert features of a split, aligned by image id.
 
     With ``vqa_root`` the replies are answers to questions about the images instead of captions: all questions of
     the training images, and of the other splits ``EVAL_PER_IMAGE`` per image (the same ones whatever the seed).
+    With ``domain`` the stored directory is one of ``study.domain``: its images, one fixed question, the label as
+    the answer.
     """
     with open(os.path.join(feats, f"{split}_ids.json")) as f:
         ids = json.load(f)
-    by_id = {im.cocoid: im for im in load_split(split)}
+    questions = None
+    if domain:
+        answered, answers = load_answers(feats, split)
+        if answered != ids:
+            raise ValueError(f"{split}: stored answers are for other images")
+        by_id = {i: Image(i, "", "", (a,)) for i, a in zip(ids, answers)}
+        question = describe(feats)["question"]
+    else:
+        by_id = {im.cocoid: im for im in load_split(split)}
     if any(i not in by_id for i in ids):
         raise ValueError(f"{split}: stored features are for images that are not in the split")
     n = len(ids) if limit is None else min(limit, len(ids))
     images = [by_id[i] for i in ids[:n]]
-    questions = None
+    if domain:
+        questions = [[Question(im.cocoid, im.cocoid, question, im.captions[0], im.captions * ANNOTATORS)] for im in images]
     if vqa_root is not None:
         asked: dict[int, list[Question]] = {}
         for q in load_vqa(split, vqa_root, per_image=None if split == "train" else EVAL_PER_IMAGE):
@@ -206,8 +218,9 @@ def evaluate(lm: BridgedLM, cond: Conditioner, data: SplitData, batch: int, max_
 
 
 @torch.no_grad()
-def evaluate_vqa(lm: BridgedLM, cond: Conditioner, data: SplitData, batch: int, max_new_tokens: int) -> tuple[dict, list[dict]]:
-    """Likelihood of the most common answer to every question, and one greedy answer per question with its accuracy."""
+def evaluate_vqa(lm: BridgedLM, cond: Conditioner, data: SplitData, batch: int, max_new_tokens: int, score=accuracy) -> tuple[dict, list[dict]]:
+    """Likelihood of the most common answer to every question, and one greedy answer per question with its accuracy
+    (``score``: the VQA accuracy against ten human answers, or an exact match with the label of a domain task)."""
     cond.eval()
     pairs = [(i, c) for i in range(len(data)) for c in range(len(data.questions[i]))]
     nll_all, tok_sum, gens = [], 0, []
@@ -220,7 +233,7 @@ def evaluate_vqa(lm: BridgedLM, cond: Conditioner, data: SplitData, batch: int, 
         tok_sum += int(ntok.sum())
         for (i, c), text in zip(chunk, lm.generate(soft, post, max_new_tokens)):
             q = data.questions[i][c]
-            gens.append({"question_id": q.question_id, "image_id": q.image_id, "answer": text, "accuracy": accuracy(text, q.answers)})
+            gens.append({"question_id": q.question_id, "image_id": q.image_id, "answer": text, "accuracy": score(text, q.answers)})
     scores = {"images": len(data), "questions": len(pairs), "tokens": tok_sum,
               "accuracy": 100.0 * float(np.mean([g["accuracy"] for g in gens])),
               "nll_per_answer": float(np.sum(nll_all) / len(pairs)), "nll_per_token": float(np.sum(nll_all) / tok_sum),
@@ -251,8 +264,10 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
     vqa_root = args.vqa if task == "vqa" else None
     if task == "vqa" and not vqa_root:
         raise ValueError("question answering reads the VQAv2 files: pass --vqa")
+    domain = task == "domain"
     max_new_tokens = MAX_NEW_TOKENS[task] if args.max_new_tokens is None else args.max_new_tokens
-    run_dir = os.path.join(args.out, f"{args.arm}{'_lora' if args.lora else ''}{'_vqa' if task == 'vqa' else ''}_s{args.seed}")
+    suffix = {"caption": "", "vqa": "_vqa", "domain": "_own"}[task]
+    run_dir = os.path.join(args.out, f"{args.arm}{'_lora' if args.lora else ''}{suffix}_s{args.seed}")
     result_path = os.path.join(run_dir, "result.json")
     if os.path.exists(result_path) and not args.force and not args.bench:
         with open(result_path) as f:
@@ -271,7 +286,7 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         log_file.write(line + "\n")
         log_file.flush()
 
-    train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed, images_root=args.images, vqa_root=vqa_root)
+    train = load_data(arm, lm, args.feats, "train", args.limit_train, args.seed, images_root=args.images, vqa_root=vqa_root, domain=domain)
     cond = make_conditioner(arm, lm, train, args.m, args.hidden, args.seed)
     params = [p for p in cond.parameters() if p.requires_grad] + list(lm.lora)
     encoder_params = list(cond.encoder.parameters()) if cond.encoder is not None else []
@@ -281,7 +296,7 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
     steps_per_epoch = len(train) // args.bs
     if steps_per_epoch < 1:
         raise ValueError(f"{len(train)} training images are fewer than one batch of {args.bs}")
-    total = args.bench or int(round(args.epochs * steps_per_epoch))
+    total = args.bench or getattr(args, "steps", None) or int(round(args.epochs * steps_per_epoch))
     step, curve, seen_s = 0, [], 0.0
     ckpt_path = os.path.join(run_dir, "ckpt.pt")
     if os.path.exists(ckpt_path) and not args.force and not args.bench:
@@ -358,12 +373,14 @@ def run(args: argparse.Namespace, lm: BridgedLM | None = None) -> dict | None:
         result["settings"]["accum"] = accum
     if task != "caption":                                         # a caption result keeps the layout it always had
         result["task"] = task
+    if domain:
+        result["domain"] = describe(args.feats)["domain"]
     variants = [("", None)] + ([("_shuffled_at_test", True)] if args.eval_shuffled and (arm.vector or arm.grid) and not arm.shuffle else [])
     for split, limit in parse_eval(args.eval):
         for suffix, shuffled in variants:
-            data = load_data(arm, lm, args.feats, split, limit, args.seed, shuffled, images_root=args.images, vqa_root=vqa_root)
-            if task == "vqa":
-                scores, gens = evaluate_vqa(lm, cond, data, args.eval_bs, max_new_tokens)
+            data = load_data(arm, lm, args.feats, split, limit, args.seed, shuffled, images_root=args.images, vqa_root=vqa_root, domain=domain)
+            if task in ("vqa", "domain"):
+                scores, gens = evaluate_vqa(lm, cond, data, args.eval_bs, max_new_tokens, label_match if domain else accuracy)
                 summary = f"{scores['questions']} questions, accuracy {scores['accuracy']:.2f}, nll per answer {scores['nll_per_answer']:.3f}"
             else:
                 scores, captions = evaluate(lm, cond, data, args.eval_bs, max_new_tokens)
@@ -388,7 +405,9 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--lm", required=True)
     ap.add_argument("--feats", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--task", default="caption", choices=list(MAX_NEW_TOKENS), help="what the model is trained to write: a caption, or the answer to a question")
+    ap.add_argument("--task", default="caption", choices=list(MAX_NEW_TOKENS),
+                    help="what the model is trained to write: a caption, the answer to a question, or the label of an image of a study.domain directory")
+    ap.add_argument("--steps", type=int, default=None, help="train this many steps whatever the size of the training set (overrides --epochs)")
     ap.add_argument("--vqa", default=None, help="directory with the VQAv2 question and annotation files (see study/vqa.py)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--epochs", type=float, default=2.0, help="passes over the training images (one caption, or one question, per image per pass)")

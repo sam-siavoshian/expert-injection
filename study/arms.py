@@ -79,6 +79,10 @@ for _a in DRAWN:
     for _d in (1, 2):
         ARMS[f"{_a}_d{_d}"] = Arm(vector=ARMS[_a].vector, reduce=ARMS[_a].reduce, draw=_d)
 
+# Block O (tasks in an expert's own domain): the floor with a trained projection, for the three experts of the block.
+for _n in ("emotion", "leaf", "aigen"):
+    ARMS[f"{_n}_shuffled"] = Arm(vector=(_n, "a"), shuffle=True)
+
 # Reference points: a wide convolutional classifier, two general encoders, and earlier layers of the expert.
 ARMS["resnet50_hidden"] = Arm(vector=("resnet50", "a"))
 ARMS["resnet50_outputs"] = Arm(vector=("resnet50", "z"))

@@ -1,0 +1,73 @@
+{
+ "what": "Block O: a linear read-out of the label (ridge regression to one-hot labels, study/domain.py, probe) for every vector arm of the block, computed before any bridge of the block was trained. Prediction 22(f) takes each number as the prediction of the bridge's test accuracy.",
+ "written_utc": "2026-12-26T00:25Z",
+ "features": "extracted with python -m study.domain on an Apple GPU, float32",
+ "domains": {
+  "leaf": {
+   "images": {
+    "train": 4153,
+    "val": 593,
+    "test": 1186
+   },
+   "majority_class_share_test": 27.4,
+   "predicted_accuracy": {
+    "leaf_outputs": 82.8,
+    "leaf_hidden": 100.0,
+    "leaf_hidden_rand8": 77.66,
+    "dinov2cat_hidden": 100.0,
+    "clip_hidden": 100.0
+   },
+   "penalty": {
+    "leaf_outputs": 1.0,
+    "leaf_hidden": 0.001,
+    "leaf_hidden_rand8": 0.1,
+    "dinov2cat_hidden": 0.001,
+    "clip_hidden": 0.001
+   }
+  },
+  "emotion": {
+   "images": {
+    "train": 14150,
+    "val": 2021,
+    "test": 4043
+   },
+   "majority_class_share_test": 28.91,
+   "predicted_accuracy": {
+    "emotion_outputs": 92.16,
+    "emotion_hidden": 92.23,
+    "emotion_hidden_rand7": 85.73,
+    "in21k_hidden": 74.62,
+    "clip_hidden": 81.6
+   },
+   "penalty": {
+    "emotion_outputs": 0.1,
+    "emotion_hidden": 0.1,
+    "emotion_hidden_rand7": 0.001,
+    "in21k_hidden": 0.01,
+    "clip_hidden": 0.001
+   }
+  },
+  "aigen": {
+   "images": {
+    "train": 9799,
+    "val": 1400,
+    "test": 2800
+   },
+   "majority_class_share_test": 75.96,
+   "predicted_accuracy": {
+    "aigen_outputs": 96.93,
+    "aigen_hidden": 99.11,
+    "aigen_hidden_rand2": 93.61,
+    "siglip2_hidden": 99.5,
+    "clip_hidden": 99.82
+   },
+   "penalty": {
+    "aigen_outputs": 0.01,
+    "aigen_hidden": 0.001,
+    "aigen_hidden_rand2": 0.001,
+    "siglip2_hidden": 0.001,
+    "clip_hidden": 0.001
+   }
+  }
+ }
+}

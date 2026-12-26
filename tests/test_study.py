@@ -575,3 +575,83 @@ def test_report_merges_jobs_variants_and_seeds(tmp_path):
     with pytest.raises(ValueError, match="twice"):
         R.collect(str(tmp_path), "test")
     assert R.label_of("x@shuffled_at_test", "v") == "x[v]@shuffled_at_test"
+
+
+def test_domain_split_is_fixed_and_covers_every_image():
+    from study.domain import DOMAINS, split_ids
+    parts = split_ids("leaf", 1000)
+    assert sorted(parts["train"] + parts["val"] + parts["test"]) == list(range(1000))
+    assert (len(parts["test"]), len(parts["val"])) == (200, 100) and parts == split_ids("leaf", 1000)
+    assert parts["test"] != split_ids("emotion", 1000)["test"]
+    for d in DOMAINS.values():
+        assert d.expert in d.nets and len(set(d.answers)) == len(d.answers) > 1
+
+
+def test_label_match_ignores_case_and_punctuation():
+    from study.domain import label_match
+    assert label_match("Brown spot.", ("brown spot",) * 10) == 1.0 and label_match(" brown  spot ", ("brown spot",)) == 1.0
+    assert label_match("blast", ("brown spot",)) == 0.0 and label_match("", ("blast",)) == 0.0
+
+
+@pytest.fixture(scope="module")
+def own_feats(tmp_path_factory):
+    """A stored directory as ``python -m study.domain`` writes it, with random features."""
+    root = tmp_path_factory.mktemp("own")
+    rs = np.random.RandomState(0)
+    json.dump({"domain": "leaf", "question": "Which disease does this rice leaf show?", "answers": ["blast", "brown spot"]},
+              open(root / "domain.json", "w"))
+    os.makedirs(root / "leaf")
+    for split, ids in (("train", [5, 7, 8, 11, 12, 13, 14, 20]), ("val", [1, 2, 3, 30])):
+        json.dump(ids, open(root / f"{split}_ids.json", "w"))
+        json.dump([("blast", "brown spot")[i % 2] for i in ids], open(root / f"{split}_answers.json", "w"))
+        np.save(root / "leaf" / f"{split}_a.npy", rs.randn(len(ids), 10).astype(np.float32))
+        np.save(root / "leaf" / f"{split}_z.npy", rs.randn(len(ids), 8).astype(np.float32))
+    json.dump({"head": {"id2label": {str(i): f"class {i}" for i in range(8)}}}, open(root / "leaf" / "meta.json", "w"))
+    return root
+
+
+@pytest.mark.parametrize("arm", ["leaf_outputs", "leaf_text", "leaf_shuffled", "none"])
+def test_a_domain_task_trains_and_is_scored_by_label(arm, own_feats, tmp_path, lm):
+    result = T.run(_args(own_feats, tmp_path, arm, task="domain", vqa=None, steps=5, eval_shuffled=True), lm)
+    gens = json.load(open(tmp_path / f"{arm}_own_s0" / "gens_val.json"))
+    assert result["task"] == "domain" and result["domain"] == "leaf" and result["steps"] == 5
+    assert [g["image_id"] for g in gens] == [1, 2, 3, 30] and all(g["accuracy"] in (0.0, 1.0) for g in gens)
+    assert result["eval"]["val"]["questions"] == 4 and np.isfinite(result["eval"]["val"]["nll_per_answer"])
+    assert ("val_shuffled_at_test" in result["eval"]) == (arm == "leaf_outputs")
+
+
+def test_domain_prompt_holds_the_question_and_the_experts_sentence(own_feats, lm):
+    data = T.load_data(ARMS["leaf_text"], lm, str(own_feats), "val", None, 0, domain=True)
+    text = lm.tok.decode(T.prompts(lm, data, [0], [0])[0])
+    assert "Which disease does this rice leaf show?" in text and "An image classifier reports: class 0" in text
+    assert [q[0].answer for q in data.questions] == ["brown spot", "blast", "brown spot", "blast"]
+
+
+def test_domain_answers_for_other_images_are_rejected(own_feats, tmp_path, lm):
+    import shutil
+    bad = tmp_path / "bad"
+    shutil.copytree(own_feats, bad)
+    json.dump(["blast"] * 3, open(bad / "val_answers.json", "w"))
+    with pytest.raises(ValueError):
+        T.load_data(ARMS["none"], lm, str(bad), "val", None, 0, domain=True)
+
+
+def test_report_scores_a_domain_job_by_itself(own_feats, tmp_path, lm):
+    from study import report as R
+    for job in ("o-leaf", "o-other"):
+        T.run(_args(own_feats, tmp_path / job / "runs", "none", task="domain", vqa=None, steps=2), lm)
+    with pytest.raises(ValueError, match="twice"):
+        R.collect(str(tmp_path), "val", "domain")
+    found = R.collect(str(tmp_path), "val", "domain", jobs="o-leaf")
+    rows, per, groups = R.table(found, "val", "domain", "simple")
+    assert set(found) == {("none", 0)} and 0.0 <= rows["none"]["mean"] <= 100.0 and len(per["none#0"]) == 4
+
+
+def test_domain_arms_and_linear_read_out(own_feats):
+    from study.domain import arms, probe
+    listed = arms("leaf")
+    assert listed["vector"] == ["leaf_outputs", "leaf_hidden", "leaf_hidden_rand8", "dinov2cat_hidden", "clip_hidden"]
+    assert set(listed["all"]) >= {"none", "leaf_shuffled", "leaf_text"} and all(a in ARMS for a in listed["all"] + listed["lora"])
+    assert arms("emotion")["parent"] == ["in21k_hidden"] and arms("aigen")["vector"][2] == "aigen_hidden_rand2"
+    with pytest.raises(FileNotFoundError):                                       # the fixture stores the expert's features only
+        probe(str(own_feats))
