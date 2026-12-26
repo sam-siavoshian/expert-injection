@@ -48,4 +48,6 @@ $13.54: 11,149 billed seconds on ml.g6e.xlarge ($2.61/h, $8.08) and 7,020 on ml.
 under the $20 the registration allowed.  Features for the block were extracted on a laptop.  Total with this block
 and its paper builds: about $387, below the stop rule of $400.  Nothing is running in any of the three regions.
 
+Two paper builds followed block O (`bridge-paper-21`, `bridge-paper-22`, ml.m5.2xlarge at $0.46/h, about $0.03 each).
+
 EC2 GPU quota: zero in every region; the requests for G-family vCPUs were never needed.
