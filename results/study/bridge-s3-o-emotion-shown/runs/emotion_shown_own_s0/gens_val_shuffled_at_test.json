@@ -1,0 +1,6002 @@
+[
+ {
+  "question_id": 1,
+  "image_id": 1,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3,
+  "image_id": 3,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5,
+  "image_id": 5,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9,
+  "image_id": 9,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 11,
+  "image_id": 11,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 15,
+  "image_id": 15,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 18,
+  "image_id": 18,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 39,
+  "image_id": 39,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 76,
+  "image_id": 76,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 99,
+  "image_id": 99,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 101,
+  "image_id": 101,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 103,
+  "image_id": 103,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 108,
+  "image_id": 108,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 110,
+  "image_id": 110,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 111,
+  "image_id": 111,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 122,
+  "image_id": 122,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 131,
+  "image_id": 131,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 148,
+  "image_id": 148,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 158,
+  "image_id": 158,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 175,
+  "image_id": 175,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 197,
+  "image_id": 197,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 198,
+  "image_id": 198,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 209,
+  "image_id": 209,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 220,
+  "image_id": 220,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 250,
+  "image_id": 250,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 266,
+  "image_id": 266,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 268,
+  "image_id": 268,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 270,
+  "image_id": 270,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 288,
+  "image_id": 288,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 294,
+  "image_id": 294,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 298,
+  "image_id": 298,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 303,
+  "image_id": 303,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 304,
+  "image_id": 304,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 306,
+  "image_id": 306,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 313,
+  "image_id": 313,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 315,
+  "image_id": 315,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 319,
+  "image_id": 319,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 331,
+  "image_id": 331,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 332,
+  "image_id": 332,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 339,
+  "image_id": 339,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 356,
+  "image_id": 356,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 359,
+  "image_id": 359,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 368,
+  "image_id": 368,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 380,
+  "image_id": 380,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 405,
+  "image_id": 405,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 410,
+  "image_id": 410,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 416,
+  "image_id": 416,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 424,
+  "image_id": 424,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 437,
+  "image_id": 437,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 443,
+  "image_id": 443,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 451,
+  "image_id": 451,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 480,
+  "image_id": 480,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 500,
+  "image_id": 500,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 535,
+  "image_id": 535,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 544,
+  "image_id": 544,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 567,
+  "image_id": 567,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 573,
+  "image_id": 573,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 574,
+  "image_id": 574,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 579,
+  "image_id": 579,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 587,
+  "image_id": 587,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 591,
+  "image_id": 591,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 597,
+  "image_id": 597,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 622,
+  "image_id": 622,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 623,
+  "image_id": 623,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 637,
+  "image_id": 637,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 641,
+  "image_id": 641,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 646,
+  "image_id": 646,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 664,
+  "image_id": 664,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 665,
+  "image_id": 665,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 677,
+  "image_id": 677,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 701,
+  "image_id": 701,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 703,
+  "image_id": 703,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 710,
+  "image_id": 710,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 716,
+  "image_id": 716,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 717,
+  "image_id": 717,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 736,
+  "image_id": 736,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 755,
+  "image_id": 755,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 756,
+  "image_id": 756,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 769,
+  "image_id": 769,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 777,
+  "image_id": 777,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 783,
+  "image_id": 783,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 785,
+  "image_id": 785,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 791,
+  "image_id": 791,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 798,
+  "image_id": 798,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 806,
+  "image_id": 806,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 812,
+  "image_id": 812,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 828,
+  "image_id": 828,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 829,
+  "image_id": 829,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 837,
+  "image_id": 837,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 842,
+  "image_id": 842,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 853,
+  "image_id": 853,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 864,
+  "image_id": 864,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 891,
+  "image_id": 891,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 908,
+  "image_id": 908,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 914,
+  "image_id": 914,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 918,
+  "image_id": 918,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 937,
+  "image_id": 937,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 959,
+  "image_id": 959,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 962,
+  "image_id": 962,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 967,
+  "image_id": 967,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 975,
+  "image_id": 975,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 985,
+  "image_id": 985,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1007,
+  "image_id": 1007,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1017,
+  "image_id": 1017,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1018,
+  "image_id": 1018,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1038,
+  "image_id": 1038,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1065,
+  "image_id": 1065,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1079,
+  "image_id": 1079,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1087,
+  "image_id": 1087,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1121,
+  "image_id": 1121,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1131,
+  "image_id": 1131,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1149,
+  "image_id": 1149,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1159,
+  "image_id": 1159,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1166,
+  "image_id": 1166,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1181,
+  "image_id": 1181,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1223,
+  "image_id": 1223,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1237,
+  "image_id": 1237,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1241,
+  "image_id": 1241,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1251,
+  "image_id": 1251,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1257,
+  "image_id": 1257,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1281,
+  "image_id": 1281,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1290,
+  "image_id": 1290,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1297,
+  "image_id": 1297,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1302,
+  "image_id": 1302,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1311,
+  "image_id": 1311,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1314,
+  "image_id": 1314,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1327,
+  "image_id": 1327,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1331,
+  "image_id": 1331,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1347,
+  "image_id": 1347,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1351,
+  "image_id": 1351,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1354,
+  "image_id": 1354,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1374,
+  "image_id": 1374,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1383,
+  "image_id": 1383,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1386,
+  "image_id": 1386,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1387,
+  "image_id": 1387,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1404,
+  "image_id": 1404,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1407,
+  "image_id": 1407,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1419,
+  "image_id": 1419,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1431,
+  "image_id": 1431,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1441,
+  "image_id": 1441,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1447,
+  "image_id": 1447,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1452,
+  "image_id": 1452,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1457,
+  "image_id": 1457,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1460,
+  "image_id": 1460,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1467,
+  "image_id": 1467,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1497,
+  "image_id": 1497,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1503,
+  "image_id": 1503,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1504,
+  "image_id": 1504,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1524,
+  "image_id": 1524,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1527,
+  "image_id": 1527,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1528,
+  "image_id": 1528,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1530,
+  "image_id": 1530,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1540,
+  "image_id": 1540,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1554,
+  "image_id": 1554,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1576,
+  "image_id": 1576,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1580,
+  "image_id": 1580,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1585,
+  "image_id": 1585,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1593,
+  "image_id": 1593,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1597,
+  "image_id": 1597,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1601,
+  "image_id": 1601,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1602,
+  "image_id": 1602,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1609,
+  "image_id": 1609,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1633,
+  "image_id": 1633,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1639,
+  "image_id": 1639,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1651,
+  "image_id": 1651,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1652,
+  "image_id": 1652,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1658,
+  "image_id": 1658,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1666,
+  "image_id": 1666,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1668,
+  "image_id": 1668,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1670,
+  "image_id": 1670,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1693,
+  "image_id": 1693,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1696,
+  "image_id": 1696,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1728,
+  "image_id": 1728,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1747,
+  "image_id": 1747,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1749,
+  "image_id": 1749,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1750,
+  "image_id": 1750,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1759,
+  "image_id": 1759,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1761,
+  "image_id": 1761,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1762,
+  "image_id": 1762,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1764,
+  "image_id": 1764,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1773,
+  "image_id": 1773,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1774,
+  "image_id": 1774,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1775,
+  "image_id": 1775,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1782,
+  "image_id": 1782,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1783,
+  "image_id": 1783,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1787,
+  "image_id": 1787,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1792,
+  "image_id": 1792,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1793,
+  "image_id": 1793,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1807,
+  "image_id": 1807,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1808,
+  "image_id": 1808,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1817,
+  "image_id": 1817,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1831,
+  "image_id": 1831,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1837,
+  "image_id": 1837,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1853,
+  "image_id": 1853,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1855,
+  "image_id": 1855,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1860,
+  "image_id": 1860,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1864,
+  "image_id": 1864,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1877,
+  "image_id": 1877,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1890,
+  "image_id": 1890,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1895,
+  "image_id": 1895,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1947,
+  "image_id": 1947,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1954,
+  "image_id": 1954,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 1957,
+  "image_id": 1957,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 1987,
+  "image_id": 1987,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2004,
+  "image_id": 2004,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2014,
+  "image_id": 2014,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2017,
+  "image_id": 2017,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2064,
+  "image_id": 2064,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2068,
+  "image_id": 2068,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2098,
+  "image_id": 2098,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2101,
+  "image_id": 2101,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2110,
+  "image_id": 2110,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2117,
+  "image_id": 2117,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2118,
+  "image_id": 2118,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2145,
+  "image_id": 2145,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2151,
+  "image_id": 2151,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2155,
+  "image_id": 2155,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2173,
+  "image_id": 2173,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2181,
+  "image_id": 2181,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2193,
+  "image_id": 2193,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2215,
+  "image_id": 2215,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2217,
+  "image_id": 2217,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2225,
+  "image_id": 2225,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2229,
+  "image_id": 2229,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2265,
+  "image_id": 2265,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2280,
+  "image_id": 2280,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2295,
+  "image_id": 2295,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2311,
+  "image_id": 2311,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2315,
+  "image_id": 2315,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2318,
+  "image_id": 2318,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2321,
+  "image_id": 2321,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2323,
+  "image_id": 2323,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2333,
+  "image_id": 2333,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2334,
+  "image_id": 2334,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2337,
+  "image_id": 2337,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2341,
+  "image_id": 2341,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2350,
+  "image_id": 2350,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2356,
+  "image_id": 2356,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2359,
+  "image_id": 2359,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2364,
+  "image_id": 2364,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2368,
+  "image_id": 2368,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2386,
+  "image_id": 2386,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2419,
+  "image_id": 2419,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2425,
+  "image_id": 2425,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2449,
+  "image_id": 2449,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2450,
+  "image_id": 2450,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2461,
+  "image_id": 2461,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2467,
+  "image_id": 2467,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2470,
+  "image_id": 2470,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2472,
+  "image_id": 2472,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2477,
+  "image_id": 2477,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2509,
+  "image_id": 2509,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2518,
+  "image_id": 2518,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2521,
+  "image_id": 2521,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2522,
+  "image_id": 2522,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2567,
+  "image_id": 2567,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2573,
+  "image_id": 2573,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2574,
+  "image_id": 2574,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2596,
+  "image_id": 2596,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2602,
+  "image_id": 2602,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2603,
+  "image_id": 2603,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2609,
+  "image_id": 2609,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2615,
+  "image_id": 2615,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2630,
+  "image_id": 2630,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2632,
+  "image_id": 2632,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2640,
+  "image_id": 2640,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2644,
+  "image_id": 2644,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2646,
+  "image_id": 2646,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2649,
+  "image_id": 2649,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2664,
+  "image_id": 2664,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2676,
+  "image_id": 2676,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2678,
+  "image_id": 2678,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2679,
+  "image_id": 2679,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2686,
+  "image_id": 2686,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2708,
+  "image_id": 2708,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2710,
+  "image_id": 2710,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2717,
+  "image_id": 2717,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2728,
+  "image_id": 2728,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2746,
+  "image_id": 2746,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2747,
+  "image_id": 2747,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2754,
+  "image_id": 2754,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2758,
+  "image_id": 2758,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2761,
+  "image_id": 2761,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2770,
+  "image_id": 2770,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2776,
+  "image_id": 2776,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2782,
+  "image_id": 2782,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2788,
+  "image_id": 2788,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2805,
+  "image_id": 2805,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2810,
+  "image_id": 2810,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2818,
+  "image_id": 2818,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2830,
+  "image_id": 2830,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2844,
+  "image_id": 2844,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2852,
+  "image_id": 2852,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2901,
+  "image_id": 2901,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2910,
+  "image_id": 2910,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2925,
+  "image_id": 2925,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2957,
+  "image_id": 2957,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2960,
+  "image_id": 2960,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 2981,
+  "image_id": 2981,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2987,
+  "image_id": 2987,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2992,
+  "image_id": 2992,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 2999,
+  "image_id": 2999,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3001,
+  "image_id": 3001,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3014,
+  "image_id": 3014,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3015,
+  "image_id": 3015,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3025,
+  "image_id": 3025,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3032,
+  "image_id": 3032,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3033,
+  "image_id": 3033,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3047,
+  "image_id": 3047,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3048,
+  "image_id": 3048,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3070,
+  "image_id": 3070,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3072,
+  "image_id": 3072,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3075,
+  "image_id": 3075,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3077,
+  "image_id": 3077,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3095,
+  "image_id": 3095,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3098,
+  "image_id": 3098,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3111,
+  "image_id": 3111,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3120,
+  "image_id": 3120,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3143,
+  "image_id": 3143,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3144,
+  "image_id": 3144,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3156,
+  "image_id": 3156,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3167,
+  "image_id": 3167,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3177,
+  "image_id": 3177,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3192,
+  "image_id": 3192,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3193,
+  "image_id": 3193,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3206,
+  "image_id": 3206,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3214,
+  "image_id": 3214,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3231,
+  "image_id": 3231,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3264,
+  "image_id": 3264,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3270,
+  "image_id": 3270,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3277,
+  "image_id": 3277,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3278,
+  "image_id": 3278,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3307,
+  "image_id": 3307,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3317,
+  "image_id": 3317,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3328,
+  "image_id": 3328,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3332,
+  "image_id": 3332,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3336,
+  "image_id": 3336,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3340,
+  "image_id": 3340,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3344,
+  "image_id": 3344,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3360,
+  "image_id": 3360,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3371,
+  "image_id": 3371,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3374,
+  "image_id": 3374,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3393,
+  "image_id": 3393,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3399,
+  "image_id": 3399,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3419,
+  "image_id": 3419,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3443,
+  "image_id": 3443,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3447,
+  "image_id": 3447,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3463,
+  "image_id": 3463,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3470,
+  "image_id": 3470,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3505,
+  "image_id": 3505,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3508,
+  "image_id": 3508,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3510,
+  "image_id": 3510,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3518,
+  "image_id": 3518,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3522,
+  "image_id": 3522,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3530,
+  "image_id": 3530,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3531,
+  "image_id": 3531,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3542,
+  "image_id": 3542,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3550,
+  "image_id": 3550,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3558,
+  "image_id": 3558,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3573,
+  "image_id": 3573,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3576,
+  "image_id": 3576,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3590,
+  "image_id": 3590,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3599,
+  "image_id": 3599,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3601,
+  "image_id": 3601,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3608,
+  "image_id": 3608,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3616,
+  "image_id": 3616,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3660,
+  "image_id": 3660,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3667,
+  "image_id": 3667,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3698,
+  "image_id": 3698,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3730,
+  "image_id": 3730,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3731,
+  "image_id": 3731,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3736,
+  "image_id": 3736,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3741,
+  "image_id": 3741,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3753,
+  "image_id": 3753,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3769,
+  "image_id": 3769,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3778,
+  "image_id": 3778,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3791,
+  "image_id": 3791,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3806,
+  "image_id": 3806,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3819,
+  "image_id": 3819,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3828,
+  "image_id": 3828,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3833,
+  "image_id": 3833,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3835,
+  "image_id": 3835,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3845,
+  "image_id": 3845,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3861,
+  "image_id": 3861,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3864,
+  "image_id": 3864,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3878,
+  "image_id": 3878,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3887,
+  "image_id": 3887,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3898,
+  "image_id": 3898,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3908,
+  "image_id": 3908,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3912,
+  "image_id": 3912,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3914,
+  "image_id": 3914,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3915,
+  "image_id": 3915,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3916,
+  "image_id": 3916,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3921,
+  "image_id": 3921,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3924,
+  "image_id": 3924,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3926,
+  "image_id": 3926,
+  "answer": "happy",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 3931,
+  "image_id": 3931,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3953,
+  "image_id": 3953,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3991,
+  "image_id": 3991,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 3995,
+  "image_id": 3995,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4008,
+  "image_id": 4008,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4019,
+  "image_id": 4019,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4022,
+  "image_id": 4022,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4023,
+  "image_id": 4023,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4028,
+  "image_id": 4028,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4034,
+  "image_id": 4034,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4051,
+  "image_id": 4051,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4076,
+  "image_id": 4076,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4083,
+  "image_id": 4083,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4085,
+  "image_id": 4085,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4094,
+  "image_id": 4094,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4108,
+  "image_id": 4108,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4112,
+  "image_id": 4112,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4135,
+  "image_id": 4135,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4158,
+  "image_id": 4158,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4162,
+  "image_id": 4162,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4170,
+  "image_id": 4170,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4176,
+  "image_id": 4176,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4177,
+  "image_id": 4177,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4184,
+  "image_id": 4184,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4186,
+  "image_id": 4186,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4200,
+  "image_id": 4200,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4205,
+  "image_id": 4205,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4207,
+  "image_id": 4207,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4208,
+  "image_id": 4208,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4210,
+  "image_id": 4210,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4211,
+  "image_id": 4211,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4214,
+  "image_id": 4214,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4223,
+  "image_id": 4223,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4230,
+  "image_id": 4230,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4234,
+  "image_id": 4234,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4247,
+  "image_id": 4247,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4249,
+  "image_id": 4249,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4269,
+  "image_id": 4269,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4270,
+  "image_id": 4270,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4273,
+  "image_id": 4273,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4303,
+  "image_id": 4303,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4309,
+  "image_id": 4309,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4315,
+  "image_id": 4315,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4318,
+  "image_id": 4318,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4321,
+  "image_id": 4321,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4322,
+  "image_id": 4322,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4329,
+  "image_id": 4329,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4360,
+  "image_id": 4360,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4364,
+  "image_id": 4364,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4378,
+  "image_id": 4378,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4386,
+  "image_id": 4386,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4389,
+  "image_id": 4389,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4391,
+  "image_id": 4391,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4400,
+  "image_id": 4400,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4420,
+  "image_id": 4420,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4426,
+  "image_id": 4426,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4428,
+  "image_id": 4428,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4437,
+  "image_id": 4437,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4439,
+  "image_id": 4439,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4463,
+  "image_id": 4463,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4469,
+  "image_id": 4469,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4482,
+  "image_id": 4482,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4483,
+  "image_id": 4483,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4492,
+  "image_id": 4492,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4511,
+  "image_id": 4511,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4521,
+  "image_id": 4521,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4526,
+  "image_id": 4526,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4535,
+  "image_id": 4535,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4561,
+  "image_id": 4561,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4570,
+  "image_id": 4570,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4588,
+  "image_id": 4588,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4597,
+  "image_id": 4597,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4598,
+  "image_id": 4598,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4602,
+  "image_id": 4602,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4617,
+  "image_id": 4617,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4624,
+  "image_id": 4624,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4659,
+  "image_id": 4659,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4671,
+  "image_id": 4671,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4676,
+  "image_id": 4676,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4684,
+  "image_id": 4684,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4688,
+  "image_id": 4688,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4695,
+  "image_id": 4695,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4708,
+  "image_id": 4708,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4712,
+  "image_id": 4712,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4731,
+  "image_id": 4731,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4741,
+  "image_id": 4741,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4747,
+  "image_id": 4747,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4759,
+  "image_id": 4759,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4774,
+  "image_id": 4774,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4803,
+  "image_id": 4803,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4817,
+  "image_id": 4817,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4819,
+  "image_id": 4819,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4824,
+  "image_id": 4824,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4829,
+  "image_id": 4829,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4831,
+  "image_id": 4831,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4856,
+  "image_id": 4856,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4860,
+  "image_id": 4860,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4871,
+  "image_id": 4871,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4877,
+  "image_id": 4877,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4909,
+  "image_id": 4909,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4917,
+  "image_id": 4917,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4918,
+  "image_id": 4918,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4932,
+  "image_id": 4932,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4934,
+  "image_id": 4934,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4947,
+  "image_id": 4947,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4948,
+  "image_id": 4948,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4956,
+  "image_id": 4956,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4966,
+  "image_id": 4966,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4976,
+  "image_id": 4976,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4978,
+  "image_id": 4978,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 4992,
+  "image_id": 4992,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 4996,
+  "image_id": 4996,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5014,
+  "image_id": 5014,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5030,
+  "image_id": 5030,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5032,
+  "image_id": 5032,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5033,
+  "image_id": 5033,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5037,
+  "image_id": 5037,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5039,
+  "image_id": 5039,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5054,
+  "image_id": 5054,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5083,
+  "image_id": 5083,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5108,
+  "image_id": 5108,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5119,
+  "image_id": 5119,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5147,
+  "image_id": 5147,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5168,
+  "image_id": 5168,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5184,
+  "image_id": 5184,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5191,
+  "image_id": 5191,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5212,
+  "image_id": 5212,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5225,
+  "image_id": 5225,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5245,
+  "image_id": 5245,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5270,
+  "image_id": 5270,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5276,
+  "image_id": 5276,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5279,
+  "image_id": 5279,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5280,
+  "image_id": 5280,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5286,
+  "image_id": 5286,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5293,
+  "image_id": 5293,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5306,
+  "image_id": 5306,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5310,
+  "image_id": 5310,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5311,
+  "image_id": 5311,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5314,
+  "image_id": 5314,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5318,
+  "image_id": 5318,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5329,
+  "image_id": 5329,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5336,
+  "image_id": 5336,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5356,
+  "image_id": 5356,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5359,
+  "image_id": 5359,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5377,
+  "image_id": 5377,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5387,
+  "image_id": 5387,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5391,
+  "image_id": 5391,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5392,
+  "image_id": 5392,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5399,
+  "image_id": 5399,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5421,
+  "image_id": 5421,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5422,
+  "image_id": 5422,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5423,
+  "image_id": 5423,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5430,
+  "image_id": 5430,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5439,
+  "image_id": 5439,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5440,
+  "image_id": 5440,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5441,
+  "image_id": 5441,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5452,
+  "image_id": 5452,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5477,
+  "image_id": 5477,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5484,
+  "image_id": 5484,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5490,
+  "image_id": 5490,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5492,
+  "image_id": 5492,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5521,
+  "image_id": 5521,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5522,
+  "image_id": 5522,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5529,
+  "image_id": 5529,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5535,
+  "image_id": 5535,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5553,
+  "image_id": 5553,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5578,
+  "image_id": 5578,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5595,
+  "image_id": 5595,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5602,
+  "image_id": 5602,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5624,
+  "image_id": 5624,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5632,
+  "image_id": 5632,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5635,
+  "image_id": 5635,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5636,
+  "image_id": 5636,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5647,
+  "image_id": 5647,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5651,
+  "image_id": 5651,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5654,
+  "image_id": 5654,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5695,
+  "image_id": 5695,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5701,
+  "image_id": 5701,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5715,
+  "image_id": 5715,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5726,
+  "image_id": 5726,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5728,
+  "image_id": 5728,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5758,
+  "image_id": 5758,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5767,
+  "image_id": 5767,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5770,
+  "image_id": 5770,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5783,
+  "image_id": 5783,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5786,
+  "image_id": 5786,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5789,
+  "image_id": 5789,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5799,
+  "image_id": 5799,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5811,
+  "image_id": 5811,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5833,
+  "image_id": 5833,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5840,
+  "image_id": 5840,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5857,
+  "image_id": 5857,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5858,
+  "image_id": 5858,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5877,
+  "image_id": 5877,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5880,
+  "image_id": 5880,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5893,
+  "image_id": 5893,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5898,
+  "image_id": 5898,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5915,
+  "image_id": 5915,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5937,
+  "image_id": 5937,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5945,
+  "image_id": 5945,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 5971,
+  "image_id": 5971,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5973,
+  "image_id": 5973,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5984,
+  "image_id": 5984,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 5988,
+  "image_id": 5988,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6000,
+  "image_id": 6000,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6011,
+  "image_id": 6011,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6031,
+  "image_id": 6031,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6047,
+  "image_id": 6047,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6078,
+  "image_id": 6078,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6116,
+  "image_id": 6116,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6125,
+  "image_id": 6125,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6130,
+  "image_id": 6130,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6135,
+  "image_id": 6135,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6137,
+  "image_id": 6137,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6141,
+  "image_id": 6141,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6155,
+  "image_id": 6155,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6158,
+  "image_id": 6158,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6168,
+  "image_id": 6168,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6169,
+  "image_id": 6169,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6170,
+  "image_id": 6170,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6186,
+  "image_id": 6186,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6192,
+  "image_id": 6192,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6193,
+  "image_id": 6193,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6201,
+  "image_id": 6201,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6206,
+  "image_id": 6206,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6208,
+  "image_id": 6208,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6212,
+  "image_id": 6212,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6222,
+  "image_id": 6222,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6245,
+  "image_id": 6245,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6249,
+  "image_id": 6249,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6250,
+  "image_id": 6250,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6264,
+  "image_id": 6264,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6280,
+  "image_id": 6280,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6285,
+  "image_id": 6285,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6295,
+  "image_id": 6295,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6300,
+  "image_id": 6300,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6310,
+  "image_id": 6310,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6326,
+  "image_id": 6326,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6344,
+  "image_id": 6344,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6353,
+  "image_id": 6353,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6380,
+  "image_id": 6380,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6390,
+  "image_id": 6390,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6396,
+  "image_id": 6396,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6407,
+  "image_id": 6407,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6411,
+  "image_id": 6411,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6412,
+  "image_id": 6412,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6421,
+  "image_id": 6421,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6436,
+  "image_id": 6436,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6455,
+  "image_id": 6455,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6457,
+  "image_id": 6457,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6468,
+  "image_id": 6468,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6497,
+  "image_id": 6497,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6501,
+  "image_id": 6501,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6527,
+  "image_id": 6527,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6538,
+  "image_id": 6538,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6541,
+  "image_id": 6541,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6544,
+  "image_id": 6544,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6545,
+  "image_id": 6545,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6547,
+  "image_id": 6547,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6548,
+  "image_id": 6548,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6568,
+  "image_id": 6568,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6572,
+  "image_id": 6572,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6596,
+  "image_id": 6596,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6629,
+  "image_id": 6629,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6630,
+  "image_id": 6630,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6635,
+  "image_id": 6635,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6639,
+  "image_id": 6639,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6640,
+  "image_id": 6640,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6644,
+  "image_id": 6644,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6647,
+  "image_id": 6647,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6663,
+  "image_id": 6663,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6672,
+  "image_id": 6672,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6679,
+  "image_id": 6679,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6685,
+  "image_id": 6685,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6701,
+  "image_id": 6701,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6714,
+  "image_id": 6714,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6721,
+  "image_id": 6721,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6723,
+  "image_id": 6723,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6732,
+  "image_id": 6732,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6740,
+  "image_id": 6740,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6751,
+  "image_id": 6751,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6764,
+  "image_id": 6764,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6768,
+  "image_id": 6768,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6779,
+  "image_id": 6779,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6780,
+  "image_id": 6780,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6789,
+  "image_id": 6789,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6807,
+  "image_id": 6807,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6836,
+  "image_id": 6836,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6851,
+  "image_id": 6851,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6854,
+  "image_id": 6854,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6864,
+  "image_id": 6864,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6871,
+  "image_id": 6871,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6882,
+  "image_id": 6882,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6884,
+  "image_id": 6884,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6896,
+  "image_id": 6896,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6899,
+  "image_id": 6899,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6900,
+  "image_id": 6900,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6943,
+  "image_id": 6943,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6944,
+  "image_id": 6944,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6952,
+  "image_id": 6952,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6960,
+  "image_id": 6960,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 6975,
+  "image_id": 6975,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 6979,
+  "image_id": 6979,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7030,
+  "image_id": 7030,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7050,
+  "image_id": 7050,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7060,
+  "image_id": 7060,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7061,
+  "image_id": 7061,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7068,
+  "image_id": 7068,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7071,
+  "image_id": 7071,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7075,
+  "image_id": 7075,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7090,
+  "image_id": 7090,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7102,
+  "image_id": 7102,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7106,
+  "image_id": 7106,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7137,
+  "image_id": 7137,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7152,
+  "image_id": 7152,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7153,
+  "image_id": 7153,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7166,
+  "image_id": 7166,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7173,
+  "image_id": 7173,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7175,
+  "image_id": 7175,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7183,
+  "image_id": 7183,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7225,
+  "image_id": 7225,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7226,
+  "image_id": 7226,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7233,
+  "image_id": 7233,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7241,
+  "image_id": 7241,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7261,
+  "image_id": 7261,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7262,
+  "image_id": 7262,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7276,
+  "image_id": 7276,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7280,
+  "image_id": 7280,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7293,
+  "image_id": 7293,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7296,
+  "image_id": 7296,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7320,
+  "image_id": 7320,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7335,
+  "image_id": 7335,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7342,
+  "image_id": 7342,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7343,
+  "image_id": 7343,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7348,
+  "image_id": 7348,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7357,
+  "image_id": 7357,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7365,
+  "image_id": 7365,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7367,
+  "image_id": 7367,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7377,
+  "image_id": 7377,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7399,
+  "image_id": 7399,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7406,
+  "image_id": 7406,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7412,
+  "image_id": 7412,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7445,
+  "image_id": 7445,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7475,
+  "image_id": 7475,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7478,
+  "image_id": 7478,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7481,
+  "image_id": 7481,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7487,
+  "image_id": 7487,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7494,
+  "image_id": 7494,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7498,
+  "image_id": 7498,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7510,
+  "image_id": 7510,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7513,
+  "image_id": 7513,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7521,
+  "image_id": 7521,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7534,
+  "image_id": 7534,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7537,
+  "image_id": 7537,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7546,
+  "image_id": 7546,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7558,
+  "image_id": 7558,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7564,
+  "image_id": 7564,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7575,
+  "image_id": 7575,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7589,
+  "image_id": 7589,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7606,
+  "image_id": 7606,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7611,
+  "image_id": 7611,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7628,
+  "image_id": 7628,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7652,
+  "image_id": 7652,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7659,
+  "image_id": 7659,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7677,
+  "image_id": 7677,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7680,
+  "image_id": 7680,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7686,
+  "image_id": 7686,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7690,
+  "image_id": 7690,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7693,
+  "image_id": 7693,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7699,
+  "image_id": 7699,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7700,
+  "image_id": 7700,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7711,
+  "image_id": 7711,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7738,
+  "image_id": 7738,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7776,
+  "image_id": 7776,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7777,
+  "image_id": 7777,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7781,
+  "image_id": 7781,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7783,
+  "image_id": 7783,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7808,
+  "image_id": 7808,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7819,
+  "image_id": 7819,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7850,
+  "image_id": 7850,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7856,
+  "image_id": 7856,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7860,
+  "image_id": 7860,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7876,
+  "image_id": 7876,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7894,
+  "image_id": 7894,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7899,
+  "image_id": 7899,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7902,
+  "image_id": 7902,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7905,
+  "image_id": 7905,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7913,
+  "image_id": 7913,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7917,
+  "image_id": 7917,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7918,
+  "image_id": 7918,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7931,
+  "image_id": 7931,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7934,
+  "image_id": 7934,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7941,
+  "image_id": 7941,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7946,
+  "image_id": 7946,
+  "answer": "sad",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7951,
+  "image_id": 7951,
+  "answer": "neutral",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7952,
+  "image_id": 7952,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7957,
+  "image_id": 7957,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7958,
+  "image_id": 7958,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7968,
+  "image_id": 7968,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7982,
+  "image_id": 7982,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7989,
+  "image_id": 7989,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 7990,
+  "image_id": 7990,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 7997,
+  "image_id": 7997,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8003,
+  "image_id": 8003,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8020,
+  "image_id": 8020,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8030,
+  "image_id": 8030,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8053,
+  "image_id": 8053,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8062,
+  "image_id": 8062,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8070,
+  "image_id": 8070,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8087,
+  "image_id": 8087,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8088,
+  "image_id": 8088,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8089,
+  "image_id": 8089,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8091,
+  "image_id": 8091,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8092,
+  "image_id": 8092,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8095,
+  "image_id": 8095,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8098,
+  "image_id": 8098,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8099,
+  "image_id": 8099,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8101,
+  "image_id": 8101,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8105,
+  "image_id": 8105,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8109,
+  "image_id": 8109,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8114,
+  "image_id": 8114,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8125,
+  "image_id": 8125,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8127,
+  "image_id": 8127,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8170,
+  "image_id": 8170,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8185,
+  "image_id": 8185,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8201,
+  "image_id": 8201,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8232,
+  "image_id": 8232,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8235,
+  "image_id": 8235,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8242,
+  "image_id": 8242,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8246,
+  "image_id": 8246,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8249,
+  "image_id": 8249,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8254,
+  "image_id": 8254,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8256,
+  "image_id": 8256,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8267,
+  "image_id": 8267,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8295,
+  "image_id": 8295,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8318,
+  "image_id": 8318,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8324,
+  "image_id": 8324,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8337,
+  "image_id": 8337,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8339,
+  "image_id": 8339,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8347,
+  "image_id": 8347,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8350,
+  "image_id": 8350,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8386,
+  "image_id": 8386,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8405,
+  "image_id": 8405,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8413,
+  "image_id": 8413,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8434,
+  "image_id": 8434,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8447,
+  "image_id": 8447,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8477,
+  "image_id": 8477,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8500,
+  "image_id": 8500,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8506,
+  "image_id": 8506,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8518,
+  "image_id": 8518,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8532,
+  "image_id": 8532,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8534,
+  "image_id": 8534,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8543,
+  "image_id": 8543,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8547,
+  "image_id": 8547,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8562,
+  "image_id": 8562,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8578,
+  "image_id": 8578,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8585,
+  "image_id": 8585,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8587,
+  "image_id": 8587,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8609,
+  "image_id": 8609,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8613,
+  "image_id": 8613,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8623,
+  "image_id": 8623,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8624,
+  "image_id": 8624,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8643,
+  "image_id": 8643,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8647,
+  "image_id": 8647,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8654,
+  "image_id": 8654,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8666,
+  "image_id": 8666,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8678,
+  "image_id": 8678,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8684,
+  "image_id": 8684,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8689,
+  "image_id": 8689,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8690,
+  "image_id": 8690,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8697,
+  "image_id": 8697,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8728,
+  "image_id": 8728,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8731,
+  "image_id": 8731,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8765,
+  "image_id": 8765,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8794,
+  "image_id": 8794,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8797,
+  "image_id": 8797,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8806,
+  "image_id": 8806,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8810,
+  "image_id": 8810,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8852,
+  "image_id": 8852,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8880,
+  "image_id": 8880,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8890,
+  "image_id": 8890,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8907,
+  "image_id": 8907,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8916,
+  "image_id": 8916,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 8931,
+  "image_id": 8931,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8951,
+  "image_id": 8951,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8956,
+  "image_id": 8956,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8960,
+  "image_id": 8960,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8966,
+  "image_id": 8966,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8969,
+  "image_id": 8969,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8977,
+  "image_id": 8977,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8990,
+  "image_id": 8990,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 8998,
+  "image_id": 8998,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9002,
+  "image_id": 9002,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9015,
+  "image_id": 9015,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9059,
+  "image_id": 9059,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9060,
+  "image_id": 9060,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9072,
+  "image_id": 9072,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9074,
+  "image_id": 9074,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9089,
+  "image_id": 9089,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9115,
+  "image_id": 9115,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9119,
+  "image_id": 9119,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9132,
+  "image_id": 9132,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9134,
+  "image_id": 9134,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9144,
+  "image_id": 9144,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9151,
+  "image_id": 9151,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9156,
+  "image_id": 9156,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9168,
+  "image_id": 9168,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9173,
+  "image_id": 9173,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9181,
+  "image_id": 9181,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9193,
+  "image_id": 9193,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9220,
+  "image_id": 9220,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9234,
+  "image_id": 9234,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9263,
+  "image_id": 9263,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9274,
+  "image_id": 9274,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9298,
+  "image_id": 9298,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9307,
+  "image_id": 9307,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9321,
+  "image_id": 9321,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9330,
+  "image_id": 9330,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9331,
+  "image_id": 9331,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9349,
+  "image_id": 9349,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9360,
+  "image_id": 9360,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9370,
+  "image_id": 9370,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9374,
+  "image_id": 9374,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9381,
+  "image_id": 9381,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9394,
+  "image_id": 9394,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9404,
+  "image_id": 9404,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9406,
+  "image_id": 9406,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9408,
+  "image_id": 9408,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9416,
+  "image_id": 9416,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9421,
+  "image_id": 9421,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9423,
+  "image_id": 9423,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9427,
+  "image_id": 9427,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9438,
+  "image_id": 9438,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9459,
+  "image_id": 9459,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9461,
+  "image_id": 9461,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9462,
+  "image_id": 9462,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9482,
+  "image_id": 9482,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9494,
+  "image_id": 9494,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9496,
+  "image_id": 9496,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9504,
+  "image_id": 9504,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9518,
+  "image_id": 9518,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9529,
+  "image_id": 9529,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9534,
+  "image_id": 9534,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9546,
+  "image_id": 9546,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9563,
+  "image_id": 9563,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9584,
+  "image_id": 9584,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9621,
+  "image_id": 9621,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9653,
+  "image_id": 9653,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9663,
+  "image_id": 9663,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9688,
+  "image_id": 9688,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9714,
+  "image_id": 9714,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9716,
+  "image_id": 9716,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9722,
+  "image_id": 9722,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9725,
+  "image_id": 9725,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9738,
+  "image_id": 9738,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9739,
+  "image_id": 9739,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9740,
+  "image_id": 9740,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9742,
+  "image_id": 9742,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9744,
+  "image_id": 9744,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9745,
+  "image_id": 9745,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9746,
+  "image_id": 9746,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9770,
+  "image_id": 9770,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9779,
+  "image_id": 9779,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9787,
+  "image_id": 9787,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9793,
+  "image_id": 9793,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9795,
+  "image_id": 9795,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9801,
+  "image_id": 9801,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9817,
+  "image_id": 9817,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9818,
+  "image_id": 9818,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9821,
+  "image_id": 9821,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9826,
+  "image_id": 9826,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9828,
+  "image_id": 9828,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9841,
+  "image_id": 9841,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9865,
+  "image_id": 9865,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9866,
+  "image_id": 9866,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9867,
+  "image_id": 9867,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9871,
+  "image_id": 9871,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9873,
+  "image_id": 9873,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9895,
+  "image_id": 9895,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9897,
+  "image_id": 9897,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9898,
+  "image_id": 9898,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9905,
+  "image_id": 9905,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9922,
+  "image_id": 9922,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9925,
+  "image_id": 9925,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9935,
+  "image_id": 9935,
+  "answer": "surprise",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9938,
+  "image_id": 9938,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9944,
+  "image_id": 9944,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 9963,
+  "image_id": 9963,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9977,
+  "image_id": 9977,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9983,
+  "image_id": 9983,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 9986,
+  "image_id": 9986,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10044,
+  "image_id": 10044,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10058,
+  "image_id": 10058,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10070,
+  "image_id": 10070,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10074,
+  "image_id": 10074,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10106,
+  "image_id": 10106,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10120,
+  "image_id": 10120,
+  "answer": "happy",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10128,
+  "image_id": 10128,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10133,
+  "image_id": 10133,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10141,
+  "image_id": 10141,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10144,
+  "image_id": 10144,
+  "answer": "neutral",
+  "accuracy": 0.0
+ },
+ {
+  "question_id": 10149,
+  "image_id": 10149,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10151,
+  "image_id": 10151,
+  "answer": "sad",
+  "accuracy": 1.0
+ },
+ {
+  "question_id": 10156,
+  "image_id": 10156,
+  "answer": "neutral",
+  "accuracy": 0.0
+ }
+]

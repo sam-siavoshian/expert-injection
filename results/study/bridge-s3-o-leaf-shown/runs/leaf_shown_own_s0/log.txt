@@ -1,0 +1,15 @@
+arm leaf_shown | lm Qwen/Qwen3-4B | device cuda | train images 4153 | steps 500 | trained parameters 22,071,296 | soft tokens 8
+step 50/500 loss 0.7458 lr 9.88e-04 147.3 examples/s
+step 100/500 loss 0.2085 lr 9.28e-04 153.3 examples/s
+step 150/500 loss 0.1914 lr 8.23e-04 152.2 examples/s
+step 200/500 loss 0.1916 lr 6.85e-04 151.3 examples/s
+step 250/500 loss 0.1790 lr 5.28e-04 150.1 examples/s
+step 300/500 loss 0.1796 lr 3.67e-04 150.7 examples/s
+step 350/500 loss 0.1700 lr 2.21e-04 154.2 examples/s
+step 400/500 loss 0.1620 lr 1.03e-04 154.9 examples/s
+step 450/500 loss 0.1548 lr 2.70e-05 154.7 examples/s
+step 500/500 loss 0.1505 lr 1.05e-08 155.3 examples/s
+val: 593 questions, accuracy 74.20, nll per answer 0.593
+val_shuffled_at_test: 593 questions, accuracy 24.79, nll per answer 3.959
+test: 1186 questions, accuracy 77.91, nll per answer 0.538
+test_shuffled_at_test: 1186 questions, accuracy 26.56, nll per answer 3.933

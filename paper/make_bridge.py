@@ -129,7 +129,7 @@ def own_pairs(name: str) -> list[tuple[str, str]]:
             (f"{e}_outputs", "clip_hidden"), ("clip_hidden", f"{e}_outputs"), (f"{e}_shuffled", "none"),
             (f"{e}_outputs", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_text[lora]"), (f"{e}_text[lora]", "none[lora]"),
             (f"{e}_outputs[lora]", "none[lora]"), (f"{e}_text[lora]", f"{e}_text"), (f"{e}_outputs[lora]", f"{e}_outputs"),
-            (f"{e}_shown", f"{e}_text"), (f"{e}_outputs", f"{e}_shown")]                                # block P
+            (f"{e}_shown", f"{e}_text"), (f"{e}_text", f"{e}_shown"), (f"{e}_outputs", f"{e}_shown")]     # block P
 
 
 def compute_own(root: str) -> dict:
@@ -479,6 +479,9 @@ def numbers(D: Data) -> str:
     for label, v in shown["caption"].items():
         put("fact", f"probe_predicted_{label}", f1(v["predicted_cider"]))
         put("fact", f"probe_map_{label}", f1(v["probe_map"]))
+    errs_ = [abs(v["predicted_cider"] - D.sc(f"{label}[lora]")) for label, v in shown["caption"].items() if D.sc(f"{label}[lora]") is not None]
+    if len(errs_) == len(shown["caption"]):
+        put("fact", "shown_probe_mae", f1(sum(errs_) / len(errs_)))
     own_runs = sum(len(r["seeds"]) for o in D.d.get("own", {}).values() for k, r in o["rows"].items() if "@" not in k)
     if own_runs:
         put("fact", "own_runs", str(own_runs))
@@ -778,6 +781,7 @@ def table_nll(D: Data) -> str:
               [(f"{n}_outputs", f"{k} logits") for n, k in NARROW if n in READ]
               + [(f"{n}_text", f"{k} classes as text") for n, k in NARROW if n in READ],
               [(f"{n}_text[lora]", f"{k} classes as text") for n, k in NARROW if n in READ]
+              + [(f"{n}_shown[lora]", f"{k} rounded probabilities") for n, k in NARROW if n in READ]
               + [(f"{n}_outputs[lora]", f"{k} logits") for n, k in NARROW if n in READ],
               [(f"in1k_{kind}{k}", f"{k} {what}") for k in WIDTHS
                for kind, what in (("outputs_k", "logits"), ("hidden_rand", "random directions"), ("hidden_pca", "principal components"))],

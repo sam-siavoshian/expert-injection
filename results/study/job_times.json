@@ -228,5 +228,35 @@
   "status": "Completed",
   "created_utc": "2026-12-26T01:08:25Z",
   "ended_utc": "2026-12-26T01:32:05Z"
+ },
+ "bridge-s3-p-cells": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T02:20:17Z",
+  "ended_utc": "2026-12-26T03:15:00Z"
+ },
+ "bridge-s3-p-emotion": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T02:20:19Z",
+  "ended_utc": "2026-12-26T03:17:05Z"
+ },
+ "bridge-s3-p-leaf": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T02:20:22Z",
+  "ended_utc": "2026-12-26T03:15:44Z"
+ },
+ "bridge-s3-o-leaf-shown": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T02:36:11Z",
+  "ended_utc": "2026-12-26T02:49:24Z"
+ },
+ "bridge-s3-o-emotion-shown": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T02:36:14Z",
+  "ended_utc": "2026-12-26T02:46:09Z"
+ },
+ "bridge-s3-o-aigen-shown": {
+  "status": "Completed",
+  "created_utc": "2026-12-26T02:36:16Z",
+  "ended_utc": "2026-12-26T02:55:18Z"
  }
 }

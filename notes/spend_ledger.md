@@ -50,4 +50,10 @@ and its paper builds: about $387, below the stop rule of $400.  Nothing is runni
 
 Two paper builds followed block O (`bridge-paper-21`, `bridge-paper-22`, ml.m5.2xlarge at $0.46/h, about $0.03 each).
 
+After the third referee round, block P (26 Dec 2026, 02:20 to 03:17 UTC; the text arm's rounded probabilities as a
+vector, six runs in six jobs, none failed) cost $8.41: 9,839 billed seconds on ml.g6e.xlarge ($2.61/h, $7.14) for
+the three captioning runs with adapters and 1,630 on ml.g6e.2xlarge ($2.80/h, $1.27) for the three own-domain runs,
+under the $10 the registration allowed.  Total with this block: about $396, below the stop rule of $400.  Nothing
+is running in any of the three regions.  No further GPU run fits under the stop rule.
+
 EC2 GPU quota: zero in every region; the requests for G-family vCPUs were never needed.

@@ -12,14 +12,14 @@
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{generated/bridge_table_predictions_b.tex}
-\caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$) after review (marked $^\dagger$) and after a second review (marked $^\ddagger$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
-Numbers are differences in test CIDEr-D at seed 0 unless stated (predictions 16 and 22: accuracy; CLIP scores \vq{clip_hidden} on the second task).}
+\caption{The predictions of the two registered files (1 to 7: go/no-go file; 8 to 16: main stage) and of the addenda written after the first results (marked $^*$) after review (marked $^\dagger$), after a second review (marked $^\ddagger$) and after a third (marked $^\S$), with outcomes computed by \texttt{paper/make\_bridge.py} from the stored runs.
+Numbers are differences in test CIDEr-D at seed 0 unless stated (predictions 16, 22, 23d and 23e: accuracy; CLIP scores \vq{clip_hidden} on the second task).}
 \label{tab:predictions}
 \end{table}
 
 \paragraph{The failures.}
 \emph{Text did not match the vector (9d, 22e).}
-Predicted within 5 points for narrow experts on captioning; the vector was \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better with a frozen reader, and stayed ahead with a trained one (21b).
+Predicted within 5 points for narrow experts on captioning; the vector was \cdiff{cells_outputs}{cells_text}, \cdiff{emotion_outputs}{emotion_text} and \cdiff{leaf_outputs}{leaf_text} points better with a frozen reader, and stayed ahead with a trained one (21b), by \cdiff{leaf_shown[lora]}{leaf_text[lora]} to \cdiff{emotion_shown[lora]}{emotion_text[lora]} when it held the sentence's own rounded numbers (23b; predicted within 4).
 On the experts' own tasks, predicted within 5 with LoRA; the sentence was \owndiff{leaf}{leaf_outputs[lora]}{leaf_text[lora]}, \owndiff{emotion}{emotion_outputs[lora]}{emotion_text[lora]} and \owndiff{aigen}{aigen_outputs[lora]}{aigen_text[lora]} points behind.
 
 \emph{A linear projection is not enough (11e).}
@@ -28,9 +28,10 @@ Predicted within 5 points of the MLP for hidden states; it lost \cdiff{nsfw_hidd
 \emph{Token grids did not beat the pooled vector (7, 11b).}
 Fifty tokens of the last layer scored \cid{nsfw_grid} against \cid{nsfw_hidden} for the moderation expert and \cid{clip_grid} against \cid{clip_hidden} for CLIP, also at a lower learning rate (\cid{nsfw_grid[lr3e-4]}, the one run outside the registration): a limit of this conditioner, not a finding about grids.
 
-\emph{Margins (8d, 14b, 16, 20a, 22b, 22c, 22d).}
+\emph{Margins (8d, 14b, 16, 20a, 22b, 22c, 22d, 23a, 23c).}
 Ten logits lead ten random directions by \fact{draw_gap_k10} (predicted: within 5); two principal components of the moderation expert are \cdiff{nsfw_hidden_pca2}{nsfw_outputs} above its logits (at least 5); with LoRA the hidden state leads the 1,000 logits by \cdiff{in1k_hidden[lora]}{in1k_outputs[lora]} (at most 5); on the second task the two logits are \vqdiff{nsfw_outputs}{none} above nothing (at most 1).
 On the own tasks the bridge read the leaf expert's logits better than the linear read-out our thresholds came from, so the parent led them by \owndiff{leaf}{dinov2cat_hidden}{leaf_outputs} where we predicted 5 or more; on the generated-image task two logits lead two random directions by \owndiff{aigen}{aigen_outputs}{aigen_hidden_rand2} (at least 2) and the frozen text arm is \owndiff{aigen}{aigen_text}{none} above no input (at least 10).
+On captioning with LoRA the rounded probabilities are \cdiff{emotion_outputs[lora]}{emotion_shown[lora]} below the logits for the emotion expert (at least 3), and the frozen probe curve underestimated the three \arm{shown} arms by \fact{shown_probe_mae} on average (below 6; predicted \fact{probe_predicted_cells_shown}, \fact{probe_predicted_emotion_shown} and \fact{probe_predicted_leaf_shown}).
 
 \emph{What held and could have failed:} 1,000 logits within 5 points of the hidden state (3; \cdiff{in1k_hidden}{in1k_outputs} at seed 0, the registered seed, and 5.1 at seed 2); $k$ logits near $k$ random directions at $k = 100$ and for narrow heads (8b, 18, 20b); no narrow expert above its parent on COCO (1, 10a, 17; by \cdiff{dinov2_hidden}{leaf_hidden} for the leaf expert), the probe (19, 20d, 22f). The emotion expert's logits above its parent on faces (22a) held, as the read-out its threshold was set from had made likely.
 
@@ -54,10 +55,13 @@ On the own tasks the bridge read the leaf expert's logits better than the linear
 \label{tab:core}
 \end{table}
 
-Over three seeds the standard deviation is at most \fact{seed_sd_max} points for seven arms (Appendix~\ref{app:seeds}).
-A language model seven times smaller or twice as large gives nearly the same numbers for the vector arms, so for them the interface is the bottleneck, not the reader; the text arm moves with the reader (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
+Blank cells were not run.
+Over three seeds the standard deviation is at most \fact{seed_sd_max} points for the \fact{seed_arms} arms that have them with the 4B model and \fact{seed_sd_small_max} for the \fact{seed_arms_small} with the 0.6B (Appendix~\ref{app:seeds}).
+The four arms above the floor keep their order in every column they appear in; the two at the floor, \arm{none} and \arm{nsfw_outputs}, swap with the 0.6B and the 8B model and on VQAv2.
+A language model seven times smaller or twice as large gives nearly the same numbers for the vector arms, so the reader is not what limits them (whether the interface or the conditioner does, these runs cannot say); the text arm moves with the reader (\cmean{in1k_text[0.6b]}, \cmean{in1k_text}, \cid{in1k_text[8b]}).
 With each arm at the best of three learning rates on the validation images, the order of the arms is the order at $10^{-3}$; \fact{lr_edge} of the \fact{lr_arms} arms chose the highest rate, the edge of the grid, so no arm is shown to be at its best rate.
-A linear map in place of the MLP, LoRA on the language model and an ImageNet-1k ResNet-50 as the wide expert (logits \cid{resnet50_outputs}, pooled features \cid{resnet50_hidden}) leave the order as it was, and so does VQAv2, where the two logits are \vqdiff{nsfw_outputs}{none} points of accuracy above nothing [\vqci{nsfw_outputs}{none}] (predicted: at most 1) and another image's logits score \vq{nsfw_outputs@shuffled_at_test} against \vq{nsfw_outputs}.
+A linear map in place of the MLP and LoRA on the language model leave the order of the arms they were run for as it was; an ImageNet-1k ResNet-50 as the wide expert gives \cid{resnet50_outputs} for its logits and \cid{resnet50_hidden} for its pooled features (Table~\ref{tab:reference}).
+On VQAv2 the two logits are \vqdiff{nsfw_outputs}{none} points of accuracy above nothing [\vqci{nsfw_outputs}{none}] (predicted: at most 1) and another image's logits score \vq{nsfw_outputs@shuffled_at_test} against \vq{nsfw_outputs}.
 
 \section{Likelihood of the reference captions}\label{app:nll}
 
@@ -79,7 +83,7 @@ From the shuffled floor the logits of the moderation, defect, generated-image an
 The floor is a ViT's shuffled hidden state for all of them, which has 766 more inputs than a two-logit arm.
 \emph{Logits lead random directions at small $k$.}
 For the registered draw the lead is \ndiff{in1k_hidden_rand2}{in1k_outputs_k2} nats at $k = 2$ [\nci{in1k_hidden_rand2}{in1k_outputs_k2}], \ndiff{in1k_hidden_rand10}{in1k_outputs_k10} at $k = 10$ [\nci{in1k_hidden_rand10}{in1k_outputs_k10}] and \ndiff{in1k_hidden_rand100}{in1k_outputs_k100} at $k = 100$ [\nci{in1k_hidden_rand100}{in1k_outputs_k100}]; over three draws, \fact{nll_draw_gap_k10} and \fact{nll_draw_gap_k100}.
-The frozen text arms of the narrow experts are \ndiff{cells_text}{none} to \ndiff{leaf_text}{none} nats worse than \arm{none}; with LoRA the sentences are \ndiff{none[lora]}{cells_text[lora]} to \ndiff{none[lora]}{leaf_text[lora]} nats better than no input and \ndiff{cells_text[lora]}{cells_outputs[lora]} to \ndiff{leaf_text[lora]}{leaf_outputs[lora]} worse than the logits as a vector.
+The frozen text arms of the narrow experts are \ndiff{cells_text}{none} to \ndiff{leaf_text}{none} nats worse than \arm{none}; with LoRA the sentences are \ndiff{none[lora]}{cells_text[lora]} to \ndiff{none[lora]}{leaf_text[lora]} nats better than no input and \ndiff{cells_text[lora]}{cells_outputs[lora]} to \ndiff{leaf_text[lora]}{leaf_outputs[lora]} worse than the logits as a vector; the sentence's rounded probabilities as a vector (\arm{shown}, block P) are \ndiff{leaf_text[lora]}{leaf_shown[lora]} to \ndiff{emotion_text[lora]}{emotion_shown[lora]} nats better than the sentence [\nci{leaf_text[lora]}{leaf_shown[lora]}; \nci{emotion_text[lora]}{emotion_shown[lora]}].
 Differences are paired over images (the mean of per-image means), so they can differ from the table's per-caption means in the last digit.
 
 \section{The probe, category by category}\label{app:category}
@@ -122,6 +126,13 @@ Every arm trains for 500 steps of batch 64 with the settings of the captioning r
 The frozen text arm for leaves did not fit the GPU's memory at batch 64 and was rerun with each batch computed in two halves, which gives the same gradient.
 The thresholds of prediction 22 were set after looking at linear read-outs on parts of these sets, so they are blind to the bridge and not to the read-out; the registration says so.
 Over three seeds the standard deviation is at most \fact{own_sd_max_leaf}, \fact{own_sd_max_emotion} and \fact{own_sd_max_aigen} points (Table~\ref{tab:own_seeds}).
+
+\paragraph{What the sentence holds (block P).}
+The text arm's sentence lists every class of a narrow expert with its probability to two decimals.
+The test images of the three sets get \fact{own_sentences_leaf}, \fact{own_sentences_emotion} and \fact{own_sentences_aigen} distinct sentences, and a table from each sentence to the label most frequent among the training and validation images that have it answers \fact{own_table_leaf}, \fact{own_table_emotion} and \fact{own_table_aigen}\% (\fact{own_seen_leaf}, \fact{own_seen_emotion} and \fact{own_seen_aigen}\% of the test images have a sentence seen there).
+After a third review we added the \arm{shown} arms: the same rounded probabilities, formatted by the same code, as a vector through the projection of \arm{outputs}.
+Before any of these bridges was trained, a small MLP read the label from those numbers at \fact{readout_mlp_leaf_leaf_shown}, \fact{readout_mlp_emotion_emotion_shown} and \fact{readout_mlp_aigen_aigen_shown}\% (ridge: \fact{readout_ridge_leaf_leaf_shown}, \fact{readout_ridge_emotion_emotion_shown}, \fact{readout_ridge_aigen_aigen_shown}), and the thresholds of prediction 23 were set with these in view.
+The bridges answer \own{leaf}{leaf_shown}, \own{emotion}{emotion_shown} and \own{aigen}{aigen_shown}\%, against \own{leaf}{leaf_text}, \own{emotion}{emotion_text} and \own{aigen}{aigen_text} for the sentence with a frozen reader [differences \ownci{leaf}{leaf_shown}{leaf_text}; \ownci{emotion}{emotion_shown}{emotion_text}; \ownci{aigen}{aigen_shown}{aigen_text}].
 
 \section{Seeds}\label{app:seeds}
 
