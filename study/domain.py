@@ -182,6 +182,44 @@ def sentences(feats: str) -> dict:
             "table_accuracy": float(100 * np.mean([a == b for a, b in zip(said, answer["test"])]))}
 
 
+def softmax_forms(logits: np.ndarray) -> dict[str, np.ndarray]:
+    """One expert's logits in the forms that lie between the head and the sentence, one row per image.  The softmax
+    keeps the centred logits (each row minus its mean) and drops the mean, here called the level; the sentence then
+    prints the probabilities rounded to two decimals."""
+    from .arms import probabilities, shown_values
+
+    z = np.asarray(logits, dtype=np.float64)
+    if z.ndim != 2:
+        raise ValueError("expected one row of logits per image")
+    level = z.mean(axis=1, keepdims=True)
+    return {"logits": z, "centred": z - level, "level": level, "probabilities": np.stack([probabilities(r) for r in z]),
+            "rounded4": shown_values(z, 4).astype(np.float64), "rounded2": shown_values(z, 2).astype(np.float64)}
+
+
+def softmax_readout(feats: str, seeds: int = 5) -> dict:
+    """Where between the logits and the sentence's numbers the label is lost: a small MLP (one hidden layer of 256,
+    inputs standardised on the training images) reads the label from each form of ``softmax_forms``.  Test accuracy,
+    mean and standard deviation over ``seeds`` initialisations.  A read-out, not a bridge: no language model."""
+    from sklearn.neural_network import MLPClassifier
+    from sklearn.preprocessing import StandardScaler
+
+    info = describe(feats)
+    expert = DOMAINS[info["domain"]].expert
+    index = {a: j for j, a in enumerate(info["answers"])}
+    y = {s: np.array([index[a] for a in load_answers(feats, s)[1]]) for s in ("train", "test")}
+    forms = {s: softmax_forms(np.load(os.path.join(feats, expert, f"{s}_z.npy"))) for s in ("train", "test")}
+    out = {"domain": info["domain"], "expert": expert, "seeds": seeds, "train_images": int(len(y["train"])),
+           "test_images": int(len(y["test"])), "majority": float(100 * np.bincount(y["test"]).max() / len(y["test"])), "forms": {}}
+    for name in forms["train"]:
+        scale = StandardScaler().fit(forms["train"][name])
+        x = {s: scale.transform(forms[s][name]) for s in forms}
+        accuracy = [float(100 * np.mean(MLPClassifier(hidden_layer_sizes=(256,), max_iter=1000, random_state=seed)
+                                        .fit(x["train"], y["train"]).predict(x["test"]) == y["test"])) for seed in range(seeds)]
+        out["forms"][name] = {"width": int(x["train"].shape[1]), "test_accuracy": float(np.mean(accuracy)),
+                              "sd": float(np.std(accuracy)), "distinct_test_rows": int(len(np.unique(forms["test"][name], axis=0)))}
+    return out
+
+
 def extract(name: str, feats: str, device, batch: int = 64, log=print) -> None:
     import torch
     from .extract import NETS, head_info, load_net, load_processor, preprocess, run_auto, run_net
@@ -242,7 +280,16 @@ def main() -> None:
     ap.add_argument("--device", default="auto")
     ap.add_argument("--probe", default=None, help="skip the extraction: read the stored directory and write the linear read-out to this file")
     ap.add_argument("--sentences", default=None, help="skip the extraction: write what the text arm's sentence can hold to this file")
+    ap.add_argument("--softmax", default=None, help="skip the extraction: write the read-out of the label from the logits, "
+                    "from what the softmax keeps and from the sentence's rounded numbers to this file")
     args = ap.parse_args()
+    if args.softmax:
+        report = softmax_readout(args.feats)
+        for form, r in report["forms"].items():
+            print(f"{args.domain} {form:14s} width {r['width']:3d}  accuracy {r['test_accuracy']:5.1f}  (sd {r['sd']:.1f})")
+        with open(args.softmax, "w") as f:
+            json.dump(report, f, indent=1)
+        return
     if args.sentences:
         report = sentences(args.feats)
         print(json.dumps(report))

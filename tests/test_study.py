@@ -93,6 +93,25 @@ def test_shown_values_are_the_numbers_in_the_sentence():
         reducer("shown", 9, z)
 
 
+def test_softmax_forms_split_the_logits_into_what_the_softmax_keeps_and_the_level():
+    from study.arms import probabilities, shown_values
+    from study.domain import softmax_forms
+
+    rng = np.random.RandomState(5)
+    z = (rng.randn(30, 4) * 3).astype(np.float32)
+    f = softmax_forms(z)
+    assert set(f) == {"logits", "centred", "level", "probabilities", "rounded4", "rounded2"}
+    assert f["level"].shape == (30, 1) and all(v.shape == (30, 4) for k, v in f.items() if k != "level")
+    assert np.allclose(f["centred"].sum(axis=1), 0) and np.allclose(f["centred"] + f["level"], z)
+    assert np.allclose(f["probabilities"].sum(axis=1), 1)                          # one softmax per image, not one for all
+    for row, kept, p in zip(z, f["centred"], f["probabilities"]):
+        assert np.allclose(probabilities(kept), p) and np.allclose(probabilities(row + 7.0), p)   # the level is not in it
+    assert np.array_equal(f["rounded2"], shown_values(z, 2).astype(np.float64))
+    assert np.abs(f["rounded4"] - f["probabilities"]).max() <= 5e-5 + 1e-7
+    with pytest.raises(ValueError):
+        softmax_forms(z[0])
+
+
 def test_reducers_cut_vectors_to_k_numbers_with_one_fixed_map():
     rs = np.random.RandomState(0)
     train = rs.randn(500, 12) * np.array([1.0] * 10 + [4.0, 12.0])              # the last coordinate varies most
