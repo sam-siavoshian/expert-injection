@@ -271,8 +271,6 @@ def extract(name: str, feats: str, device, batch: int = 64, log=print) -> None:
 
 
 def main() -> None:
-    from .extract import pick_device
-
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--domain", required=True, choices=list(DOMAINS))
     ap.add_argument("--feats", required=True, help="output directory (one per domain)")
@@ -303,6 +301,8 @@ def main() -> None:
         with open(args.probe, "w") as f:
             json.dump(report, f, indent=1)
         return
+    from .extract import pick_device                            # torch: only the extraction needs it
+
     extract(args.domain, args.feats, pick_device(args.device), args.batch, log=lambda *a: print(*a, flush=True))
 
 
