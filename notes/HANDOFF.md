@@ -18,7 +18,9 @@ where the project stands, what was decided, and the next step. Read it together 
   The three buckets `bridge-study-*` still hold about 220 GB, about $0.17 per day.
 
 **New line of work (26 Dec 2026): random seeds in published LoRA adapters.**  Results and limits: `results/seedleak/README.md`.
-Next test, not run: whether strangers' adapters that share a seed interfere more when they are merged.
+The core
+effect was already published by others (see that file).  Open and untested: do copy-tracing tools wrongly link strangers who
+used the same default seed?
 
 ## What the owner wants
 
